@@ -172,7 +172,6 @@ fn router(app: App) -> Router {
 			get(|| async { png(include_bytes!("../static/icon-512.png")) }),
 		)
 		.route("/app.wasm", get(wasm))
-		.route("/source.tar.gz", get(source_archive))
 		.route("/pokemon-icons-v6.png", get(pokemon_icons))
 		.route("/badges-v2.png", get(badge_icons))
 		.route(
@@ -253,14 +252,6 @@ fn png(source: &'static [u8]) -> impl IntoResponse {
 }
 
 const TRAINER_PORTRAITS: &[u8] = include_bytes!("../static/trainer-portraits.png");
-
-async fn source_archive() -> Result<impl IntoResponse, StatusCode> {
-	let executable = std::env::current_exe().map_err(|_| StatusCode::NOT_FOUND)?;
-	let bytes = tokio::fs::read(executable.with_file_name("source.tar.gz"))
-		.await
-		.map_err(|_| StatusCode::NOT_FOUND)?;
-	Ok(([(header::CONTENT_TYPE, "application/gzip")], bytes))
-}
 
 async fn pokemon_icons() -> impl IntoResponse {
 	immutable_png(include_bytes!("../static/pokemon-icons-v6.png"))

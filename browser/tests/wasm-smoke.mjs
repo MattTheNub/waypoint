@@ -622,6 +622,8 @@ unova.reply("/api/games/white", white);
 assert.match(unova.html, /class="trainer-portrait trainer-portrait-local"[^>]*background-size: 960px auto; background-position: -240px -120px[^>]*><\/span><span>\s*<strong>Cheren<\/strong>/);
 assert.match(unova.html, /<summary>Credits<\/summary><p>Showdown trainer sprites: [^<]*Beliot419[^<]*kyledove/);
 assert.match(unova.html, /This project would not be possible without the great work on <a href="https:\/\/github\.com\/smogon\/pokemon-showdown"[^>]*>Pokémon Showdown<\/a>\./);
+assert.match(unova.html, /class="footer-github" href="https:\/\/github\.com\/mattthenub\/waypoint"/);
+assert.doesNotMatch(unova.html, /source\.tar\.gz/);
 assert.doesNotMatch(unova.html, /nuzlocke\.app/);
 assert.match(unova.html, /Record your starter to see its matchup/);
 assert.doesNotMatch(unova.html, /Wait for story|Waiting for story|Story ready/);
@@ -873,3 +875,15 @@ leagueTracker.reply("/api/games/emerald", leagueGame);
 assert.match(leagueTracker.html, /id="milestone-will"/);
 assert.match(leagueTracker.html, /id="milestone-lance"/);
 assert.equal((leagueTracker.html.match(/Challenge Elite Four/g) ?? []).length, 1);
+
+const artistTracker = boot("/");
+const artistGame = {...game, stages: [{name: "Battle", entries: [
+  {type: "battle", id: "acerola", name: "Acerola", location: "Test location", kind: "story", specialty: "Ghost",
+    sprite: "/trainer-portraits.png#176", team: [{species: "Mudkip", level: 5}]},
+]}]};
+const artistRun = {...leagueRun, game_id: artistGame.id};
+artistTracker.reply("/api/runs", [{id: 1, game_id: artistGame.id}]);
+artistTracker.reply("/api/games", [{id: artistGame.id, name: artistGame.name}]);
+artistTracker.reply("/api/runs/1", {id: 1, run: artistRun, summary});
+artistTracker.reply(`/api/games/${artistGame.id}`, artistGame);
+assert.match(artistTracker.html, /class="trainer-portrait-attribution"><span[^>]*data-source-sprite="acerola\.png"><\/span><small aria-hidden="true">by Beliot419<\/small><\/span>/);

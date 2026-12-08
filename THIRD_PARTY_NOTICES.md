@@ -13,3 +13,7 @@ The TOML learnsets are generated from a pinned revision of [Pokémon Showdown](h
 ## Pokémon artwork and sprites
 
 The bundled Pokémon icon, badge, and trainer portrait sheets and the Pokémon and item images fetched from PokeAPI are artwork, not MIT-licensed Showdown code. Showdown custom trainer portraits identified in the bundled sheet are mapped to their artists in [`browser/trainer-credits.toml`](browser/trainer-credits.toml) and credited in the UI. The mapping was checked against [Pokémon Showdown's credited trainer sprite index](https://play.pokemonshowdown.com/sprites/trainers/?filter=credited). [Smogon's sprite repository](https://github.com/smogon/sprites#license) distinguishes its code license from sprite rights. The artwork is not covered by Waypoint's GPL license.
+
+## GitHub icon
+
+The footer's GitHub mark comes from [Primer Octicons](https://github.com/primer/octicons/blob/main/icons/mark-github-16.svg). Its MIT notice is preserved in [`web/LICENSE.octicons`](web/LICENSE.octicons).

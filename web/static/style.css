@@ -318,6 +318,8 @@ small, .empty, footer.wrap, .page-intro p { color: var(--muted); }
 .trainer-sprite, .pokemon-sprite, .item-sprite { flex: 0 0 auto; object-fit: contain; image-rendering: pixelated; }
 .trainer-portrait, .trainer-portrait-fallback { display: inline-grid; place-items: center; }
 .trainer-portrait { flex: 0 0 auto; width: var(--portrait-size); height: var(--portrait-size); }
+.trainer-portrait-attribution { display: inline-flex; flex: 0 0 auto; flex-direction: column; align-items: center; gap: 2px; }
+.trainer-portrait-attribution small { color: var(--muted); font-size: .625rem; line-height: 1; white-space: nowrap; }
 .trainer-portrait-local { background: url("/trainer-portraits.png") no-repeat; image-rendering: pixelated; }
 .trainer-portrait-fallback { color: var(--muted); }
 .trainer-portrait > .trainer-sprite:not([hidden]) + .trainer-portrait-fallback { display: none; }
@@ -603,6 +605,8 @@ footer.wrap { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 
 footer.wrap .credits[open] { flex-basis: 100%; }
 footer.wrap .credits summary { cursor: pointer; }
 footer.wrap .credits p { max-width: 72ch; margin: 6px 0 0; }
+footer.wrap .footer-github { display: inline-grid; place-items: center; width: 18px; height: 18px; color: var(--muted); }
+footer.wrap .footer-github:hover { color: var(--text); }
 
 @media (max-width: 760px) {
   .topbar .wrap { flex-wrap: wrap; column-gap: 18px; row-gap: 0; }
