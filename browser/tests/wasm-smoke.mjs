@@ -886,4 +886,6 @@ artistTracker.reply("/api/runs", [{id: 1, game_id: artistGame.id}]);
 artistTracker.reply("/api/games", [{id: artistGame.id, name: artistGame.name}]);
 artistTracker.reply("/api/runs/1", {id: 1, run: artistRun, summary});
 artistTracker.reply(`/api/games/${artistGame.id}`, artistGame);
-assert.match(artistTracker.html, /class="trainer-portrait-attribution"><span[^>]*data-source-sprite="acerola\.png"><\/span><small aria-hidden="true">by Beliot419<\/small><\/span>/);
+assert.match(artistTracker.html, /data-source-sprite="acerola\.png"><\/span>[\s\S]*?<div class="milestone-controls">[\s\S]*?<small class="sprite-credit">Sprite by Beliot419<\/small>/);
+artistTracker.event("mode", "planner");
+assert.match(artistTracker.html, /class="plan-summary-end">[\s\S]*?<small class="sprite-credit">Sprite by Beliot419<\/small>/);

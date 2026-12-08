@@ -38,6 +38,18 @@ fn trainer_credit(slot: u16) -> Option<&'static TrainerCredit> {
 		.find(|credit| credit.slot == slot)
 }
 
+fn trainer_credit_label(url: Option<&str>) -> String {
+	url.and_then(|url| url.strip_prefix("/trainer-portraits.png#"))
+		.and_then(|slot| slot.parse::<u16>().ok())
+		.and_then(trainer_credit)
+		.map_or_else(String::new, |credit| {
+			format!(
+				r#"<small class="sprite-credit">Sprite by {}</small>"#,
+				escape(&credit.artist)
+			)
+		})
+}
+
 fn credits_footer() -> String {
 	let artists = trainer_credits()
 		.sprite
@@ -588,9 +600,10 @@ fn timeline(
 			);
 			Some(format!(
 				r#"{warning}<li class="entry milestone battle" id="milestone-{id}" data-type="{element}">{details}
-          <div class="milestone-controls">{state}<div class="entry-actions">{actions}</div></div></li>"#,
+          <div class="milestone-controls">{state}<div class="entry-actions">{actions}</div>{credit}</div></li>"#,
 				id = escape(id),
 				element = escape(&battle.specialty.to_ascii_lowercase()),
+				credit = trainer_credit_label(battle.sprite),
 				warning = warning_before
 					.as_deref()
 					.map_or_else(String::new, |text| battle_warning(text, true)),
@@ -1423,10 +1436,21 @@ fn planner(snapshot: &Snapshot, game: &Game) -> String {
 			} else {
 				""
 			};
+			let credit = match &entry.detail {
+				Detail::Battle { .. } => entry
+					.battle(run.starter(game))
+					.map_or_else(String::new, |battle| trainer_credit_label(battle.sprite)),
+				_ => String::new(),
+			};
+			let summary_end = if credit.is_empty() {
+				preview
+			} else {
+				format!(r#"<span class="plan-summary-end">{preview}{credit}</span>"#)
+			};
 			let _ = write!(
 				content,
 				r#"{warning}<details class="plan-entry" id="plan-{id}"{area_lock}{open}>
-              <summary><span class="landmark"><span class="chevron" aria-hidden="true"></span>{heading}</span>{preview}</summary>
+              <summary><span class="landmark"><span class="chevron" aria-hidden="true"></span>{heading}</span>{summary_end}</summary>
               <div class="plan-body">{plan}</div></details>"#,
 				id = escape(&entry.id),
 				warning = match &entry.detail {
@@ -1671,6 +1695,7 @@ fn write_trainer(
 		String::new()
 	};
 	let portrait = trainer_portrait(game, &trainer.name, trainer.sprite.as_deref(), 40);
+	let credit = trainer_credit_label(trainer.sprite.as_deref());
 	let location = if trainer.location == stop {
 		String::new()
 	} else {
@@ -1679,7 +1704,7 @@ fn write_trainer(
 	if team.is_empty() {
 		let _ = write!(
 			html,
-			r#"<li class="trainer"><div class="trainer-name"><span class="landmark">{portrait}<span><strong>{}</strong> {format}{location}</span></span>{status}</div></li>"#,
+			r#"<li class="trainer"><div class="trainer-name"><span class="landmark">{portrait}<span><strong>{}</strong> {format}{location}</span></span><span class="trainer-summary-end">{status}{credit}</span></div></li>"#,
 			escape(&trainer.name),
 			format = battle_format_label(trainer.format),
 		);
@@ -1700,7 +1725,7 @@ fn write_trainer(
 		html,
 		r#"<li class="trainer"><details id="{id}">
       <summary class="trainer-name"><span class="landmark"><span class="chevron" aria-hidden="true"></span>{portrait}<span>
-			  <strong>{}</strong> {format}{location}</span></span><span class="trainer-summary-end">{preview}{status}</span></summary>
+			  <strong>{}</strong> {format}{location}</span></span><span class="trainer-summary-end">{preview}{status}{credit}</span></summary>
 		{bag}{}{calc}</details></li>"#,
 		escape(&trainer.name),
 		opponents(team, game),
@@ -1839,8 +1864,7 @@ fn trainer_portrait(game: &Game, name: &str, url: Option<&str>, size: u8) -> Str
 		let x = slot % PORTRAIT_COLUMNS * size;
 		let y = u32::from(slot / PORTRAIT_COLUMNS) * u32::from(size);
 		let width = PORTRAIT_COLUMNS * size;
-		let attribution = trainer_credit(slot);
-		let credit = attribution.map_or_else(
+		let credit = trainer_credit(slot).map_or_else(
 			|| r#"aria-hidden="true""#.to_string(),
 			|credit| {
 				format!(
@@ -1850,17 +1874,9 @@ fn trainer_portrait(game: &Game, name: &str, url: Option<&str>, size: u8) -> Str
 				)
 			},
 		);
-		let portrait = format!(
+		return format!(
 			r#"<span class="trainer-portrait trainer-portrait-local" style="--portrait-size: {size}px; background-size: {width}px auto; background-position: -{x}px -{y}px" {credit}></span>"#
 		);
-		return if let Some(attribution) = attribution {
-			format!(
-				r#"<span class="trainer-portrait-attribution">{portrait}<small aria-hidden="true">by {}</small></span>"#,
-				escape(&attribution.artist)
-			)
-		} else {
-			portrait
-		};
 	}
 	let sprite = sprite_html(url, "trainer-sprite", size, size);
 	let species = url
