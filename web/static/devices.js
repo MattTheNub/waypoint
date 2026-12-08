@@ -38,15 +38,23 @@ export function deviceControls(tracker) {
   function update() {
     const count = Object.keys(tracker.state.conflicts).length;
     const pending = tracker.state.edits.length > 0;
+    const synchronized = tracker.connected && !pending;
     for (const node of document.querySelectorAll("[data-sync-status]")) {
-      node.textContent = count ? `Review edits (${count})`
-        : tracker.connected && !pending ? "Synced" : "Saved on this device";
+      const label = count ? `Review edits (${count})`
+        : synchronized ? "Synced" : pending ? "Saved on this device" : "Offline";
+      node.querySelector(".sr-only").textContent = label;
+      node.title = label;
+      node.setAttribute("aria-label", label);
       node.classList.toggle("sync-conflict", count > 0);
+      node.classList.toggle("sync-pending", count === 0 && !synchronized);
       node.tabIndex = count ? 0 : -1;
       node.hidden = tracker.state.cursor === null && !pending && !count;
     }
     for (const node of document.querySelectorAll("[data-pair-device]")) {
-      node.textContent = tracker.pairingRequired ? "Link a device" : "Devices";
+      const label = tracker.pairingRequired ? "Link a device" : "Devices";
+      node.querySelector(".sr-only").textContent = label;
+      node.title = label;
+      node.setAttribute("aria-label", label);
     }
   }
 

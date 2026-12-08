@@ -115,7 +115,7 @@ export class OfflineTracker {
       const run = state.runs[selected];
       if (match && !run) throw Object.assign(new Error("Run not found."), {status: 404});
 
-      const change = !match ? {kind: "create", game_id: game}
+      const change = !match ? {kind: "create", game_id: game, view_options: body.view_options ?? {show_area_locks: true, show_team_caps: false, show_trainer_teams: false}}
         : match[2] ? {kind: "delete"}
         : {kind: "update", action: body};
       const updated = this.execute({game_id: game, run, change});

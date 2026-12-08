@@ -115,9 +115,14 @@ async fn call(app: &Router, path: &str, input: Option<Value>) -> (StatusCode, Va
 async fn deleting_runs_persists_and_preserves_unique_ids() {
 	let path = env::temp_dir().join(format!("waypoint-delete-test-{}.toml", std::process::id()));
 	let app = test_app(path.clone());
-	let (status, new_run) = call(&app, "/api/runs", Some(json!({"game_id": "white"}))).await;
+	let (status, new_run) = call(&app, "/api/runs", Some(json!({"game_id": "white", "view_options": {
+		"show_area_locks": false, "show_team_caps": true, "show_trainer_teams": true
+	}}))).await;
 	assert_eq!(status, StatusCode::OK);
 	assert_eq!(new_run["id"], 2);
+	assert_eq!(new_run["run"]["view_options"]["show_area_locks"], false);
+	assert_eq!(new_run["run"]["view_options"]["show_team_caps"], true);
+	assert_eq!(new_run["run"]["view_options"]["show_trainer_teams"], true);
 	assert_eq!(
 		call(&app, "/api/runs/2/delete", Some(json!({"revision": 1})))
 			.await
@@ -1462,6 +1467,7 @@ async fn paired_devices_merge_retry_and_resolve_offline_edits() {
 		after: json!("white"),
 		change: Change::Create {
 			game_id: "white".into(),
+			view_options: Default::default(),
 		},
 	};
 	let deleted = Edit {

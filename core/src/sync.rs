@@ -1,4 +1,4 @@
-use crate::{Action, Game, Run, ViewOption};
+use crate::{Action, Game, Run, ViewOption, ViewOptions};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
@@ -15,8 +15,14 @@ pub struct Edit {
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum Change {
-	Create { game_id: String },
-	Update { action: Action },
+	Create {
+		game_id: String,
+		#[serde(default)]
+		view_options: ViewOptions,
+	},
+	Update {
+		action: Action,
+	},
 	Delete,
 }
 
@@ -81,8 +87,13 @@ impl Change {
 
 	pub fn apply(&self, game: &Game, run: Option<Run>) -> Result<Option<Run>, String> {
 		match self {
-			Self::Create { game_id } if game.id == *game_id && run.is_none() => {
-				Ok(Some(Run::new(game)))
+			Self::Create {
+				game_id,
+				view_options,
+			} if game.id == *game_id && run.is_none() => {
+				let mut created = Run::new(game);
+				created.view_options = *view_options;
+				Ok(Some(created))
 			}
 			Self::Create { .. } => Err("A run with this ID already exists.".into()),
 			Self::Delete => Ok(None),

@@ -234,7 +234,6 @@ pub struct App {
 	pub game: Option<Game>,
 	pub snapshot: Option<Snapshot>,
 	pub view: View,
-	pub open_only: bool,
 	pub dex_species: String,
 	pub dex_move: String,
 	pub dex_return_calc: Option<String>,
@@ -327,7 +326,11 @@ impl App {
 				if self.pending.is_some() {
 					bridge::show_form_error("Wait for the current request to finish.");
 				} else {
-					let data = json!({"game_id": event.field("game_id")});
+					let data = json!({"game_id": event.field("game_id"), "view_options": {
+						"show_area_locks": event.field("show_area_locks") == "on",
+						"show_team_caps": event.field("show_team_caps") == "on",
+						"show_trainer_teams": event.field("show_trainer_teams") == "on"
+					}});
 					self.request(Request::NewRun, "/api/runs", Some(&data.to_string()));
 				}
 			}
@@ -455,7 +458,6 @@ impl App {
 					.is_some_and(|snapshot| snapshot.run.encounters.contains_key(value))
 				{
 					self.view = View::Tracker;
-					self.open_only = false;
 					self.update_url(false);
 					self.render();
 					bridge::focus_on(&format!("encounter-{value}"));
@@ -470,16 +472,17 @@ impl App {
 					self.continue_work();
 				}
 			}
-			"filter" => {
-				self.open_only = value == "open";
-				self.render();
-			}
 			"jump_stage" => {
 				if let Ok(index) = value.parse::<usize>() {
 					bridge::focus_on(&format!("stage-{index}"));
 				}
 			}
 			"jump_next" if !self.is_switching() => {
+				if matches!(self.view, View::Box | View::Dex) {
+					self.view = View::Tracker;
+					self.update_url(false);
+					self.render();
+				}
 				self.jump_requested = true;
 				self.continue_work();
 			}
@@ -1036,17 +1039,11 @@ impl App {
 					});
 					self.snapshot = Some(snapshot);
 					if let (Some(snapshot), Some(game)) = (&self.snapshot, &self.game) {
-						let mut data = view::encounter_patch(
-							id,
-							version,
-							snapshot,
-							game,
-							self.open_only,
-							advance,
-						);
+						let mut data =
+							view::encounter_patch(id, version, snapshot, game, false, advance);
 						if starter_changed && self.view == View::Tracker {
 							data["milestones"] =
-								json!(view::starter_previews(snapshot, game, self.open_only));
+								json!(view::starter_previews(snapshot, game, false));
 						}
 						if bridge::update_encounter(&data.to_string()) {
 							self.focus_next_encounter(id);

@@ -58,6 +58,8 @@ impl ApiError {
 #[derive(Deserialize)]
 struct NewRun {
 	game_id: String,
+	#[serde(default)]
+	view_options: nuzlocke_core::ViewOptions,
 }
 
 #[derive(Deserialize)]
@@ -320,7 +322,8 @@ async fn create_run(
 		.games
 		.get(&input.game_id)
 		.ok_or_else(|| ApiError::not_found("Game not found"))?;
-	let run = Run::new(game);
+	let mut run = Run::new(game);
+	run.view_options = input.view_options;
 	app.store.change(|runs, next_id| {
 		let id = *next_id;
 		*next_id = id

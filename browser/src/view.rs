@@ -88,6 +88,12 @@ fn button(command: &str, value: &str, label: &str, style: &str) -> String {
 	)
 }
 
+fn jump_button(class: &str) -> String {
+	format!(
+		r#"<button type="button" class="button jump-button {class}" data-command="jump_next" aria-label="Jump to next"><span class="jump-label">Jump to next</span><span class="jump-arrow" aria-hidden="true">↓</span></button>"#
+	)
+}
+
 fn control_icon(name: &str) -> String {
 	let path = match name {
 		"search" => r#"<circle cx="6.5" cy="6.5" r="3.5"/><path d="m9.25 9.25 3.5 3.5"/>"#,
@@ -179,11 +185,11 @@ pub fn page(app: &App, snapshot: &Snapshot, game: &Game) -> String {
 	} else {
 		String::new()
 	};
-	let jump = if matches!(app.view, View::Box | View::Dex) {
-		String::new()
+	let jump = jump_button(if matches!(app.view, View::Box | View::Dex) {
+		"sticky-jump always-jump"
 	} else {
-		button("jump_next", "", "Jump to next", "plain")
-	};
+		"sticky-jump"
+	});
 	let mut html = format!(
 		r#"<header class="topbar"><div class="wrap">
       <a href="/?run={id}" class="brand" data-command="mode" data-value="tracker">Waypoint</a>
@@ -193,8 +199,8 @@ pub fn page(app: &App, snapshot: &Snapshot, game: &Game) -> String {
         <a href="/?run={id}#planner"{planner_link} data-command="mode" data-value="planner">Planner</a>
 		<a href="/?run={id}#dex"{dex_link} data-command="mode" data-value="dex">Pokédex</a>
       </nav>
-	  <div class="run-overview"><dl class="run-stats" aria-label="Run statistics">{stats}</dl>{jump}{save_controls}</div>
-      {sync}
+	  <div class="run-overview"><dl class="run-stats" aria-label="Run statistics">{stats}</dl>{save_controls}</div>
+      {sync}{jump}
     </div></header>
     <main class="wrap" data-run="{id}" data-save-sync="{save_sync}">"#,
 		stats = run_stats(&snapshot.summary),
@@ -224,28 +230,28 @@ fn tracker(app: &App, snapshot: &Snapshot, game: &Game) -> String {
 				.find(|game| game.id == saved.game_id)
 				.map_or(saved.game_id.as_str(), |game| game.name.as_str());
 			let id = saved.id.to_string();
-			if app
-				.runs
-				.iter()
-				.any(|other| other.id != saved.id && other.game_id == saved.game_id)
-			{
-				option(
-					&id,
-					&format!("{game_name} · Run {id}"),
-					saved.id == snapshot.id,
-				)
+			let label = if app.runs.iter().any(|other| other.id != saved.id && other.game_id == saved.game_id) {
+				format!("{game_name} · Run {id}")
 			} else {
-				option(&id, game_name, saved.id == snapshot.id)
-			}
+				game_name.to_string()
+			};
+			format!(r#"<button type="button" class="run-menu-choice" data-command="choose_run" data-value="{id}" aria-current="{}">{}</button>"#, saved.id == snapshot.id, escape(&label))
 		})
 		.collect();
-	let new_run = button("new", "", "New run", "plain");
+	let run_label = if app
+		.runs
+		.iter()
+		.any(|other| other.id != snapshot.id && other.game_id == run.game_id)
+	{
+		format!("{} · Run {}", game.name, snapshot.id)
+	} else {
+		game.name.clone()
+	};
 	let stop_save_sync = if run.save_import.as_ref().is_some_and(|s| s.enabled) {
 		button("stop_save_sync", "", "Stop save sync", "plain")
 	} else {
 		String::new()
 	};
-	let delete_run = button("delete_run", "", "Delete run", "plain");
 	let view_controls = view_controls(
 		run.view_options,
 		matches!(game.id.as_str(), "heartgold" | "soulsilver")
@@ -261,7 +267,7 @@ fn tracker(app: &App, snapshot: &Snapshot, game: &Game) -> String {
 		let rows: String = stage
 			.entries
 			.iter()
-			.filter_map(|entry| timeline(entry, run, game, app.open_only, league_entry))
+			.filter_map(|entry| timeline(entry, run, game, false, league_entry))
 			.collect();
 		if rows.is_empty() {
 			continue;
@@ -279,27 +285,28 @@ fn tracker(app: &App, snapshot: &Snapshot, game: &Game) -> String {
 			r#"<select class="select" aria-label="Jump to stage" data-command="jump_stage">{stage_options}</select>"#
 		)
 	} else {
-		stages.push_str(r#"<p class="empty">No open entries.</p>"#);
+		stages.push_str(r#"<p class="empty">No entries.</p>"#);
 		String::new()
 	};
-	let filters: String = [("all", "All entries", !app.open_only), ("open", "Open entries", app.open_only)]
-		.into_iter().map(|(value, label, pressed)| {
-			format!(r#"<button class="journey-filter" type="button" data-command="filter" data-value="{value}" aria-pressed="{pressed}">{label}</button>"#)
-		}).collect();
+	let run_menu = format!(
+		r#"<details class="toolbar-menu" id="run-menu"><summary class="button">{}<span class="menu-caret" aria-hidden="true"></span></summary><div class="toolbar-menu-panel">{run_options}<div class="menu-divider"></div>{}<button type="button" class="run-menu-choice danger" data-command="delete_run">Delete run</button></div></details>"#,
+		escape(&run_label),
+		button("new", "", "New run", "plain")
+	);
 	format!(
 		r#"
-    <header class="page-intro"><h1 id="page-title" tabindex="-1">{game_name}</h1></header>
+    <header class="page-intro"><h1 id="page-title" tabindex="-1">{game_name}</h1>{page_jump}</header>
     <div class="toolbar">
       <div class="toolbar-group">
-        <select class="select run-select" aria-label="Switch run" data-command="choose_run">{run_options}</select>
-		{new_run}{delete_run}{view_controls}{stop_save_sync}
+		{run_menu}<details class="toolbar-menu" id="run-settings"><summary class="button">Run settings<span class="menu-caret" aria-hidden="true"></span></summary><div class="toolbar-menu-panel">{view_controls}{stop_save_sync}</div></details>
       </div>
       <div class="toolbar-group">
-        <div class="journey-filters" role="group" aria-label="Journey filter">{filters}</div>{jump}
+		{jump}
       </div>
     </div>
     <div aria-label="Journey">{stages}</div>"#,
-		game_name = escape(&game.name)
+		game_name = escape(&game.name),
+		page_jump = jump_button("page-jump")
 	)
 }
 
@@ -1369,7 +1376,8 @@ fn planner(snapshot: &Snapshot, game: &Game) -> String {
 		})
 		.map(|entry| entry.id.as_str());
 	let mut html = format!(
-		r#"<header class="page-intro"><h1 id="page-title" tabindex="-1">Planner</h1></header><div class="toolbar">{}{}</div>"#,
+		r#"<header class="page-intro"><h1 id="page-title" tabindex="-1">Planner</h1>{}</header><div class="toolbar"><details class="toolbar-menu" id="run-settings"><summary class="button">Run settings<span class="menu-caret" aria-hidden="true"></span></summary><div class="toolbar-menu-panel">{}</div></details>{}</div>"#,
+		jump_button("page-jump"),
 		view_controls(
 			run.view_options,
 			matches!(game.id.as_str(), "heartgold" | "soulsilver")
@@ -1976,7 +1984,7 @@ pub fn new_run_dialog(games: &[GameLabel], preferred: Option<&str>) -> String {
 		.map(|item| option(&item.id, &item.name, Some(item.id.as_str()) == preferred))
 		.collect();
 	let body = format!(
-		r#"<label>Game<select name="game_id" class="field select" autofocus>{choices}</select></label>"#
+		r#"<label>Game<select name="game_id" class="field select" autofocus>{choices}</select></label><fieldset class="run-create-options"><legend>Display options</legend><label><input type="checkbox" name="show_area_locks" checked> Show area locks</label><label><input type="checkbox" name="show_team_caps"> Show team caps</label><label><input type="checkbox" name="show_trainer_teams"> Show trainer teams</label></fieldset>"#
 	);
 	form_dialog("new", "", "New run", &body, "Create run", "primary")
 }
@@ -2150,7 +2158,7 @@ pub fn loading_error(message: &str) -> String {
 }
 
 fn device_controls() -> &'static str {
-	r#"<div class="sync-controls"><button type="button" class="button plain" data-pair-device>Devices</button><button type="button" class="button plain" data-sync-status aria-live="polite" hidden></button></div>"#
+	r#"<div class="sync-controls"><button type="button" class="button plain icon-button" data-pair-device title="Devices" aria-label="Devices"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="11" height="9" rx="1.5"/><path d="M5 15h5"/><rect x="14" y="7" width="4" height="9" rx="1"/></svg><span class="sr-only">Devices</span></button><button type="button" class="button plain icon-button" data-sync-status aria-live="polite" title="Synced" aria-label="Synced" hidden><svg class="sync-icon sync-ok" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m6.5 10 2.3 2.3 4.7-4.8"/></svg><svg class="sync-icon sync-wait" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 1.5"/></svg><svg class="sync-icon sync-alert" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v5m0 2.5v.2"/></svg><span class="sr-only">Synced</span></button></div>"#
 }
 
 pub fn empty_runs() -> String {

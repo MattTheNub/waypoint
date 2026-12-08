@@ -327,7 +327,7 @@ async fn sync(
 			let run = state.runs.get(&edit.run_id);
 			let remote = edit.change.value(run);
 			let game_id = match &edit.change {
-				Change::Create { game_id } => Some(game_id),
+				Change::Create { game_id, .. } => Some(game_id),
 				_ => run.map(|run| &run.game_id),
 			};
 			let game = game_id.and_then(|game_id| app.games.get(game_id));

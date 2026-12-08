@@ -176,8 +176,13 @@ noCapTracker.reply("/api/games", [{id: game.id, name: game.name}]);
 noCapTracker.reply("/api/runs/1", {id: 1, run, summary: {...summary, level_cap: null, cap_source: null}});
 noCapTracker.reply("/api/games/emerald", game);
 assert.match(noCapTracker.html, /<dt>Level cap<\/dt><dd>∞<\/dd>/);
-assert.match(tracker.html, /data-command="jump_next"[^>]*>Jump to next/);
+assert.match(tracker.html, /data-command="jump_next"[^>]*><span class="jump-label">Jump to next/);
 tracker.event("jump_next");
+assert.equal(tracker.focus, "inline-woods");
+tracker.event("mode", "box");
+assert.match(tracker.html, /class="button jump-button sticky-jump always-jump" data-command="jump_next"/);
+tracker.event("jump_next");
+assert.match(tracker.html, /<h1 id="page-title" tabindex="-1">Pokémon Emerald<\/h1>/);
 assert.equal(tracker.focus, "inline-woods");
 assert.match(tracker.html, /<header class="topbar">[\s\S]*?<dl class="run-stats"[\s\S]*?<\/dl>[\s\S]*?<\/header>\s*<main/);
 assert.doesNotMatch(tracker.html, /href="\/overlay\//);
@@ -382,13 +387,15 @@ assert.doesNotMatch(tracker.html, /hero-art|Up next/);
 assert.match(tracker.html, /class="quick-entry" id="entry-starter"/);
 assert.match(tracker.html, /role="combobox" aria-autocomplete="list"/);
 assert.doesNotMatch(tracker.html, /<select name="state"/);
-assert.match(tracker.html, /data-command="filter" data-value="all" aria-pressed="true"/);
+assert.doesNotMatch(tracker.html, /data-command="filter"/);
 assert.match(tracker.html, /data-encounter-state="missed"[^\n]*>Miss<\/button>/);
 assert.match(tracker.html, /<h1[^>]*>Pokémon Emerald<\/h1>/);
-assert.match(tracker.html, /<option value="1" selected>Pokémon Emerald<\/option>/);
+assert.match(tracker.html, /class="run-menu-choice" data-command="choose_run" data-value="1" aria-current="true">Pokémon Emerald<\/button>/);
+assert.match(tracker.html, /id="run-settings"/);
 tracker.event("new");
 assert.match(tracker.modal, /<select name="game_id"/);
-assert.doesNotMatch(tracker.modal, /name="title"|area_locks|team_caps/);
+assert.match(tracker.modal, /name="show_area_locks" checked/);
+assert.match(tracker.modal, /name="show_team_caps"/);
 tracker.event("picker_filter", "route-101", {query: ""});
 assert.match(tracker.choices.html, /This location/);
 assert.match(tracker.choices.html, /local-sprite/);
@@ -664,13 +671,13 @@ unova.event("mode", "planner");
 unova.event("jump_next");
 assert.equal(unova.focus, "plan-striaton-dreamyard");
 unova.event("mode", "tracker");
-unova.event("submit_new", "", {game_id: "white"});
+unova.event("submit_new", "", {game_id: "white", show_area_locks: "on", show_trainer_teams: "on"});
 unova.reply("/api/runs", {id: 2, run: {...whiteRun, revision: 0, encounters: {}, defeated: [], locks: {}}, summary: whiteSummary}, {
-  game_id: "white",
+  game_id: "white", view_options: {show_area_locks: true, show_team_caps: false, show_trainer_teams: true},
 });
 unova.event("mode", "tracker");
-assert.match(unova.html, /<option value="1">Pokémon White · Run 1<\/option>/);
-assert.match(unova.html, /<option value="2" selected>Pokémon White · Run 2<\/option>/);
+assert.match(unova.html, /data-value="1" aria-current="false">Pokémon White · Run 1<\/button>/);
+assert.match(unova.html, /data-value="2" aria-current="true">Pokémon White · Run 2<\/button>/);
 unova.event("delete_run");
 assert.match(unova.modal, /Permanently delete Pokémon White · Run 2/);
 assert.match(unova.modal, /data-command="close" autofocus/);
@@ -689,11 +696,11 @@ assert.equal(unova.url, "/");
 assert.match(unova.html, /No runs yet\./);
 unova.event("new");
 assert.match(unova.modal, /<select name="game_id"/);
-unova.event("submit_new", "", {game_id: "white"});
+unova.event("submit_new", "", {game_id: "white", show_area_locks: "on"});
 unova.reply("/api/runs", {id: 3, run: {...whiteRun, revision: 0, encounters: {}, defeated: [], locks: {}}, summary: whiteSummary}, {
-  game_id: "white",
+  game_id: "white", view_options: {show_area_locks: true, show_team_caps: false, show_trainer_teams: false},
 });
-assert.match(unova.html, /<option value="3" selected>Pokémon White<\/option>/);
+assert.match(unova.html, /data-value="3" aria-current="true">Pokémon White<\/button>/);
 
 const evolutionTracker = boot("/");
 const evolutionGame = {

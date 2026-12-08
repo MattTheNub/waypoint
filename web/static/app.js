@@ -40,6 +40,13 @@ import {SaveFiles} from "./save-files.js";
   };
   const topbarSize = new ResizeObserver(([entry]) => updateTopbarHeight(entry.target));
 
+  const updateJumpDock = () => {
+    const intro = root.querySelector(".page-intro");
+    root.classList.toggle("jump-docked", Boolean(intro && intro.getBoundingClientRect().bottom <= topbarHeight + 8));
+  };
+  window.addEventListener("scroll", updateJumpDock, {passive: true});
+  window.addEventListener("resize", updateJumpDock);
+
   const read = (pointer, length) => decoder.decode(new Uint8Array(wasm.memory.buffer, pointer, length));
   const transfer = (callback, bytes, ...args) => {
     const pointer = wasm.allocate(bytes.length);
@@ -160,6 +167,7 @@ import {SaveFiles} from "./save-files.js";
       topbarSize.disconnect();
       updateTopbarHeight(topbar);
       if (topbar) topbarSize.observe(topbar);
+      updateJumpDock();
       const buttons = control ? [...root.querySelectorAll("button[data-command], a[data-command]")]
         .filter(button => button.dataset.value === control.value) : [];
       const replacement = (control?.id && document.getElementById(control.id)) ||
@@ -501,10 +509,15 @@ import {SaveFiles} from "./save-files.js";
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     if (button) {
       event.preventDefault();
-      if (["mode", "filter", "toggle_view_option", "jump_next", "save_review_open", "stop_save_sync", "resume_save_sync"].includes(button.dataset.command)) flushDrafts();
+      if (button.closest("#run-menu")) button.closest("#run-menu").open = false;
+      if (["mode", "choose_run", "delete_run", "toggle_view_option", "jump_next", "save_review_open", "stop_save_sync", "resume_save_sync"].includes(button.dataset.command)) flushDrafts();
       if (["evolve", "undo_evolution"].includes(button.dataset.command)) flushDraft(button.dataset.value);
       emit(button.dataset.command, button.dataset.value);
       return;
+    }
+    const menu = event.target.closest(".toolbar-menu");
+    for (const open of root.querySelectorAll(".toolbar-menu[open]")) {
+      if (open !== menu) open.open = false;
     }
     const summary = event.target.closest("[data-area-lock][open] > summary");
     if (!summary) return;
