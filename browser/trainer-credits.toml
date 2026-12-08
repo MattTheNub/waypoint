@@ -1,0 +1,813 @@
+# Matched to the credited Pokémon Showdown trainer sprite index.
+# Slot numbers refer to web/static/trainer-portraits.png (24 columns, 80 px tiles).
+# Source: https://play.pokemonshowdown.com/sprites/trainers/?filter=credited
+
+[[sprite]]
+slot = 115
+file = "sightseer.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 116
+file = "sightseerf.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 117
+file = "youngster-gen7.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 118
+file = "dragontamer-gen9.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 120
+file = "scientist-gen7.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 121
+file = "courier.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 122
+file = "soliera.png"
+artist = "ZacWeavile"
+
+[[sprite]]
+slot = 123
+file = "swimmerf-gen7.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 124
+file = "musician-gen9.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 125
+file = "swimmer-gen7.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 126
+file = "bellhop.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 127
+file = "skullgruntf.png"
+artist = "ZacWeavile"
+
+[[sprite]]
+slot = 128
+file = "dulse.png"
+artist = "ZacWeavile"
+
+[[sprite]]
+slot = 129
+file = "cook-gen9.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 130
+file = "waitress-gen9.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 131
+file = "scientist-gen9.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 132
+file = "policeman-gen7.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 133
+file = "blackbelt-gen7.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 134
+file = "dexio.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 135
+file = "punkguy-gen7.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 136
+file = "pokemonbreederf-gen7.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 137
+file = "surfer.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 138
+file = "youngster-gen9.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 139
+file = "backpacker-gen9.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 140
+file = "pokemonbreeder-gen7.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 141
+file = "punkgirl-gen7.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 142
+file = "preschooler-gen7.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 143
+file = "preschoolerf-gen7.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 144
+file = "officeworker-gen9.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 146
+file = "hiker-gen9.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 147
+file = "swimmerf2-gen7.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 148
+file = "turo-ai.png"
+artist = "Brumirage"
+
+[[sprite]]
+slot = 149
+file = "veteranf-gen7.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 150
+file = "waiter-gen9.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 151
+file = "acetrainer-gen6xy.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 152
+file = "blackbelt-gen9.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 153
+file = "cook-gen7.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 154
+file = "madame-gen7.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 155
+file = "skullgrunt.png"
+artist = "ZacWeavile"
+
+[[sprite]]
+slot = 156
+file = "acetrainerf-gen7.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 157
+file = "schoolboy.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 158
+file = "janitor-gen9.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 159
+file = "dancer-gen7.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 160
+file = "acetrainer-gen7.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 161
+file = "pokefanf-gen6xy.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 162
+file = "fisherman-gen7.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 163
+file = "risingstarf-gen6.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 164
+file = "sada-ai.png"
+artist = "Brumirage"
+
+[[sprite]]
+slot = 165
+file = "worker-gen9.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 166
+file = "firefighter.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 167
+file = "gentleman-gen7.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 168
+file = "collector-gen7.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 169
+file = "arven-v.png"
+artist = "ZacWeavile"
+
+[[sprite]]
+slot = 170
+file = "golfer.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 171
+file = "veteran-gen7.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 172
+file = "artist-gen9.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 173
+file = "hiker-gen7.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 175
+file = "aarune.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 176
+file = "acerola.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 179
+file = "aetherfoundation.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 180
+file = "aetherfoundation2.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 181
+file = "aetherfoundationf.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 185
+file = "allister.png"
+artist = "Brumirage"
+
+[[sprite]]
+slot = 188
+file = "archie-gen6.png"
+artist = "Brumirage"
+
+[[sprite]]
+slot = 190
+file = "atticus.png"
+artist = "ZacWeavile"
+
+[[sprite]]
+slot = 191
+file = "avery.png"
+artist = "Brumirage"
+
+[[sprite]]
+slot = 193
+file = "bea.png"
+artist = "Brumirage"
+
+[[sprite]]
+slot = 194
+file = "bede-leader.png"
+artist = "Brumirage"
+
+[[sprite]]
+slot = 195
+file = "bede.png"
+artist = "Brumirage"
+
+[[sprite]]
+slot = 213
+file = "brassius.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 215
+file = "brawly-gen6.png"
+artist = "Gnomowladny"
+
+[[sprite]]
+slot = 226
+file = "bryony.png"
+artist = "Gnomowladny"
+
+[[sprite]]
+slot = 238
+file = "courtney.png"
+artist = "ZacWeavile"
+
+[[sprite]]
+slot = 242
+file = "diantha.png"
+artist = "Brumirage"
+
+[[sprite]]
+slot = 244
+file = "drasna.png"
+artist = "Gnomowladny"
+
+[[sprite]]
+slot = 245
+file = "eri.png"
+artist = "ZacWeavile"
+
+[[sprite]]
+slot = 253
+file = "faba.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 258
+file = "flannery-gen6.png"
+artist = "ZacWeavile"
+
+[[sprite]]
+slot = 263
+file = "giacomo.png"
+artist = "ZacWeavile"
+
+[[sprite]]
+slot = 269
+file = "glacia.png"
+artist = "Grapo"
+
+[[sprite]]
+slot = 270
+file = "gladion.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 271
+file = "gordie.png"
+artist = "Brumirage"
+
+[[sprite]]
+slot = 272
+file = "grant.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 273
+file = "grusha.png"
+artist = "ZacWeavile"
+
+[[sprite]]
+slot = 274
+file = "guzma.png"
+artist = "Gnomowladny"
+
+[[sprite]]
+slot = 275
+file = "hala.png"
+artist = "Gnomowladny"
+
+[[sprite]]
+slot = 276
+file = "hapu.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 277
+file = "hassel.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 278
+file = "hau.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 279
+file = "hop.png"
+artist = "Brumirage"
+
+[[sprite]]
+slot = 280
+file = "ilima.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 281
+file = "iono.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 288
+file = "kabu.png"
+artist = "Brumirage"
+
+[[sprite]]
+slot = 289
+file = "kahili.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 293
+file = "kiawe.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 295
+file = "klara.png"
+artist = "Brumirage"
+
+[[sprite]]
+slot = 302
+file = "korrina.png"
+artist = "Gnomowladny"
+
+[[sprite]]
+slot = 303
+file = "kukui.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 304
+file = "lana.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 311
+file = "leon.png"
+artist = "Brumirage"
+
+[[sprite]]
+slot = 321
+file = "lusamine-nihilego.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 322
+file = "lusamine.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 323
+file = "lysandre.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 324
+file = "mable.png"
+artist = "Horo"
+
+[[sprite]]
+slot = 325
+file = "mallow.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 326
+file = "malva.png"
+artist = "Gnomowladny"
+
+[[sprite]]
+slot = 327
+file = "marnie-league.png"
+artist = "ZacWeavile"
+
+[[sprite]]
+slot = 328
+file = "marnie.png"
+artist = "Brumirage"
+
+[[sprite]]
+slot = 333
+file = "maxie-gen6.png"
+artist = "hyo-oppa"
+
+[[sprite]]
+slot = 335
+file = "may.png"
+artist = "hyo-oppa"
+
+[[sprite]]
+slot = 337
+file = "mela.png"
+artist = "ZacWeavile"
+
+[[sprite]]
+slot = 338
+file = "melony.png"
+artist = "Brumirage"
+
+[[sprite]]
+slot = 339
+file = "milo.png"
+artist = "Brumirage"
+
+[[sprite]]
+slot = 340
+file = "mina.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 345
+file = "misty-lgpe.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 347
+file = "molayne.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 350
+file = "mustard-master.png"
+artist = "Brumirage"
+
+[[sprite]]
+slot = 351
+file = "mustard.png"
+artist = "Brumirage"
+
+[[sprite]]
+slot = 352
+file = "nanu.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 353
+file = "nemona-s.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 354
+file = "nemona-v.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 355
+file = "nessa.png"
+artist = "Brumirage"
+
+[[sprite]]
+slot = 357
+file = "norman-gen6.png"
+artist = "ZacWeavile"
+
+[[sprite]]
+slot = 358
+file = "oleana.png"
+artist = "Brumirage"
+
+[[sprite]]
+slot = 359
+file = "olivia.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 360
+file = "olympia.png"
+artist = "Gnomowladny"
+
+[[sprite]]
+slot = 361
+file = "opal.png"
+artist = "Brumirage"
+
+[[sprite]]
+slot = 362
+file = "ortega.png"
+artist = "ZacWeavile"
+
+[[sprite]]
+slot = 363
+file = "penny.png"
+artist = "ZacWeavile"
+
+[[sprite]]
+slot = 364
+file = "peony.png"
+artist = "Brumirage"
+
+[[sprite]]
+slot = 367
+file = "phoebe-gen6.png"
+artist = "Brumirage"
+
+[[sprite]]
+slot = 368
+file = "piers.png"
+artist = "Brumirage"
+
+[[sprite]]
+slot = 369
+file = "plumeria.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 370
+file = "poppy.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 374
+file = "raihan.png"
+artist = "Brumirage"
+
+[[sprite]]
+slot = 375
+file = "ramos.png"
+artist = "Gnomowladny"
+
+[[sprite]]
+slot = 378
+file = "rika.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 382
+file = "rose.png"
+artist = "Brumirage"
+
+[[sprite]]
+slot = 384
+file = "roxanne-gen6.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 386
+file = "ryuki.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 391
+file = "sabrina-lgpe.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 395
+file = "serena.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 396
+file = "shauna.png"
+artist = "ZacWeavile"
+
+[[sprite]]
+slot = 398
+file = "shelly.png"
+artist = "Gnomowladny"
+
+[[sprite]]
+slot = 400
+file = "sidney.png"
+artist = "Gnomowladny"
+
+[[sprite]]
+slot = 401
+file = "siebold.png"
+artist = "Gnomowladny"
+
+[[sprite]]
+slot = 404
+file = "sina.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 405
+file = "sophocles.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 407
+file = "steven-gen6.png"
+artist = "ZacWeavile"
+
+[[sprite]]
+slot = 408
+file = "sycamore.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 412
+file = "tateandliza-gen6.png"
+artist = "Brumirage"
+
+[[sprite]]
+slot = 413
+file = "teacher-gen7.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 414
+file = "tierno.png"
+artist = "Gnomowladny"
+
+[[sprite]]
+slot = 415
+file = "trace.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 418
+file = "valerie.png"
+artist = "Gnomowladny"
+
+[[sprite]]
+slot = 419
+file = "viola.png"
+artist = "Gnomowladny"
+
+[[sprite]]
+slot = 422
+file = "wallace-gen6.png"
+artist = "Gnomowladny"
+
+[[sprite]]
+slot = 424
+file = "wally.png"
+artist = "Beliot419"
+
+[[sprite]]
+slot = 429
+file = "wikstrom.png"
+artist = "Gnomowladny"
+
+[[sprite]]
+slot = 433
+file = "winona-gen6.png"
+artist = "Gnomowladny"
+
+[[sprite]]
+slot = 434
+file = "wulfric.png"
+artist = "Gnomowladny"
+
+[[sprite]]
+slot = 435
+file = "xerosic.png"
+artist = "Gnomowladny"

@@ -1,5 +1,4 @@
 # Encounter, species and trainer data: https://github.com/Scotts-Thoughts/pokemon-data
-# Progression and battle references: https://github.com/mattthenub/nuzlocke.app
 # Gym test rosters and The Way Home: https://www.serebii.net/scarletviolet/
 id = "scarlet"
 name = "Pokémon Scarlet"

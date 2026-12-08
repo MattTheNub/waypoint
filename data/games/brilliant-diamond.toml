@@ -1,5 +1,4 @@
 # Encounter, species and trainer data: https://github.com/Scotts-Thoughts/pokemon-data
-# Progression and battle references: https://github.com/mattthenub/nuzlocke.app
 # Hearthome Gym quiz route: https://bulbapedia.bulbagarden.net/wiki/Hearthome_Gym
 id = "brilliant-diamond"
 name = "Pokémon Brilliant Diamond"

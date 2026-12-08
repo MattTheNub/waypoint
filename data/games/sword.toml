@@ -1,5 +1,4 @@
 # Encounter, species and trainer data: https://github.com/Scotts-Thoughts/pokemon-data
-# Progression and battle references: https://github.com/mattthenub/nuzlocke.app
 # Turffield Gym shortest path and trainer rosters: https://marriland.com/sword-shield/walkthrough/grass-badge/turffield-stadium/
 id = "sword"
 name = "Pokémon Sword"

@@ -1,5 +1,4 @@
 # Encounter, species and trainer data: https://github.com/Scotts-Thoughts/pokemon-data
-# Progression and battle references: https://github.com/mattthenub/nuzlocke.app
 # Viridian Forest and Route 3 sight lines and collision: https://github.com/pret/pokered
 id = "blue"
 name = "Pokémon Blue"

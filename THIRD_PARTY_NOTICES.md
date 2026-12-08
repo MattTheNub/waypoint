@@ -1,0 +1,15 @@
+# Third-party notices
+
+Waypoint's original source code is licensed under [GNU GPL version 3 or any later version](LICENSE). The upstream licenses and artwork terms below remain separate.
+
+## Pokémon Showdown damage calculator
+
+Waypoint's Rust damage calculator is adapted from the [Pokémon Showdown Damage Calculator](https://github.com/smogon/damage-calc) by Honko and contributors. The upstream project is MIT licensed; its copyright and permission notice is preserved in [`core/LICENSE.smogon-damage-calc`](core/LICENSE.smogon-damage-calc).
+
+## Pokémon Showdown learnsets
+
+The TOML learnsets are generated from a pinned revision of [Pokémon Showdown](https://github.com/smogon/pokemon-showdown). The source revision is recorded in [`data/generate_learnsets.py`](data/generate_learnsets.py). The upstream MIT notice is preserved in [`data/learnsets/LICENSE.pokemon-showdown`](data/learnsets/LICENSE.pokemon-showdown).
+
+## Pokémon artwork and sprites
+
+The bundled Pokémon icon, badge, and trainer portrait sheets and the Pokémon and item images fetched from PokeAPI are artwork, not MIT-licensed Showdown code. Showdown custom trainer portraits identified in the bundled sheet are mapped to their artists in [`browser/trainer-credits.toml`](browser/trainer-credits.toml) and credited in the UI. The mapping was checked against [Pokémon Showdown's credited trainer sprite index](https://play.pokemonshowdown.com/sprites/trainers/?filter=credited). [Smogon's sprite repository](https://github.com/smogon/sprites#license) distinguishes its code license from sprite rights. The artwork is not covered by Waypoint's GPL license.

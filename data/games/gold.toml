@@ -1,5 +1,4 @@
 # Encounter, species and trainer data: https://github.com/Scotts-Thoughts/pokemon-data
-# Progression and battle references: https://github.com/mattthenub/nuzlocke.app
 # Johto Gym paths: https://www.speedrun.com/pkmncrystal/guides/r04m2
 # Slowpoke Well trainer placement and story sequence: https://bulbapedia.bulbagarden.net/wiki/Slowpoke_Well
 id = "gold"

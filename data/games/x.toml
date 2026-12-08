@@ -1,5 +1,4 @@
 # Encounter, species and trainer data: https://github.com/Scotts-Thoughts/pokemon-data
-# Progression and battle references: https://github.com/mattthenub/nuzlocke.app
 # Lumiose Gym rosters and required quiz fights: https://www.thonky.com/pokemon-x-y/lumiose-gym-clemont
 id = "x"
 name = "Pokémon X"

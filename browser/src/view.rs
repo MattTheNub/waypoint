@@ -5,9 +5,53 @@ use nuzlocke_core::{
 	RouteStop, Run, SaveProposalKind, SaveReview, SaveSnapshot, SpeciesInfo, Summary, Trainer,
 	TrainerRoute, ViewOptions, MAX_SAVE_BYTES, NATURES,
 };
+use serde::Deserialize;
 use std::collections::BTreeSet;
 use std::fmt::Write;
 use std::num::NonZeroU8;
+use std::sync::OnceLock;
+
+#[derive(Deserialize)]
+struct TrainerCreditCatalog {
+	sprite: Vec<TrainerCredit>,
+}
+
+#[derive(Deserialize)]
+struct TrainerCredit {
+	slot: u16,
+	file: String,
+	artist: String,
+}
+
+fn trainer_credits() -> &'static TrainerCreditCatalog {
+	static CREDITS: OnceLock<TrainerCreditCatalog> = OnceLock::new();
+	CREDITS.get_or_init(|| {
+		toml::from_str(include_str!("../trainer-credits.toml"))
+			.expect("bundled trainer credits should be valid TOML")
+	})
+}
+
+fn trainer_credit(slot: u16) -> Option<&'static TrainerCredit> {
+	trainer_credits()
+		.sprite
+		.iter()
+		.find(|credit| credit.slot == slot)
+}
+
+fn credits_footer() -> String {
+	let artists = trainer_credits()
+		.sprite
+		.iter()
+		.map(|credit| credit.artist.as_str())
+		.collect::<BTreeSet<_>>()
+		.into_iter()
+		.map(escape)
+		.collect::<Vec<_>>()
+		.join(", ");
+	format!(
+		r#"<footer class="wrap"><a href="https://mattthenub.dev/nuzlocke" target="_blank" rel="noopener">Nuzlocke rules reference</a><span>This project would not be possible without the great work on <a href="https://github.com/smogon/pokemon-showdown" target="_blank" rel="noopener">Pokémon Showdown</a>.</span><details class="credits"><summary>Credits</summary><p>Showdown trainer sprites: {artists}. <a href="https://play.pokemonshowdown.com/sprites/trainers/?filter=credited" target="_blank" rel="noopener">Artist credits and sprites</a></p><p>Damage calculator adapted from <a href="https://github.com/smogon/damage-calc" target="_blank" rel="noopener">Pokémon Showdown</a>.</p><p><a href="/source.tar.gz">Source code and license (GPLv3+)</a></p></details></footer>"#
+	)
+}
 
 pub fn escape(value: &str) -> String {
 	let mut output = String::with_capacity(value.len());
@@ -150,7 +194,8 @@ pub fn page(app: &App, snapshot: &Snapshot, game: &Game) -> String {
 		View::Dex => dex_view(app, snapshot, game),
 	};
 	html.push_str(&content);
-	html.push_str(r#"</main><footer class="wrap"><a href="https://mattthenub.dev/nuzlocke" target="_blank" rel="noopener">Nuzlocke rules reference</a></footer>"#);
+	html.push_str("</main>");
+	html.push_str(&credits_footer());
 	html
 }
 
@@ -1793,8 +1838,18 @@ fn trainer_portrait(game: &Game, name: &str, url: Option<&str>, size: u8) -> Str
 		let x = slot % PORTRAIT_COLUMNS * size;
 		let y = u32::from(slot / PORTRAIT_COLUMNS) * u32::from(size);
 		let width = PORTRAIT_COLUMNS * size;
+		let credit = trainer_credit(slot).map_or_else(
+			|| r#"aria-hidden="true""#.to_string(),
+			|credit| {
+				format!(
+					r#"role="img" aria-label="Trainer sprite by {artist}" title="Trainer sprite by {artist}" data-source-sprite="{file}""#,
+					artist = escape(&credit.artist),
+					file = escape(&credit.file),
+				)
+			},
+		);
 		return format!(
-			r#"<span class="trainer-portrait trainer-portrait-local" style="--portrait-size: {size}px; background-size: {width}px auto; background-position: -{x}px -{y}px" aria-hidden="true"></span>"#
+			r#"<span class="trainer-portrait trainer-portrait-local" style="--portrait-size: {size}px; background-size: {width}px auto; background-position: -{x}px -{y}px" {credit}></span>"#
 		);
 	}
 	let sprite = sprite_html(url, "trainer-sprite", size, size);

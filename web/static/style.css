@@ -599,7 +599,10 @@ dialog.calc-dialog { width: min(1080px, calc(100% - 28px)); max-height: calc(100
 .overlay-recent, .overlay-lock, .overlay-error { margin-top: 6px; font-size: .8125rem; overflow-wrap: anywhere; }
 .overlay-recent { color: var(--danger); }
 .overlay-error { color: var(--active); }
-footer.wrap { font-size: .8125rem; padding-block: 10px 24px; }
+footer.wrap { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 20px; font-size: .8125rem; padding-block: 10px 24px; }
+footer.wrap .credits[open] { flex-basis: 100%; }
+footer.wrap .credits summary { cursor: pointer; }
+footer.wrap .credits p { max-width: 72ch; margin: 6px 0 0; }
 
 @media (max-width: 760px) {
   .topbar .wrap { flex-wrap: wrap; column-gap: 18px; row-gap: 0; }

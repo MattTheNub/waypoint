@@ -1,5 +1,4 @@
 # Encounter, species and trainer data: https://github.com/Scotts-Thoughts/pokemon-data
-# Progression and battle references: https://github.com/mattthenub/nuzlocke.app
 # Trial battle requirements: https://www.serebii.net/sunmoon/islandtrials.shtml
 id = "sun"
 name = "Pokémon Sun"

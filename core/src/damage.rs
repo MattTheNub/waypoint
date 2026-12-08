@@ -1,3 +1,5 @@
+// Adapted from the Pokémon Showdown Damage Calculator by Honko and contributors.
+// See core/LICENSE.smogon-damage-calc and THIRD_PARTY_NOTICES.md.
 use crate::{Game, MoveCategory};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;

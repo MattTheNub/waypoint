@@ -1,5 +1,4 @@
 # Encounter, species and trainer data: https://github.com/Scotts-Thoughts/pokemon-data
-# Progression and battle references: https://github.com/mattthenub/nuzlocke.app
 # Early Kanto and gym path checks use FireRed ROM map geometry and trainer scripts: https://github.com/pret/pokefirered
 id = "firered"
 name = "Pokémon FireRed"

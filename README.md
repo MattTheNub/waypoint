@@ -47,7 +47,11 @@ Each game has its own catalog in [`data/games/`](data/games). The browser and se
 
 Catalog progression has stable entry IDs. Encounter entries carry named game locations and suggestions. Area locks use named game locations as endpoints, or a Gym's name for a Gym lock; steps order required trainers, optional trainers, forced wild battles, and forced heals. A lock can stay Pending while story actions are unavailable. **No party change** is a warning before a specific consecutive battle where the player cannot open the party menu; the existence of an area lock alone does not imply it. Wins for battles inside an area lock are recorded on the lock, while standalone story and Gym battles can be marked individually.
 
-Additional catalogs can be loaded with `WAYPOINT_GAMES`. Give games and progression entries stable IDs and keep encounter suggestions, species IDs, moves, sprites, and trainer teams consistent with their version. Derived datasets and artwork have separate license files where applicable. Local rule notes, ROM backups, and downloaded research files are not part of the repository.
+Additional catalogs can be loaded with `WAYPOINT_GAMES`. Give games and progression entries stable IDs and keep encounter suggestions, species IDs, moves, sprites, and trainer teams consistent with their version. See [third-party notices](THIRD_PARTY_NOTICES.md) for Showdown and artwork attribution. Local rule notes, ROM backups, and downloaded research files are not part of the repository.
+
+## License
+
+Waypoint's original source code is licensed under [GNU GPL version 3 or any later version](LICENSE). Third-party material retains its own licenses and notices; see [third-party notices](THIRD_PARTY_NOTICES.md). The GPL license for Waypoint's code does not grant rights to the bundled Pokémon artwork or sprites.
 
 ## Checks
 
