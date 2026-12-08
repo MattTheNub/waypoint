@@ -1,0 +1,2312 @@
+# Encounter, species and trainer data: https://github.com/Scotts-Thoughts/pokemon-data
+# Progression and battle references: https://github.com/mattthenub/nuzlocke.app
+# Early Kanto and gym path checks use FireRed ROM map geometry and trainer scripts: https://github.com/pret/pokefirered
+id = "firered"
+name = "Pokémon FireRed"
+region = "Kanto"
+generation = 3
+
+evolution_families = [
+  [1, 2, 3],
+  [4, 5, 6],
+  [7, 8, 9],
+  [10, 11, 12],
+  [13, 14, 15],
+  [16, 17, 18],
+  [19, 20],
+  [21, 22],
+  [23, 24],
+  [25, 26, 172],
+  [27, 28],
+  [29, 30, 31],
+  [32, 33, 34],
+  [35, 36, 173],
+  [37, 38],
+  [39, 40, 174],
+  [41, 42, 169],
+  [43, 44, 45, 182],
+  [46, 47],
+  [48, 49],
+  [50, 51],
+  [52, 53],
+  [54, 55],
+  [56, 57],
+  [58, 59],
+  [60, 61, 62, 186],
+  [63, 64, 65],
+  [66, 67, 68],
+  [69, 70, 71],
+  [72, 73],
+  [74, 75, 76],
+  [77, 78],
+  [79, 80, 199],
+  [81, 82],
+  [84, 85],
+  [86, 87],
+  [88, 89],
+  [90, 91],
+  [92, 93, 94],
+  [95, 208],
+  [96, 97],
+  [98, 99],
+  [100, 101],
+  [102, 103],
+  [104, 105],
+  [106, 107, 236, 237],
+  [109, 110],
+  [111, 112],
+  [113, 242],
+  [116, 117, 230],
+  [118, 119],
+  [120, 121],
+  [123, 212],
+  [124, 238],
+  [125, 239],
+  [126, 240],
+  [129, 130],
+  [133, 134, 135, 136, 196, 197],
+  [137, 233],
+  [138, 139],
+  [140, 141],
+  [147, 148, 149],
+  [152, 153, 154],
+  [155, 156, 157],
+  [158, 159, 160],
+  [161, 162],
+  [163, 164],
+  [165, 166],
+  [167, 168],
+  [170, 171],
+  [175, 176],
+  [177, 178],
+  [179, 180, 181],
+  [183, 184, 298],
+  [187, 188, 189],
+  [191, 192],
+  [194, 195],
+  [202, 360],
+  [204, 205],
+  [209, 210],
+  [216, 217],
+  [218, 219],
+  [220, 221],
+  [223, 224],
+  [228, 229],
+  [231, 232],
+  [246, 247, 248],
+  [252, 253, 254],
+  [255, 256, 257],
+  [258, 259, 260],
+  [261, 262],
+  [263, 264],
+  [265, 266, 267, 268, 269],
+  [270, 271, 272],
+  [273, 274, 275],
+  [276, 277],
+  [278, 279],
+  [280, 281, 282],
+  [283, 284],
+  [285, 286],
+  [287, 288, 289],
+  [290, 291, 292],
+  [293, 294, 295],
+  [296, 297],
+  [300, 301],
+  [304, 305, 306],
+  [307, 308],
+  [309, 310],
+  [316, 317],
+  [318, 319],
+  [320, 321],
+  [322, 323],
+  [325, 326],
+  [328, 329, 330],
+  [331, 332],
+  [333, 334],
+  [339, 340],
+  [341, 342],
+  [343, 344],
+  [345, 346],
+  [347, 348],
+  [349, 350],
+  [353, 354],
+  [355, 356],
+  [361, 362],
+  [363, 364, 365],
+  [366, 367, 368],
+  [371, 372, 373],
+  [374, 375, 376],
+]
+
+[starter_families]
+"Bulbasaur" = ["Ivysaur", "Venusaur"]
+"Charmander" = ["Charmeleon", "Charizard"]
+"Squirtle" = ["Wartortle", "Blastoise"]
+
+[[stages]]
+name = "Boulder Badge"
+
+[[stages.entries]]
+id = "starter"
+type = "encounter"
+name = "Starter"
+area = "Pallet Town"
+starter = true
+suggestions = ["Bulbasaur", "Charmander", "Squirtle"]
+
+[[stages.entries]]
+id = "pallet-town"
+type = "encounter"
+name = "Pallet Town"
+area = "Pallet Town"
+suggestions = ["Tentacool", "Magikarp", "Horsea", "Krabby", "Shellder", "Gyarados", "Seadra", "Psyduck", "Bulbasaur", "Charmander", "Squirtle"]
+
+[[stages.entries]]
+id = "blue"
+type = "battle"
+name = "Blue"
+location = "Rival"
+kind = "story"
+specialty = ""
+team = [{ species = "Charmander", level = 5, ability = "Blaze", moves = ["Scratch", "Growl"], stats = [18, 11, 9, 11, 10, 9] }]
+sprite = "/trainer-portraits.png#209"
+
+[stages.entries.starter_teams."Charmander"]
+team = [{ species = "Squirtle", level = 5, ability = "Torrent", moves = ["Tackle", "Tail Whip"], stats = [19, 9, 9, 10, 11, 9] }]
+sprite = "/trainer-portraits.png#209"
+
+[stages.entries.starter_teams."Squirtle"]
+team = [{ species = "Bulbasaur", level = 5, ability = "Overgrow", moves = ["Tackle", "Growl"], stats = [19, 9, 9, 9, 11, 9] }]
+sprite = "/trainer-portraits.png#209"
+
+[stages.entries.starter_teams."Bulbasaur"]
+team = [{ species = "Charmander", level = 5, ability = "Blaze", moves = ["Scratch", "Growl"], stats = [18, 11, 9, 11, 10, 9] }]
+
+[[stages.entries]]
+id = "route-1"
+type = "encounter"
+name = "Route 1"
+area = "Route 1"
+suggestions = ["Pidgey", "Rattata"]
+
+[[stages.entries]]
+id = "viridian-city"
+type = "encounter"
+name = "Viridian City"
+area = "Viridian City"
+suggestions = ["Psyduck", "Magikarp", "Poliwag", "Goldeen", "Poliwhirl", "Gyarados"]
+
+[[stages.entries]]
+id = "route-22"
+type = "encounter"
+name = "Route 22"
+area = "Route 22"
+suggestions = ["Mankey", "Rattata", "Spearow", "Psyduck", "Magikarp", "Poliwag", "Goldeen", "Poliwhirl", "Gyarados"]
+
+[[stages.entries]]
+id = "blue-2"
+type = "battle"
+name = "Blue"
+location = "Rival"
+kind = "story"
+specialty = ""
+team = [{ species = "Pidgey", level = 9, ability = "Keen Eye", moves = ["Tackle", "Sand Attack"], stats = [26, 13, 12, 11, 11, 15] }, { species = "Charmander", level = 9, ability = "Blaze", moves = ["Scratch", "Growl"], stats = [26, 12, 13, 17, 14, 17] }]
+sprite = "/trainer-portraits.png#209"
+
+[stages.entries.starter_teams."Charmander"]
+team = [{ species = "Pidgey", level = 9, ability = "Keen Eye", moves = ["Tackle", "Sand Attack"], stats = [26, 13, 12, 11, 11, 15] }, { species = "Squirtle", level = 9, ability = "Torrent", moves = ["Tackle", "Tail Whip"], stats = [27, 14, 17, 14, 17, 13] }]
+sprite = "/trainer-portraits.png#209"
+
+[stages.entries.starter_teams."Squirtle"]
+team = [{ species = "Pidgey", level = 9, ability = "Keen Eye", moves = ["Tackle", "Sand Attack"], stats = [26, 13, 12, 11, 11, 15] }, { species = "Bulbasaur", level = 9, ability = "Overgrow", moves = ["Tackle", "Growl"], stats = [27, 14, 12, 17, 18, 13] }]
+sprite = "/trainer-portraits.png#209"
+
+[stages.entries.starter_teams."Bulbasaur"]
+team = [{ species = "Pidgey", level = 9, ability = "Keen Eye", moves = ["Tackle", "Sand Attack"], stats = [26, 13, 12, 11, 11, 15] }, { species = "Charmander", level = 9, ability = "Blaze", moves = ["Scratch", "Growl"], stats = [26, 12, 13, 17, 14, 17] }]
+
+[[stages.entries]]
+id = "route-2"
+type = "encounter"
+name = "Route 2"
+area = "Route 2"
+suggestions = ["Pidgey", "Rattata", "Caterpie", "Weedle", "Mr. Mime"]
+
+[[stages.entries]]
+id = "viridian-forest"
+type = "encounter"
+name = "Viridian Forest"
+area = "Viridian Forest"
+suggestions = ["Caterpie", "Weedle", "Kakuna", "Metapod", "Pikachu"]
+
+[[stages.entries]]
+id = "viridian-city-to-pewter-city-route-2"
+type = "area_lock"
+start = "Viridian City Pokémon Center"
+end = "Pewter City Pokémon Center"
+
+[[stages.entries.steps]]
+name = "Route 2"
+trainers = [
+]
+
+[[stages.entries.steps]]
+name = "Viridian Forest"
+trainers = [
+  { name = "Bug Catcher Rick", sprite = "/trainer-portraits.png#528", team = [{ species = "Weedle", level = 6, moves = ["Poison Sting", "String Shot"], ability = "Shield Dust" }, { species = "Caterpie", level = 6, moves = ["Tackle", "String Shot"], ability = "Shield Dust" }], location = "Viridian Forest" },
+  { name = "Bug Catcher Doug", sprite = "/trainer-portraits.png#528", team = [{ species = "Weedle", level = 7, moves = ["Poison Sting", "String Shot"], ability = "Shield Dust" }, { species = "Kakuna", level = 7, moves = ["Harden"], ability = "Shed Skin" }, { species = "Weedle", level = 7, moves = ["Poison Sting", "String Shot"], ability = "Shield Dust" }], location = "Viridian Forest" },
+  { name = "Bug Catcher Anthony", sprite = "/trainer-portraits.png#528", team = [{ species = "Caterpie", level = 7, moves = ["Tackle", "String Shot"], ability = "Shield Dust" }, { species = "Caterpie", level = 8, moves = ["Tackle", "String Shot"], ability = "Shield Dust" }], location = "Viridian Forest" },
+  { name = "Bug Catcher Charlie", sprite = "/trainer-portraits.png#528", team = [{ species = "Metapod", level = 7, moves = ["Harden"], ability = "Shed Skin" }, { species = "Caterpie", level = 7, moves = ["Tackle", "String Shot"], ability = "Shield Dust" }, { species = "Metapod", level = 7, moves = ["Harden"], ability = "Shed Skin" }], location = "Viridian Forest" },
+  { name = "Bug Catcher Sammy", sprite = "/trainer-portraits.png#528", team = [{ species = "Weedle", level = 9, moves = ["Poison Sting", "String Shot"], ability = "Shield Dust" }], location = "Viridian Forest", required = true },
+]
+
+[[stages.entries]]
+id = "brock-lock"
+type = "area_lock"
+location = "Pewter City Gym"
+
+[[stages.entries.steps]]
+name = "Pewter City Gym"
+trainers = [
+  { name = "Camper Liam", location = "Pewter City Gym", sprite = "/trainer-portraits.png#530", team = [{ species = "Geodude", level = 10, ability = "Rock Head", moves = ["Tackle", "Defense Curl"], stats = [28, 21, 25, 9, 11, 9] }, { species = "Sandshrew", level = 11, ability = "Sand Veil", moves = ["Scratch", "Defense Curl", "Sand Attack"], stats = [32, 21, 23, 9, 12, 11] }] },
+]
+
+[[stages.entries]]
+id = "brock"
+type = "battle"
+name = "Brock"
+location = "Pewter City Gym"
+kind = "gym"
+specialty = "Rock"
+team = [{ species = "Geodude", level = 12, ability = "Rock Head", moves = ["Tackle", "Defense Curl"], stats = [31, 24, 29, 10, 12, 9] }, { species = "Onix", level = 14, ability = "Rock Head", moves = ["Tackle", "Bind", "Rock Tomb"], stats = [33, 17, 49, 11, 18, 24] }]
+sprite = "/trainer-portraits.png#219"
+badge = { name = "Boulder Badge", icon = [291, 148, 16, 16] }
+
+[[stages]]
+name = "Cascade Badge"
+
+[[stages.entries]]
+id = "route-3"
+type = "encounter"
+name = "Route 3"
+area = "Route 3"
+suggestions = ["Pidgey", "Spearow", "Mankey", "Nidoran♂", "Jigglypuff", "Nidoran♀"]
+
+[[stages.entries]]
+id = "route-4"
+type = "encounter"
+name = "Route 4"
+area = "Route 4"
+suggestions = ["Rattata", "Spearow", "Ekans", "Mankey", "Tentacool", "Magikarp", "Horsea", "Krabby", "Gyarados", "Psyduck"]
+
+[[stages.entries]]
+id = "pewter-city-to-route-4-route-3"
+type = "area_lock"
+start = "Pewter City Pokémon Center"
+end = "Route 4 Pokémon Center"
+
+[[stages.entries.steps]]
+name = "Route 3"
+trainers = [
+  { name = "Bug Catcher Colton", location = "Route 3", sprite = "/trainer-portraits.png#528", team = [{ species = "Caterpie", level = 10, ability = "Shield Dust", moves = ["Tackle", "String Shot"], stats = [29, 11, 10, 9, 9, 14] }, { species = "Weedle", level = 10, ability = "Shield Dust", moves = ["Poison Sting", "String Shot"], stats = [28, 12, 9, 9, 9, 16] }, { species = "Caterpie", level = 10, ability = "Shield Dust", moves = ["Tackle", "String Shot"], stats = [29, 11, 10, 9, 9, 14] }], required = true },
+  { name = "Youngster Ben", location = "Route 3", sprite = "/trainer-portraits.png#542", team = [{ species = "Rattata", level = 11, ability = "Run Away", moves = ["Tackle", "Tail Whip", "Quick Attack"], stats = [27, 17, 13, 9, 12, 20] }, { species = "Ekans", level = 11, ability = "Intimidate", moves = ["Wrap", "Leer", "Poison Sting"], stats = [28, 18, 14, 13, 16, 17] }] },
+  { name = "Lass Janice", location = "Route 3", sprite = "/trainer-portraits.png#535", team = [{ species = "Pidgey", level = 9, ability = "Keen Eye", moves = ["Tackle", "Sand Attack", "Gust"], stats = [26, 11, 12, 11, 11, 16] }, { species = "Pidgey", level = 9, ability = "Keen Eye", moves = ["Tackle", "Sand Attack", "Gust"], stats = [26, 13, 12, 11, 11, 15] }] },
+]
+
+[[stages.entries.steps]]
+name = "Route 3"
+choose_one = true
+trainers = [
+  { name = "Bug Catcher Greg", location = "Route 3", sprite = "/trainer-portraits.png#528", team = [{ species = "Weedle", level = 9, ability = "Shield Dust", moves = ["Poison Sting", "String Shot"], stats = [26, 11, 10, 8, 8, 12] }, { species = "Kakuna", level = 9, ability = "Shed Skin", moves = ["Harden"], stats = [27, 9, 14, 8, 9, 11] }, { species = "Caterpie", level = 9, ability = "Shield Dust", moves = ["Tackle", "String Shot"], stats = [27, 11, 11, 8, 7, 13] }, { species = "Metapod", level = 9, ability = "Shed Skin", moves = ["Harden"], stats = [28, 8, 12, 9, 9, 10] }] },
+  { name = "Lass Sally", location = "Route 3", sprite = "/trainer-portraits.png#535", team = [{ species = "Rattata", level = 10, ability = "Run Away", moves = ["Tackle", "Tail Whip", "Quick Attack"], stats = [26, 16, 12, 10, 12, 19] }, { species = "Nidoran♀", level = 10, ability = "Poison Point", moves = ["Growl", "Scratch", "Tail Whip"], stats = [31, 12, 15, 13, 13, 14] }] },
+]
+
+[[stages.entries.steps]]
+name = "Route 3"
+trainers = [
+  { name = "Youngster Calvin", location = "Route 3", sprite = "/trainer-portraits.png#542", team = [{ species = "Spearow", level = 14, ability = "Keen Eye", moves = ["Peck", "Growl", "Leer", "Fury Attack"], stats = [35, 21, 13, 14, 13, 21] }] },
+  { name = "Bug Catcher James", location = "Route 3", sprite = "/trainer-portraits.png#528", team = [{ species = "Caterpie", level = 11, ability = "Shield Dust", moves = ["Tackle", "String Shot"], stats = [30, 11, 12, 9, 8, 14] }, { species = "Metapod", level = 11, ability = "Shed Skin", moves = ["Harden"], stats = [32, 9, 17, 10, 10, 11] }], required = true },
+  { name = "Lass Robin", location = "Route 3", sprite = "/trainer-portraits.png#535", team = [{ species = "Jigglypuff", level = 14, ability = "Cute Charm", moves = ["Sing", "Defense Curl", "Pound", "Disable"], stats = [56, 17, 10, 17, 13, 9] }] },
+]
+
+[[stages.entries]]
+id = "mt-moon"
+type = "encounter"
+name = "Mt. Moon"
+area = "Mt. Moon"
+suggestions = ["Zubat", "Geodude", "Paras", "Clefairy"]
+
+[[stages.entries]]
+id = "route-4-to-cerulean-city-mt-moon"
+type = "area_lock"
+start = "Route 4 Pokémon Center"
+end = "Cerulean City Pokémon Center"
+
+[[stages.entries.steps]]
+name = "Mt. Moon 1F"
+trainers = [
+  { name = "Bug Catcher Kent", location = "Mt. Moon 1F", sprite = "/trainer-portraits.png#528", team = [{ species = "Weedle", level = 11, moves = ["Poison Sting", "String Shot"], ability = "Shield Dust" }, { species = "Kakuna", level = 11, moves = ["Harden"], ability = "Shed Skin" }] },
+  { name = "Super Nerd Jovan", location = "Mt. Moon 1F", sprite = "/trainer-portraits.png#539", team = [{ species = "Magnemite", level = 11, moves = ["Metal Sound", "Tackle", "Thunder Shock", "Supersonic"], ability = "Magnet Pull" }, { species = "Voltorb", level = 11, moves = ["Charge", "Tackle", "Screech"], ability = "Soundproof" }] },
+  { name = "Lass Iris", location = "Mt. Moon 1F", sprite = "/trainer-portraits.png#535", team = [{ species = "Clefairy", level = 14, moves = ["Growl", "Encore", "Sing", "Double Slap"], ability = "Cute Charm" }] },
+  { name = "Bug Catcher Robby", location = "Mt. Moon 1F", sprite = "/trainer-portraits.png#528", team = [{ species = "Caterpie", level = 10, moves = ["Tackle", "String Shot"], ability = "Shield Dust" }, { species = "Metapod", level = 10, moves = ["Harden"], ability = "Shed Skin" }, { species = "Caterpie", level = 10, moves = ["Tackle", "String Shot"], ability = "Shield Dust" }] },
+  { name = "Youngster Josh", location = "Mt. Moon 1F", sprite = "/trainer-portraits.png#542", team = [{ species = "Rattata", level = 10, moves = ["Tackle", "Tail Whip", "Quick Attack"], ability = "Run Away" }, { species = "Rattata", level = 10, moves = ["Tackle", "Tail Whip", "Quick Attack"], ability = "Run Away" }, { species = "Zubat", level = 10, moves = ["Leech Life", "Astonish"], ability = "Inner Focus" }] },
+  { name = "Hiker Marcos", location = "Mt. Moon 1F", sprite = "/trainer-portraits.png#533", team = [{ species = "Geodude", level = 10, moves = ["Tackle", "Defense Curl", "Mud Sport"], ability = "Rock Head" }, { species = "Geodude", level = 10, moves = ["Tackle", "Defense Curl", "Mud Sport"], ability = "Rock Head" }, { species = "Onix", level = 10, moves = ["Tackle", "Screech", "Bind"], ability = "Rock Head" }] },
+  { name = "Lass Miriam", location = "Mt. Moon 1F", sprite = "/trainer-portraits.png#535", team = [{ species = "Oddish", level = 11, moves = ["Absorb", "Sweet Scent"], ability = "Chlorophyll" }, { species = "Bellsprout", level = 11, moves = ["Vine Whip", "Growth", "Wrap"], ability = "Chlorophyll" }] },
+]
+
+[[stages.entries.steps]]
+name = "Mt. Moon B1F"
+trainers = [
+]
+
+[[stages.entries.steps]]
+name = "Mt. Moon B2F"
+trainers = [
+  { name = "Team Rocket Grunt 4", location = "Mt. Moon B2F", sprite = "/trainer-portraits.png#538", team = [{ species = "Rattata", level = 13, moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"], ability = "Run Away" }, { species = "Sandshrew", level = 13, moves = ["Scratch", "Defense Curl", "Sand Attack"], ability = "Sand Veil" }] },
+  { name = "Team Rocket Grunt 2", location = "Mt. Moon B2F", sprite = "/trainer-portraits.png#538", team = [{ species = "Sandshrew", level = 11, moves = ["Scratch", "Defense Curl", "Sand Attack"], ability = "Sand Veil" }, { species = "Rattata", level = 11, moves = ["Tackle", "Tail Whip", "Quick Attack"], ability = "Run Away" }, { species = "Zubat", level = 11, moves = ["Leech Life", "Astonish", "Supersonic"], ability = "Inner Focus" }] },
+  { name = "Team Rocket Grunt 3", location = "Mt. Moon B2F", sprite = "/trainer-portraits.png#538", team = [{ species = "Zubat", level = 11, moves = ["Leech Life", "Astonish", "Supersonic"], ability = "Inner Focus" }, { species = "Ekans", level = 11, moves = ["Wrap", "Leer", "Poison Sting"], ability = "Intimidate" }] },
+  { name = "Team Rocket Grunt", location = "Mt. Moon B2F", sprite = "/trainer-portraits.png#538", team = [{ species = "Rattata", level = 13, moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"], ability = "Run Away" }, { species = "Zubat", level = 13, moves = ["Leech Life", "Astonish", "Supersonic"], ability = "Inner Focus" }], required = true },
+  { name = "Super Nerd Miguel", location = "Mt. Moon B2F", sprite = "/trainer-portraits.png#539", team = [{ species = "Grimer", level = 12, moves = ["Poison Gas", "Pound", "Harden", "Disable"], ability = "Stench" }, { species = "Voltorb", level = 12, moves = ["Charge", "Tackle", "Screech"], ability = "Soundproof" }, { species = "Koffing", level = 12, moves = ["Poison Gas", "Tackle", "Smog"], ability = "Levitate" }], required = true },
+]
+
+[[stages.entries]]
+id = "cerulean-city"
+type = "encounter"
+name = "Cerulean City"
+area = "Cerulean City"
+suggestions = ["Tentacool", "Magikarp", "Horsea", "Krabby", "Gyarados", "Psyduck", "Jynx"]
+
+[[stages.entries]]
+id = "misty-lock"
+type = "area_lock"
+location = "Cerulean City Gym"
+
+[[stages.entries.steps]]
+name = "Cerulean City Gym"
+trainers = [
+  { name = "Swimmer M Luis", location = "Cerulean City Gym", sprite = "/trainer-portraits.png#540", team = [{ species = "Horsea", level = 16, ability = "Swift Swim", moves = ["Bubble", "Smokescreen", "Leer"], stats = [35, 17, 29, 24, 13, 24] }, { species = "Shellder", level = 16, ability = "Shell Armor", moves = ["Tackle", "Withdraw", "Icicle Spear", "Supersonic"], stats = [35, 25, 37, 19, 11, 18] }] },
+  { name = "Picnicker Diana", location = "Cerulean City Gym", sprite = "/trainer-portraits.png#536", team = [{ species = "Goldeen", level = 19, ability = "Swift Swim", moves = ["Tail Whip", "Water Sport", "Supersonic", "Horn Attack"], stats = [46, 30, 29, 16, 24, 28] }], required = true },
+]
+
+[[stages.entries]]
+id = "misty"
+type = "battle"
+name = "Misty"
+location = "Cerulean City Gym"
+kind = "gym"
+specialty = "Water"
+team = [{ species = "Staryu", level = 18, ability = "Illuminate", moves = ["Tackle", "Harden", "Recover", "Water Pulse"], stats = [38, 21, 21, 30, 24, 38] }, { species = "Starmie", level = 21, ability = "Illuminate", moves = ["Swift", "Recover", "Rapid Spin", "Water Pulse"], stats = [56, 39, 40, 47, 36, 53] }]
+bag_items = [{ name = "Super Potion", count = 1 }]
+sprite = "/trainer-portraits.png#344"
+badge = { name = "Cascade Badge", icon = [315, 150, 14, 16] }
+
+[[stages]]
+name = "Thunder Badge"
+
+[[stages.entries]]
+id = "cerulean-city-nugget-bridge-lock"
+type = "area_lock"
+start = "Cerulean City Pokémon Center"
+end = "Cerulean City Pokémon Center"
+
+[[stages.entries.steps]]
+name = "Route 24"
+
+[[stages.entries.steps]]
+name = "Route 25"
+
+[[stages.entries]]
+id = "route-24"
+type = "encounter"
+name = "Route 24"
+area = "Route 24"
+suggestions = ["Caterpie", "Weedle", "Abra", "Oddish", "Pidgey", "Kakuna", "Metapod", "Tentacool", "Magikarp", "Horsea", "Krabby", "Gyarados", "Psyduck"]
+
+[[stages.entries]]
+id = "blue-3"
+type = "battle"
+name = "Blue"
+location = "Rival"
+kind = "story"
+specialty = ""
+team = [{ species = "Pidgeotto", level = 17, ability = "Keen Eye", moves = ["Gust", "Sand Attack", "Tackle", "Quick Attack"] }, { species = "Abra", level = 15, ability = "Synchronize", moves = ["Teleport"] }, { species = "Rattata", level = 15, ability = "Guts", moves = ["Tackle", "Tail Whip", "Quick Attack"] }, { species = "Charmander", level = 18, ability = "Blaze", moves = ["Ember", "Scratch", "Growl", "Metal Claw"] }]
+sprite = "/trainer-portraits.png#209"
+
+[stages.entries.starter_teams."Charmander"]
+team = [{ species = "Pidgeotto", level = 17, ability = "Keen Eye", moves = ["Gust", "Sand Attack", "Tackle", "Quick Attack"] }, { species = "Abra", level = 15, ability = "Synchronize", moves = ["Teleport"] }, { species = "Rattata", level = 15, ability = "Guts", moves = ["Tackle", "Tail Whip", "Quick Attack"] }, { species = "Squirtle", level = 18, ability = "Torrent", moves = ["Bubble", "Water Gun", "Tackle", "Tail Whip"] }]
+sprite = "/trainer-portraits.png#209"
+
+[stages.entries.starter_teams."Squirtle"]
+team = [{ species = "Pidgeotto", level = 17, ability = "Keen Eye", moves = ["Gust", "Sand Attack", "Tackle", "Quick Attack"] }, { species = "Abra", level = 15, ability = "Synchronize", moves = ["Teleport"] }, { species = "Rattata", level = 15, ability = "Guts", moves = ["Tackle", "Tail Whip", "Quick Attack"] }, { species = "Bulbasaur", level = 18, ability = "Overgrow", moves = ["Leech Seed", "Vine Whip", "Sleep Powder", "Tackle"] }]
+sprite = "/trainer-portraits.png#209"
+
+[stages.entries.starter_teams."Bulbasaur"]
+team = [{ species = "Pidgeotto", level = 17, ability = "Keen Eye", moves = ["Gust", "Sand Attack", "Tackle", "Quick Attack"] }, { species = "Abra", level = 15, ability = "Synchronize", moves = ["Teleport"] }, { species = "Rattata", level = 15, ability = "Guts", moves = ["Tackle", "Tail Whip", "Quick Attack"] }, { species = "Charmander", level = 18, ability = "Blaze", moves = ["Ember", "Scratch", "Growl", "Metal Claw"] }]
+
+[[stages.entries]]
+id = "route-25"
+type = "encounter"
+name = "Route 25"
+area = "Route 25"
+suggestions = ["Caterpie", "Weedle", "Abra", "Oddish", "Pidgey", "Kakuna", "Metapod", "Psyduck", "Magikarp", "Poliwag", "Goldeen", "Poliwhirl", "Gyarados"]
+
+[[stages.entries]]
+id = "route-5"
+type = "encounter"
+name = "Route 5"
+area = "Route 5"
+suggestions = ["Meowth", "Pidgey", "Oddish", "Nidoran♀"]
+
+[[stages.entries]]
+id = "route-6"
+type = "encounter"
+name = "Route 6"
+area = "Route 6"
+suggestions = ["Meowth", "Pidgey", "Oddish", "Psyduck", "Magikarp", "Poliwag", "Goldeen", "Poliwhirl", "Gyarados"]
+
+[[stages.entries]]
+id = "vermillion-city"
+type = "encounter"
+name = "Vermillion City"
+area = "Vermillion City"
+suggestions = ["Psyduck", "Tentacool", "Shellder", "Krabby", "Horsea", "Magikarp", "Gyarados"]
+
+[[stages.entries]]
+id = "ss-anne-lock"
+type = "area_lock"
+start = "Vermilion City Pokémon Center"
+end = "Vermilion City Pokémon Center"
+
+[[stages.entries.steps]]
+name = "S.S. Anne"
+
+[[stages.entries]]
+id = "blue-4"
+type = "battle"
+name = "Blue"
+location = "S.S. Anne"
+kind = "story"
+specialty = ""
+team = [{ species = "Pidgeotto", level = 19, ability = "Keen Eye", moves = ["Tackle", "Sand Attack", "Gust", "Quick Attack"], stats = [54, 28, 27, 27, 25, 29] }, { species = "Raticate", level = 16, ability = "Run Away", moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"], stats = [44, 34, 25, 18, 28, 37] }, { species = "Kadabra", level = 18, ability = "Synchronize", moves = ["Teleport", "Kinesis", "Confusion", "Disable"], stats = [43, 18, 16, 49, 27, 47] }, { species = "Charmeleon", level = 20, ability = "Blaze", moves = ["Growl", "Ember", "Metal Claw", "Smokescreen"], stats = [55, 33, 33, 39, 29, 39] }]
+sprite = "/trainer-portraits.png#211"
+
+[stages.entries.starter_teams."Charmander"]
+team = [{ species = "Pidgeotto", level = 19, ability = "Keen Eye", moves = ["Tackle", "Sand Attack", "Gust", "Quick Attack"], stats = [54, 28, 27, 27, 25, 29] }, { species = "Raticate", level = 16, ability = "Run Away", moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"], stats = [44, 34, 25, 18, 28, 37] }, { species = "Kadabra", level = 18, ability = "Synchronize", moves = ["Teleport", "Kinesis", "Confusion", "Disable"], stats = [43, 18, 16, 49, 27, 47] }, { species = "Wartortle", level = 20, ability = "Torrent", moves = ["Bubble", "Withdraw", "Water Gun", "Bite"], stats = [56, 32, 35, 33, 42, 30] }]
+sprite = "/trainer-portraits.png#211"
+
+[stages.entries.starter_teams."Squirtle"]
+team = [{ species = "Pidgeotto", level = 19, ability = "Keen Eye", moves = ["Tackle", "Sand Attack", "Gust", "Quick Attack"], stats = [54, 28, 27, 27, 25, 29] }, { species = "Raticate", level = 16, ability = "Run Away", moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"], stats = [44, 34, 25, 18, 28, 37] }, { species = "Kadabra", level = 18, ability = "Synchronize", moves = ["Teleport", "Kinesis", "Confusion", "Disable"], stats = [43, 18, 16, 49, 27, 47] }, { species = "Ivysaur", level = 20, ability = "Overgrow", moves = ["Leech Seed", "Vine Whip", "Poison Powder", "Sleep Powder"], stats = [56, 32, 32, 39, 39, 31] }]
+sprite = "/trainer-portraits.png#211"
+
+[stages.entries.starter_teams."Bulbasaur"]
+team = [{ species = "Pidgeotto", level = 19, ability = "Keen Eye", moves = ["Tackle", "Sand Attack", "Gust", "Quick Attack"], stats = [54, 28, 27, 27, 25, 29] }, { species = "Raticate", level = 16, ability = "Run Away", moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"], stats = [44, 34, 25, 18, 28, 37] }, { species = "Kadabra", level = 18, ability = "Synchronize", moves = ["Teleport", "Kinesis", "Confusion", "Disable"], stats = [43, 18, 16, 49, 27, 47] }, { species = "Charmeleon", level = 20, ability = "Blaze", moves = ["Growl", "Ember", "Metal Claw", "Smokescreen"], stats = [55, 33, 33, 39, 29, 39] }]
+
+[[stages.entries]]
+id = "lt-surge"
+type = "battle"
+name = "Lt. Surge"
+location = "Vermillion City Gym"
+kind = "gym"
+specialty = "Electric"
+team = [{ species = "Voltorb", level = 21, ability = "Soundproof", moves = ["Sonic Boom", "Tackle", "Screech", "Shock Wave"], stats = [47, 17, 28, 28, 25, 47] }, { species = "Pikachu", level = 18, ability = "Static", moves = ["Quick Attack", "Thunder Wave", "Double Team", "Shock Wave"], stats = [40, 24, 15, 23, 20, 33] }, { species = "Raichu", level = 24, ability = "Static", moves = ["Quick Attack", "Thunder Wave", "Double Team", "Shock Wave"], stats = [62, 43, 31, 52, 43, 53] }]
+bag_items = [{ name = "Super Potion", count = 1 }, { name = "Full Heal", count = 1 }]
+sprite = "/trainer-portraits.png#318"
+badge = { name = "Thunder Badge", icon = [291, 124, 16, 16] }
+
+[[stages]]
+name = "Rainbow Badge"
+
+[[stages.entries]]
+id = "route-11"
+type = "encounter"
+name = "Route 11"
+area = "Route 11"
+suggestions = ["Ekans", "Spearow", "Drowzee", "Tentacool", "Magikarp", "Horsea", "Krabby", "Gyarados", "Psyduck", "Nidorina"]
+
+[[stages.entries]]
+id = "diglett-s-cave"
+type = "encounter"
+name = "Diglett's Cave"
+area = "Diglett's Cave"
+suggestions = ["Diglett", "Dugtrio"]
+
+[[stages.entries]]
+id = "route-9"
+type = "encounter"
+name = "Route 9"
+area = "Route 9"
+suggestions = ["Rattata", "Spearow", "Ekans"]
+
+[[stages.entries]]
+id = "route-10"
+type = "encounter"
+name = "Route 10"
+area = "Route 10"
+suggestions = ["Spearow", "Voltorb", "Ekans", "Tentacool", "Magikarp", "Horsea", "Krabby", "Gyarados", "Psyduck"]
+
+[[stages.entries]]
+id = "rock-tunnel"
+type = "encounter"
+name = "Rock Tunnel"
+area = "Rock Tunnel"
+suggestions = ["Geodude", "Zubat", "Machop", "Mankey", "Onix", "Graveler"]
+
+[[stages.entries]]
+id = "pokemon-tower"
+type = "encounter"
+name = "Pokémon Tower"
+area = "Pokémon Tower"
+suggestions = ["Gastly", "Cubone", "Haunter"]
+
+[[stages.entries]]
+id = "route-12"
+type = "encounter"
+name = "Route 12"
+area = "Route 12"
+suggestions = ["Oddish", "Venonat", "Pidgey", "Gloom", "Tentacool", "Magikarp", "Horsea", "Krabby", "Gyarados", "Psyduck", "Snorlax"]
+
+[[stages.entries]]
+id = "route-8"
+type = "encounter"
+name = "Route 8"
+area = "Route 8"
+suggestions = ["Meowth", "Pidgey", "Ekans", "Growlithe"]
+
+[[stages.entries]]
+id = "route-7"
+type = "encounter"
+name = "Route 7"
+area = "Route 7"
+suggestions = ["Meowth", "Pidgey", "Oddish", "Growlithe"]
+
+[[stages.entries]]
+id = "celadon-city"
+type = "encounter"
+name = "Celadon City"
+area = "Celadon City"
+suggestions = ["Psyduck", "Koffing", "Magikarp", "Grimer", "Clefairy", "Abra", "Scyther", "Porygon", "Dratini"]
+
+[[stages.entries]]
+id = "erika"
+type = "battle"
+name = "Erika"
+location = "Celadon City Gym"
+kind = "gym"
+specialty = "Grass"
+team = [{ species = "Victreebel", level = 29, ability = "Chlorophyll", moves = ["Stun Spore", "Acid", "Poison Powder", "Giga Drain"], stats = [85, 58, 46, 63, 39, 45] }, { species = "Tangela", level = 24, ability = "Chlorophyll", moves = ["Poison Powder", "Constrict", "Ingrain", "Giga Drain"], stats = [65, 31, 54, 53, 26, 33] }, { species = "Vileplume", level = 29, ability = "Chlorophyll", moves = ["Sleep Powder", "Acid", "Stun Spore", "Giga Drain"], stats = [82, 51, 54, 63, 57, 34] }]
+bag_items = [{ name = "Hyper Potion", count = 1 }, { name = "Full Heal", count = 1 }]
+sprite = "/trainer-portraits.png#249"
+badge = { name = "Rainbow Badge", icon = [291, 100, 16, 16] }
+
+[[stages]]
+name = "Marsh Badge"
+
+[[stages.entries]]
+id = "celadon-city-rocket-hideout-lock"
+type = "area_lock"
+start = "Celadon City Pokémon Center"
+end = "Celadon City Pokémon Center"
+
+[[stages.entries.steps]]
+name = "Rocket Hideout"
+
+[[stages.entries]]
+id = "giovanni"
+type = "battle"
+name = "Giovanni"
+location = "Rocket Hideout"
+kind = "story"
+specialty = "Ground"
+team = [{ species = "Onix", level = 25, ability = "Rock Head", moves = ["Bind", "Rock Throw", "Harden", "Rage"], stats = [60, 35, 82, 27, 38, 47] }, { species = "Rhyhorn", level = 24, ability = "Lightning Rod", moves = ["Tail Whip", "Stomp", "Fury Attack", "Scary Face"], stats = [79, 53, 57, 26, 26, 24] }, { species = "Kangaskhan", level = 29, ability = "Early Bird", moves = ["Bite", "Tail Whip", "Fake Out", "Mega Punch"], stats = [108, 68, 60, 36, 60, 65] }]
+sprite = "/trainer-portraits.png#266"
+
+[[stages.entries]]
+id = "lavender-town-pokemon-tower-lock"
+type = "area_lock"
+start = "Lavender Town Pokémon Center"
+end = "Lavender Town Pokémon Center"
+
+[[stages.entries.steps]]
+name = "Pokémon Tower"
+
+[[stages.entries]]
+id = "blue-5"
+type = "battle"
+name = "Blue"
+location = "Pokémon Tower Rival"
+kind = "story"
+specialty = ""
+team = [{ species = "Pidgeotto", level = 25, ability = "Keen Eye", moves = ["Sand Attack", "Gust", "Quick Attack", "Whirlwind"], stats = [69, 38, 35, 36, 33, 38] }, { species = "Exeggcute", level = 23, ability = "Chlorophyll", moves = ["Hypnosis", "Reflect", "Leech Seed", "Confusion"], stats = [63, 26, 44, 35, 25, 28] }, { species = "Gyarados", level = 22, ability = "Intimidate", moves = ["Thrash", "Bite"], stats = [76, 68, 42, 30, 51, 43] }, { species = "Kadabra", level = 20, ability = "Synchronize", moves = ["Teleport", "Kinesis", "Confusion", "Disable"], stats = [48, 21, 19, 55, 31, 53] }, { species = "Charmeleon", level = 25, ability = "Blaze", moves = ["Growl", "Ember", "Metal Claw", "Smokescreen"], stats = [67, 40, 40, 48, 36, 48] }]
+sprite = "/trainer-portraits.png#211"
+
+[stages.entries.starter_teams."Charmander"]
+team = [{ species = "Pidgeotto", level = 25, ability = "Keen Eye", moves = ["Sand Attack", "Gust", "Quick Attack", "Whirlwind"], stats = [69, 38, 35, 36, 33, 38] }, { species = "Growlithe", level = 23, ability = "Intimidate", moves = ["Roar", "Ember", "Leer", "Odor Sleuth"], stats = [61, 39, 30, 39, 27, 35] }, { species = "Exeggcute", level = 22, ability = "Chlorophyll", moves = ["Hypnosis", "Reflect", "Leech Seed", "Confusion"], stats = [61, 25, 42, 34, 27, 25] }, { species = "Kadabra", level = 20, ability = "Synchronize", moves = ["Teleport", "Kinesis", "Confusion", "Disable"], stats = [48, 21, 19, 60, 35, 44] }, { species = "Wartortle", level = 25, ability = "Torrent", moves = ["Withdraw", "Water Gun", "Bite", "Rapid Spin"], stats = [67, 39, 48, 40, 48, 37] }]
+sprite = "/trainer-portraits.png#211"
+
+[stages.entries.starter_teams."Squirtle"]
+team = [{ species = "Pidgeotto", level = 25, ability = "Keen Eye", moves = ["Sand Attack", "Gust", "Quick Attack", "Whirlwind"], stats = [69, 38, 35, 36, 33, 38] }, { species = "Gyarados", level = 23, ability = "Intimidate", moves = ["Thrash", "Bite"], stats = [79, 65, 44, 35, 53, 45] }, { species = "Growlithe", level = 22, ability = "Intimidate", moves = ["Roar", "Ember", "Leer", "Odor Sleuth"], stats = [58, 38, 27, 34, 31, 34] }, { species = "Kadabra", level = 20, ability = "Synchronize", moves = ["Teleport", "Kinesis", "Confusion", "Disable"], stats = [48, 21, 20, 55, 31, 49] }, { species = "Ivysaur", level = 25, ability = "Overgrow", moves = ["Vine Whip", "Poison Powder", "Sleep Powder", "Razor Leaf"], stats = [68, 39, 42, 48, 48, 34] }]
+sprite = "/trainer-portraits.png#211"
+
+[stages.entries.starter_teams."Bulbasaur"]
+team = [{ species = "Pidgeotto", level = 25, ability = "Keen Eye", moves = ["Sand Attack", "Gust", "Quick Attack", "Whirlwind"], stats = [69, 38, 35, 36, 33, 38] }, { species = "Exeggcute", level = 23, ability = "Chlorophyll", moves = ["Hypnosis", "Reflect", "Leech Seed", "Confusion"], stats = [63, 26, 44, 35, 25, 28] }, { species = "Gyarados", level = 22, ability = "Intimidate", moves = ["Thrash", "Bite"], stats = [76, 68, 42, 30, 51, 43] }, { species = "Kadabra", level = 20, ability = "Synchronize", moves = ["Teleport", "Kinesis", "Confusion", "Disable"], stats = [48, 21, 19, 55, 31, 53] }, { species = "Charmeleon", level = 25, ability = "Blaze", moves = ["Growl", "Ember", "Metal Claw", "Smokescreen"], stats = [67, 40, 40, 48, 36, 48] }]
+
+[[stages.entries]]
+id = "saffron-city"
+type = "encounter"
+name = "Saffron City"
+area = "Saffron City"
+suggestions = ["Hitmonlee", "Hitmonchan"]
+
+[[stages.entries]]
+id = "saffron-city-silph-co-lock"
+type = "area_lock"
+start = "Saffron City Pokémon Center"
+end = "Saffron City Pokémon Center"
+
+[[stages.entries.steps]]
+name = "Silph Co."
+
+[[stages.entries]]
+id = "blue-6"
+type = "battle"
+name = "Blue"
+location = "Silph Co. Rival"
+kind = "story"
+specialty = ""
+team = [{ species = "Pidgeot", level = 37, ability = "Keen Eye", moves = ["Quick Attack", "Whirlwind", "Wing Attack", "Feather Dance"], stats = [112, 68, 64, 61, 61, 76] }, { species = "Exeggcute", level = 38, ability = "Chlorophyll", moves = ["Confusion", "Stun Spore", "Poison Powder", "Sleep Powder"], stats = [98, 39, 70, 55, 47, 35] }, { species = "Gyarados", level = 35, ability = "Intimidate", moves = ["Bite", "Dragon Rage", "Leer", "Twister"], stats = [115, 96, 57, 51, 79, 71] }, { species = "Alakazam", level = 35, ability = "Synchronize", moves = ["Reflect", "Recover", "Future Sight", "Calm Mind"], stats = [87, 44, 40, 103, 68, 93] }, { species = "Charizard", level = 40, ability = "Blaze", moves = ["Smokescreen", "Scary Face", "Flamethrower", "Wing Attack"], stats = [119, 79, 74, 99, 80, 92] }]
+sprite = "/trainer-portraits.png#211"
+
+[stages.entries.starter_teams."Charmander"]
+team = [{ species = "Pidgeot", level = 37, ability = "Keen Eye", moves = ["Quick Attack", "Whirlwind", "Wing Attack", "Feather Dance"], stats = [112, 68, 64, 61, 61, 76] }, { species = "Growlithe", level = 38, ability = "Intimidate", moves = ["Odor Sleuth", "Take Down", "Flame Wheel", "Helping Hand"], stats = [94, 62, 43, 68, 47, 49] }, { species = "Exeggcute", level = 35, ability = "Chlorophyll", moves = ["Leech Seed", "Confusion", "Stun Spore", "Poison Powder"], stats = [91, 37, 65, 51, 36, 40] }, { species = "Alakazam", level = 35, ability = "Synchronize", moves = ["Reflect", "Recover", "Future Sight", "Calm Mind"], stats = [87, 44, 44, 103, 61, 93] }, { species = "Blastoise", level = 40, ability = "Torrent", moves = ["Water Gun", "Bite", "Rapid Spin", "Protect"], stats = [120, 78, 82, 80, 96, 81] }]
+sprite = "/trainer-portraits.png#211"
+
+[stages.entries.starter_teams."Squirtle"]
+team = [{ species = "Pidgeot", level = 37, ability = "Keen Eye", moves = ["Quick Attack", "Whirlwind", "Wing Attack", "Feather Dance"], stats = [112, 68, 64, 61, 61, 76] }, { species = "Gyarados", level = 38, ability = "Intimidate", moves = ["Bite", "Dragon Rage", "Leer", "Twister"], stats = [124, 104, 69, 55, 76, 78] }, { species = "Growlithe", level = 35, ability = "Intimidate", moves = ["Leer", "Odor Sleuth", "Take Down", "Flame Wheel"], stats = [87, 58, 40, 58, 44, 51] }, { species = "Alakazam", level = 35, ability = "Synchronize", moves = ["Reflect", "Recover", "Future Sight", "Calm Mind"], stats = [87, 48, 36, 103, 68, 93] }, { species = "Venusaur", level = 40, ability = "Overgrow", moves = ["Poison Powder", "Sleep Powder", "Razor Leaf", "Sweet Scent"], stats = [121, 84, 70, 92, 92, 76] }]
+sprite = "/trainer-portraits.png#211"
+
+[stages.entries.starter_teams."Bulbasaur"]
+team = [{ species = "Pidgeot", level = 37, ability = "Keen Eye", moves = ["Quick Attack", "Whirlwind", "Wing Attack", "Feather Dance"], stats = [112, 68, 64, 61, 61, 76] }, { species = "Exeggcute", level = 38, ability = "Chlorophyll", moves = ["Confusion", "Stun Spore", "Poison Powder", "Sleep Powder"], stats = [98, 39, 70, 55, 47, 35] }, { species = "Gyarados", level = 35, ability = "Intimidate", moves = ["Bite", "Dragon Rage", "Leer", "Twister"], stats = [115, 96, 57, 51, 79, 71] }, { species = "Alakazam", level = 35, ability = "Synchronize", moves = ["Reflect", "Recover", "Future Sight", "Calm Mind"], stats = [87, 44, 40, 103, 68, 93] }, { species = "Charizard", level = 40, ability = "Blaze", moves = ["Smokescreen", "Scary Face", "Flamethrower", "Wing Attack"], stats = [119, 79, 74, 99, 80, 92] }]
+
+[[stages.entries]]
+id = "giovanni-2"
+type = "battle"
+name = "Giovanni"
+location = "Silph Co."
+kind = "story"
+specialty = "Ground"
+team = [{ species = "Nidorino", level = 37, ability = "Poison Point", moves = ["Poison Sting", "Horn Attack", "Helping Hand", "Fury Attack"], stats = [103, 75, 52, 56, 56, 64] }, { species = "Kangaskhan", level = 35, ability = "Early Bird", moves = ["Tail Whip", "Fake Out", "Mega Punch", "Rage"], stats = [129, 82, 78, 43, 71, 70] }, { species = "Rhyhorn", level = 37, ability = "Lightning Rod", moves = ["Stomp", "Fury Attack", "Scary Face", "Rock Blast"], stats = [117, 86, 86, 38, 34, 34] }, { species = "Nidoqueen", level = 41, ability = "Poison Point", moves = ["Tail Whip", "Double Kick", "Poison Sting", "Body Slam"], stats = [137, 84, 79, 78, 95, 79] }]
+sprite = "/trainer-portraits.png#266"
+
+[[stages.entries]]
+id = "sabrina-lock"
+type = "area_lock"
+location = "Saffron City Gym"
+
+[[stages.entries.steps]]
+name = "Saffron City Gym"
+trainers = [
+  { name = "Psychic Johan", location = "Saffron City Gym", sprite = "/trainer-portraits.png#537", team = [{ species = "Kadabra", level = 31, ability = "Synchronize", moves = ["Psybeam", "Reflect", "Recover", "Future Sight"], stats = [67, 28, 25, 89, 45, 71] }, { species = "Slowpoke", level = 31, ability = "Oblivious", moves = ["Water Gun", "Confusion", "Disable", "Headbutt"], stats = [98, 47, 42, 31, 31, 17] }, { species = "Mr. Mime", level = 31, ability = "Soundproof", moves = ["Reflect", "Magical Leaf", "Encore", "Psybeam"], stats = [67, 34, 47, 68, 72, 68] }, { species = "Kadabra", level = 31, ability = "Synchronize", moves = ["Psybeam", "Reflect", "Recover", "Future Sight"], stats = [67, 28, 25, 81, 55, 63] }] },
+  { name = "Psychic Tyron", location = "Saffron City Gym", sprite = "/trainer-portraits.png#537", team = [{ species = "Mr. Mime", level = 34, ability = "Soundproof", moves = ["Magical Leaf", "Encore", "Psybeam", "Recycle"], stats = [73, 40, 51, 67, 88, 68] }, { species = "Kadabra", level = 34, ability = "Synchronize", moves = ["Reflect", "Recover", "Future Sight", "Role Play"], stats = [73, 30, 27, 88, 54, 78] }] },
+  { name = "Psychic Cameron", location = "Saffron City Gym", sprite = "/trainer-portraits.png#537", team = [{ species = "Slowpoke", level = 33, ability = "Oblivious", moves = ["Water Gun", "Confusion", "Disable", "Headbutt"], stats = [104, 49, 44, 33, 33, 17] }, { species = "Slowpoke", level = 33, ability = "Oblivious", moves = ["Water Gun", "Confusion", "Disable", "Headbutt"], stats = [104, 49, 44, 33, 33, 17] }, { species = "Slowbro", level = 33, ability = "Oblivious", moves = ["Water Gun", "Confusion", "Disable", "Headbutt"], stats = [107, 56, 79, 64, 64, 26] }] },
+  { name = "Psychic Preston", location = "Saffron City Gym", sprite = "/trainer-portraits.png#537", team = [{ species = "Slowbro", level = 38, ability = "Oblivious", moves = ["Disable", "Headbutt", "Amnesia", "Withdraw"], stats = [122, 70, 81, 83, 68, 30] }] },
+  { name = "Channeler Amanda", location = "Saffron City Gym", sprite = "/trainer-portraits.png#531", team = [{ species = "Gastly", level = 34, ability = "Levitate", moves = ["Night Shade", "Confuse Ray", "Dream Eater", "Destiny Bond"], stats = [64, 25, 25, 73, 30, 59] }, { species = "Haunter", level = 34, ability = "Levitate", moves = ["Night Shade", "Confuse Ray", "Shadow Punch", "Dream Eater"], stats = [74, 42, 35, 83, 37, 69] }] },
+  { name = "Channeler Stacy", location = "Saffron City Gym", sprite = "/trainer-portraits.png#531", team = [{ species = "Haunter", level = 38, ability = "Levitate", moves = ["Night Shade", "Confuse Ray", "Shadow Punch", "Dream Eater"], stats = [82, 43, 39, 101, 46, 69] }] },
+  { name = "Channeler Tasha", location = "Saffron City Gym", sprite = "/trainer-portraits.png#531", team = [{ species = "Gastly", level = 33, ability = "Levitate", moves = ["Night Shade", "Confuse Ray", "Dream Eater", "Destiny Bond"], stats = [62, 28, 24, 78, 25, 57] }, { species = "Gastly", level = 33, ability = "Levitate", moves = ["Night Shade", "Confuse Ray", "Dream Eater", "Destiny Bond"], stats = [62, 28, 24, 71, 28, 57] }, { species = "Haunter", level = 33, ability = "Levitate", moves = ["Night Shade", "Confuse Ray", "Shadow Punch", "Dream Eater"], stats = [72, 41, 30, 80, 41, 67] }] },
+]
+
+[[stages.entries]]
+id = "sabrina"
+type = "battle"
+name = "Sabrina"
+location = "Saffron City Gym"
+kind = "gym"
+specialty = "Psychic"
+team = [{ species = "Kadabra", level = 38, ability = "Synchronize", moves = ["Psybeam", "Reflect", "Future Sight", "Calm Mind"], stats = [78, 31, 27, 96, 58, 84] }, { species = "Mr. Mime", level = 37, ability = "Soundproof", moves = ["Barrier", "Psybeam", "Baton Pass", "Calm Mind"], stats = [76, 38, 53, 79, 93, 71] }, { species = "Venomoth", level = 38, ability = "Shield Dust", moves = ["Psybeam", "Gust", "Leech Life", "Supersonic"], stats = [101, 54, 55, 65, 62, 73] }, { species = "Alakazam", level = 43, ability = "Synchronize", moves = ["Psychic", "Recover", "Future Sight", "Calm Mind"], stats = [100, 52, 43, 108, 78, 108] }]
+bag_items = [{ name = "Hyper Potion", count = 2 }, { name = "Full Heal", count = 1 }]
+sprite = "/trainer-portraits.png#390"
+badge = { name = "Marsh Badge", icon = [291, 76, 16, 16] }
+
+[[stages]]
+name = "Soul Badge"
+
+[[stages.entries]]
+id = "route-16"
+type = "encounter"
+name = "Route 16"
+area = "Route 16"
+suggestions = ["Doduo", "Spearow", "Rattata", "Raticate", "Snorlax"]
+
+[[stages.entries]]
+id = "route-17"
+type = "encounter"
+name = "Route 17"
+area = "Route 17"
+suggestions = ["Doduo", "Spearow", "Raticate", "Rattata", "Fearow"]
+
+[[stages.entries]]
+id = "route-18"
+type = "encounter"
+name = "Route 18"
+area = "Route 18"
+suggestions = ["Doduo", "Spearow", "Fearow", "Raticate", "Rattata", "Lickitung"]
+
+[[stages.entries]]
+id = "fuchsia-city"
+type = "encounter"
+name = "Fuchsia City"
+area = "Fuchsia City"
+suggestions = ["Psyduck", "Magikarp", "Goldeen", "Poliwag", "Seaking", "Gyarados"]
+
+[[stages.entries]]
+id = "koga-lock"
+type = "area_lock"
+location = "Fuchsia City Gym"
+
+[[stages.entries.steps]]
+name = "Fuchsia City Gym"
+trainers = [
+  { name = "Juggler Nate", location = "Fuchsia City Gym", sprite = "/trainer-portraits.png#534", team = [{ species = "Drowzee", level = 34, ability = "Insomnia", moves = ["Headbutt", "Poison Gas", "Meditate", "Psychic"], stats = [84, 40, 35, 30, 66, 33] }, { species = "Kadabra", level = 34, ability = "Synchronize", moves = ["Reflect", "Recover", "Future Sight", "Role Play"], stats = [71, 28, 25, 86, 57, 68] }] },
+  { name = "Juggler Kayden", location = "Fuchsia City Gym", sprite = "/trainer-portraits.png#534", team = [{ species = "Hypno", level = 38, ability = "Insomnia", moves = ["Headbutt", "Poison Gas", "Meditate", "Psychic"], stats = [112, 54, 58, 66, 92, 55] }] },
+  { name = "Juggler Kirk", location = "Fuchsia City Gym", sprite = "/trainer-portraits.png#534", team = [{ species = "Drowzee", level = 31, ability = "Insomnia", moves = ["Headbutt", "Poison Gas", "Meditate", "Psychic"], stats = [78, 34, 35, 31, 60, 27] }, { species = "Drowzee", level = 31, ability = "Insomnia", moves = ["Headbutt", "Poison Gas", "Meditate", "Psychic"], stats = [78, 37, 32, 27, 60, 31] }, { species = "Kadabra", level = 31, ability = "Synchronize", moves = ["Psybeam", "Reflect", "Recover", "Future Sight"], stats = [65, 28, 20, 79, 48, 70] }, { species = "Drowzee", level = 31, ability = "Insomnia", moves = ["Headbutt", "Poison Gas", "Meditate", "Psychic"], stats = [78, 34, 32, 31, 66, 27] }], required = true },
+  { name = "Tamer Edgar", location = "Fuchsia City Gym", sprite = "/trainer-portraits.png#541", team = [{ species = "Arbok", level = 33, ability = "Intimidate", moves = ["Poison Sting", "Bite", "Glare", "Screech"], stats = [83, 62, 51, 44, 58, 64] }, { species = "Sandslash", level = 33, ability = "Sand Veil", moves = ["Sand Attack", "Poison Sting", "Slash", "Swift"], stats = [93, 79, 78, 36, 37, 49] }, { species = "Arbok", level = 33, ability = "Intimidate", moves = ["Poison Sting", "Bite", "Glare", "Screech"], stats = [83, 62, 51, 49, 58, 59] }] },
+  { name = "Tamer Phil", location = "Fuchsia City Gym", sprite = "/trainer-portraits.png#541", team = [{ species = "Sandslash", level = 34, ability = "Sand Veil", moves = ["Sand Attack", "Poison Sting", "Slash", "Swift"], stats = [96, 74, 72, 36, 47, 50] }, { species = "Arbok", level = 34, ability = "Intimidate", moves = ["Poison Sting", "Bite", "Glare", "Screech"], stats = [86, 64, 53, 55, 60, 54] }] },
+  { name = "Juggler Shawn", location = "Fuchsia City Gym", sprite = "/trainer-portraits.png#534", team = [{ species = "Drowzee", level = 34, ability = "Insomnia", moves = ["Headbutt", "Poison Gas", "Meditate", "Psychic"], stats = [84, 37, 35, 37, 59, 33] }, { species = "Hypno", level = 34, ability = "Insomnia", moves = ["Confusion", "Headbutt", "Poison Gas", "Meditate"], stats = [101, 54, 52, 54, 83, 50] }] },
+]
+
+[[stages.entries]]
+id = "koga"
+type = "battle"
+name = "Koga"
+location = "Fuchsia City Gym"
+kind = "gym"
+specialty = "Poison"
+team = [{ species = "Koffing", level = 37, ability = "Levitate", moves = ["Self-Destruct", "Sludge", "Smokescreen", "Toxic"], stats = [76, 53, 75, 49, 38, 30] }, { species = "Muk", level = 39, ability = "Stench", moves = ["Minimize", "Sludge", "Acid Armor", "Toxic"], stats = [130, 77, 63, 55, 83, 48] }, { species = "Koffing", level = 37, ability = "Levitate", moves = ["Self-Destruct", "Sludge", "Smokescreen", "Toxic"], stats = [76, 53, 75, 44, 41, 30] }, { species = "Weezing", level = 43, ability = "Levitate", moves = ["Tackle", "Sludge", "Smokescreen", "Toxic"], stats = [108, 82, 108, 78, 65, 56] }]
+bag_items = [{ name = "Hyper Potion", count = 2 }, { name = "Full Heal", count = 1 }]
+sprite = "/trainer-portraits.png#300"
+badge = { name = "Soul Badge", icon = [28, 269, 16, 15] }
+
+[[stages]]
+name = "Volcano Badge"
+
+[[stages.entries]]
+id = "safari-zone"
+type = "encounter"
+name = "Safari Zone"
+area = "Safari Zone"
+suggestions = ["Nidoran♀", "Nidoran♂", "Nidorino", "Venonat", "Venomoth", "Psyduck", "Poliwag", "Doduo", "Exeggcute", "Kangaskhan", "Goldeen", "Seaking", "Tauros", "Magikarp", "Dratini", "Dragonair"]
+
+[[stages.entries]]
+id = "route-15"
+type = "encounter"
+name = "Route 15"
+area = "Route 15"
+suggestions = ["Oddish", "Venonat", "Pidgey", "Ditto", "Pidgeotto", "Gloom"]
+
+[[stages.entries]]
+id = "route-14"
+type = "encounter"
+name = "Route 14"
+area = "Route 14"
+suggestions = ["Oddish", "Venonat", "Ditto", "Pidgey", "Gloom", "Pidgeotto"]
+
+[[stages.entries]]
+id = "route-13"
+type = "encounter"
+name = "Route 13"
+area = "Route 13"
+suggestions = ["Oddish", "Venonat", "Pidgey", "Ditto", "Pidgeotto", "Gloom", "Tentacool", "Magikarp", "Horsea", "Krabby", "Gyarados", "Psyduck"]
+
+[[stages.entries]]
+id = "power-plant"
+type = "encounter"
+name = "Power Plant"
+area = "Power Plant"
+suggestions = ["Magnemite", "Voltorb", "Pikachu", "Magneton", "Electabuzz", "Electrode", "Zapdos"]
+
+[[stages.entries]]
+id = "route-19"
+type = "encounter"
+name = "Route 19"
+area = "Route 19"
+suggestions = ["Tentacool", "Magikarp", "Horsea", "Krabby", "Gyarados", "Seadra", "Psyduck"]
+
+[[stages.entries]]
+id = "route-20"
+type = "encounter"
+name = "Route 20"
+area = "Route 20"
+suggestions = ["Tentacool", "Magikarp", "Horsea", "Krabby", "Gyarados", "Seadra", "Psyduck"]
+
+[[stages.entries]]
+id = "seafoam-islands"
+type = "encounter"
+name = "Seafoam Islands"
+area = "Seafoam Islands"
+suggestions = ["Psyduck", "Zubat", "Golbat", "Seel", "Golduck", "Dewgong", "Horsea", "Magikarp", "Krabby", "Gyarados", "Articuno"]
+
+[[stages.entries]]
+id = "cinnabar-island"
+type = "encounter"
+name = "Cinnabar Island"
+area = "Cinnabar Island"
+suggestions = ["Tentacool", "Magikarp", "Horsea", "Krabby", "Shellder", "Gyarados", "Seadra", "Psyduck", "Omanyte", "Kabuto", "Aerodactyl"]
+
+[[stages.entries]]
+id = "cinnabar-island-pokemon-mansion-lock"
+type = "area_lock"
+start = "Cinnabar Island Pokémon Center"
+end = "Cinnabar Island Pokémon Center"
+
+[[stages.entries.steps]]
+name = "Pokémon Mansion"
+
+[[stages.entries]]
+id = "pokemon-mansion"
+type = "encounter"
+name = "Pokémon Mansion"
+area = "Pokémon Mansion"
+suggestions = ["Koffing", "Raticate", "Growlithe", "Rattata", "Grimer", "Weezing", "Ditto"]
+
+[[stages.entries]]
+id = "blaine-lock"
+type = "area_lock"
+location = "Cinnabar Island Gym"
+
+[[stages.entries.steps]]
+name = "Cinnabar Island Gym"
+trainers = [
+  { name = "Super Nerd Erik", location = "Cinnabar Island Gym", sprite = "/trainer-portraits.png#539", team = [{ species = "Vulpix", level = 36, ability = "Flash Fire", moves = ["Confuse Ray", "Imprison", "Flamethrower", "Safeguard"], stats = [73, 37, 33, 36, 51, 51] }, { species = "Vulpix", level = 36, ability = "Flash Fire", moves = ["Confuse Ray", "Imprison", "Flamethrower", "Safeguard"], stats = [73, 30, 33, 41, 56, 51] }, { species = "Ninetales", level = 36, ability = "Flash Fire", moves = ["Ember", "Quick Attack", "Confuse Ray", "Safeguard"], stats = [98, 53, 64, 63, 77, 77] }] },
+  { name = "Burglar Quinn", location = "Cinnabar Island Gym", sprite = "/trainer-portraits.png#529", team = [{ species = "Growlithe", level = 36, ability = "Intimidate", moves = ["Leer", "Odor Sleuth", "Take Down", "Flame Wheel"], stats = [85, 55, 37, 55, 41, 48] }, { species = "Vulpix", level = 36, ability = "Flash Fire", moves = ["Confuse Ray", "Imprison", "Flamethrower", "Safeguard"], stats = [73, 34, 33, 41, 51, 51] }, { species = "Ninetales", level = 36, ability = "Flash Fire", moves = ["Ember", "Quick Attack", "Confuse Ray", "Safeguard"], stats = [98, 53, 64, 63, 77, 77] }] },
+  { name = "Super Nerd Avery", location = "Cinnabar Island Gym", sprite = "/trainer-portraits.png#539", team = [{ species = "Ponyta", level = 34, ability = "Run Away", moves = ["Ember", "Stomp", "Fire Spin", "Take Down"], stats = [78, 62, 46, 49, 44, 66] }, { species = "Charmander", level = 34, ability = "Blaze", moves = ["Metal Claw", "Smokescreen", "Scary Face", "Flamethrower"], stats = [70, 36, 34, 45, 39, 53] }, { species = "Vulpix", level = 34, ability = "Flash Fire", moves = ["Confuse Ray", "Imprison", "Flamethrower", "Safeguard"], stats = [69, 32, 28, 39, 49, 53] }, { species = "Growlithe", level = 34, ability = "Intimidate", moves = ["Leer", "Odor Sleuth", "Take Down", "Flame Wheel"], stats = [81, 52, 35, 46, 39, 49] }] },
+  { name = "Burglar Ramon", location = "Cinnabar Island Gym", sprite = "/trainer-portraits.png#529", team = [{ species = "Ponyta", level = 41, ability = "Run Away", moves = ["Stomp", "Fire Spin", "Take Down", "Agility"], stats = [92, 74, 50, 58, 58, 78] }] },
+  { name = "Super Nerd Derek", location = "Cinnabar Island Gym", sprite = "/trainer-portraits.png#539", team = [{ species = "Rapidash", level = 41, ability = "Run Away", moves = ["Fire Spin", "Take Down", "Agility", "Fury Attack"], stats = [104, 87, 68, 63, 70, 91] }] },
+  { name = "Burglar Dusty", location = "Cinnabar Island Gym", sprite = "/trainer-portraits.png#529", team = [{ species = "Vulpix", level = 37, ability = "Flash Fire", moves = ["Imprison", "Flamethrower", "Safeguard", "Grudge"], stats = [75, 31, 34, 42, 58, 53] }, { species = "Growlithe", level = 37, ability = "Intimidate", moves = ["Odor Sleuth", "Take Down", "Flame Wheel", "Helping Hand"], stats = [87, 50, 41, 56, 42, 49] }] },
+  { name = "Super Nerd Zac", location = "Cinnabar Island Gym", sprite = "/trainer-portraits.png#539", team = [{ species = "Growlithe", level = 37, ability = "Intimidate", moves = ["Odor Sleuth", "Take Down", "Flame Wheel", "Helping Hand"], stats = [87, 50, 38, 56, 42, 53] }, { species = "Vulpix", level = 37, ability = "Flash Fire", moves = ["Imprison", "Flamethrower", "Safeguard", "Grudge"], stats = [75, 35, 37, 37, 53, 53] }] },
+]
+
+[[stages.entries]]
+id = "blaine"
+type = "battle"
+name = "Blaine"
+location = "Cinnabar Island Gym"
+kind = "gym"
+specialty = "Fire"
+team = [{ species = "Growlithe", level = 42, ability = "Intimidate", moves = ["Bite", "Roar", "Take Down", "Fire Blast"], stats = [98, 63, 37, 63, 47, 60] }, { species = "Ponyta", level = 40, ability = "Run Away", moves = ["Stomp", "Bounce", "Fire Spin", "Fire Blast"], stats = [90, 73, 53, 57, 57, 69] }, { species = "Rapidash", level = 42, ability = "Run Away", moves = ["Stomp", "Bounce", "Fire Spin", "Fire Blast"], stats = [106, 80, 63, 72, 79, 93] }, { species = "Arcanine", level = 47, ability = "Intimidate", moves = ["Bite", "Roar", "Take Down", "Fire Blast"], stats = [141, 108, 80, 108, 80, 84] }]
+bag_items = [{ name = "Hyper Potion", count = 2 }, { name = "Full Heal", count = 1 }]
+sprite = "/trainer-portraits.png#200"
+badge = { name = "Volcano Badge", icon = [291, 52, 16, 16] }
+
+[[stages]]
+name = "Earth Badge"
+
+[[stages.entries]]
+id = "one-island"
+type = "encounter"
+name = "One Island"
+area = "One Island"
+suggestions = ["Tentacool", "Tentacruel", "Magikarp", "Horsea", "Shellder", "Gyarados", "Seadra", "Psyduck"]
+
+[[stages.entries]]
+id = "two-island"
+type = "encounter"
+name = "Two Island"
+area = "Two Island"
+suggestions = []
+
+[[stages.entries]]
+id = "three-island-berry-forest-lock"
+type = "area_lock"
+start = "Three Island Pokémon Center"
+end = "Three Island Pokémon Center"
+
+[[stages.entries.steps]]
+name = "Bond Bridge"
+
+[[stages.entries.steps]]
+name = "Berry Forest"
+
+[[stages.entries]]
+id = "three-island"
+type = "encounter"
+name = "Three Island"
+area = "Three Island"
+suggestions = []
+
+[[stages.entries]]
+id = "route-21"
+type = "encounter"
+name = "Route 21"
+area = "Route 21"
+suggestions = ["Psyduck", "Tentacool", "Krabby", "Tangela", "Horsea", "Magikarp", "Gyarados"]
+
+[[stages.entries]]
+id = "giovanni-3-lock"
+type = "area_lock"
+location = "Viridian City Gym"
+
+[[stages.entries.steps]]
+name = "Viridian City Gym"
+trainers = [
+  { name = "Tamer Cole", location = "Viridian City Gym", sprite = "/trainer-portraits.png#541", team = [{ species = "Arbok", level = 39, ability = "Intimidate", moves = ["Bite", "Glare", "Screech", "Acid"], stats = [97, 72, 60, 57, 74, 61] }, { species = "Tauros", level = 39, ability = "Intimidate", moves = ["Scary Face", "Pursuit", "Swagger", "Rest"], stats = [109, 84, 80, 37, 61, 92] }] },
+  { name = "Black Belt Kiyo", location = "Viridian City Gym", sprite = "/trainer-portraits.png#527", team = [{ species = "Machoke", level = 43, ability = "Guts", item = "Black Belt", moves = ["Foresight", "Revenge", "Vital Throw", "Submission"], stats = [126, 96, 77, 47, 61, 48] }] },
+  { name = "Cooltrainer Samuel", location = "Viridian City Gym", sprite = "/trainer-portraits.png#532", team = [{ species = "Sandslash", level = 37, ability = "Sand Veil", moves = ["Slash", "Swift", "Sand Attack", "Poison Sting"], stats = [106, 83, 99, 42, 45, 57] }, { species = "Sandslash", level = 37, ability = "Sand Veil", moves = ["Slash", "Swift", "Sand Attack", "Poison Sting"], stats = [106, 83, 99, 42, 50, 51] }, { species = "Rhyhorn", level = 38, ability = "Lightning Rod", moves = ["Take Down", "Rock Blast", "Fury Attack", "Scary Face"], stats = [113, 81, 81, 32, 32, 25] }, { species = "Nidorino", level = 39, ability = "Poison Point", moves = ["Fury Attack", "Horn Attack", "Poison Sting", "Double Kick"], stats = [101, 58, 54, 57, 52, 60] }, { species = "Nidoking", level = 39, ability = "Poison Point", moves = ["Thrash", "Double Kick", "Poison Sting", "Focus Energy"], stats = [116, 81, 69, 67, 68, 82] }], bag_items = [{ name = "Super Potion", count = 1 }] },
+  { name = "Black Belt Atsushi", location = "Viridian City Gym", sprite = "/trainer-portraits.png#527", team = [{ species = "Machop", level = 40, ability = "Guts", item = "Black Belt", moves = ["Revenge", "Vital Throw", "Submission", "Cross Chop"], stats = [110, 73, 49, 37, 37, 37] }, { species = "Machoke", level = 40, ability = "Guts", item = "Black Belt", moves = ["Seismic Toss", "Foresight", "Revenge", "Vital Throw"], stats = [118, 97, 65, 49, 51, 45] }] },
+  { name = "Tamer Jason", location = "Viridian City Gym", sprite = "/trainer-portraits.png#541", team = [{ species = "Rhyhorn", level = 43, ability = "Lightning Rod", moves = ["Scary Face", "Rock Blast", "Horn Drill", "Take Down"], stats = [123, 79, 88, 32, 32, 28] }] },
+  { name = "Cooltrainer Yuji", location = "Viridian City Gym", sprite = "/trainer-portraits.png#532", team = [{ species = "Sandslash", level = 38, ability = "Sand Veil", moves = ["Slash", "Swift", "Sand Attack", "Poison Sting"], stats = [109, 85, 83, 47, 51, 58] }, { species = "Graveler", level = 38, ability = "Rock Head", moves = ["Rock Blast", "Magnitude", "Mud Sport", "Defense Curl"], stats = [94, 89, 86, 43, 43, 36] }, { species = "Onix", level = 38, ability = "Rock Head", moves = ["Dragon Breath", "Sandstorm", "Rock Throw", "Bind"], stats = [79, 43, 117, 35, 43, 62] }, { species = "Graveler", level = 38, ability = "Rock Head", moves = ["Rock Blast", "Magnitude", "Rollout", "Defense Curl"], stats = [94, 89, 86, 43, 43, 36] }, { species = "Marowak", level = 38, ability = "Rock Head", moves = ["Bonemerang", "Headbutt", "Leer", "Growl"], stats = [98, 70, 102, 47, 63, 43] }], bag_items = [{ name = "Hyper Potion", count = 1 }] },
+  { name = "Cooltrainer Warren", location = "Viridian City Gym", sprite = "/trainer-portraits.png#532", team = [{ species = "Marowak", level = 37, ability = "Rock Head", moves = ["Bonemerang", "Headbutt", "Leer", "Growl"], stats = [95, 61, 90, 46, 68, 46] }, { species = "Marowak", level = 37, ability = "Rock Head", moves = ["Bonemerang", "Headbutt", "Leer", "Growl"], stats = [95, 68, 99, 46, 61, 42] }, { species = "Rhyhorn", level = 38, ability = "Lightning Rod", moves = ["Take Down", "Rock Blast", "Fury Attack", "Scary Face"], stats = [113, 81, 81, 32, 32, 25] }, { species = "Nidorina", level = 39, ability = "Poison Point", moves = ["Fury Swipes", "Bite", "Poison Sting", "Double Kick"], stats = [108, 63, 61, 52, 46, 53] }, { species = "Nidoqueen", level = 39, ability = "Poison Point", moves = ["Body Slam", "Bite", "Poison Sting", "Double Kick"], stats = [123, 73, 77, 74, 75, 61] }], bag_items = [{ name = "Hyper Potion", count = 1 }] },
+  { name = "Black Belt Takashi", location = "Viridian City Gym", sprite = "/trainer-portraits.png#527", team = [{ species = "Machoke", level = 38, ability = "Guts", item = "Black Belt", moves = ["Seismic Toss", "Foresight", "Revenge", "Vital Throw"], stats = [113, 76, 62, 47, 55, 47] }, { species = "Machop", level = 38, ability = "Guts", item = "Black Belt", moves = ["Foresight", "Revenge", "Vital Throw", "Submission"], stats = [105, 70, 47, 36, 36, 36] }, { species = "Machoke", level = 38, ability = "Guts", item = "Black Belt", moves = ["Seismic Toss", "Foresight", "Revenge", "Vital Throw"], stats = [113, 85, 62, 51, 55, 38] }], required = true },
+]
+
+[[stages.entries]]
+id = "giovanni-3"
+type = "battle"
+name = "Giovanni"
+location = "Viridian City Gym"
+kind = "gym"
+specialty = "Ground"
+team = [{ species = "Rhyhorn", level = 45, ability = "Lightning Rod", moves = ["Take Down", "Rock Blast", "Scary Face", "Earthquake"], stats = [127, 81, 99, 28, 32, 27] }, { species = "Dugtrio", level = 42, ability = "Sand Veil", moves = ["Slash", "Sand Tomb", "Mud-Slap", "Earthquake"], stats = [81, 72, 51, 42, 63, 105] }, { species = "Nidoqueen", level = 44, ability = "Poison Point", moves = ["Body Slam", "Double Kick", "Poison Sting", "Earthquake"], stats = [133, 77, 81, 71, 79, 71] }, { species = "Nidoking", level = 45, ability = "Poison Point", moves = ["Thrash", "Double Kick", "Poison Sting", "Earthquake"], stats = [127, 87, 74, 81, 72, 81] }, { species = "Rhyhorn", level = 50, ability = "Lightning Rod", moves = ["Take Down", "Rock Blast", "Scary Face", "Earthquake"], stats = [140, 90, 100, 35, 38, 27] }]
+bag_items = [{ name = "Hyper Potion", count = 2 }, { name = "Full Heal", count = 1 }]
+sprite = "/trainer-portraits.png#266"
+badge = { name = "Earth Badge", icon = [291, 28, 16, 16] }
+
+[[stages]]
+name = "Pokémon League"
+
+[[stages.entries]]
+id = "viridian-city-indigo-plateau-lock"
+type = "area_lock"
+start = "Viridian City Pokémon Center"
+end = "Indigo Plateau Pokémon Center"
+
+[[stages.entries.steps]]
+name = "Route 22"
+
+[[stages.entries.steps]]
+name = "Route 23"
+
+[[stages.entries.steps]]
+name = "Victory Road"
+
+[[stages.entries]]
+id = "route-23"
+type = "encounter"
+name = "Route 23"
+area = "Route 23"
+suggestions = ["Fearow", "Mankey", "Ekans", "Spearow", "Arbok", "Primeape", "Psyduck", "Magikarp", "Poliwag", "Goldeen", "Poliwhirl", "Gyarados"]
+
+[[stages.entries]]
+id = "victory-road"
+type = "encounter"
+name = "Victory Road"
+area = "Victory Road"
+suggestions = ["Geodude", "Machop", "Onix", "Zubat", "Arbok", "Golbat", "Machoke", "Marowak", "Primeape"]
+
+[[stages.entries]]
+id = "blue-7"
+type = "battle"
+name = "Blue"
+location = "Rival"
+kind = "story"
+specialty = ""
+team = [{ species = "Pidgeot", level = 47, ability = "Keen Eye", moves = ["Feather Dance", "Wing Attack", "Gust", "Quick Attack"], stats = [143, 88, 83, 79, 79, 99] }, { species = "Rhyhorn", level = 45, ability = "Lightning Rod", moves = ["Take Down", "Horn Drill", "Rock Blast", "Fury Attack"], stats = [135, 89, 98, 44, 36, 35] }, { species = "Exeggcute", level = 45, ability = "Chlorophyll", moves = ["Solar Beam", "Sleep Powder", "Poison Powder", "Stun Spore"], stats = [117, 49, 76, 73, 53, 49] }, { species = "Gyarados", level = 45, ability = "Intimidate", moves = ["Hydro Pump", "Twister", "Leer", "Rain Dance"], stats = [148, 112, 92, 67, 103, 86] }, { species = "Alakazam", level = 47, ability = "Synchronize", moves = ["Psychic", "Calm Mind", "Future Sight", "Disable"], stats = [117, 60, 55, 140, 93, 126] }, { species = "Charizard", level = 53, ability = "Blaze", moves = ["Flamethrower", "Wing Attack", "Slash", "Scary Face"], stats = [161, 109, 103, 136, 111, 126] }]
+sprite = "/trainer-portraits.png#211"
+
+[stages.entries.starter_teams."Charmander"]
+team = [{ species = "Pidgeot", level = 47, ability = "Keen Eye", moves = ["Feather Dance", "Wing Attack", "Gust", "Quick Attack"], stats = [143, 88, 83, 79, 79, 99] }, { species = "Rhyhorn", level = 45, ability = "Lightning Rod", moves = ["Take Down", "Horn Drill", "Rock Blast", "Fury Attack"], stats = [135, 89, 98, 44, 36, 35] }, { species = "Growlithe", level = 45, ability = "Intimidate", moves = ["Flame Wheel", "Take Down", "Leer", "Agility"], stats = [112, 76, 47, 76, 58, 73] }, { species = "Exeggcute", level = 45, ability = "Chlorophyll", moves = ["Solar Beam", "Sleep Powder", "Poison Powder", "Stun Spore"], stats = [117, 49, 93, 60, 53, 49] }, { species = "Alakazam", level = 47, ability = "Synchronize", moves = ["Psychic", "Calm Mind", "Future Sight", "Disable"], stats = [117, 66, 55, 126, 93, 126] }, { species = "Blastoise", level = 53, ability = "Torrent", moves = ["Water Gun", "Rain Dance", "Bite", "Rapid Spin"], stats = [162, 97, 138, 111, 132, 103] }]
+sprite = "/trainer-portraits.png#211"
+
+[stages.entries.starter_teams."Squirtle"]
+team = [{ species = "Pidgeot", level = 47, ability = "Keen Eye", moves = ["Feather Dance", "Wing Attack", "Gust", "Quick Attack"], stats = [143, 88, 83, 79, 79, 99] }, { species = "Rhyhorn", level = 45, ability = "Lightning Rod", moves = ["Take Down", "Horn Drill", "Rock Blast", "Fury Attack"], stats = [135, 89, 98, 44, 36, 35] }, { species = "Gyarados", level = 45, ability = "Intimidate", moves = ["Hydro Pump", "Twister", "Leer", "Rain Dance"], stats = [148, 125, 92, 60, 103, 86] }, { species = "Growlithe", level = 45, ability = "Intimidate", moves = ["Flame Wheel", "Take Down", "Leer", "Agility"], stats = [112, 76, 53, 76, 58, 67] }, { species = "Alakazam", level = 47, ability = "Synchronize", moves = ["Psychic", "Calm Mind", "Future Sight", "Disable"], stats = [117, 54, 55, 140, 102, 126] }, { species = "Venusaur", level = 53, ability = "Overgrow", moves = ["Razor Leaf", "Sweet Scent", "Growth", "Synthesis"], stats = [163, 96, 108, 126, 138, 105] }]
+sprite = "/trainer-portraits.png#211"
+
+[stages.entries.starter_teams."Bulbasaur"]
+team = [{ species = "Pidgeot", level = 47, ability = "Keen Eye", moves = ["Feather Dance", "Wing Attack", "Gust", "Quick Attack"], stats = [143, 88, 83, 79, 79, 99] }, { species = "Rhyhorn", level = 45, ability = "Lightning Rod", moves = ["Take Down", "Horn Drill", "Rock Blast", "Fury Attack"], stats = [135, 89, 98, 44, 36, 35] }, { species = "Exeggcute", level = 45, ability = "Chlorophyll", moves = ["Solar Beam", "Sleep Powder", "Poison Powder", "Stun Spore"], stats = [117, 49, 76, 73, 53, 49] }, { species = "Gyarados", level = 45, ability = "Intimidate", moves = ["Hydro Pump", "Twister", "Leer", "Rain Dance"], stats = [148, 112, 92, 67, 103, 86] }, { species = "Alakazam", level = 47, ability = "Synchronize", moves = ["Psychic", "Calm Mind", "Future Sight", "Disable"], stats = [117, 60, 55, 140, 93, 126] }, { species = "Charizard", level = 53, ability = "Blaze", moves = ["Flamethrower", "Wing Attack", "Slash", "Scary Face"], stats = [161, 109, 103, 136, 111, 126] }]
+
+[[stages.entries]]
+id = "lorelei"
+type = "battle"
+name = "Lorelei"
+location = "Indigo Plateau"
+kind = "elite_four"
+specialty = "Ice"
+team = [{ species = "Dewgong", level = 52, ability = "Thick Fat", moves = ["Ice Beam", "Surf", "Hail", "Safeguard"], stats = [171, 93, 103, 93, 119, 93] }, { species = "Cloyster", level = 51, ability = "Shell Armor", moves = ["Spikes", "Protect", "Hail", "Dive"], stats = [127, 117, 203, 96, 72, 91] }, { species = "Slowbro", level = 52, ability = "Oblivious", moves = ["Ice Beam", "Surf", "Amnesia", "Yawn"], stats = [176, 107, 135, 124, 103, 45] }, { species = "Jynx", level = 54, ability = "Oblivious", moves = ["Ice Punch", "Double Slap", "Lovely Kiss", "Attract"], stats = [150, 75, 59, 145, 135, 110] }, { species = "Lapras", level = 54, ability = "Water Absorb", item = "Sitrus Berry", moves = ["Confuse Ray", "Ice Beam", "Surf", "Body Slam"], stats = [220, 113, 107, 101, 123, 94] }]
+bag_items = [{ name = "Full Restore", count = 2 }]
+sprite = "/trainer-portraits.png#314"
+
+[[stages.entries]]
+id = "bruno"
+type = "battle"
+name = "Bruno"
+location = "Indigo Plateau"
+kind = "elite_four"
+specialty = "Fighting"
+team = [{ species = "Onix", level = 51, ability = "Rock Head", moves = ["Earthquake", "Rock Tomb", "Iron Tail", "Roar"], stats = [112, 66, 183, 50, 72, 81] }, { species = "Hitmonchan", level = 53, ability = "Keen Eye", moves = ["Sky Uppercut", "Mach Punch", "Rock Tomb", "Counter"], stats = [131, 132, 104, 58, 137, 101] }, { species = "Hitmonlee", level = 53, ability = "Limber", moves = ["Mega Kick", "Foresight", "Brick Break", "Facade"], stats = [131, 148, 77, 58, 137, 113] }, { species = "Onix", level = 54, ability = "Rock Head", moves = ["Double-Edge", "Earthquake", "Iron Tail", "Sand Tomb"], stats = [118, 69, 194, 47, 75, 96] }, { species = "Machamp", level = 56, ability = "Guts", item = "Sitrus Berry", moves = ["Cross Chop", "Bulk Up", "Scary Face", "Rock Tomb"], stats = [183, 150, 111, 103, 117, 83] }]
+bag_items = [{ name = "Full Restore", count = 2 }]
+sprite = "/trainer-portraits.png#224"
+
+[[stages.entries]]
+id = "agatha"
+type = "battle"
+name = "Agatha"
+location = "Indigo Plateau"
+kind = "elite_four"
+specialty = "Ghost"
+team = [{ species = "Gengar", level = 54, ability = "Levitate", moves = ["Shadow Punch", "Confuse Ray", "Toxic", "Double Team"], stats = [145, 100, 86, 161, 102, 126] }, { species = "Golbat", level = 54, ability = "Inner Focus", moves = ["Confuse Ray", "Poison Fang", "Air Cutter", "Bite"], stats = [161, 107, 96, 91, 91, 129] }, { species = "Haunter", level = 53, ability = "Levitate", moves = ["Hypnosis", "Dream Eater", "Curse", "Mean Look"], stats = [126, 73, 68, 142, 86, 108] }, { species = "Arbok", level = 56, ability = "Intimidate", moves = ["Sludge Bomb", "Screech", "Iron Tail", "Bite"], stats = [150, 117, 108, 84, 110, 111] }, { species = "Gengar", level = 58, ability = "Levitate", item = "Sitrus Berry", moves = ["Shadow Ball", "Sludge Bomb", "Hypnosis", "Nightmare"], stats = [155, 87, 92, 190, 109, 150] }]
+bag_items = [{ name = "Full Restore", count = 2 }]
+sprite = "/trainer-portraits.png#184"
+
+[[stages.entries]]
+id = "lance"
+type = "battle"
+name = "Lance"
+location = "Indigo Plateau"
+kind = "elite_four"
+specialty = "Dragon"
+team = [{ species = "Gyarados", level = 56, ability = "Intimidate", moves = ["Hyper Beam", "Dragon Rage", "Twister", "Bite"], stats = [189, 161, 110, 97, 119, 112] }, { species = "Dragonair", level = 54, ability = "Shed Skin", moves = ["Hyper Beam", "Safeguard", "Dragon Rage", "Outrage"], stats = [146, 111, 91, 96, 96, 96] }, { species = "Dragonair", level = 54, ability = "Shed Skin", moves = ["Hyper Beam", "Safeguard", "Thunder Wave", "Outrage"], stats = [146, 111, 91, 96, 96, 96] }, { species = "Aerodactyl", level = 58, ability = "Rock Head", moves = ["Hyper Beam", "Ancient Power", "Wing Attack", "Scary Face"], stats = [178, 129, 106, 92, 109, 173] }, { species = "Dragonite", level = 60, ability = "Inner Focus", item = "Sitrus Berry", moves = ["Hyper Beam", "Safeguard", "Outrage", "Wing Attack"], stats = [197, 183, 137, 143, 157, 107] }]
+bag_items = [{ name = "Full Restore", count = 2 }]
+sprite = "/trainer-portraits.png#308"
+
+[[stages.entries]]
+id = "blue-8"
+type = "battle"
+name = "Blue"
+location = "Champion"
+kind = "champion"
+specialty = ""
+team = [{ species = "Pidgeot", level = 59, ability = "Keen Eye", moves = ["Aerial Ace", "Feather Dance", "Sand Attack", "Whirlwind"], stats = [185, 117, 111, 105, 105, 130] }, { species = "Alakazam", level = 57, ability = "Synchronize", moves = ["Psychic", "Future Sight", "Recover", "Reflect"], stats = [147, 71, 73, 176, 130, 159] }, { species = "Rhydon", level = 59, ability = "Lightning Rod", moves = ["Take Down", "Earthquake", "Rock Tomb", "Scary Face"], stats = [211, 176, 147, 83, 76, 70] }, { species = "Exeggutor", level = 59, ability = "Chlorophyll", moves = ["Giga Drain", "Egg Bomb", "Sleep Powder", "Light Screen"], stats = [199, 135, 123, 153, 99, 96] }, { species = "Gyarados", level = 61, ability = "Intimidate", moves = ["Hydro Pump", "Dragon Rage", "Bite", "Thrash"], stats = [205, 193, 120, 97, 145, 109] }, { species = "Charizard", level = 63, ability = "Blaze", item = "Sitrus Berry", moves = ["Fire Blast", "Aerial Ace", "Slash", "Fire Spin"], stats = [190, 117, 122, 161, 144, 150] }]
+bag_items = [{ name = "Full Restore", count = 4 }]
+sprite = "/trainer-portraits.png#210"
+
+[stages.entries.starter_teams."Charmander"]
+team = [{ species = "Pidgeot", level = 59, ability = "Keen Eye", moves = ["Aerial Ace", "Feather Dance", "Sand Attack", "Whirlwind"], stats = [185, 117, 111, 105, 105, 130] }, { species = "Alakazam", level = 57, ability = "Synchronize", moves = ["Psychic", "Future Sight", "Recover", "Reflect"], stats = [147, 71, 73, 176, 130, 159] }, { species = "Rhydon", level = 59, ability = "Lightning Rod", moves = ["Take Down", "Earthquake", "Rock Tomb", "Scary Face"], stats = [211, 176, 147, 83, 76, 70] }, { species = "Arcanine", level = 59, ability = "Intimidate", moves = ["Extreme Speed", "Flamethrower", "Roar", "Bite"], stats = [193, 137, 128, 141, 117, 135] }, { species = "Exeggutor", level = 61, ability = "Chlorophyll", moves = ["Giga Drain", "Egg Bomb", "Sleep Powder", "Light Screen"], stats = [205, 152, 127, 176, 103, 81] }, { species = "Blastoise", level = 63, ability = "Torrent", item = "Sitrus Berry", moves = ["Hydro Pump", "Rain Dance", "Skull Bash", "Bite"], stats = [192, 141, 150, 131, 140, 122] }]
+sprite = "/trainer-portraits.png#210"
+
+[stages.entries.starter_teams."Squirtle"]
+team = [{ species = "Pidgeot", level = 59, ability = "Keen Eye", moves = ["Aerial Ace", "Feather Dance", "Sand Attack", "Whirlwind"], stats = [185, 117, 111, 105, 105, 130] }, { species = "Alakazam", level = 57, ability = "Synchronize", moves = ["Psychic", "Future Sight", "Recover", "Reflect"], stats = [147, 71, 73, 176, 130, 159] }, { species = "Rhydon", level = 59, ability = "Lightning Rod", moves = ["Take Down", "Earthquake", "Rock Tomb", "Scary Face"], stats = [211, 176, 147, 83, 76, 70] }, { species = "Gyarados", level = 59, ability = "Intimidate", moves = ["Hydro Pump", "Dragon Rage", "Bite", "Thrash"], stats = [199, 153, 127, 94, 141, 118] }, { species = "Arcanine", level = 61, ability = "Intimidate", moves = ["Extreme Speed", "Flamethrower", "Roar", "Bite"], stats = [199, 158, 121, 159, 108, 139] }, { species = "Venusaur", level = 63, ability = "Overgrow", item = "Sitrus Berry", moves = ["Solar Beam", "Synthesis", "Sunny Day", "Growth"], stats = [193, 127, 129, 165, 135, 125] }]
+sprite = "/trainer-portraits.png#210"
+
+[stages.entries.starter_teams."Bulbasaur"]
+team = [{ species = "Pidgeot", level = 59, ability = "Keen Eye", moves = ["Aerial Ace", "Feather Dance", "Sand Attack", "Whirlwind"], stats = [185, 117, 111, 105, 105, 130] }, { species = "Alakazam", level = 57, ability = "Synchronize", moves = ["Psychic", "Future Sight", "Recover", "Reflect"], stats = [147, 71, 73, 176, 130, 159] }, { species = "Rhydon", level = 59, ability = "Lightning Rod", moves = ["Take Down", "Earthquake", "Rock Tomb", "Scary Face"], stats = [211, 176, 147, 83, 76, 70] }, { species = "Exeggutor", level = 59, ability = "Chlorophyll", moves = ["Giga Drain", "Egg Bomb", "Sleep Powder", "Light Screen"], stats = [199, 135, 123, 153, 99, 96] }, { species = "Gyarados", level = 61, ability = "Intimidate", moves = ["Hydro Pump", "Dragon Rage", "Bite", "Thrash"], stats = [205, 193, 120, 97, 145, 109] }, { species = "Charizard", level = 63, ability = "Blaze", item = "Sitrus Berry", moves = ["Fire Blast", "Aerial Ace", "Slash", "Fire Spin"], stats = [190, 117, 122, 161, 144, 150] }]
+
+[[stages]]
+name = "Postgame"
+
+[[stages.entries]]
+id = "one-island-mt-ember-lock"
+type = "area_lock"
+start = "One Island Pokémon Center"
+end = "One Island Pokémon Center"
+
+[[stages.entries.steps]]
+name = "Kindle Road"
+
+[[stages.entries.steps]]
+name = "Mt. Ember"
+
+[[stages.entries]]
+id = "four-island"
+type = "encounter"
+name = "Four Island"
+area = "Four Island"
+suggestions = ["Wooper", "Psyduck", "Magikarp", "Poliwag", "Goldeen", "Poliwhirl", "Gyarados"]
+
+[[stages.entries]]
+id = "five-island"
+type = "encounter"
+name = "Five Island"
+area = "Five Island"
+suggestions = ["Tentacool", "Hoppip", "Tentacruel", "Magikarp", "Horsea", "Shellder", "Gyarados", "Seadra", "Psyduck"]
+
+[[stages.entries]]
+id = "five-island-rocket-warehouse-lock"
+type = "area_lock"
+start = "Five Island Pokémon Center"
+end = "Five Island Pokémon Center"
+
+[[stages.entries.steps]]
+name = "Five Isle Meadow"
+
+[[stages.entries.steps]]
+name = "Rocket Warehouse"
+
+[[stages.entries]]
+id = "six-island"
+type = "encounter"
+name = "Six Island"
+area = "Six Island"
+suggestions = []
+
+[[stages.entries]]
+id = "seven-island"
+type = "encounter"
+name = "Seven Island"
+area = "Seven Island"
+suggestions = []
+
+[[stages.entries]]
+id = "cerulean-cave"
+type = "encounter"
+name = "Cerulean Cave"
+area = "Cerulean Cave"
+suggestions = ["Magneton", "Parasect", "Ditto", "Golbat", "Machoke", "Primeape", "Electrode", "Wobbuffet", "Psyduck", "Golduck", "Magikarp", "Poliwag", "Goldeen", "Poliwhirl", "Gyarados", "Geodude", "Graveler", "Kadabra", "Mewtwo"]
+
+[pokedex]
+"Abra" = { id = 63, types = ["Psychic"], icon = [259, 371, 23, 21] }
+"Absol" = { id = 359, types = ["Dark"], icon = [505, 489, 23, 25] }
+"Aerodactyl" = { id = 142, types = ["Rock", "Flying"], icon = [1111, 1257, 47, 30] }
+"Aggron" = { id = 306, types = ["Steel", "Rock"], icon = [740, 610, 29, 24] }
+"Aipom" = { id = 190, types = ["Normal"], icon = [207, 319, 24, 19] }
+"Alakazam" = { id = 65, types = ["Psychic"], icon = [979, 1118, 36, 35] }
+"Altaria" = { id = 334, types = ["Dragon", "Flying"], icon = [284, 371, 20, 24] }
+"Ampharos" = { id = 181, types = ["Electric"], icon = [306, 371, 20, 25] }
+"Anorith" = { id = 347, types = ["Rock", "Bug"], icon = [233, 319, 22, 20] }
+"Arbok" = { id = 24, types = ["Poison"], icon = [534, 840, 28, 30] }
+"Arcanine" = { id = 59, types = ["Fire"], icon = [239, 1257, 37, 37] }
+"Ariados" = { id = 168, types = ["Bug", "Poison"], icon = [643, 430, 25, 22] }
+"Armaldo" = { id = 348, types = ["Rock", "Bug"], icon = [530, 489, 26, 23] }
+"Aron" = { id = 304, types = ["Steel", "Rock"], icon = [106, 0, 16, 12] }
+"Articuno" = { id = 144, types = ["Ice", "Flying"], icon = [457, 1410, 45, 48] }
+"Azumarill" = { id = 184, types = ["Water"], icon = [955, 1035, 32, 35] }
+"Azurill" = { id = 298, types = ["Normal"], icon = [105, 67, 15, 19] }
+"Bagon" = { id = 371, types = ["Dragon"], icon = [122, 67, 15, 20] }
+"Baltoy" = { id = 343, types = ["Ground", "Psychic"], icon = [302, 114, 16, 21] }
+"Banette" = { id = 354, types = ["Ghost"], icon = [278, 239, 22, 19] }
+"Barboach" = { id = 339, types = ["Water", "Ground"], icon = [139, 67, 21, 13] }
+"Bayleef" = { id = 153, types = ["Grass"], icon = [257, 319, 20, 23] }
+"Beautifly" = { id = 267, types = ["Bug", "Flying"], icon = [610, 489, 25, 24] }
+"Beedrill" = { id = 15, types = ["Bug", "Poison"], icon = [637, 489, 25, 23] }
+"Beldum" = { id = 374, types = ["Steel", "Psychic"], icon = [320, 114, 19, 17] }
+"Bellossom" = { id = 182, types = ["Grass"], icon = [78, 706, 25, 28] }
+"Bellsprout" = { id = 69, types = ["Grass", "Poison"], icon = [162, 67, 20, 15] }
+"Blastoise" = { id = 9, types = ["Water"], icon = [1045, 1164, 34, 38] }
+"Blaziken" = { id = 257, types = ["Fire", "Fighting"], icon = [375, 549, 25, 26] }
+"Blissey" = { id = 242, types = ["Normal"], icon = [1027, 1035, 33, 33] }
+"Breloom" = { id = 286, types = ["Grass", "Fighting"], icon = [664, 489, 23, 25] }
+"Bulbasaur" = { id = 1, types = ["Grass", "Poison"], icon = [492, 164, 20, 19] }
+"Butterfree" = { id = 12, types = ["Bug", "Flying"], icon = [477, 1304, 41, 38] }
+"Cacnea" = { id = 331, types = ["Grass"], icon = [568, 164, 22, 17] }
+"Cacturne" = { id = 332, types = ["Grass", "Dark"], icon = [719, 430, 19, 27] }
+"Camerupt" = { id = 323, types = ["Fire", "Ground"], icon = [689, 489, 27, 22] }
+"Carvanha" = { id = 318, types = ["Water", "Dark"], icon = [0, 189, 19, 19] }
+"Cascoon" = { id = 268, types = ["Bug"], icon = [21, 189, 21, 18] }
+"Castform" = { id = 351, types = ["Normal"], icon = [285, 21, 13, 20] }
+"Castform (Rainy)" = { id = 351, types = ["Water"], icon = [221, 67, 14, 21] }
+"Castform (Snowy)" = { id = 351, types = ["Ice"], icon = [404, 239, 17, 23] }
+"Castform (Sunny)" = { id = 351, types = ["Fire"], icon = [44, 189, 18, 20] }
+"Caterpie" = { id = 10, types = ["Bug"], icon = [335, 0, 14, 16] }
+"Celebi" = { id = 251, types = ["Psychic", "Grass"], icon = [300, 21, 14, 18] }
+"Chansey" = { id = 113, types = ["Normal"], icon = [64, 189, 19, 20] }
+"Charizard" = { id = 6, types = ["Fire", "Flying"], icon = [1192, 1304, 44, 39] }
+"Charmander" = { id = 4, types = ["Fire"], icon = [423, 239, 21, 19] }
+"Charmeleon" = { id = 5, types = ["Fire"], icon = [422, 371, 22, 23] }
+"Chikorita" = { id = 152, types = ["Grass"], icon = [237, 67, 15, 19] }
+"Chimecho" = { id = 358, types = ["Psychic"], icon = [403, 114, 15, 21] }
+"Chinchou" = { id = 170, types = ["Water", "Electric"], icon = [467, 239, 22, 19] }
+"Clamperl" = { id = 366, types = ["Water"], icon = [122, 189, 19, 19] }
+"Claydol" = { id = 344, types = ["Ground", "Psychic"], icon = [900, 876, 30, 31] }
+"Clefable" = { id = 36, types = ["Normal"], icon = [949, 1076, 37, 31] }
+"Clefairy" = { id = 35, types = ["Normal"], icon = [420, 114, 18, 19] }
+"Cleffa" = { id = 173, types = ["Normal"], icon = [316, 21, 16, 16] }
+"Cloyster" = { id = 91, types = ["Water", "Ice"], icon = [0, 1164, 37, 33] }
+"Combusken" = { id = 256, types = ["Fire", "Fighting"], icon = [718, 489, 23, 25] }
+"Corphish" = { id = 341, types = ["Water"], icon = [517, 239, 21, 19] }
+"Corsola" = { id = 222, types = ["Water", "Rock"], icon = [563, 239, 21, 20] }
+"Cradily" = { id = 346, types = ["Rock", "Grass"], icon = [743, 489, 25, 24] }
+"Crawdaunt" = { id = 342, types = ["Water", "Dark"], icon = [718, 997, 33, 32] }
+"Crobat" = { id = 169, types = ["Poison", "Flying"], icon = [130, 706, 30, 23] }
+"Croconaw" = { id = 159, types = ["Water"], icon = [48, 459, 21, 25] }
+"Cubone" = { id = 104, types = ["Ground"], icon = [164, 189, 20, 19] }
+"Cyndaquil" = { id = 155, types = ["Fire"], icon = [207, 189, 20, 18] }
+"Delcatty" = { id = 301, types = ["Normal"], icon = [400, 319, 22, 21] }
+"Delibird" = { id = 225, types = ["Ice", "Flying"], icon = [810, 840, 26, 32] }
+"Deoxys (Attack)" = { id = 386, types = ["Psychic"], icon = [269, 771, 29, 26] }
+"Deoxys (Defense)" = { id = 386, types = ["Psychic"], icon = [0, 520, 26, 23] }
+"Dewgong" = { id = 87, types = ["Water", "Ice"], icon = [312, 1257, 37, 37] }
+"Diglett" = { id = 50, types = ["Ground"], icon = [139, 0, 15, 14] }
+"Ditto" = { id = 132, types = ["Normal"], icon = [156, 0, 16, 13] }
+"Dodrio" = { id = 85, types = ["Normal", "Flying"], icon = [1121, 1164, 40, 32] }
+"Doduo" = { id = 84, types = ["Normal", "Flying"], icon = [248, 189, 21, 18] }
+"Donphan" = { id = 232, types = ["Ground"], icon = [570, 549, 29, 22] }
+"Dragonair" = { id = 148, types = ["Dragon"], icon = [446, 371, 22, 22] }
+"Dragonite" = { id = 149, types = ["Dragon", "Flying"], icon = [1160, 1257, 36, 40] }
+"Dratini" = { id = 147, types = ["Dragon"], icon = [271, 189, 20, 18] }
+"Drowzee" = { id = 96, types = ["Psychic"], icon = [125, 459, 24, 22] }
+"Dugtrio" = { id = 51, types = ["Ground"], icon = [183, 1076, 32, 34] }
+"Dunsparce" = { id = 206, types = ["Normal"], icon = [629, 549, 24, 26] }
+"Dusclops" = { id = 356, types = ["Ghost"], icon = [655, 549, 26, 24] }
+"Duskull" = { id = 355, types = ["Ghost"], icon = [316, 189, 18, 21] }
+"Dustox" = { id = 269, types = ["Bug", "Poison"], icon = [470, 371, 26, 19] }
+"Eevee" = { id = 133, types = ["Normal"], icon = [348, 67, 17, 18] }
+"Ekans" = { id = 23, types = ["Poison"], icon = [336, 189, 18, 21] }
+"Electabuzz" = { id = 125, types = ["Electric"], icon = [1064, 1076, 32, 36] }
+"Electrike" = { id = 309, types = ["Electric"], icon = [367, 67, 19, 15] }
+"Electrode" = { id = 101, types = ["Electric"], icon = [405, 21, 16, 16] }
+"Elekid" = { id = 239, types = ["Electric"], icon = [129, 266, 21, 20] }
+"Entei" = { id = 244, types = ["Fire"], icon = [137, 520, 25, 24] }
+"Espeon" = { id = 196, types = ["Psychic"], icon = [956, 997, 35, 29] }
+"Exeggcute" = { id = 102, types = ["Grass", "Psychic"], icon = [468, 319, 24, 18] }
+"Exeggutor" = { id = 103, types = ["Grass", "Psychic"], icon = [938, 1304, 37, 43] }
+"Exploud" = { id = 295, types = ["Normal"], icon = [393, 1257, 41, 33] }
+"Farfetch’d" = { id = 83, types = ["Normal", "Flying"], icon = [164, 520, 26, 22] }
+"Fearow" = { id = 22, types = ["Normal", "Flying"], icon = [250, 706, 30, 22] }
+"Feebas" = { id = 349, types = ["Water"], icon = [356, 189, 17, 21] }
+"Feraligatr" = { id = 160, types = ["Water"], icon = [469, 803, 31, 26] }
+"Flaaffy" = { id = 180, types = ["Electric"], icon = [494, 319, 21, 22] }
+"Flareon" = { id = 136, types = ["Fire"], icon = [504, 954, 30, 33] }
+"Flygon" = { id = 330, types = ["Ground", "Dragon"], icon = [68, 1164, 37, 34] }
+"Forretress" = { id = 205, types = ["Bug", "Steel"], icon = [257, 266, 23, 18] }
+"Furret" = { id = 162, types = ["Normal"], icon = [564, 371, 23, 21] }
+"Gardevoir" = { id = 282, types = ["Psychic"], icon = [172, 914, 26, 35] }
+"Gastly" = { id = 92, types = ["Ghost", "Poison"], icon = [614, 371, 23, 21] }
+"Gengar" = { id = 94, types = ["Ghost", "Poison"], icon = [254, 1076, 32, 35] }
+"Geodude" = { id = 74, types = ["Rock", "Ground"], icon = [465, 189, 24, 15] }
+"Girafarig" = { id = 203, types = ["Normal", "Psychic"], icon = [639, 371, 22, 23] }
+"Glalie" = { id = 362, types = ["Ice"], icon = [896, 840, 30, 28] }
+"Gligar" = { id = 207, types = ["Ground", "Flying"], icon = [246, 520, 24, 24] }
+"Gloom" = { id = 44, types = ["Grass", "Poison"], icon = [541, 319, 22, 21] }
+"Golbat" = { id = 42, types = ["Poison", "Flying"], icon = [436, 1257, 41, 33] }
+"Goldeen" = { id = 118, types = ["Water"], icon = [565, 319, 24, 19] }
+"Golduck" = { id = 55, types = ["Water"], icon = [182, 1164, 38, 32] }
+"Golem" = { id = 76, types = ["Rock", "Ground"], icon = [222, 1164, 38, 33] }
+"Gorebyss" = { id = 368, types = ["Water"], icon = [399, 459, 26, 21] }
+"Granbull" = { id = 210, types = ["Normal"], icon = [688, 371, 22, 23] }
+"Graveler" = { id = 75, types = ["Rock", "Ground"], icon = [322, 520, 26, 22] }
+"Grimer" = { id = 88, types = ["Poison"], icon = [535, 189, 21, 18] }
+"Groudon" = { id = 383, types = ["Ground"], icon = [561, 803, 33, 24] }
+"Grovyle" = { id = 253, types = ["Grass"], icon = [138, 578, 28, 22] }
+"Growlithe" = { id = 58, types = ["Fire"], icon = [660, 319, 21, 22] }
+"Grumpig" = { id = 326, types = ["Psychic"], icon = [683, 319, 23, 19] }
+"Gulpin" = { id = 316, types = ["Poison"], icon = [425, 67, 17, 17] }
+"Gyarados" = { id = 130, types = ["Water", "Flying"], icon = [570, 1304, 38, 40] }
+"Hariyama" = { id = 297, types = ["Fighting"], icon = [427, 459, 24, 23] }
+"Haunter" = { id = 93, types = ["Ghost", "Poison"], icon = [596, 803, 30, 26] }
+"Heracross" = { id = 214, types = ["Bug", "Fighting"], icon = [306, 1356, 44, 40] }
+"Hitmonchan" = { id = 107, types = ["Fighting"], icon = [195, 1118, 34, 35] }
+"Hitmonlee" = { id = 106, types = ["Fighting"], icon = [628, 803, 28, 29] }
+"Hitmontop" = { id = 237, types = ["Fighting"], icon = [326, 1076, 37, 30] }
+"Ho-Oh" = { id = 250, types = ["Fire", "Flying"], icon = [92, 876, 29, 30] }
+"Hoothoot" = { id = 163, types = ["Normal", "Flying"], icon = [0, 138, 17, 20] }
+"Hoppip" = { id = 187, types = ["Grass", "Flying"], icon = [116, 344, 22, 20] }
+"Horsea" = { id = 116, types = ["Water"], icon = [464, 67, 18, 17] }
+"Houndoom" = { id = 229, types = ["Dark", "Fire"], icon = [140, 344, 20, 23] }
+"Houndour" = { id = 228, types = ["Dark", "Fire"], icon = [558, 189, 19, 20] }
+"Huntail" = { id = 367, types = ["Water"], icon = [401, 520, 25, 24] }
+"Hypno" = { id = 97, types = ["Psychic"], icon = [479, 1257, 40, 35] }
+"Igglybuff" = { id = 174, types = ["Normal"], icon = [102, 44, 15, 18] }
+"Illumise" = { id = 314, types = ["Bug"], icon = [579, 189, 19, 20] }
+"Ivysaur" = { id = 2, types = ["Grass", "Poison"], icon = [325, 266, 21, 20] }
+"Jigglypuff" = { id = 39, types = ["Normal"], icon = [620, 189, 18, 20] }
+"Jirachi" = { id = 385, types = ["Steel", "Psychic"], icon = [162, 344, 22, 20] }
+"Jolteon" = { id = 135, types = ["Electric"], icon = [123, 876, 28, 31] }
+"Jumpluff" = { id = 189, types = ["Grass", "Flying"], icon = [70, 404, 22, 22] }
+"Jynx" = { id = 124, types = ["Ice", "Psychic"], icon = [385, 1164, 36, 34] }
+"Kabuto" = { id = 140, types = ["Rock", "Water"], icon = [174, 0, 16, 13] }
+"Kabutops" = { id = 141, types = ["Rock", "Water"], icon = [181, 1035, 32, 33] }
+"Kadabra" = { id = 64, types = ["Psychic"], icon = [489, 771, 29, 25] }
+"Kakuna" = { id = 14, types = ["Bug", "Poison"], icon = [403, 0, 13, 18] }
+"Kangaskhan" = { id = 115, types = ["Normal"], icon = [231, 1118, 35, 33] }
+"Kecleon" = { id = 352, types = ["Normal"], icon = [348, 266, 20, 20] }
+"Kingdra" = { id = 230, types = ["Water", "Dragon"], icon = [215, 1035, 30, 34] }
+"Kingler" = { id = 99, types = ["Water"], icon = [41, 1356, 44, 38] }
+"Kirlia" = { id = 281, types = ["Psychic"], icon = [370, 266, 18, 23] }
+"Koffing" = { id = 109, types = ["Poison"], icon = [274, 578, 25, 26] }
+"Krabby" = { id = 98, types = ["Water"], icon = [428, 520, 28, 21] }
+"Kyogre" = { id = 382, types = ["Water"], icon = [520, 771, 33, 21] }
+"Lairon" = { id = 305, types = ["Steel", "Rock"], icon = [433, 266, 23, 17] }
+"Lanturn" = { id = 171, types = ["Water", "Electric"], icon = [678, 954, 39, 24] }
+"Lapras" = { id = 131, types = ["Water", "Ice"], icon = [306, 1118, 32, 36] }
+"Larvitar" = { id = 246, types = ["Rock", "Ground"], icon = [484, 67, 15, 20] }
+"Latias" = { id = 380, types = ["Dragon", "Psychic"], icon = [458, 520, 27, 21] }
+"Latios" = { id = 381, types = ["Dragon", "Psychic"], icon = [301, 578, 28, 22] }
+"Ledian" = { id = 166, types = ["Bug", "Flying"], icon = [458, 266, 19, 21] }
+"Ledyba" = { id = 165, types = ["Bug", "Flying"], icon = [517, 67, 16, 18] }
+"Lickitung" = { id = 108, types = ["Normal"], icon = [479, 266, 23, 18] }
+"Lileep" = { id = 345, types = ["Rock", "Grass"], icon = [65, 214, 18, 20] }
+"Linoone" = { id = 264, types = ["Normal"], icon = [210, 344, 22, 20] }
+"Lombre" = { id = 271, types = ["Water", "Grass"], icon = [527, 266, 19, 22] }
+"Lotad" = { id = 270, types = ["Water", "Grass"], icon = [119, 44, 17, 15] }
+"Loudred" = { id = 294, types = ["Normal"], icon = [116, 404, 21, 23] }
+"Ludicolo" = { id = 272, types = ["Water", "Grass"], icon = [521, 1257, 36, 38] }
+"Lugia" = { id = 249, types = ["Psychic", "Flying"], icon = [499, 914, 32, 29] }
+"Lunatone" = { id = 337, types = ["Rock", "Psychic"], icon = [255, 344, 18, 24] }
+"Luvdisc" = { id = 370, types = ["Water"], icon = [206, 0, 12, 17] }
+"Machamp" = { id = 68, types = ["Fighting"], icon = [87, 1304, 40, 36] }
+"Machoke" = { id = 67, types = ["Fighting"], icon = [487, 520, 26, 22] }
+"Machop" = { id = 66, types = ["Fighting"], icon = [102, 138, 16, 20] }
+"Magby" = { id = 240, types = ["Fire"], icon = [120, 138, 16, 20] }
+"Magcargo" = { id = 219, types = ["Fire", "Rock"], icon = [275, 344, 21, 22] }
+"Magikarp" = { id = 129, types = ["Water"], icon = [536, 459, 22, 24] }
+"Magmar" = { id = 126, types = ["Fire"], icon = [559, 1257, 36, 38] }
+"Magnemite" = { id = 81, types = ["Electric", "Steel"], icon = [85, 214, 23, 15] }
+"Magneton" = { id = 82, types = ["Electric", "Steel"], icon = [188, 1210, 39, 34] }
+"Makuhita" = { id = 296, types = ["Fighting"], icon = [138, 138, 18, 19] }
+"Manectric" = { id = 310, types = ["Electric"], icon = [853, 954, 29, 33] }
+"Mankey" = { id = 56, types = ["Fighting"], icon = [515, 520, 28, 20] }
+"Mantine" = { id = 226, types = ["Water", "Flying"], icon = [316, 1035, 45, 20] }
+"Mareep" = { id = 179, types = ["Electric"], icon = [346, 344, 22, 20] }
+"Marill" = { id = 183, types = ["Water"], icon = [548, 266, 23, 17] }
+"Marowak" = { id = 105, types = ["Ground"], icon = [884, 954, 33, 30] }
+"Marshtomp" = { id = 259, types = ["Water", "Ground"], icon = [573, 266, 20, 21] }
+"Masquerain" = { id = 284, types = ["Bug", "Flying"], icon = [545, 520, 26, 23] }
+"Mawile" = { id = 303, types = ["Steel"], icon = [684, 914, 34, 27] }
+"Medicham" = { id = 308, types = ["Fighting", "Psychic"], icon = [370, 344, 17, 25] }
+"Meditite" = { id = 307, types = ["Fighting", "Psychic"], icon = [180, 138, 17, 20] }
+"Meganium" = { id = 154, types = ["Grass"], icon = [391, 578, 23, 27] }
+"Meowth" = { id = 52, types = ["Normal"], icon = [435, 344, 21, 21] }
+"Metagross" = { id = 376, types = ["Steel", "Psychic"], icon = [584, 771, 32, 23] }
+"Metang" = { id = 375, types = ["Steel", "Psychic"], icon = [573, 520, 27, 22] }
+"Metapod" = { id = 11, types = ["Bug"], icon = [433, 0, 12, 18] }
+"Mew" = { id = 151, types = ["Psychic"], icon = [602, 520, 23, 25] }
+"Mewtwo" = { id = 150, types = ["Psychic"], icon = [666, 1257, 32, 42] }
+"Mightyena" = { id = 262, types = ["Dark"], icon = [610, 459, 25, 21] }
+"Milotic" = { id = 350, types = ["Water"], icon = [229, 1210, 40, 33] }
+"Miltank" = { id = 241, types = ["Normal"], icon = [375, 1118, 35, 33] }
+"Minun" = { id = 312, types = ["Electric"], icon = [187, 91, 16, 19] }
+"Misdreavus" = { id = 200, types = ["Ghost"], icon = [205, 91, 16, 19] }
+"Moltres" = { id = 146, types = ["Fire", "Flying"], icon = [724, 1356, 42, 44] }
+"Mr. Mime" = { id = 122, types = ["Psychic"], icon = [271, 1210, 37, 36] }
+"Mudkip" = { id = 258, types = ["Water"], icon = [234, 138, 19, 18] }
+"Muk" = { id = 89, types = ["Poison"], icon = [497, 578, 26, 25] }
+"Murkrow" = { id = 198, types = ["Dark", "Flying"], icon = [619, 266, 19, 21] }
+"Natu" = { id = 177, types = ["Psychic", "Flying"], icon = [223, 91, 17, 18] }
+"Nidoking" = { id = 34, types = ["Poison", "Ground"], icon = [700, 1257, 42, 33] }
+"Nidoqueen" = { id = 31, types = ["Poison", "Ground"], icon = [580, 1164, 35, 36] }
+"Nidoran♀" = { id = 29, types = ["Poison"] }
+"Nidoran♂" = { id = 32, types = ["Poison"] }
+"Nidorina" = { id = 30, types = ["Poison"], icon = [640, 266, 19, 22] }
+"Nidorino" = { id = 33, types = ["Poison"], icon = [0, 291, 19, 22] }
+"Nincada" = { id = 290, types = ["Bug", "Ground"], icon = [275, 138, 23, 14] }
+"Ninetales" = { id = 38, types = ["Fire"], icon = [617, 1164, 38, 33] }
+"Ninjask" = { id = 291, types = ["Bug", "Flying"], icon = [432, 1035, 34, 30] }
+"Noctowl" = { id = 164, types = ["Normal", "Flying"], icon = [720, 914, 23, 38] }
+"Nosepass" = { id = 299, types = ["Rock"], icon = [242, 91, 17, 18] }
+"Numel" = { id = 322, types = ["Fire", "Ground"], icon = [300, 138, 19, 18] }
+"Nuzleaf" = { id = 274, types = ["Grass", "Dark"], icon = [185, 214, 16, 23] }
+"Octillery" = { id = 224, types = ["Water"], icon = [650, 771, 27, 27] }
+"Oddish" = { id = 43, types = ["Grass", "Poison"], icon = [321, 138, 17, 19] }
+"Omanyte" = { id = 138, types = ["Rock", "Water"], icon = [340, 138, 18, 18] }
+"Omastar" = { id = 139, types = ["Rock", "Water"], icon = [310, 404, 22, 22] }
+"Onix" = { id = 95, types = ["Rock", "Ground"], icon = [744, 1257, 33, 41] }
+"Paras" = { id = 46, types = ["Bug", "Grass"], icon = [481, 344, 22, 20] }
+"Parasect" = { id = 47, types = ["Bug", "Grass"], icon = [358, 404, 22, 22] }
+"Pelipper" = { id = 279, types = ["Water", "Flying"], icon = [31, 997, 34, 28] }
+"Persian" = { id = 53, types = ["Normal"], icon = [779, 1257, 37, 37] }
+"Phanpy" = { id = 231, types = ["Ground"], icon = [399, 138, 20, 16] }
+"Pichu" = { id = 172, types = ["Electric"], icon = [329, 91, 15, 19] }
+"Pidgeot" = { id = 18, types = ["Normal", "Flying"], icon = [412, 1118, 35, 34] }
+"Pidgeotto" = { id = 17, types = ["Normal", "Flying"], icon = [174, 291, 21, 20] }
+"Pidgey" = { id = 16, types = ["Normal", "Flying"], icon = [346, 91, 18, 17] }
+"Pikachu" = { id = 25, types = ["Electric"], icon = [312, 291, 21, 20] }
+"Piloswine" = { id = 221, types = ["Ice", "Ground"], icon = [505, 344, 22, 21] }
+"Pineco" = { id = 204, types = ["Bug"], icon = [442, 138, 17, 19] }
+"Pinsir" = { id = 127, types = ["Bug"], icon = [1023, 1304, 46, 35] }
+"Plusle" = { id = 311, types = ["Electric"], icon = [366, 91, 16, 19] }
+"Politoed" = { id = 186, types = ["Water"], icon = [33, 840, 24, 33] }
+"Poliwag" = { id = 60, types = ["Water"], icon = [384, 91, 20, 15] }
+"Poliwhirl" = { id = 61, types = ["Water"], icon = [335, 291, 22, 19] }
+"Poliwrath" = { id = 62, types = ["Water", "Fighting"], icon = [398, 1210, 41, 31] }
+"Ponyta" = { id = 77, types = ["Fire"], icon = [735, 459, 24, 23] }
+"Poochyena" = { id = 261, types = ["Dark"], icon = [244, 214, 21, 18] }
+"Porygon" = { id = 137, types = ["Normal"], icon = [480, 138, 19, 18] }
+"Porygon2" = { id = 233, types = ["Normal"], icon = [679, 771, 27, 27] }
+"Primeape" = { id = 57, types = ["Fighting"], icon = [585, 578, 28, 23] }
+"Psyduck" = { id = 54, types = ["Water"], icon = [286, 214, 18, 21] }
+"Pupitar" = { id = 247, types = ["Rock", "Ground"], icon = [406, 91, 16, 19] }
+"Quagsire" = { id = 195, types = ["Water", "Ground"], icon = [468, 1035, 34, 31] }
+"Quilava" = { id = 156, types = ["Fire"], icon = [552, 344, 23, 20] }
+"Qwilfish" = { id = 211, types = ["Water", "Poison"], icon = [615, 578, 29, 22] }
+"Raichu" = { id = 26, types = ["Electric"], icon = [859, 1257, 39, 35] }
+"Raikou" = { id = 243, types = ["Electric"], icon = [768, 771, 30, 25] }
+"Ralts" = { id = 280, types = ["Psychic"], icon = [222, 44, 14, 18] }
+"Rapidash" = { id = 78, types = ["Fire"], icon = [657, 1164, 37, 34] }
+"Raticate" = { id = 20, types = ["Normal"], icon = [81, 489, 25, 21] }
+"Rattata" = { id = 19, types = ["Normal"], icon = [381, 291, 20, 21] }
+"Rayquaza" = { id = 384, types = ["Dragon", "Flying"], icon = [344, 876, 31, 27] }
+"Regice" = { id = 378, types = ["Ice"], icon = [710, 520, 25, 23] }
+"Regirock" = { id = 377, types = ["Rock"], icon = [670, 578, 27, 23] }
+"Registeel" = { id = 379, types = ["Steel"], icon = [155, 430, 23, 22] }
+"Relicanth" = { id = 369, types = ["Water", "Rock"], icon = [108, 489, 25, 21] }
+"Remoraid" = { id = 223, types = ["Water"], icon = [238, 44, 17, 16] }
+"Rhydon" = { id = 112, types = ["Ground", "Rock"], icon = [130, 1356, 44, 38] }
+"Rhyhorn" = { id = 111, types = ["Ground", "Rock"], icon = [180, 430, 24, 20] }
+"Roselia" = { id = 315, types = ["Grass", "Poison"], icon = [135, 489, 25, 22] }
+"Sableye" = { id = 302, types = ["Dark", "Ghost"], icon = [807, 914, 31, 30] }
+"Salamence" = { id = 373, types = ["Dragon", "Flying"], icon = [0, 803, 32, 23] }
+"Sandshrew" = { id = 27, types = ["Ground"], icon = [372, 214, 20, 18] }
+"Sandslash" = { id = 28, types = ["Ground"], icon = [438, 876, 29, 30] }
+"Sceptile" = { id = 254, types = ["Grass"], icon = [67, 803, 28, 26] }
+"Scizor" = { id = 212, types = ["Bug", "Steel"], icon = [613, 1035, 30, 35] }
+"Scyther" = { id = 123, types = ["Bug", "Flying"], icon = [311, 1304, 37, 39] }
+"Seadra" = { id = 117, types = ["Water"], icon = [231, 430, 24, 20] }
+"Seaking" = { id = 119, types = ["Water"], icon = [606, 1118, 39, 29] }
+"Sealeo" = { id = 364, types = ["Ice", "Water"], icon = [257, 430, 26, 18] }
+"Seedot" = { id = 273, types = ["Grass"], icon = [257, 44, 15, 17] }
+"Seel" = { id = 86, types = ["Water"], icon = [764, 520, 25, 23] }
+"Sentret" = { id = 161, types = ["Normal"], icon = [424, 291, 15, 26] }
+"Seviper" = { id = 336, types = ["Poison"], icon = [647, 344, 23, 20] }
+"Sharpedo" = { id = 319, types = ["Water", "Dark"], icon = [530, 1210, 36, 37] }
+"Shedinja" = { id = 292, types = ["Bug", "Ghost"], icon = [153, 840, 28, 28] }
+"Shelgon" = { id = 372, types = ["Dragon"], icon = [441, 291, 20, 21] }
+"Shellder" = { id = 90, types = ["Water"], icon = [0, 164, 19, 18] }
+"Shiftry" = { id = 275, types = ["Grass", "Dark"], icon = [753, 1304, 46, 33] }
+"Shroomish" = { id = 285, types = ["Grass"], icon = [311, 44, 18, 15] }
+"Shuckle" = { id = 213, types = ["Bug", "Rock"], icon = [469, 876, 30, 28] }
+"Shuppet" = { id = 353, types = ["Ghost"], icon = [500, 91, 15, 19] }
+"Silcoon" = { id = 266, types = ["Bug"], icon = [415, 214, 21, 18] }
+"Skarmory" = { id = 227, types = ["Steel", "Flying"], icon = [900, 1257, 37, 38] }
+"Skiploom" = { id = 188, types = ["Grass", "Flying"], icon = [60, 164, 19, 17] }
+"Skitty" = { id = 300, types = ["Normal"], icon = [485, 291, 20, 20] }
+"Slaking" = { id = 289, types = ["Normal"], icon = [835, 706, 28, 25] }
+"Slakoth" = { id = 287, types = ["Normal"], icon = [507, 291, 25, 15] }
+"Slowbro" = { id = 80, types = ["Water", "Psychic"], icon = [939, 1257, 41, 33] }
+"Slowking" = { id = 199, types = ["Water", "Psychic"], icon = [685, 1076, 27, 40] }
+"Slowpoke" = { id = 79, types = ["Water", "Psychic"], icon = [24, 371, 21, 21] }
+"Slugma" = { id = 218, types = ["Fire"], icon = [458, 214, 17, 21] }
+"Smeargle" = { id = 235, types = ["Normal"], icon = [337, 430, 24, 21] }
+"Smoochum" = { id = 238, types = ["Ice", "Psychic"], icon = [536, 91, 14, 20] }
+"Sneasel" = { id = 215, types = ["Dark", "Ice"], icon = [477, 214, 17, 21] }
+"Snorlax" = { id = 143, types = ["Normal"], icon = [801, 1304, 38, 40] }
+"Snorunt" = { id = 361, types = ["Ice"], icon = [0, 114, 15, 19] }
+"Snubbull" = { id = 209, types = ["Normal"], icon = [585, 291, 21, 20] }
+"Solrock" = { id = 338, types = ["Rock", "Psychic"], icon = [914, 914, 30, 31] }
+"Spearow" = { id = 21, types = ["Normal", "Flying"], icon = [17, 114, 19, 16] }
+"Spheal" = { id = 363, types = ["Ice", "Water"], icon = [38, 114, 19, 16] }
+"Spinarak" = { id = 167, types = ["Bug", "Poison"], icon = [349, 44, 18, 14] }
+"Spinda" = { id = 327, types = ["Normal"], icon = [154, 164, 15, 21] }
+"Spoink" = { id = 325, types = ["Psychic"], icon = [59, 114, 14, 20] }
+"Squirtle" = { id = 7, types = ["Water"], icon = [496, 214, 21, 17] }
+"Stantler" = { id = 234, types = ["Normal"], icon = [307, 489, 21, 25] }
+"Starmie" = { id = 121, types = ["Water", "Psychic"], icon = [946, 914, 30, 31] }
+"Staryu" = { id = 120, types = ["Water"], icon = [75, 114, 17, 17] }
+"Steelix" = { id = 208, types = ["Steel", "Ground"], icon = [901, 1356, 47, 39] }
+"Sudowoodo" = { id = 185, types = ["Rock"], icon = [678, 1035, 30, 34] }
+"Suicune" = { id = 245, types = ["Water"], icon = [97, 803, 29, 25] }
+"Sunflora" = { id = 192, types = ["Grass"], icon = [651, 291, 19, 21] }
+"Sunkern" = { id = 191, types = ["Grass"], icon = [95, 21, 13, 18] }
+"Surskit" = { id = 283, types = ["Bug", "Water"], icon = [47, 371, 23, 19] }
+"Swablu" = { id = 333, types = ["Normal", "Flying"], icon = [94, 114, 19, 16] }
+"Swalot" = { id = 317, types = ["Poison"], icon = [519, 214, 20, 18] }
+"Swampert" = { id = 260, types = ["Water", "Ground"], icon = [810, 578, 26, 25] }
+"Swellow" = { id = 277, types = ["Normal", "Flying"], icon = [72, 371, 23, 19] }
+"Swinub" = { id = 220, types = ["Ice", "Ground"], icon = [110, 21, 18, 13] }
+"Taillow" = { id = 276, types = ["Normal", "Flying"], icon = [388, 44, 18, 15] }
+"Tangela" = { id = 114, types = ["Grass"], icon = [233, 164, 19, 18] }
+"Tauros" = { id = 128, types = ["Normal"], icon = [1071, 1304, 42, 38] }
+"Teddiursa" = { id = 216, types = ["Normal"], icon = [254, 164, 16, 20] }
+"Tentacool" = { id = 72, types = ["Water", "Poison"], icon = [330, 489, 24, 22] }
+"Tentacruel" = { id = 73, types = ["Water", "Poison"], icon = [841, 1304, 41, 38] }
+"Togepi" = { id = 175, types = ["Normal"], icon = [115, 114, 16, 18] }
+"Togetic" = { id = 176, types = ["Normal", "Flying"], icon = [566, 214, 17, 21] }
+"Torchic" = { id = 255, types = ["Fire"], icon = [408, 44, 13, 19] }
+"Torkoal" = { id = 324, types = ["Fire"], icon = [214, 840, 30, 27] }
+"Totodile" = { id = 158, types = ["Water"], icon = [292, 164, 18, 18] }
+"Trapinch" = { id = 328, types = ["Ground"], icon = [0, 239, 19, 19] }
+"Treecko" = { id = 252, types = ["Grass"], icon = [123, 371, 21, 21] }
+"Tropius" = { id = 357, types = ["Grass", "Flying"], icon = [310, 840, 31, 26] }
+"Typhlosion" = { id = 157, types = ["Fire"], icon = [97, 549, 23, 25] }
+"Tyranitar" = { id = 248, types = ["Rock", "Dark"], icon = [66, 1257, 35, 38] }
+"Tyrogue" = { id = 236, types = ["Fighting"], icon = [133, 114, 13, 21] }
+"Umbreon" = { id = 197, types = ["Dark"], icon = [129, 739, 26, 27] }
+"Unown" = { id = 201, types = ["Psychic"], icon = [222, 21, 10, 21] }
+"Ursaring" = { id = 217, types = ["Normal"], icon = [486, 430, 21, 23] }
+"Vaporeon" = { id = 134, types = ["Water"], icon = [866, 1118, 39, 30] }
+"Venomoth" = { id = 49, types = ["Bug", "Poison"], icon = [848, 1164, 34, 36] }
+"Venonat" = { id = 48, types = ["Bug", "Poison"], icon = [146, 371, 17, 26] }
+"Venusaur" = { id = 3, types = ["Grass", "Poison"], icon = [217, 1356, 43, 39] }
+"Vibrava" = { id = 329, types = ["Ground", "Dragon"], icon = [509, 430, 25, 20] }
+"Victreebel" = { id = 71, types = ["Grass", "Poison"], icon = [884, 1164, 39, 32] }
+"Vigoroth" = { id = 288, types = ["Normal"], icon = [150, 549, 27, 22] }
+"Vileplume" = { id = 45, types = ["Grass", "Poison"], icon = [925, 1164, 38, 32] }
+"Volbeat" = { id = 313, types = ["Bug"], icon = [61, 319, 20, 20] }
+"Voltorb" = { id = 100, types = ["Electric"], icon = [305, 0, 14, 14] }
+"Vulpix" = { id = 37, types = ["Fire"], icon = [107, 319, 20, 20] }
+"Wailmer" = { id = 320, types = ["Water"], icon = [401, 840, 33, 24] }
+"Wailord" = { id = 321, types = ["Water"], icon = [408, 1356, 51, 33] }
+"Walrein" = { id = 365, types = ["Ice", "Water"], icon = [621, 610, 28, 22] }
+"Wartortle" = { id = 8, types = ["Water"], icon = [381, 489, 24, 22] }
+"Weedle" = { id = 13, types = ["Bug", "Poison"], icon = [35, 67, 16, 17] }
+"Weepinbell" = { id = 70, types = ["Grass", "Poison"], icon = [211, 371, 22, 20] }
+"Weezing" = { id = 110, types = ["Poison"], icon = [361, 1410, 47, 43] }
+"Whiscash" = { id = 340, types = ["Water", "Ground"], icon = [684, 876, 34, 24] }
+"Whismur" = { id = 293, types = ["Normal"], icon = [53, 67, 17, 16] }
+"Wigglytuff" = { id = 40, types = ["Normal"], icon = [946, 1118, 31, 38] }
+"Wingull" = { id = 278, types = ["Water", "Flying"], icon = [129, 319, 26, 14] }
+"Wobbuffet" = { id = 202, types = ["Psychic"], icon = [720, 876, 26, 33] }
+"Wooper" = { id = 194, types = ["Water", "Ground"], icon = [431, 164, 20, 17] }
+"Wurmple" = { id = 265, types = ["Bug"], icon = [259, 114, 18, 17] }
+"Wynaut" = { id = 360, types = ["Psychic"], icon = [458, 489, 25, 22] }
+"Xatu" = { id = 178, types = ["Psychic", "Flying"], icon = [66, 954, 25, 35] }
+"Yanma" = { id = 193, types = ["Bug", "Flying"], icon = [560, 430, 28, 16] }
+"Zangoose" = { id = 335, types = ["Normal"], icon = [590, 430, 23, 22] }
+"Zapdos" = { id = 145, types = ["Electric", "Flying"], icon = [1088, 1356, 44, 43] }
+"Zigzagoon" = { id = 263, types = ["Normal"], icon = [208, 239, 22, 16] }
+"Zubat" = { id = 41, types = ["Poison", "Flying"], icon = [184, 319, 21, 20] }
+
+[moves]
+"Absorb" = { type = "Grass", category = "special", power = 20, accuracy = 100, pp = 20 }
+"Acid" = { type = "Poison", category = "physical", power = 40, accuracy = 100, pp = 30 }
+"Acid Armor" = { type = "Poison", category = "status", pp = 40 }
+"Aerial Ace" = { type = "Flying", category = "physical", power = 60, pp = 20 }
+"Aeroblast" = { type = "Flying", category = "physical", power = 100, accuracy = 95, pp = 5 }
+"Agility" = { type = "Psychic", category = "status", pp = 30 }
+"Air Cutter" = { type = "Flying", category = "physical", power = 55, accuracy = 95, pp = 25 }
+"Amnesia" = { type = "Psychic", category = "status", pp = 20 }
+"Ancient Power" = { type = "Rock", category = "physical", power = 60, accuracy = 100, pp = 5 }
+"Arm Thrust" = { type = "Fighting", category = "physical", power = 15, accuracy = 100, pp = 20 }
+"Aromatherapy" = { type = "Grass", category = "status", pp = 5 }
+"Assist" = { type = "Normal", category = "status", pp = 20 }
+"Astonish" = { type = "Ghost", category = "physical", power = 30, accuracy = 100, pp = 15 }
+"Attract" = { type = "Normal", category = "status", accuracy = 100, pp = 15 }
+"Aurora Beam" = { type = "Ice", category = "special", power = 65, accuracy = 100, pp = 20 }
+"Barrage" = { type = "Normal", category = "physical", power = 15, accuracy = 85, pp = 20 }
+"Barrier" = { type = "Psychic", category = "status", pp = 30 }
+"Baton Pass" = { type = "Normal", category = "status", pp = 40 }
+"Beat Up" = { type = "Dark", category = "special", power = 10, accuracy = 100, pp = 10 }
+"Belly Drum" = { type = "Normal", category = "status", pp = 10 }
+"Bide" = { type = "Normal", category = "physical", accuracy = 100, pp = 10 }
+"Bind" = { type = "Normal", category = "physical", power = 15, accuracy = 75, pp = 20 }
+"Bite" = { type = "Dark", category = "special", power = 60, accuracy = 100, pp = 25 }
+"Blast Burn" = { type = "Fire", category = "special", power = 150, accuracy = 90, pp = 5 }
+"Blaze Kick" = { type = "Fire", category = "special", power = 85, accuracy = 90, pp = 10 }
+"Blizzard" = { type = "Ice", category = "special", power = 120, accuracy = 70, pp = 5 }
+"Block" = { type = "Normal", category = "status", pp = 5 }
+"Body Slam" = { type = "Normal", category = "physical", power = 85, accuracy = 100, pp = 15 }
+"Bone Club" = { type = "Ground", category = "physical", power = 65, accuracy = 85, pp = 20 }
+"Bone Rush" = { type = "Ground", category = "physical", power = 25, accuracy = 80, pp = 10 }
+"Bonemerang" = { type = "Ground", category = "physical", power = 50, accuracy = 90, pp = 10 }
+"Bounce" = { type = "Flying", category = "physical", power = 85, accuracy = 85, pp = 5 }
+"Brick Break" = { type = "Fighting", category = "physical", power = 75, accuracy = 100, pp = 15 }
+"Bubble" = { type = "Water", category = "special", power = 20, accuracy = 100, pp = 30 }
+"Bubble Beam" = { type = "Water", category = "special", power = 65, accuracy = 100, pp = 20 }
+"Bulk Up" = { type = "Fighting", category = "status", pp = 20 }
+"Bullet Seed" = { type = "Grass", category = "special", power = 10, accuracy = 100, pp = 30 }
+"Calm Mind" = { type = "Psychic", category = "status", pp = 20 }
+"Camouflage" = { type = "Normal", category = "status", pp = 20 }
+"Charge" = { type = "Electric", category = "status", pp = 20 }
+"Charm" = { type = "Normal", category = "status", accuracy = 100, pp = 20 }
+"Clamp" = { type = "Water", category = "special", power = 35, accuracy = 75, pp = 10 }
+"Comet Punch" = { type = "Normal", category = "physical", power = 18, accuracy = 85, pp = 15 }
+"Confuse Ray" = { type = "Ghost", category = "status", accuracy = 100, pp = 10 }
+"Confusion" = { type = "Psychic", category = "special", power = 50, accuracy = 100, pp = 25 }
+"Constrict" = { type = "Normal", category = "physical", power = 10, accuracy = 100, pp = 35 }
+"Conversion" = { type = "Normal", category = "status", pp = 30 }
+"Conversion 2" = { type = "Normal", category = "status", pp = 30 }
+"Cosmic Power" = { type = "Psychic", category = "status", pp = 20 }
+"Cotton Spore" = { type = "Grass", category = "status", accuracy = 85, pp = 40 }
+"Counter" = { type = "Fighting", category = "physical", accuracy = 100, pp = 20 }
+"Covet" = { type = "Normal", category = "physical", power = 40, accuracy = 100, pp = 40 }
+"Crabhammer" = { type = "Water", category = "special", power = 90, accuracy = 85, pp = 10 }
+"Cross Chop" = { type = "Fighting", category = "physical", power = 100, accuracy = 80, pp = 5 }
+"Crunch" = { type = "Dark", category = "special", power = 80, accuracy = 100, pp = 15 }
+"Crush Claw" = { type = "Normal", category = "physical", power = 75, accuracy = 95, pp = 10 }
+"Curse" = { type = "Unknown", category = "status", pp = 10 }
+"Cut" = { type = "Normal", category = "physical", power = 50, accuracy = 95, pp = 30 }
+"Defense Curl" = { type = "Normal", category = "status", pp = 40 }
+"Destiny Bond" = { type = "Ghost", category = "status", pp = 5 }
+"Detect" = { type = "Fighting", category = "status", pp = 5 }
+"Dig" = { type = "Ground", category = "physical", power = 60, accuracy = 100, pp = 10 }
+"Disable" = { type = "Normal", category = "status", accuracy = 55, pp = 20 }
+"Dive" = { type = "Water", category = "special", power = 60, accuracy = 100, pp = 10 }
+"Dizzy Punch" = { type = "Normal", category = "physical", power = 70, accuracy = 100, pp = 10 }
+"Doom Desire" = { type = "Steel", category = "physical", power = 120, accuracy = 85, pp = 5 }
+"Double Kick" = { type = "Fighting", category = "physical", power = 30, accuracy = 100, pp = 30 }
+"Double Slap" = { type = "Normal", category = "physical", power = 15, accuracy = 85, pp = 10 }
+"Double Team" = { type = "Normal", category = "status", pp = 15 }
+"Double-Edge" = { type = "Normal", category = "physical", power = 120, accuracy = 100, pp = 15 }
+"Dragon Breath" = { type = "Dragon", category = "special", power = 60, accuracy = 100, pp = 20 }
+"Dragon Claw" = { type = "Dragon", category = "special", power = 80, accuracy = 100, pp = 15 }
+"Dragon Dance" = { type = "Dragon", category = "status", pp = 20 }
+"Dragon Rage" = { type = "Dragon", category = "special", accuracy = 100, pp = 10 }
+"Dream Eater" = { type = "Psychic", category = "special", power = 100, accuracy = 100, pp = 15 }
+"Drill Peck" = { type = "Flying", category = "physical", power = 80, accuracy = 100, pp = 20 }
+"Dynamic Punch" = { type = "Fighting", category = "physical", power = 100, accuracy = 50, pp = 5 }
+"Earthquake" = { type = "Ground", category = "physical", power = 100, accuracy = 100, pp = 10 }
+"Egg Bomb" = { type = "Normal", category = "physical", power = 100, accuracy = 75, pp = 10 }
+"Ember" = { type = "Fire", category = "special", power = 40, accuracy = 100, pp = 25 }
+"Encore" = { type = "Normal", category = "status", accuracy = 100, pp = 5 }
+"Endeavor" = { type = "Normal", category = "physical", accuracy = 100, pp = 5 }
+"Endure" = { type = "Normal", category = "status", pp = 10 }
+"Eruption" = { type = "Fire", category = "special", power = 150, accuracy = 100, pp = 5 }
+"Explosion" = { type = "Normal", category = "physical", power = 250, accuracy = 100, pp = 5 }
+"Extrasensory" = { type = "Psychic", category = "special", power = 80, accuracy = 100, pp = 30 }
+"Extreme Speed" = { type = "Normal", category = "physical", power = 80, accuracy = 100, pp = 5 }
+"Facade" = { type = "Normal", category = "physical", power = 70, accuracy = 100, pp = 20 }
+"Fake Out" = { type = "Normal", category = "physical", power = 40, accuracy = 100, pp = 10 }
+"Fake Tears" = { type = "Dark", category = "status", accuracy = 100, pp = 20 }
+"False Swipe" = { type = "Normal", category = "physical", power = 40, accuracy = 100, pp = 40 }
+"Feather Dance" = { type = "Flying", category = "status", accuracy = 100, pp = 15 }
+"Feint Attack" = { type = "Dark", category = "special", power = 60, pp = 20 }
+"Fire Blast" = { type = "Fire", category = "special", power = 120, accuracy = 85, pp = 5 }
+"Fire Punch" = { type = "Fire", category = "special", power = 75, accuracy = 100, pp = 15 }
+"Fire Spin" = { type = "Fire", category = "special", power = 15, accuracy = 70, pp = 15 }
+"Fissure" = { type = "Ground", category = "physical", accuracy = 30, pp = 5 }
+"Flail" = { type = "Normal", category = "physical", accuracy = 100, pp = 15 }
+"Flame Wheel" = { type = "Fire", category = "special", power = 60, accuracy = 100, pp = 25 }
+"Flamethrower" = { type = "Fire", category = "special", power = 95, accuracy = 100, pp = 15 }
+"Flash" = { type = "Normal", category = "status", accuracy = 70, pp = 20 }
+"Flatter" = { type = "Dark", category = "status", accuracy = 100, pp = 15 }
+"Fly" = { type = "Flying", category = "physical", power = 70, accuracy = 95, pp = 15 }
+"Focus Energy" = { type = "Normal", category = "status", pp = 30 }
+"Focus Punch" = { type = "Fighting", category = "physical", power = 150, accuracy = 100, pp = 20 }
+"Follow Me" = { type = "Normal", category = "status", pp = 20 }
+"Foresight" = { type = "Normal", category = "status", accuracy = 100, pp = 40 }
+"Frenzy Plant" = { type = "Grass", category = "special", power = 150, accuracy = 90, pp = 5 }
+"Frustration" = { type = "Normal", category = "physical", accuracy = 100, pp = 20 }
+"Fury Attack" = { type = "Normal", category = "physical", power = 15, accuracy = 85, pp = 20 }
+"Fury Cutter" = { type = "Bug", category = "physical", power = 10, accuracy = 95, pp = 20 }
+"Fury Swipes" = { type = "Normal", category = "physical", power = 18, accuracy = 80, pp = 15 }
+"Future Sight" = { type = "Psychic", category = "special", power = 80, accuracy = 90, pp = 15 }
+"Giga Drain" = { type = "Grass", category = "special", power = 60, accuracy = 100, pp = 5 }
+"Glare" = { type = "Normal", category = "status", accuracy = 75, pp = 30 }
+"Grass Whistle" = { type = "Grass", category = "status", accuracy = 55, pp = 15 }
+"Growl" = { type = "Normal", category = "status", accuracy = 100, pp = 40 }
+"Growth" = { type = "Normal", category = "status", pp = 40 }
+"Grudge" = { type = "Ghost", category = "status", pp = 5 }
+"Guillotine" = { type = "Normal", category = "physical", accuracy = 30, pp = 5 }
+"Gust" = { type = "Flying", category = "physical", power = 40, accuracy = 100, pp = 35 }
+"Hail" = { type = "Ice", category = "status", pp = 10 }
+"Harden" = { type = "Normal", category = "status", pp = 30 }
+"Haze" = { type = "Ice", category = "status", pp = 30 }
+"Headbutt" = { type = "Normal", category = "physical", power = 70, accuracy = 100, pp = 15 }
+"Heal Bell" = { type = "Normal", category = "status", pp = 5 }
+"Heat Wave" = { type = "Fire", category = "special", power = 100, accuracy = 90, pp = 10 }
+"Helping Hand" = { type = "Normal", category = "status", pp = 20 }
+"Hidden Power" = { type = "Normal", category = "physical", accuracy = 100, pp = 15 }
+"High Jump Kick" = { type = "Fighting", category = "physical", power = 85, accuracy = 90, pp = 20 }
+"Horn Attack" = { type = "Normal", category = "physical", power = 65, accuracy = 100, pp = 25 }
+"Horn Drill" = { type = "Normal", category = "physical", accuracy = 30, pp = 5 }
+"Howl" = { type = "Normal", category = "status", pp = 40 }
+"Hydro Cannon" = { type = "Water", category = "special", power = 150, accuracy = 90, pp = 5 }
+"Hydro Pump" = { type = "Water", category = "special", power = 120, accuracy = 80, pp = 5 }
+"Hyper Beam" = { type = "Normal", category = "physical", power = 150, accuracy = 90, pp = 5 }
+"Hyper Fang" = { type = "Normal", category = "physical", power = 80, accuracy = 90, pp = 15 }
+"Hyper Voice" = { type = "Normal", category = "physical", power = 90, accuracy = 100, pp = 10 }
+"Hypnosis" = { type = "Psychic", category = "status", accuracy = 60, pp = 20 }
+"Ice Ball" = { type = "Ice", category = "special", power = 30, accuracy = 90, pp = 20 }
+"Ice Beam" = { type = "Ice", category = "special", power = 95, accuracy = 100, pp = 10 }
+"Ice Punch" = { type = "Ice", category = "special", power = 75, accuracy = 100, pp = 15 }
+"Icicle Spear" = { type = "Ice", category = "special", power = 10, accuracy = 100, pp = 30 }
+"Icy Wind" = { type = "Ice", category = "special", power = 55, accuracy = 95, pp = 15 }
+"Imprison" = { type = "Psychic", category = "status", pp = 10 }
+"Ingrain" = { type = "Grass", category = "status", pp = 20 }
+"Iron Defense" = { type = "Steel", category = "status", pp = 15 }
+"Iron Tail" = { type = "Steel", category = "physical", power = 100, accuracy = 75, pp = 15 }
+"Jump Kick" = { type = "Fighting", category = "physical", power = 70, accuracy = 95, pp = 25 }
+"Karate Chop" = { type = "Fighting", category = "physical", power = 50, accuracy = 100, pp = 25 }
+"Kinesis" = { type = "Psychic", category = "status", accuracy = 80, pp = 15 }
+"Knock Off" = { type = "Dark", category = "special", power = 20, accuracy = 100, pp = 20 }
+"Leaf Blade" = { type = "Grass", category = "special", power = 70, accuracy = 100, pp = 15 }
+"Leech Life" = { type = "Bug", category = "physical", power = 20, accuracy = 100, pp = 15 }
+"Leech Seed" = { type = "Grass", category = "status", accuracy = 90, pp = 10 }
+"Leer" = { type = "Normal", category = "status", accuracy = 100, pp = 30 }
+"Lick" = { type = "Ghost", category = "physical", power = 20, accuracy = 100, pp = 30 }
+"Light Screen" = { type = "Psychic", category = "status", pp = 30 }
+"Lock-On" = { type = "Normal", category = "status", accuracy = 100, pp = 5 }
+"Lovely Kiss" = { type = "Normal", category = "status", accuracy = 75, pp = 10 }
+"Low Kick" = { type = "Fighting", category = "physical", accuracy = 100, pp = 20 }
+"Luster Purge" = { type = "Psychic", category = "special", power = 70, accuracy = 100, pp = 5 }
+"Mach Punch" = { type = "Fighting", category = "physical", power = 40, accuracy = 100, pp = 30 }
+"Magic Coat" = { type = "Psychic", category = "status", pp = 15 }
+"Magical Leaf" = { type = "Grass", category = "special", power = 60, pp = 20 }
+"Magnitude" = { type = "Ground", category = "physical", accuracy = 100, pp = 30 }
+"Mean Look" = { type = "Normal", category = "status", pp = 5 }
+"Meditate" = { type = "Psychic", category = "status", pp = 40 }
+"Mega Drain" = { type = "Grass", category = "special", power = 40, accuracy = 100, pp = 10 }
+"Mega Kick" = { type = "Normal", category = "physical", power = 120, accuracy = 75, pp = 5 }
+"Mega Punch" = { type = "Normal", category = "physical", power = 80, accuracy = 85, pp = 20 }
+"Megahorn" = { type = "Bug", category = "physical", power = 120, accuracy = 85, pp = 10 }
+"Memento" = { type = "Dark", category = "status", pp = 10 }
+"Metal Claw" = { type = "Steel", category = "physical", power = 50, accuracy = 95, pp = 35 }
+"Metal Sound" = { type = "Steel", category = "status", accuracy = 85, pp = 40 }
+"Meteor Mash" = { type = "Steel", category = "physical", power = 100, accuracy = 85, pp = 10 }
+"Metronome" = { type = "Normal", category = "status", pp = 10 }
+"Milk Drink" = { type = "Normal", category = "status", pp = 10 }
+"Mimic" = { type = "Normal", category = "status", pp = 10 }
+"Mind Reader" = { type = "Normal", category = "status", accuracy = 100, pp = 5 }
+"Minimize" = { type = "Normal", category = "status", pp = 20 }
+"Mirror Coat" = { type = "Psychic", category = "special", accuracy = 100, pp = 20 }
+"Mirror Move" = { type = "Flying", category = "status", pp = 20 }
+"Mist" = { type = "Ice", category = "status", pp = 30 }
+"Mist Ball" = { type = "Psychic", category = "special", power = 70, accuracy = 100, pp = 5 }
+"Moonlight" = { type = "Normal", category = "status", pp = 5 }
+"Morning Sun" = { type = "Normal", category = "status", pp = 5 }
+"Mud Shot" = { type = "Ground", category = "physical", power = 55, accuracy = 95, pp = 15 }
+"Mud Sport" = { type = "Ground", category = "status", pp = 15 }
+"Mud-Slap" = { type = "Ground", category = "physical", power = 20, accuracy = 100, pp = 10 }
+"Muddy Water" = { type = "Water", category = "special", power = 95, accuracy = 85, pp = 10 }
+"Nature Power" = { type = "Normal", category = "status", pp = 20 }
+"Needle Arm" = { type = "Grass", category = "special", power = 60, accuracy = 100, pp = 15 }
+"Night Shade" = { type = "Ghost", category = "physical", accuracy = 100, pp = 15 }
+"Nightmare" = { type = "Ghost", category = "status", pp = 15 }
+"Octazooka" = { type = "Water", category = "special", power = 65, accuracy = 85, pp = 10 }
+"Odor Sleuth" = { type = "Normal", category = "status", accuracy = 100, pp = 40 }
+"Outrage" = { type = "Dragon", category = "special", power = 90, accuracy = 100, pp = 15 }
+"Overheat" = { type = "Fire", category = "special", power = 140, accuracy = 90, pp = 5 }
+"Pain Split" = { type = "Normal", category = "status", pp = 20 }
+"Pay Day" = { type = "Normal", category = "physical", power = 40, accuracy = 100, pp = 20 }
+"Peck" = { type = "Flying", category = "physical", power = 35, accuracy = 100, pp = 35 }
+"Perish Song" = { type = "Normal", category = "status", pp = 5 }
+"Petal Dance" = { type = "Grass", category = "special", power = 70, accuracy = 100, pp = 20 }
+"Pin Missile" = { type = "Bug", category = "physical", power = 14, accuracy = 85, pp = 20 }
+"Poison Fang" = { type = "Poison", category = "physical", power = 50, accuracy = 100, pp = 15 }
+"Poison Gas" = { type = "Poison", category = "status", accuracy = 55, pp = 40 }
+"Poison Powder" = { type = "Poison", category = "status", accuracy = 75, pp = 35 }
+"Poison Sting" = { type = "Poison", category = "physical", power = 15, accuracy = 100, pp = 35 }
+"Poison Tail" = { type = "Poison", category = "physical", power = 50, accuracy = 100, pp = 25 }
+"Pound" = { type = "Normal", category = "physical", power = 40, accuracy = 100, pp = 35 }
+"Powder Snow" = { type = "Ice", category = "special", power = 40, accuracy = 100, pp = 25 }
+"Present" = { type = "Normal", category = "physical", accuracy = 90, pp = 15 }
+"Protect" = { type = "Normal", category = "status", pp = 10 }
+"Psybeam" = { type = "Psychic", category = "special", power = 65, accuracy = 100, pp = 20 }
+"Psych Up" = { type = "Normal", category = "status", pp = 10 }
+"Psychic" = { type = "Psychic", category = "special", power = 90, accuracy = 100, pp = 10 }
+"Psycho Boost" = { type = "Psychic", category = "special", power = 140, accuracy = 90, pp = 5 }
+"Psywave" = { type = "Psychic", category = "special", accuracy = 80, pp = 15 }
+"Pursuit" = { type = "Dark", category = "special", power = 40, accuracy = 100, pp = 20 }
+"Quick Attack" = { type = "Normal", category = "physical", power = 40, accuracy = 100, pp = 30 }
+"Rage" = { type = "Normal", category = "physical", power = 20, accuracy = 100, pp = 20 }
+"Rain Dance" = { type = "Water", category = "status", pp = 5 }
+"Rapid Spin" = { type = "Normal", category = "physical", power = 20, accuracy = 100, pp = 40 }
+"Razor Leaf" = { type = "Grass", category = "special", power = 55, accuracy = 95, pp = 25 }
+"Razor Wind" = { type = "Normal", category = "physical", power = 80, accuracy = 100, pp = 10 }
+"Recover" = { type = "Normal", category = "status", pp = 20 }
+"Recycle" = { type = "Normal", category = "status", pp = 10 }
+"Reflect" = { type = "Psychic", category = "status", pp = 20 }
+"Refresh" = { type = "Normal", category = "status", pp = 20 }
+"Rest" = { type = "Psychic", category = "status", pp = 10 }
+"Return" = { type = "Normal", category = "physical", accuracy = 100, pp = 20 }
+"Revenge" = { type = "Fighting", category = "physical", power = 60, accuracy = 100, pp = 10 }
+"Reversal" = { type = "Fighting", category = "physical", accuracy = 100, pp = 15 }
+"Roar" = { type = "Normal", category = "status", accuracy = 100, pp = 20 }
+"Rock Blast" = { type = "Rock", category = "physical", power = 25, accuracy = 80, pp = 10 }
+"Rock Slide" = { type = "Rock", category = "physical", power = 75, accuracy = 90, pp = 10 }
+"Rock Smash" = { type = "Fighting", category = "physical", power = 20, accuracy = 100, pp = 15 }
+"Rock Throw" = { type = "Rock", category = "physical", power = 50, accuracy = 90, pp = 15 }
+"Rock Tomb" = { type = "Rock", category = "physical", power = 50, accuracy = 80, pp = 10 }
+"Role Play" = { type = "Psychic", category = "status", pp = 10 }
+"Rolling Kick" = { type = "Fighting", category = "physical", power = 60, accuracy = 85, pp = 15 }
+"Rollout" = { type = "Rock", category = "physical", power = 30, accuracy = 90, pp = 20 }
+"Sacred Fire" = { type = "Fire", category = "special", power = 100, accuracy = 95, pp = 5 }
+"Safeguard" = { type = "Normal", category = "status", pp = 25 }
+"Sand Attack" = { type = "Ground", category = "status", accuracy = 100, pp = 15 }
+"Sand Tomb" = { type = "Ground", category = "physical", power = 15, accuracy = 70, pp = 15 }
+"Sandstorm" = { type = "Rock", category = "status", pp = 10 }
+"Scary Face" = { type = "Normal", category = "status", accuracy = 90, pp = 10 }
+"Scratch" = { type = "Normal", category = "physical", power = 40, accuracy = 100, pp = 35 }
+"Screech" = { type = "Normal", category = "status", accuracy = 85, pp = 40 }
+"Secret Power" = { type = "Normal", category = "physical", power = 70, accuracy = 100, pp = 20 }
+"Seismic Toss" = { type = "Fighting", category = "physical", accuracy = 100, pp = 20 }
+"Self-Destruct" = { type = "Normal", category = "physical", power = 200, accuracy = 100, pp = 5 }
+"Shadow Ball" = { type = "Ghost", category = "physical", power = 80, accuracy = 100, pp = 15 }
+"Shadow Blast" = { type = "Shadow", category = "physical", power = 80, accuracy = 100 }
+"Shadow Blitz" = { type = "Shadow", category = "physical", power = 40, accuracy = 100 }
+"Shadow Bolt" = { type = "Shadow", category = "special", power = 75, accuracy = 100 }
+"Shadow Break" = { type = "Shadow", category = "physical", power = 75, accuracy = 100 }
+"Shadow Chill" = { type = "Shadow", category = "special", power = 75, accuracy = 100 }
+"Shadow Down" = { type = "Shadow", category = "status", accuracy = 100 }
+"Shadow End" = { type = "Shadow", category = "physical", power = 120, accuracy = 60 }
+"Shadow Fire" = { type = "Shadow", category = "special", power = 75, accuracy = 100 }
+"Shadow Half" = { type = "Shadow", category = "special", accuracy = 100 }
+"Shadow Hold" = { type = "Shadow", category = "status", accuracy = 80 }
+"Shadow Mist" = { type = "Shadow", category = "status", accuracy = 100 }
+"Shadow Panic" = { type = "Shadow", category = "status", accuracy = 60 }
+"Shadow Punch" = { type = "Ghost", category = "physical", power = 60, pp = 20 }
+"Shadow Rave" = { type = "Shadow", category = "special", power = 70, accuracy = 100 }
+"Shadow Rush" = { type = "Shadow", category = "physical", power = 55, accuracy = 100 }
+"Shadow Shed" = { type = "Shadow", category = "status", accuracy = 100 }
+"Shadow Sky" = { type = "Shadow", category = "status", accuracy = 100 }
+"Shadow Storm" = { type = "Shadow", category = "special", power = 95, accuracy = 100 }
+"Shadow Wave" = { type = "Shadow", category = "special", power = 50, accuracy = 100 }
+"Sharpen" = { type = "Normal", category = "status", pp = 30 }
+"Sheer Cold" = { type = "Ice", category = "special", accuracy = 30, pp = 5 }
+"Shock Wave" = { type = "Electric", category = "special", power = 60, pp = 20 }
+"Signal Beam" = { type = "Bug", category = "physical", power = 75, accuracy = 100, pp = 15 }
+"Silver Wind" = { type = "Bug", category = "physical", power = 60, accuracy = 100, pp = 5 }
+"Sing" = { type = "Normal", category = "status", accuracy = 55, pp = 15 }
+"Sketch" = { type = "Normal", category = "status", pp = 1 }
+"Skill Swap" = { type = "Psychic", category = "status", pp = 10 }
+"Skull Bash" = { type = "Normal", category = "physical", power = 100, accuracy = 100, pp = 15 }
+"Sky Attack" = { type = "Flying", category = "physical", power = 140, accuracy = 90, pp = 5 }
+"Sky Uppercut" = { type = "Fighting", category = "physical", power = 85, accuracy = 90, pp = 15 }
+"Slack Off" = { type = "Normal", category = "status", pp = 10 }
+"Slam" = { type = "Normal", category = "physical", power = 80, accuracy = 75, pp = 20 }
+"Slash" = { type = "Normal", category = "physical", power = 70, accuracy = 100, pp = 20 }
+"Sleep Powder" = { type = "Grass", category = "status", accuracy = 75, pp = 15 }
+"Sleep Talk" = { type = "Normal", category = "status", pp = 10 }
+"Sludge" = { type = "Poison", category = "physical", power = 65, accuracy = 100, pp = 20 }
+"Sludge Bomb" = { type = "Poison", category = "physical", power = 90, accuracy = 100, pp = 10 }
+"Smelling Salts" = { type = "Normal", category = "physical", power = 60, accuracy = 100, pp = 10 }
+"Smog" = { type = "Poison", category = "physical", power = 20, accuracy = 70, pp = 20 }
+"Smokescreen" = { type = "Normal", category = "status", accuracy = 100, pp = 20 }
+"Snatch" = { type = "Dark", category = "status", pp = 10 }
+"Snore" = { type = "Normal", category = "physical", power = 40, accuracy = 100, pp = 15 }
+"Soft-Boiled" = { type = "Normal", category = "status", pp = 10 }
+"Solar Beam" = { type = "Grass", category = "special", power = 120, accuracy = 100, pp = 10 }
+"Sonic Boom" = { type = "Normal", category = "physical", accuracy = 90, pp = 20 }
+"Spark" = { type = "Electric", category = "special", power = 65, accuracy = 100, pp = 20 }
+"Spider Web" = { type = "Bug", category = "status", pp = 10 }
+"Spike Cannon" = { type = "Normal", category = "physical", power = 20, accuracy = 100, pp = 15 }
+"Spikes" = { type = "Ground", category = "status", pp = 20 }
+"Spit Up" = { type = "Normal", category = "physical", power = 100, accuracy = 100, pp = 10 }
+"Spite" = { type = "Ghost", category = "status", accuracy = 100, pp = 10 }
+"Splash" = { type = "Normal", category = "status", pp = 40 }
+"Spore" = { type = "Grass", category = "status", accuracy = 100, pp = 15 }
+"Steel Wing" = { type = "Steel", category = "physical", power = 70, accuracy = 90, pp = 25 }
+"Stockpile" = { type = "Normal", category = "status", pp = 10 }
+"Stomp" = { type = "Normal", category = "physical", power = 65, accuracy = 100, pp = 20 }
+"Strength" = { type = "Normal", category = "physical", power = 80, accuracy = 100, pp = 15 }
+"String Shot" = { type = "Bug", category = "status", accuracy = 95, pp = 40 }
+"Struggle" = { type = "Normal", category = "physical", power = 50, accuracy = 100, pp = 1 }
+"Stun Spore" = { type = "Grass", category = "status", accuracy = 75, pp = 30 }
+"Submission" = { type = "Fighting", category = "physical", power = 80, accuracy = 80, pp = 25 }
+"Substitute" = { type = "Normal", category = "status", pp = 10 }
+"Sunny Day" = { type = "Fire", category = "status", pp = 5 }
+"Super Fang" = { type = "Normal", category = "physical", accuracy = 90, pp = 10 }
+"Superpower" = { type = "Fighting", category = "physical", power = 120, accuracy = 100, pp = 5 }
+"Supersonic" = { type = "Normal", category = "status", accuracy = 55, pp = 20 }
+"Surf" = { type = "Water", category = "special", power = 95, accuracy = 100, pp = 15 }
+"Swagger" = { type = "Normal", category = "status", accuracy = 90, pp = 15 }
+"Swallow" = { type = "Normal", category = "status", pp = 10 }
+"Sweet Kiss" = { type = "Normal", category = "status", accuracy = 75, pp = 10 }
+"Sweet Scent" = { type = "Normal", category = "status", accuracy = 100, pp = 20 }
+"Swift" = { type = "Normal", category = "physical", power = 60, pp = 20 }
+"Swords Dance" = { type = "Normal", category = "status", pp = 30 }
+"Synthesis" = { type = "Grass", category = "status", pp = 5 }
+"Tackle" = { type = "Normal", category = "physical", power = 35, accuracy = 95, pp = 35 }
+"Tail Glow" = { type = "Bug", category = "status", pp = 20 }
+"Tail Whip" = { type = "Normal", category = "status", accuracy = 100, pp = 30 }
+"Take Down" = { type = "Normal", category = "physical", power = 90, accuracy = 85, pp = 20 }
+"Taunt" = { type = "Dark", category = "status", accuracy = 100, pp = 20 }
+"Teeter Dance" = { type = "Normal", category = "status", accuracy = 100, pp = 20 }
+"Teleport" = { type = "Psychic", category = "status", pp = 20 }
+"Thief" = { type = "Dark", category = "special", power = 40, accuracy = 100, pp = 10 }
+"Thrash" = { type = "Normal", category = "physical", power = 90, accuracy = 100, pp = 20 }
+"Thunder" = { type = "Electric", category = "special", power = 120, accuracy = 70, pp = 10 }
+"Thunder Punch" = { type = "Electric", category = "special", power = 75, accuracy = 100, pp = 15 }
+"Thunder Shock" = { type = "Electric", category = "special", power = 40, accuracy = 100, pp = 30 }
+"Thunder Wave" = { type = "Electric", category = "status", accuracy = 100, pp = 20 }
+"Thunderbolt" = { type = "Electric", category = "special", power = 95, accuracy = 100, pp = 15 }
+"Tickle" = { type = "Normal", category = "status", accuracy = 100, pp = 20 }
+"Torment" = { type = "Dark", category = "status", accuracy = 100, pp = 15 }
+"Toxic" = { type = "Poison", category = "status", accuracy = 85, pp = 10 }
+"Transform" = { type = "Normal", category = "status", pp = 10 }
+"Tri Attack" = { type = "Normal", category = "physical", power = 80, accuracy = 100, pp = 10 }
+"Trick" = { type = "Psychic", category = "status", accuracy = 100, pp = 10 }
+"Triple Kick" = { type = "Fighting", category = "physical", power = 10, accuracy = 90, pp = 10 }
+"Twineedle" = { type = "Bug", category = "physical", power = 25, accuracy = 100, pp = 20 }
+"Twister" = { type = "Dragon", category = "special", power = 40, accuracy = 100, pp = 20 }
+"Uproar" = { type = "Normal", category = "physical", power = 50, accuracy = 100, pp = 10 }
+"Vine Whip" = { type = "Grass", category = "special", power = 35, accuracy = 100, pp = 10 }
+"Vise Grip" = { type = "Normal", category = "physical", power = 55, accuracy = 100, pp = 30 }
+"Vital Throw" = { type = "Fighting", category = "physical", power = 70, pp = 10 }
+"Volt Tackle" = { type = "Electric", category = "special", power = 120, accuracy = 100, pp = 15 }
+"Water Gun" = { type = "Water", category = "special", power = 40, accuracy = 100, pp = 25 }
+"Water Pulse" = { type = "Water", category = "special", power = 60, accuracy = 100, pp = 20 }
+"Water Sport" = { type = "Water", category = "status", pp = 15 }
+"Water Spout" = { type = "Water", category = "special", power = 150, accuracy = 100, pp = 5 }
+"Waterfall" = { type = "Water", category = "special", power = 80, accuracy = 100, pp = 15 }
+"Weather Ball" = { type = "Normal", category = "physical", power = 50, accuracy = 100, pp = 10 }
+"Whirlpool" = { type = "Water", category = "special", power = 15, accuracy = 70, pp = 15 }
+"Whirlwind" = { type = "Normal", category = "status", accuracy = 100, pp = 20 }
+"Will-O-Wisp" = { type = "Fire", category = "status", accuracy = 75, pp = 15 }
+"Wing Attack" = { type = "Flying", category = "physical", power = 60, accuracy = 100, pp = 35 }
+"Wish" = { type = "Normal", category = "status", pp = 10 }
+"Withdraw" = { type = "Water", category = "status", pp = 40 }
+"Wrap" = { type = "Normal", category = "physical", power = 15, accuracy = 85, pp = 20 }
+"Yawn" = { type = "Normal", category = "status", pp = 10 }
+"Zap Cannon" = { type = "Electric", category = "special", power = 100, accuracy = 50, pp = 5 }
+
+[calc]
+move_names = []
+item_names = []
+
+[calc.species]
+"Abra" = { stats = [25, 20, 15, 105, 55, 90], growth = "medium_slow", id = 63, abilities = ["Synchronize", "Inner Focus"], weight_hg = 195 }
+"Absol" = { stats = [65, 130, 60, 75, 60, 75], growth = "medium_slow", id = 359, abilities = ["Pressure"], weight_hg = 470 }
+"Aerodactyl" = { stats = [80, 105, 65, 60, 75, 130], growth = "slow", id = 142, abilities = ["Rock Head", "Pressure"], weight_hg = 590 }
+"Aggron" = { stats = [70, 110, 180, 60, 60, 50], growth = "slow", id = 306, abilities = ["Sturdy", "Rock Head"], weight_hg = 3600 }
+"Aipom" = { stats = [55, 70, 55, 40, 55, 85], growth = "fast", id = 190, abilities = ["Run Away", "Pickup"], weight_hg = 115 }
+"Alakazam" = { stats = [55, 50, 45, 135, 85, 120], growth = "medium_slow", id = 65, abilities = ["Synchronize", "Inner Focus"], weight_hg = 480 }
+"Altaria" = { stats = [75, 70, 90, 70, 105, 80], growth = "erratic", id = 334, abilities = ["Natural Cure"], weight_hg = 206 }
+"Ampharos" = { stats = [90, 75, 75, 115, 90, 55], growth = "medium_slow", id = 181, abilities = ["Static"], weight_hg = 615 }
+"Anorith" = { stats = [45, 95, 50, 40, 50, 75], growth = "erratic", id = 347, abilities = ["Battle Armor"], weight_hg = 125 }
+"Arbok" = { stats = [60, 85, 69, 65, 79, 80], growth = "medium_fast", id = 24, abilities = ["Intimidate", "Shed Skin"], weight_hg = 650 }
+"Arcanine" = { stats = [90, 110, 80, 100, 80, 95], growth = "slow", id = 59, abilities = ["Intimidate", "Flash Fire"], weight_hg = 1550 }
+"Ariados" = { stats = [70, 90, 70, 60, 60, 40], growth = "fast", id = 168, abilities = ["Swarm", "Insomnia"], weight_hg = 335 }
+"Armaldo" = { stats = [75, 125, 100, 70, 80, 45], growth = "erratic", id = 348, abilities = ["Battle Armor"], weight_hg = 682 }
+"Aron" = { stats = [50, 70, 100, 40, 40, 30], growth = "slow", id = 304, abilities = ["Sturdy", "Rock Head"], weight_hg = 600 }
+"Articuno" = { stats = [90, 85, 100, 95, 125, 85], growth = "slow", id = 144, abilities = ["Pressure"], weight_hg = 554 }
+"Azumarill" = { stats = [100, 50, 80, 50, 80, 50], growth = "fast", id = 184, abilities = ["Thick Fat", "Huge Power"], weight_hg = 285 }
+"Azurill" = { stats = [50, 20, 40, 20, 40, 20], growth = "fast", id = 298, abilities = ["Thick Fat", "Huge Power"], weight_hg = 20 }
+"Bagon" = { stats = [45, 75, 60, 40, 30, 50], growth = "slow", id = 371, abilities = ["Rock Head"], weight_hg = 421 }
+"Baltoy" = { stats = [40, 40, 55, 40, 70, 55], growth = "medium_fast", id = 343, abilities = ["Levitate"], weight_hg = 215 }
+"Banette" = { stats = [64, 115, 65, 83, 63, 65], growth = "fast", id = 354, abilities = ["Insomnia"], weight_hg = 125 }
+"Barboach" = { stats = [50, 48, 43, 46, 41, 60], growth = "medium_fast", id = 339, abilities = ["Oblivious"], weight_hg = 19 }
+"Bayleef" = { stats = [60, 62, 80, 63, 80, 60], growth = "medium_slow", id = 153, abilities = ["Overgrow"], weight_hg = 158 }
+"Beautifly" = { stats = [60, 70, 50, 90, 50, 65], growth = "medium_fast", id = 267, abilities = ["Swarm"], weight_hg = 284 }
+"Beedrill" = { stats = [65, 80, 40, 45, 80, 75], growth = "medium_fast", id = 15, abilities = ["Swarm"], weight_hg = 295 }
+"Beldum" = { stats = [40, 55, 80, 35, 60, 30], growth = "slow", id = 374, abilities = ["Clear Body"], weight_hg = 952 }
+"Bellossom" = { stats = [75, 80, 85, 90, 100, 50], growth = "medium_slow", id = 182, abilities = ["Chlorophyll"], weight_hg = 58 }
+"Bellsprout" = { stats = [50, 75, 35, 70, 30, 40], growth = "medium_slow", id = 69, abilities = ["Chlorophyll"], weight_hg = 40 }
+"Blastoise" = { stats = [79, 83, 100, 85, 105, 78], growth = "medium_slow", id = 9, abilities = ["Torrent"], weight_hg = 855 }
+"Blaziken" = { stats = [80, 120, 70, 110, 70, 80], growth = "medium_slow", id = 257, abilities = ["Blaze"], weight_hg = 520 }
+"Blissey" = { stats = [255, 10, 10, 75, 135, 55], growth = "fast", id = 242, abilities = ["Natural Cure", "Serene Grace"], weight_hg = 468 }
+"Breloom" = { stats = [60, 130, 80, 60, 60, 70], growth = "fluctuating", id = 286, abilities = ["Effect Spore"], weight_hg = 392 }
+"Bulbasaur" = { stats = [45, 49, 49, 65, 65, 45], growth = "medium_slow", id = 1, abilities = ["Overgrow"], weight_hg = 69 }
+"Butterfree" = { stats = [60, 45, 50, 80, 80, 70], growth = "medium_fast", id = 12, abilities = ["Compound Eyes"], weight_hg = 320 }
+"Cacnea" = { stats = [50, 85, 40, 85, 40, 35], growth = "medium_slow", id = 331, abilities = ["Sand Veil"], weight_hg = 513 }
+"Cacturne" = { stats = [70, 115, 60, 115, 60, 55], growth = "medium_slow", id = 332, abilities = ["Sand Veil"], weight_hg = 774 }
+"Camerupt" = { stats = [70, 100, 70, 105, 75, 40], growth = "medium_fast", id = 323, abilities = ["Magma Armor"], weight_hg = 2200 }
+"Carvanha" = { stats = [45, 90, 20, 65, 20, 65], growth = "slow", id = 318, abilities = ["Rough Skin"], weight_hg = 208 }
+"Cascoon" = { stats = [50, 35, 55, 25, 25, 15], growth = "medium_fast", id = 268, abilities = ["Shed Skin"], weight_hg = 115 }
+"Castform" = { stats = [70, 70, 70, 70, 70, 70], growth = "medium_fast", id = 351, abilities = ["Forecast"], weight_hg = 8 }
+"Castform (Rainy)" = { stats = [70, 70, 70, 70, 70, 70], growth = "medium_fast", id = 351, abilities = ["Forecast"], weight_hg = 8 }
+"Castform (Snowy)" = { stats = [70, 70, 70, 70, 70, 70], growth = "medium_fast", id = 351, abilities = ["Forecast"], weight_hg = 8 }
+"Castform (Sunny)" = { stats = [70, 70, 70, 70, 70, 70], growth = "medium_fast", id = 351, abilities = ["Forecast"], weight_hg = 8 }
+"Caterpie" = { stats = [45, 30, 35, 20, 20, 45], growth = "medium_fast", id = 10, abilities = ["Shield Dust"], weight_hg = 29 }
+"Celebi" = { stats = [100, 100, 100, 100, 100, 100], growth = "medium_slow", id = 251, abilities = ["Natural Cure"], weight_hg = 50 }
+"Chansey" = { stats = [250, 5, 5, 35, 105, 50], growth = "fast", id = 113, abilities = ["Natural Cure", "Serene Grace"], weight_hg = 346 }
+"Charizard" = { stats = [78, 84, 78, 109, 85, 100], growth = "medium_slow", id = 6, abilities = ["Blaze"], weight_hg = 905 }
+"Charmander" = { stats = [39, 52, 43, 60, 50, 65], growth = "medium_slow", id = 4, abilities = ["Blaze"], weight_hg = 85 }
+"Charmeleon" = { stats = [58, 64, 58, 80, 65, 80], growth = "medium_slow", id = 5, abilities = ["Blaze"], weight_hg = 190 }
+"Chikorita" = { stats = [45, 49, 65, 49, 65, 45], growth = "medium_slow", id = 152, abilities = ["Overgrow"], weight_hg = 64 }
+"Chimecho" = { stats = [65, 50, 70, 95, 80, 65], growth = "fast", id = 358, abilities = ["Levitate"], weight_hg = 10 }
+"Chinchou" = { stats = [75, 38, 38, 56, 56, 67], growth = "slow", id = 170, abilities = ["Volt Absorb", "Illuminate"], weight_hg = 120 }
+"Clamperl" = { stats = [35, 64, 85, 74, 55, 32], growth = "erratic", id = 366, abilities = ["Shell Armor"], weight_hg = 525 }
+"Claydol" = { stats = [60, 70, 105, 70, 120, 75], growth = "medium_fast", id = 344, abilities = ["Levitate"], weight_hg = 1080 }
+"Clefable" = { stats = [95, 70, 73, 85, 90, 60], growth = "fast", id = 36, abilities = ["Cute Charm"], weight_hg = 400 }
+"Clefairy" = { stats = [70, 45, 48, 60, 65, 35], growth = "fast", id = 35, abilities = ["Cute Charm"], weight_hg = 75 }
+"Cleffa" = { stats = [50, 25, 28, 45, 55, 15], growth = "fast", id = 173, abilities = ["Cute Charm"], weight_hg = 30 }
+"Cloyster" = { stats = [50, 95, 180, 85, 45, 70], growth = "slow", id = 91, abilities = ["Shell Armor"], weight_hg = 1325 }
+"Combusken" = { stats = [60, 85, 60, 85, 60, 55], growth = "medium_slow", id = 256, abilities = ["Blaze"], weight_hg = 195 }
+"Corphish" = { stats = [43, 80, 65, 50, 35, 35], growth = "fluctuating", id = 341, abilities = ["Hyper Cutter", "Shell Armor"], weight_hg = 115 }
+"Corsola" = { stats = [55, 55, 85, 65, 85, 35], growth = "fast", id = 222, abilities = ["Hustle", "Natural Cure"], weight_hg = 50 }
+"Cradily" = { stats = [86, 81, 97, 81, 107, 43], growth = "erratic", id = 346, abilities = ["Suction Cups"], weight_hg = 604 }
+"Crawdaunt" = { stats = [63, 120, 85, 90, 55, 55], growth = "fluctuating", id = 342, abilities = ["Hyper Cutter", "Shell Armor"], weight_hg = 328 }
+"Crobat" = { stats = [85, 90, 80, 70, 80, 130], growth = "medium_fast", id = 169, abilities = ["Inner Focus"], weight_hg = 750 }
+"Croconaw" = { stats = [65, 80, 80, 59, 63, 58], growth = "medium_slow", id = 159, abilities = ["Torrent"], weight_hg = 250 }
+"Cubone" = { stats = [50, 50, 95, 40, 50, 35], growth = "medium_fast", id = 104, abilities = ["Rock Head", "Lightning Rod"], weight_hg = 65 }
+"Cyndaquil" = { stats = [39, 52, 43, 60, 50, 65], growth = "medium_slow", id = 155, abilities = ["Blaze"], weight_hg = 79 }
+"Delcatty" = { stats = [70, 65, 65, 55, 55, 70], growth = "fast", id = 301, abilities = ["Cute Charm"], weight_hg = 326 }
+"Delibird" = { stats = [45, 55, 45, 65, 45, 75], growth = "fast", id = 225, abilities = ["Vital Spirit", "Hustle"], weight_hg = 160 }
+"Deoxys (Attack)" = { stats = [50, 180, 20, 180, 20, 150], growth = "slow", id = 386, abilities = ["Pressure"], weight_hg = 608 }
+"Deoxys (Defense)" = { stats = [50, 70, 160, 70, 160, 90], growth = "slow", id = 386, abilities = ["Pressure"], weight_hg = 608 }
+"Dewgong" = { stats = [90, 70, 80, 70, 95, 70], growth = "medium_fast", id = 87, abilities = ["Thick Fat"], weight_hg = 1200 }
+"Diglett" = { stats = [10, 55, 25, 35, 45, 95], growth = "medium_fast", id = 50, abilities = ["Sand Veil", "Arena Trap"], weight_hg = 8 }
+"Ditto" = { stats = [48, 48, 48, 48, 48, 48], growth = "medium_fast", id = 132, abilities = ["Limber"], weight_hg = 40 }
+"Dodrio" = { stats = [60, 110, 70, 60, 60, 100], growth = "medium_fast", id = 85, abilities = ["Run Away", "Early Bird"], weight_hg = 852 }
+"Doduo" = { stats = [35, 85, 45, 35, 35, 75], growth = "medium_fast", id = 84, abilities = ["Run Away", "Early Bird"], weight_hg = 392 }
+"Donphan" = { stats = [90, 120, 120, 60, 60, 50], growth = "medium_fast", id = 232, abilities = ["Sturdy"], weight_hg = 1200 }
+"Dragonair" = { stats = [61, 84, 65, 70, 70, 70], growth = "slow", id = 148, abilities = ["Shed Skin"], weight_hg = 165 }
+"Dragonite" = { stats = [91, 134, 95, 100, 100, 80], growth = "slow", id = 149, abilities = ["Inner Focus"], weight_hg = 2100 }
+"Dratini" = { stats = [41, 64, 45, 50, 50, 50], growth = "slow", id = 147, abilities = ["Shed Skin"], weight_hg = 33 }
+"Drowzee" = { stats = [60, 48, 45, 43, 90, 42], growth = "medium_fast", id = 96, abilities = ["Insomnia"], weight_hg = 324 }
+"Dugtrio" = { stats = [35, 80, 50, 50, 70, 120], growth = "medium_fast", id = 51, abilities = ["Sand Veil", "Arena Trap"], weight_hg = 333 }
+"Dunsparce" = { stats = [100, 70, 70, 65, 65, 45], growth = "medium_fast", id = 206, abilities = ["Serene Grace", "Run Away"], weight_hg = 140 }
+"Dusclops" = { stats = [40, 70, 130, 60, 130, 25], growth = "fast", id = 356, abilities = ["Pressure"], weight_hg = 306 }
+"Duskull" = { stats = [20, 40, 90, 30, 90, 25], growth = "fast", id = 355, abilities = ["Levitate"], weight_hg = 150 }
+"Dustox" = { stats = [60, 50, 70, 50, 90, 65], growth = "medium_fast", id = 269, abilities = ["Shield Dust"], weight_hg = 316 }
+"Eevee" = { stats = [55, 55, 50, 45, 65, 55], growth = "medium_fast", id = 133, abilities = ["Run Away"], weight_hg = 65 }
+"Ekans" = { stats = [35, 60, 44, 40, 54, 55], growth = "medium_fast", id = 23, abilities = ["Intimidate", "Shed Skin"], weight_hg = 69 }
+"Electabuzz" = { stats = [65, 83, 57, 95, 85, 105], growth = "medium_fast", id = 125, abilities = ["Static"], weight_hg = 300 }
+"Electrike" = { stats = [40, 45, 40, 65, 40, 65], growth = "slow", id = 309, abilities = ["Static", "Lightning Rod"], weight_hg = 152 }
+"Electrode" = { stats = [60, 50, 70, 80, 80, 140], growth = "medium_fast", id = 101, abilities = ["Soundproof", "Static"], weight_hg = 666 }
+"Elekid" = { stats = [45, 63, 37, 65, 55, 95], growth = "medium_fast", id = 239, abilities = ["Static"], weight_hg = 235 }
+"Entei" = { stats = [115, 115, 85, 90, 75, 100], growth = "slow", id = 244, abilities = ["Pressure"], weight_hg = 1980 }
+"Espeon" = { stats = [65, 65, 60, 130, 95, 110], growth = "medium_fast", id = 196, abilities = ["Synchronize"], weight_hg = 265 }
+"Exeggcute" = { stats = [60, 40, 80, 60, 45, 40], growth = "slow", id = 102, abilities = ["Chlorophyll"], weight_hg = 25 }
+"Exeggutor" = { stats = [95, 95, 85, 125, 65, 55], growth = "slow", id = 103, abilities = ["Chlorophyll"], weight_hg = 1200 }
+"Exploud" = { stats = [104, 91, 63, 91, 63, 68], growth = "medium_slow", id = 295, abilities = ["Soundproof"], weight_hg = 840 }
+"Farfetch’d" = { stats = [52, 65, 55, 58, 62, 60], growth = "medium_fast", id = 83, abilities = ["Keen Eye", "Inner Focus"], weight_hg = 150 }
+"Fearow" = { stats = [65, 90, 65, 61, 61, 100], growth = "medium_fast", id = 22, abilities = ["Keen Eye"], weight_hg = 380 }
+"Feebas" = { stats = [20, 15, 20, 10, 55, 80], growth = "erratic", id = 349, abilities = ["Swift Swim"], weight_hg = 74 }
+"Feraligatr" = { stats = [85, 105, 100, 79, 83, 78], growth = "medium_slow", id = 160, abilities = ["Torrent"], weight_hg = 888 }
+"Flaaffy" = { stats = [70, 55, 55, 80, 60, 45], growth = "medium_slow", id = 180, abilities = ["Static"], weight_hg = 133 }
+"Flareon" = { stats = [65, 130, 60, 95, 110, 65], growth = "medium_fast", id = 136, abilities = ["Flash Fire"], weight_hg = 250 }
+"Flygon" = { stats = [80, 100, 80, 80, 80, 100], growth = "medium_slow", id = 330, abilities = ["Levitate"], weight_hg = 820 }
+"Forretress" = { stats = [75, 90, 140, 60, 60, 40], growth = "medium_fast", id = 205, abilities = ["Sturdy"], weight_hg = 1258 }
+"Furret" = { stats = [85, 76, 64, 45, 55, 90], growth = "medium_fast", id = 162, abilities = ["Run Away", "Keen Eye"], weight_hg = 325 }
+"Gardevoir" = { stats = [68, 65, 65, 125, 115, 80], growth = "slow", id = 282, abilities = ["Synchronize", "Trace"], weight_hg = 484 }
+"Gastly" = { stats = [30, 35, 30, 100, 35, 80], growth = "medium_slow", id = 92, abilities = ["Levitate"], weight_hg = 1 }
+"Gengar" = { stats = [60, 65, 60, 130, 75, 110], growth = "medium_slow", id = 94, abilities = ["Levitate"], weight_hg = 405 }
+"Geodude" = { stats = [40, 80, 100, 30, 30, 20], growth = "medium_slow", id = 74, abilities = ["Rock Head", "Sturdy"], weight_hg = 200 }
+"Girafarig" = { stats = [70, 80, 65, 90, 65, 85], growth = "medium_fast", id = 203, abilities = ["Inner Focus", "Early Bird"], weight_hg = 415 }
+"Glalie" = { stats = [80, 80, 80, 80, 80, 80], growth = "medium_fast", id = 362, abilities = ["Inner Focus"], weight_hg = 2565 }
+"Gligar" = { stats = [65, 75, 105, 35, 65, 85], growth = "medium_slow", id = 207, abilities = ["Hyper Cutter", "Sand Veil"], weight_hg = 648 }
+"Gloom" = { stats = [60, 65, 70, 85, 75, 40], growth = "medium_slow", id = 44, abilities = ["Chlorophyll"], weight_hg = 86 }
+"Golbat" = { stats = [75, 80, 70, 65, 75, 90], growth = "medium_fast", id = 42, abilities = ["Inner Focus"], weight_hg = 550 }
+"Goldeen" = { stats = [45, 67, 60, 35, 50, 63], growth = "medium_fast", id = 118, abilities = ["Swift Swim", "Water Veil"], weight_hg = 150 }
+"Golduck" = { stats = [80, 82, 78, 95, 80, 85], growth = "medium_fast", id = 55, abilities = ["Damp", "Cloud Nine"], weight_hg = 766 }
+"Golem" = { stats = [80, 110, 130, 55, 65, 45], growth = "medium_slow", id = 76, abilities = ["Rock Head", "Sturdy"], weight_hg = 3000 }
+"Gorebyss" = { stats = [55, 84, 105, 114, 75, 52], growth = "erratic", id = 368, abilities = ["Swift Swim"], weight_hg = 226 }
+"Granbull" = { stats = [90, 120, 75, 60, 60, 45], growth = "fast", id = 210, abilities = ["Intimidate"], weight_hg = 487 }
+"Graveler" = { stats = [55, 95, 115, 45, 45, 35], growth = "medium_slow", id = 75, abilities = ["Rock Head", "Sturdy"], weight_hg = 1050 }
+"Grimer" = { stats = [80, 80, 50, 40, 50, 25], growth = "medium_fast", id = 88, abilities = ["Stench", "Sticky Hold"], weight_hg = 300 }
+"Groudon" = { stats = [100, 150, 140, 100, 90, 90], growth = "slow", id = 383, abilities = ["Drought"], weight_hg = 9500 }
+"Grovyle" = { stats = [50, 65, 45, 85, 65, 95], growth = "medium_slow", id = 253, abilities = ["Overgrow"], weight_hg = 216 }
+"Growlithe" = { stats = [55, 70, 45, 70, 50, 60], growth = "slow", id = 58, abilities = ["Intimidate", "Flash Fire"], weight_hg = 190 }
+"Grumpig" = { stats = [80, 45, 65, 90, 110, 80], growth = "fast", id = 326, abilities = ["Thick Fat", "Own Tempo"], weight_hg = 715 }
+"Gulpin" = { stats = [70, 43, 53, 43, 53, 40], growth = "fluctuating", id = 316, abilities = ["Liquid Ooze", "Sticky Hold"], weight_hg = 103 }
+"Gyarados" = { stats = [95, 125, 79, 60, 100, 81], growth = "slow", id = 130, abilities = ["Intimidate"], weight_hg = 2350 }
+"Hariyama" = { stats = [144, 120, 60, 40, 60, 50], growth = "fluctuating", id = 297, abilities = ["Thick Fat", "Guts"], weight_hg = 2538 }
+"Haunter" = { stats = [45, 50, 45, 115, 55, 95], growth = "medium_slow", id = 93, abilities = ["Levitate"], weight_hg = 1 }
+"Heracross" = { stats = [80, 125, 75, 40, 95, 85], growth = "slow", id = 214, abilities = ["Swarm", "Guts"], weight_hg = 540 }
+"Hitmonchan" = { stats = [50, 105, 79, 35, 110, 76], growth = "medium_fast", id = 107, abilities = ["Keen Eye"], weight_hg = 502 }
+"Hitmonlee" = { stats = [50, 120, 53, 35, 110, 87], growth = "medium_fast", id = 106, abilities = ["Limber"], weight_hg = 498 }
+"Hitmontop" = { stats = [50, 95, 95, 35, 110, 70], growth = "medium_fast", id = 237, abilities = ["Intimidate"], weight_hg = 480 }
+"Ho-Oh" = { stats = [106, 130, 90, 110, 154, 90], growth = "slow", id = 250, abilities = ["Pressure"], weight_hg = 1990 }
+"Hoothoot" = { stats = [60, 30, 30, 36, 56, 50], growth = "medium_fast", id = 163, abilities = ["Insomnia", "Keen Eye"], weight_hg = 212 }
+"Hoppip" = { stats = [35, 35, 40, 35, 55, 50], growth = "medium_slow", id = 187, abilities = ["Chlorophyll"], weight_hg = 5 }
+"Horsea" = { stats = [30, 40, 70, 70, 25, 60], growth = "medium_fast", id = 116, abilities = ["Swift Swim"], weight_hg = 80 }
+"Houndoom" = { stats = [75, 90, 50, 110, 80, 95], growth = "slow", id = 229, abilities = ["Early Bird", "Flash Fire"], weight_hg = 350 }
+"Houndour" = { stats = [45, 60, 30, 80, 50, 65], growth = "slow", id = 228, abilities = ["Early Bird", "Flash Fire"], weight_hg = 108 }
+"Huntail" = { stats = [55, 104, 105, 94, 75, 52], growth = "erratic", id = 367, abilities = ["Swift Swim"], weight_hg = 270 }
+"Hypno" = { stats = [85, 73, 70, 73, 115, 67], growth = "medium_fast", id = 97, abilities = ["Insomnia"], weight_hg = 756 }
+"Igglybuff" = { stats = [90, 30, 15, 40, 20, 15], growth = "fast", id = 174, abilities = ["Cute Charm"], weight_hg = 10 }
+"Illumise" = { stats = [65, 47, 55, 73, 75, 85], growth = "fluctuating", id = 314, abilities = ["Oblivious"], weight_hg = 177 }
+"Ivysaur" = { stats = [60, 62, 63, 80, 80, 60], growth = "medium_slow", id = 2, abilities = ["Overgrow"], weight_hg = 130 }
+"Jigglypuff" = { stats = [115, 45, 20, 45, 25, 20], growth = "fast", id = 39, abilities = ["Cute Charm"], weight_hg = 55 }
+"Jirachi" = { stats = [100, 100, 100, 100, 100, 100], growth = "slow", id = 385, abilities = ["Serene Grace"], weight_hg = 11 }
+"Jolteon" = { stats = [65, 65, 60, 110, 95, 130], growth = "medium_fast", id = 135, abilities = ["Volt Absorb"], weight_hg = 245 }
+"Jumpluff" = { stats = [75, 55, 70, 55, 85, 110], growth = "medium_slow", id = 189, abilities = ["Chlorophyll"], weight_hg = 30 }
+"Jynx" = { stats = [65, 50, 35, 115, 95, 95], growth = "medium_fast", id = 124, abilities = ["Oblivious"], weight_hg = 406 }
+"Kabuto" = { stats = [30, 80, 90, 55, 45, 55], growth = "medium_fast", id = 140, abilities = ["Swift Swim", "Battle Armor"], weight_hg = 115 }
+"Kabutops" = { stats = [60, 115, 105, 65, 70, 80], growth = "medium_fast", id = 141, abilities = ["Swift Swim", "Battle Armor"], weight_hg = 405 }
+"Kadabra" = { stats = [40, 35, 30, 120, 70, 105], growth = "medium_slow", id = 64, abilities = ["Synchronize", "Inner Focus"], weight_hg = 565 }
+"Kakuna" = { stats = [45, 25, 50, 25, 25, 35], growth = "medium_fast", id = 14, abilities = ["Shed Skin"], weight_hg = 100 }
+"Kangaskhan" = { stats = [105, 95, 80, 40, 80, 90], growth = "medium_fast", id = 115, abilities = ["Early Bird"], weight_hg = 800 }
+"Kecleon" = { stats = [60, 90, 70, 60, 120, 40], growth = "medium_slow", id = 352, abilities = ["Color Change"], weight_hg = 220 }
+"Kingdra" = { stats = [75, 95, 95, 95, 95, 85], growth = "medium_fast", id = 230, abilities = ["Swift Swim"], weight_hg = 1520 }
+"Kingler" = { stats = [55, 130, 115, 50, 50, 75], growth = "medium_fast", id = 99, abilities = ["Hyper Cutter", "Shell Armor"], weight_hg = 600 }
+"Kirlia" = { stats = [38, 35, 35, 65, 55, 50], growth = "slow", id = 281, abilities = ["Synchronize", "Trace"], weight_hg = 202 }
+"Koffing" = { stats = [40, 65, 95, 60, 45, 35], growth = "medium_fast", id = 109, abilities = ["Levitate"], weight_hg = 10 }
+"Krabby" = { stats = [30, 105, 90, 25, 25, 50], growth = "medium_fast", id = 98, abilities = ["Hyper Cutter", "Shell Armor"], weight_hg = 65 }
+"Kyogre" = { stats = [100, 100, 90, 150, 140, 90], growth = "slow", id = 382, abilities = ["Drizzle"], weight_hg = 3520 }
+"Lairon" = { stats = [60, 90, 140, 50, 50, 40], growth = "slow", id = 305, abilities = ["Sturdy", "Rock Head"], weight_hg = 1200 }
+"Lanturn" = { stats = [125, 58, 58, 76, 76, 67], growth = "slow", id = 171, abilities = ["Volt Absorb", "Illuminate"], weight_hg = 225 }
+"Lapras" = { stats = [130, 85, 80, 85, 95, 60], growth = "slow", id = 131, abilities = ["Water Absorb", "Shell Armor"], weight_hg = 2200 }
+"Larvitar" = { stats = [50, 64, 50, 45, 50, 41], growth = "slow", id = 246, abilities = ["Guts"], weight_hg = 720 }
+"Latias" = { stats = [80, 80, 90, 110, 130, 110], growth = "slow", id = 380, abilities = ["Levitate"], weight_hg = 400 }
+"Latios" = { stats = [80, 90, 80, 130, 110, 110], growth = "slow", id = 381, abilities = ["Levitate"], weight_hg = 600 }
+"Ledian" = { stats = [55, 35, 50, 55, 110, 85], growth = "fast", id = 166, abilities = ["Swarm", "Early Bird"], weight_hg = 356 }
+"Ledyba" = { stats = [40, 20, 30, 40, 80, 55], growth = "fast", id = 165, abilities = ["Swarm", "Early Bird"], weight_hg = 108 }
+"Lickitung" = { stats = [90, 55, 75, 60, 75, 30], growth = "medium_fast", id = 108, abilities = ["Own Tempo", "Oblivious"], weight_hg = 655 }
+"Lileep" = { stats = [66, 41, 77, 61, 87, 23], growth = "erratic", id = 345, abilities = ["Suction Cups"], weight_hg = 238 }
+"Linoone" = { stats = [78, 70, 61, 50, 61, 100], growth = "medium_fast", id = 264, abilities = ["Pickup"], weight_hg = 325 }
+"Lombre" = { stats = [60, 50, 50, 60, 70, 50], growth = "medium_slow", id = 271, abilities = ["Swift Swim", "Rain Dish"], weight_hg = 325 }
+"Lotad" = { stats = [40, 30, 30, 40, 50, 30], growth = "medium_slow", id = 270, abilities = ["Swift Swim", "Rain Dish"], weight_hg = 26 }
+"Loudred" = { stats = [84, 71, 43, 71, 43, 48], growth = "medium_slow", id = 294, abilities = ["Soundproof"], weight_hg = 405 }
+"Ludicolo" = { stats = [80, 70, 70, 90, 100, 70], growth = "medium_slow", id = 272, abilities = ["Swift Swim", "Rain Dish"], weight_hg = 550 }
+"Lugia" = { stats = [106, 90, 130, 90, 154, 110], growth = "slow", id = 249, abilities = ["Pressure"], weight_hg = 2160 }
+"Lunatone" = { stats = [70, 55, 65, 95, 85, 70], growth = "fast", id = 337, abilities = ["Levitate"], weight_hg = 1680 }
+"Luvdisc" = { stats = [43, 30, 55, 40, 65, 97], growth = "fast", id = 370, abilities = ["Swift Swim"], weight_hg = 87 }
+"Machamp" = { stats = [90, 130, 80, 65, 85, 55], growth = "medium_slow", id = 68, abilities = ["Guts"], weight_hg = 1300 }
+"Machoke" = { stats = [80, 100, 70, 50, 60, 45], growth = "medium_slow", id = 67, abilities = ["Guts"], weight_hg = 705 }
+"Machop" = { stats = [70, 80, 50, 35, 35, 35], growth = "medium_slow", id = 66, abilities = ["Guts"], weight_hg = 195 }
+"Magby" = { stats = [45, 75, 37, 70, 55, 83], growth = "medium_fast", id = 240, abilities = ["Flame Body"], weight_hg = 214 }
+"Magcargo" = { stats = [50, 50, 120, 80, 80, 30], growth = "medium_fast", id = 219, abilities = ["Magma Armor", "Flame Body"], weight_hg = 550 }
+"Magikarp" = { stats = [20, 10, 55, 15, 20, 80], growth = "slow", id = 129, abilities = ["Swift Swim"], weight_hg = 100 }
+"Magmar" = { stats = [65, 95, 57, 100, 85, 93], growth = "medium_fast", id = 126, abilities = ["Flame Body"], weight_hg = 445 }
+"Magnemite" = { stats = [25, 35, 70, 95, 55, 45], growth = "medium_fast", id = 81, abilities = ["Magnet Pull", "Sturdy"], weight_hg = 60 }
+"Magneton" = { stats = [50, 60, 95, 120, 70, 70], growth = "medium_fast", id = 82, abilities = ["Magnet Pull", "Sturdy"], weight_hg = 600 }
+"Makuhita" = { stats = [72, 60, 30, 20, 30, 25], growth = "fluctuating", id = 296, abilities = ["Thick Fat", "Guts"], weight_hg = 864 }
+"Manectric" = { stats = [70, 75, 60, 105, 60, 105], growth = "slow", id = 310, abilities = ["Static", "Lightning Rod"], weight_hg = 402 }
+"Mankey" = { stats = [40, 80, 35, 35, 45, 70], growth = "medium_fast", id = 56, abilities = ["Vital Spirit"], weight_hg = 280 }
+"Mantine" = { stats = [65, 40, 70, 80, 140, 70], growth = "slow", id = 226, abilities = ["Swift Swim", "Water Absorb"], weight_hg = 2200 }
+"Mareep" = { stats = [55, 40, 40, 65, 45, 35], growth = "medium_slow", id = 179, abilities = ["Static"], weight_hg = 78 }
+"Marill" = { stats = [70, 20, 50, 20, 50, 40], growth = "fast", id = 183, abilities = ["Thick Fat", "Huge Power"], weight_hg = 85 }
+"Marowak" = { stats = [60, 80, 110, 50, 80, 45], growth = "medium_fast", id = 105, abilities = ["Rock Head", "Lightning Rod"], weight_hg = 450 }
+"Marshtomp" = { stats = [70, 85, 70, 60, 70, 50], growth = "medium_slow", id = 259, abilities = ["Torrent"], weight_hg = 280 }
+"Masquerain" = { stats = [70, 60, 62, 80, 82, 60], growth = "medium_fast", id = 284, abilities = ["Intimidate"], weight_hg = 36 }
+"Mawile" = { stats = [50, 85, 85, 55, 55, 50], growth = "fast", id = 303, abilities = ["Hyper Cutter", "Intimidate"], weight_hg = 115 }
+"Medicham" = { stats = [60, 60, 75, 60, 75, 80], growth = "medium_fast", id = 308, abilities = ["Pure Power"], weight_hg = 315 }
+"Meditite" = { stats = [30, 40, 55, 40, 55, 60], growth = "medium_fast", id = 307, abilities = ["Pure Power"], weight_hg = 112 }
+"Meganium" = { stats = [80, 82, 100, 83, 100, 80], growth = "medium_slow", id = 154, abilities = ["Overgrow"], weight_hg = 1005 }
+"Meowth" = { stats = [40, 45, 35, 40, 40, 90], growth = "medium_fast", id = 52, abilities = ["Pickup"], weight_hg = 42 }
+"Metagross" = { stats = [80, 135, 130, 95, 90, 70], growth = "slow", id = 376, abilities = ["Clear Body"], weight_hg = 5500 }
+"Metang" = { stats = [60, 75, 100, 55, 80, 50], growth = "slow", id = 375, abilities = ["Clear Body"], weight_hg = 2025 }
+"Metapod" = { stats = [50, 20, 55, 25, 25, 30], growth = "medium_fast", id = 11, abilities = ["Shed Skin"], weight_hg = 99 }
+"Mew" = { stats = [100, 100, 100, 100, 100, 100], growth = "medium_slow", id = 151, abilities = ["Synchronize"], weight_hg = 40 }
+"Mewtwo" = { stats = [106, 110, 90, 154, 90, 130], growth = "slow", id = 150, abilities = ["Pressure"], weight_hg = 1220 }
+"Mightyena" = { stats = [70, 90, 70, 60, 60, 70], growth = "medium_fast", id = 262, abilities = ["Intimidate"], weight_hg = 370 }
+"Milotic" = { stats = [95, 60, 79, 100, 125, 81], growth = "erratic", id = 350, abilities = ["Marvel Scale"], weight_hg = 1620 }
+"Miltank" = { stats = [95, 80, 105, 40, 70, 100], growth = "slow", id = 241, abilities = ["Thick Fat"], weight_hg = 755 }
+"Minun" = { stats = [60, 40, 50, 75, 85, 95], growth = "medium_fast", id = 312, abilities = ["Minus"], weight_hg = 42 }
+"Misdreavus" = { stats = [60, 60, 60, 85, 85, 85], growth = "fast", id = 200, abilities = ["Levitate"], weight_hg = 10 }
+"Moltres" = { stats = [90, 100, 90, 125, 85, 90], growth = "slow", id = 146, abilities = ["Pressure"], weight_hg = 600 }
+"Mr. Mime" = { stats = [40, 45, 65, 100, 120, 90], growth = "medium_fast", id = 122, abilities = ["Soundproof"], weight_hg = 545 }
+"Mudkip" = { stats = [50, 70, 50, 50, 50, 40], growth = "medium_slow", id = 258, abilities = ["Torrent"], weight_hg = 76 }
+"Muk" = { stats = [105, 105, 75, 65, 100, 50], growth = "medium_fast", id = 89, abilities = ["Stench", "Sticky Hold"], weight_hg = 300 }
+"Murkrow" = { stats = [60, 85, 42, 85, 42, 91], growth = "medium_slow", id = 198, abilities = ["Insomnia"], weight_hg = 21 }
+"Natu" = { stats = [40, 50, 45, 70, 45, 70], growth = "medium_fast", id = 177, abilities = ["Synchronize", "Early Bird"], weight_hg = 20 }
+"Nidoking" = { stats = [81, 92, 77, 85, 75, 85], growth = "medium_slow", id = 34, abilities = ["Poison Point"], weight_hg = 620 }
+"Nidoqueen" = { stats = [90, 82, 87, 75, 85, 76], growth = "medium_slow", id = 31, abilities = ["Poison Point"], weight_hg = 600 }
+"Nidoran♀" = { stats = [55, 47, 52, 40, 40, 41], growth = "medium_slow", id = 29, abilities = ["Poison Point"], weight_hg = 70 }
+"Nidoran♂" = { stats = [46, 57, 40, 40, 40, 50], growth = "medium_slow", id = 32, abilities = ["Poison Point"], weight_hg = 90 }
+"Nidorina" = { stats = [70, 62, 67, 55, 55, 56], growth = "medium_slow", id = 30, abilities = ["Poison Point"], weight_hg = 200 }
+"Nidorino" = { stats = [61, 72, 57, 55, 55, 65], growth = "medium_slow", id = 33, abilities = ["Poison Point"], weight_hg = 195 }
+"Nincada" = { stats = [31, 45, 90, 30, 30, 40], growth = "erratic", id = 290, abilities = ["Compound Eyes"], weight_hg = 55 }
+"Ninetales" = { stats = [73, 76, 75, 81, 100, 100], growth = "medium_fast", id = 38, abilities = ["Flash Fire"], weight_hg = 199 }
+"Ninjask" = { stats = [61, 90, 45, 50, 50, 160], growth = "erratic", id = 291, abilities = ["Speed Boost"], weight_hg = 120 }
+"Noctowl" = { stats = [100, 50, 50, 76, 96, 70], growth = "medium_fast", id = 164, abilities = ["Insomnia", "Keen Eye"], weight_hg = 408 }
+"Nosepass" = { stats = [30, 45, 135, 45, 90, 30], growth = "medium_fast", id = 299, abilities = ["Sturdy", "Magnet Pull"], weight_hg = 970 }
+"Numel" = { stats = [60, 60, 40, 65, 45, 35], growth = "medium_fast", id = 322, abilities = ["Oblivious"], weight_hg = 240 }
+"Nuzleaf" = { stats = [70, 70, 40, 60, 40, 60], growth = "medium_slow", id = 274, abilities = ["Chlorophyll", "Early Bird"], weight_hg = 280 }
+"Octillery" = { stats = [75, 105, 75, 105, 75, 45], growth = "medium_fast", id = 224, abilities = ["Suction Cups"], weight_hg = 285 }
+"Oddish" = { stats = [45, 50, 55, 75, 65, 30], growth = "medium_slow", id = 43, abilities = ["Chlorophyll"], weight_hg = 54 }
+"Omanyte" = { stats = [35, 40, 100, 90, 55, 35], growth = "medium_fast", id = 138, abilities = ["Swift Swim", "Shell Armor"], weight_hg = 75 }
+"Omastar" = { stats = [70, 60, 125, 115, 70, 55], growth = "medium_fast", id = 139, abilities = ["Swift Swim", "Shell Armor"], weight_hg = 350 }
+"Onix" = { stats = [35, 45, 160, 30, 45, 70], growth = "medium_fast", id = 95, abilities = ["Rock Head", "Sturdy"], weight_hg = 2100 }
+"Paras" = { stats = [35, 70, 55, 45, 55, 25], growth = "medium_fast", id = 46, abilities = ["Effect Spore"], weight_hg = 54 }
+"Parasect" = { stats = [60, 95, 80, 60, 80, 30], growth = "medium_fast", id = 47, abilities = ["Effect Spore"], weight_hg = 295 }
+"Pelipper" = { stats = [60, 50, 100, 85, 70, 65], growth = "medium_fast", id = 279, abilities = ["Keen Eye"], weight_hg = 280 }
+"Persian" = { stats = [65, 70, 60, 65, 65, 115], growth = "medium_fast", id = 53, abilities = ["Limber"], weight_hg = 320 }
+"Phanpy" = { stats = [90, 60, 60, 40, 40, 40], growth = "medium_fast", id = 231, abilities = ["Pickup"], weight_hg = 335 }
+"Pichu" = { stats = [20, 40, 15, 35, 35, 60], growth = "medium_fast", id = 172, abilities = ["Static"], weight_hg = 20 }
+"Pidgeot" = { stats = [83, 80, 75, 70, 70, 91], growth = "medium_slow", id = 18, abilities = ["Keen Eye"], weight_hg = 395 }
+"Pidgeotto" = { stats = [63, 60, 55, 50, 50, 71], growth = "medium_slow", id = 17, abilities = ["Keen Eye"], weight_hg = 300 }
+"Pidgey" = { stats = [40, 45, 40, 35, 35, 56], growth = "medium_slow", id = 16, abilities = ["Keen Eye"], weight_hg = 18 }
+"Pikachu" = { stats = [35, 55, 30, 50, 40, 90], growth = "medium_fast", id = 25, abilities = ["Static"], weight_hg = 60 }
+"Piloswine" = { stats = [100, 100, 80, 60, 60, 50], growth = "slow", id = 221, abilities = ["Oblivious"], weight_hg = 558 }
+"Pineco" = { stats = [50, 65, 90, 35, 35, 15], growth = "medium_fast", id = 204, abilities = ["Sturdy"], weight_hg = 72 }
+"Pinsir" = { stats = [65, 125, 100, 55, 70, 85], growth = "slow", id = 127, abilities = ["Hyper Cutter"], weight_hg = 550 }
+"Plusle" = { stats = [60, 50, 40, 85, 75, 95], growth = "medium_fast", id = 311, abilities = ["Plus"], weight_hg = 42 }
+"Politoed" = { stats = [90, 75, 75, 90, 100, 70], growth = "medium_slow", id = 186, abilities = ["Water Absorb", "Damp"], weight_hg = 339 }
+"Poliwag" = { stats = [40, 50, 40, 40, 40, 90], growth = "medium_slow", id = 60, abilities = ["Water Absorb", "Damp"], weight_hg = 124 }
+"Poliwhirl" = { stats = [65, 65, 65, 50, 50, 90], growth = "medium_slow", id = 61, abilities = ["Water Absorb", "Damp"], weight_hg = 200 }
+"Poliwrath" = { stats = [90, 85, 95, 70, 90, 70], growth = "medium_slow", id = 62, abilities = ["Water Absorb", "Damp"], weight_hg = 540 }
+"Ponyta" = { stats = [50, 85, 55, 65, 65, 90], growth = "medium_fast", id = 77, abilities = ["Run Away", "Flash Fire"], weight_hg = 300 }
+"Poochyena" = { stats = [35, 55, 35, 30, 30, 35], growth = "medium_fast", id = 261, abilities = ["Run Away"], weight_hg = 136 }
+"Porygon" = { stats = [65, 60, 70, 85, 75, 40], growth = "medium_fast", id = 137, abilities = ["Trace"], weight_hg = 365 }
+"Porygon2" = { stats = [85, 80, 90, 105, 95, 60], growth = "medium_fast", id = 233, abilities = ["Trace"], weight_hg = 325 }
+"Primeape" = { stats = [65, 105, 60, 60, 70, 95], growth = "medium_fast", id = 57, abilities = ["Vital Spirit"], weight_hg = 320 }
+"Psyduck" = { stats = [50, 52, 48, 65, 50, 55], growth = "medium_fast", id = 54, abilities = ["Damp", "Cloud Nine"], weight_hg = 196 }
+"Pupitar" = { stats = [70, 84, 70, 65, 70, 51], growth = "slow", id = 247, abilities = ["Shed Skin"], weight_hg = 1520 }
+"Quagsire" = { stats = [95, 85, 85, 65, 65, 35], growth = "medium_fast", id = 195, abilities = ["Damp", "Water Absorb"], weight_hg = 750 }
+"Quilava" = { stats = [58, 64, 58, 80, 65, 80], growth = "medium_slow", id = 156, abilities = ["Blaze"], weight_hg = 190 }
+"Qwilfish" = { stats = [65, 95, 75, 55, 55, 85], growth = "medium_fast", id = 211, abilities = ["Poison Point", "Swift Swim"], weight_hg = 39 }
+"Raichu" = { stats = [60, 90, 55, 90, 80, 100], growth = "medium_fast", id = 26, abilities = ["Static"], weight_hg = 300 }
+"Raikou" = { stats = [90, 85, 75, 115, 100, 115], growth = "slow", id = 243, abilities = ["Pressure"], weight_hg = 1780 }
+"Ralts" = { stats = [28, 25, 25, 45, 35, 40], growth = "slow", id = 280, abilities = ["Synchronize", "Trace"], weight_hg = 66 }
+"Rapidash" = { stats = [65, 100, 70, 80, 80, 105], growth = "medium_fast", id = 78, abilities = ["Run Away", "Flash Fire"], weight_hg = 950 }
+"Raticate" = { stats = [55, 81, 60, 50, 70, 97], growth = "medium_fast", id = 20, abilities = ["Run Away", "Guts"], weight_hg = 185 }
+"Rattata" = { stats = [30, 56, 35, 25, 35, 72], growth = "medium_fast", id = 19, abilities = ["Run Away", "Guts"], weight_hg = 35 }
+"Rayquaza" = { stats = [105, 150, 90, 150, 90, 95], growth = "slow", id = 384, abilities = ["Air Lock"], weight_hg = 2065 }
+"Regice" = { stats = [80, 50, 100, 100, 200, 50], growth = "slow", id = 378, abilities = ["Clear Body"], weight_hg = 1750 }
+"Regirock" = { stats = [80, 100, 200, 50, 100, 50], growth = "slow", id = 377, abilities = ["Clear Body"], weight_hg = 2300 }
+"Registeel" = { stats = [80, 75, 150, 75, 150, 50], growth = "slow", id = 379, abilities = ["Clear Body"], weight_hg = 2050 }
+"Relicanth" = { stats = [100, 90, 130, 45, 65, 55], growth = "slow", id = 369, abilities = ["Swift Swim", "Rock Head"], weight_hg = 234 }
+"Remoraid" = { stats = [35, 65, 35, 65, 35, 65], growth = "medium_fast", id = 223, abilities = ["Hustle"], weight_hg = 120 }
+"Rhydon" = { stats = [105, 130, 120, 45, 45, 40], growth = "slow", id = 112, abilities = ["Lightning Rod", "Rock Head"], weight_hg = 1200 }
+"Rhyhorn" = { stats = [80, 85, 95, 30, 30, 25], growth = "slow", id = 111, abilities = ["Lightning Rod", "Rock Head"], weight_hg = 1150 }
+"Roselia" = { stats = [50, 60, 45, 100, 80, 65], growth = "medium_slow", id = 315, abilities = ["Natural Cure", "Poison Point"], weight_hg = 20 }
+"Sableye" = { stats = [50, 75, 75, 65, 65, 50], growth = "medium_slow", id = 302, abilities = ["Keen Eye"], weight_hg = 110 }
+"Salamence" = { stats = [95, 135, 80, 110, 80, 100], growth = "slow", id = 373, abilities = ["Intimidate"], weight_hg = 1026 }
+"Sandshrew" = { stats = [50, 75, 85, 20, 30, 40], growth = "medium_fast", id = 27, abilities = ["Sand Veil"], weight_hg = 120 }
+"Sandslash" = { stats = [75, 100, 110, 45, 55, 65], growth = "medium_fast", id = 28, abilities = ["Sand Veil"], weight_hg = 295 }
+"Sceptile" = { stats = [70, 85, 65, 105, 85, 120], growth = "medium_slow", id = 254, abilities = ["Overgrow"], weight_hg = 522 }
+"Scizor" = { stats = [70, 130, 100, 55, 80, 65], growth = "medium_fast", id = 212, abilities = ["Swarm"], weight_hg = 1180 }
+"Scyther" = { stats = [70, 110, 80, 55, 80, 105], growth = "medium_fast", id = 123, abilities = ["Swarm"], weight_hg = 560 }
+"Seadra" = { stats = [55, 65, 95, 95, 45, 85], growth = "medium_fast", id = 117, abilities = ["Poison Point"], weight_hg = 250 }
+"Seaking" = { stats = [80, 92, 65, 65, 80, 68], growth = "medium_fast", id = 119, abilities = ["Swift Swim", "Water Veil"], weight_hg = 390 }
+"Sealeo" = { stats = [90, 60, 70, 75, 70, 45], growth = "medium_slow", id = 364, abilities = ["Thick Fat"], weight_hg = 876 }
+"Seedot" = { stats = [40, 40, 50, 30, 30, 30], growth = "medium_slow", id = 273, abilities = ["Chlorophyll", "Early Bird"], weight_hg = 40 }
+"Seel" = { stats = [65, 45, 55, 45, 70, 45], growth = "medium_fast", id = 86, abilities = ["Thick Fat"], weight_hg = 900 }
+"Sentret" = { stats = [35, 46, 34, 35, 45, 20], growth = "medium_fast", id = 161, abilities = ["Run Away", "Keen Eye"], weight_hg = 60 }
+"Seviper" = { stats = [73, 100, 60, 100, 60, 65], growth = "fluctuating", id = 336, abilities = ["Shed Skin"], weight_hg = 525 }
+"Sharpedo" = { stats = [70, 120, 40, 95, 40, 95], growth = "slow", id = 319, abilities = ["Rough Skin"], weight_hg = 888 }
+"Shedinja" = { stats = [1, 90, 45, 30, 30, 40], growth = "erratic", id = 292, abilities = ["Wonder Guard"], weight_hg = 12 }
+"Shelgon" = { stats = [65, 95, 100, 60, 50, 50], growth = "slow", id = 372, abilities = ["Rock Head"], weight_hg = 1105 }
+"Shellder" = { stats = [30, 65, 100, 45, 25, 40], growth = "slow", id = 90, abilities = ["Shell Armor"], weight_hg = 40 }
+"Shiftry" = { stats = [90, 100, 60, 90, 60, 80], growth = "medium_slow", id = 275, abilities = ["Chlorophyll", "Early Bird"], weight_hg = 596 }
+"Shroomish" = { stats = [60, 40, 60, 40, 60, 35], growth = "fluctuating", id = 285, abilities = ["Effect Spore"], weight_hg = 45 }
+"Shuckle" = { stats = [20, 10, 230, 10, 230, 5], growth = "medium_slow", id = 213, abilities = ["Sturdy"], weight_hg = 205 }
+"Shuppet" = { stats = [44, 75, 35, 63, 33, 45], growth = "fast", id = 353, abilities = ["Insomnia"], weight_hg = 23 }
+"Silcoon" = { stats = [50, 35, 55, 25, 25, 15], growth = "medium_fast", id = 266, abilities = ["Shed Skin"], weight_hg = 100 }
+"Skarmory" = { stats = [65, 80, 140, 40, 70, 70], growth = "slow", id = 227, abilities = ["Keen Eye", "Sturdy"], weight_hg = 505 }
+"Skiploom" = { stats = [55, 45, 50, 45, 65, 80], growth = "medium_slow", id = 188, abilities = ["Chlorophyll"], weight_hg = 10 }
+"Skitty" = { stats = [50, 45, 45, 35, 35, 50], growth = "fast", id = 300, abilities = ["Cute Charm"], weight_hg = 110 }
+"Slaking" = { stats = [150, 160, 100, 95, 65, 100], growth = "slow", id = 289, abilities = ["Truant"], weight_hg = 1305 }
+"Slakoth" = { stats = [60, 60, 60, 35, 35, 30], growth = "slow", id = 287, abilities = ["Truant"], weight_hg = 240 }
+"Slowbro" = { stats = [95, 75, 110, 100, 80, 30], growth = "medium_fast", id = 80, abilities = ["Oblivious", "Own Tempo"], weight_hg = 785 }
+"Slowking" = { stats = [95, 75, 80, 100, 110, 30], growth = "medium_fast", id = 199, abilities = ["Oblivious", "Own Tempo"], weight_hg = 795 }
+"Slowpoke" = { stats = [90, 65, 65, 40, 40, 15], growth = "medium_fast", id = 79, abilities = ["Oblivious", "Own Tempo"], weight_hg = 360 }
+"Slugma" = { stats = [40, 40, 40, 70, 40, 20], growth = "medium_fast", id = 218, abilities = ["Magma Armor", "Flame Body"], weight_hg = 350 }
+"Smeargle" = { stats = [55, 20, 35, 20, 45, 75], growth = "fast", id = 235, abilities = ["Own Tempo"], weight_hg = 580 }
+"Smoochum" = { stats = [45, 30, 15, 85, 65, 65], growth = "medium_fast", id = 238, abilities = ["Oblivious"], weight_hg = 60 }
+"Sneasel" = { stats = [55, 95, 55, 35, 75, 115], growth = "medium_slow", id = 215, abilities = ["Inner Focus", "Keen Eye"], weight_hg = 280 }
+"Snorlax" = { stats = [160, 110, 65, 65, 110, 30], growth = "slow", id = 143, abilities = ["Immunity", "Thick Fat"], weight_hg = 4600 }
+"Snorunt" = { stats = [50, 50, 50, 50, 50, 50], growth = "medium_fast", id = 361, abilities = ["Inner Focus"], weight_hg = 168 }
+"Snubbull" = { stats = [60, 80, 50, 40, 40, 30], growth = "fast", id = 209, abilities = ["Intimidate", "Run Away"], weight_hg = 78 }
+"Solrock" = { stats = [70, 95, 85, 55, 65, 70], growth = "fast", id = 338, abilities = ["Levitate"], weight_hg = 1540 }
+"Spearow" = { stats = [40, 60, 30, 31, 31, 70], growth = "medium_fast", id = 21, abilities = ["Keen Eye"], weight_hg = 20 }
+"Spheal" = { stats = [70, 40, 50, 55, 50, 25], growth = "medium_slow", id = 363, abilities = ["Thick Fat"], weight_hg = 395 }
+"Spinarak" = { stats = [40, 60, 40, 40, 40, 30], growth = "fast", id = 167, abilities = ["Swarm", "Insomnia"], weight_hg = 85 }
+"Spinda" = { stats = [60, 60, 60, 60, 60, 60], growth = "fast", id = 327, abilities = ["Own Tempo"], weight_hg = 50 }
+"Spoink" = { stats = [60, 25, 35, 70, 80, 60], growth = "fast", id = 325, abilities = ["Thick Fat", "Own Tempo"], weight_hg = 306 }
+"Squirtle" = { stats = [44, 48, 65, 50, 64, 43], growth = "medium_slow", id = 7, abilities = ["Torrent"], weight_hg = 90 }
+"Stantler" = { stats = [73, 95, 62, 85, 65, 85], growth = "slow", id = 234, abilities = ["Intimidate"], weight_hg = 712 }
+"Starmie" = { stats = [60, 75, 85, 100, 85, 115], growth = "slow", id = 121, abilities = ["Illuminate", "Natural Cure"], weight_hg = 800 }
+"Staryu" = { stats = [30, 45, 55, 70, 55, 85], growth = "slow", id = 120, abilities = ["Illuminate", "Natural Cure"], weight_hg = 345 }
+"Steelix" = { stats = [75, 85, 200, 55, 65, 30], growth = "medium_fast", id = 208, abilities = ["Rock Head", "Sturdy"], weight_hg = 4000 }
+"Sudowoodo" = { stats = [70, 100, 115, 30, 65, 30], growth = "medium_fast", id = 185, abilities = ["Sturdy", "Rock Head"], weight_hg = 380 }
+"Suicune" = { stats = [100, 75, 115, 90, 115, 85], growth = "slow", id = 245, abilities = ["Pressure"], weight_hg = 1870 }
+"Sunflora" = { stats = [75, 75, 55, 105, 85, 30], growth = "medium_slow", id = 192, abilities = ["Chlorophyll"], weight_hg = 85 }
+"Sunkern" = { stats = [30, 30, 30, 30, 30, 30], growth = "medium_slow", id = 191, abilities = ["Chlorophyll"], weight_hg = 18 }
+"Surskit" = { stats = [40, 30, 32, 50, 52, 65], growth = "medium_fast", id = 283, abilities = ["Swift Swim"], weight_hg = 17 }
+"Swablu" = { stats = [45, 40, 60, 40, 75, 50], growth = "erratic", id = 333, abilities = ["Natural Cure"], weight_hg = 12 }
+"Swalot" = { stats = [100, 73, 83, 73, 83, 55], growth = "fluctuating", id = 317, abilities = ["Liquid Ooze", "Sticky Hold"], weight_hg = 800 }
+"Swampert" = { stats = [100, 110, 90, 85, 90, 60], growth = "medium_slow", id = 260, abilities = ["Torrent"], weight_hg = 819 }
+"Swellow" = { stats = [60, 85, 60, 50, 50, 125], growth = "medium_slow", id = 277, abilities = ["Guts"], weight_hg = 198 }
+"Swinub" = { stats = [50, 50, 40, 30, 30, 50], growth = "slow", id = 220, abilities = ["Oblivious"], weight_hg = 65 }
+"Taillow" = { stats = [40, 55, 30, 30, 30, 85], growth = "medium_slow", id = 276, abilities = ["Guts"], weight_hg = 23 }
+"Tangela" = { stats = [65, 55, 115, 100, 40, 60], growth = "medium_fast", id = 114, abilities = ["Chlorophyll"], weight_hg = 350 }
+"Tauros" = { stats = [75, 100, 95, 40, 70, 110], growth = "slow", id = 128, abilities = ["Intimidate"], weight_hg = 884 }
+"Teddiursa" = { stats = [60, 80, 50, 50, 50, 40], growth = "medium_fast", id = 216, abilities = ["Pickup"], weight_hg = 88 }
+"Tentacool" = { stats = [40, 40, 35, 50, 100, 70], growth = "slow", id = 72, abilities = ["Clear Body", "Liquid Ooze"], weight_hg = 455 }
+"Tentacruel" = { stats = [80, 70, 65, 80, 120, 100], growth = "slow", id = 73, abilities = ["Clear Body", "Liquid Ooze"], weight_hg = 550 }
+"Togepi" = { stats = [35, 20, 65, 40, 65, 20], growth = "fast", id = 175, abilities = ["Hustle", "Serene Grace"], weight_hg = 15 }
+"Togetic" = { stats = [55, 40, 85, 80, 105, 40], growth = "fast", id = 176, abilities = ["Hustle", "Serene Grace"], weight_hg = 32 }
+"Torchic" = { stats = [45, 60, 40, 70, 50, 45], growth = "medium_slow", id = 255, abilities = ["Blaze"], weight_hg = 25 }
+"Torkoal" = { stats = [70, 85, 140, 85, 70, 20], growth = "medium_fast", id = 324, abilities = ["White Smoke"], weight_hg = 804 }
+"Totodile" = { stats = [50, 65, 64, 44, 48, 43], growth = "medium_slow", id = 158, abilities = ["Torrent"], weight_hg = 95 }
+"Trapinch" = { stats = [45, 100, 45, 45, 45, 10], growth = "medium_slow", id = 328, abilities = ["Hyper Cutter", "Arena Trap"], weight_hg = 150 }
+"Treecko" = { stats = [40, 45, 35, 65, 55, 70], growth = "medium_slow", id = 252, abilities = ["Overgrow"], weight_hg = 50 }
+"Tropius" = { stats = [99, 68, 83, 72, 87, 51], growth = "slow", id = 357, abilities = ["Chlorophyll"], weight_hg = 1000 }
+"Typhlosion" = { stats = [78, 84, 78, 109, 85, 100], growth = "medium_slow", id = 157, abilities = ["Blaze"], weight_hg = 795 }
+"Tyranitar" = { stats = [100, 134, 110, 95, 100, 61], growth = "slow", id = 248, abilities = ["Sand Stream"], weight_hg = 2020 }
+"Tyrogue" = { stats = [35, 35, 35, 35, 35, 35], growth = "medium_fast", id = 236, abilities = ["Guts"], weight_hg = 210 }
+"Umbreon" = { stats = [95, 65, 110, 60, 130, 65], growth = "medium_fast", id = 197, abilities = ["Synchronize"], weight_hg = 270 }
+"Unown" = { stats = [48, 72, 48, 72, 48, 48], growth = "medium_fast", id = 201, abilities = ["Levitate"], weight_hg = 50 }
+"Ursaring" = { stats = [90, 130, 75, 75, 75, 55], growth = "medium_fast", id = 217, abilities = ["Guts"], weight_hg = 1258 }
+"Vaporeon" = { stats = [130, 65, 60, 110, 95, 65], growth = "medium_fast", id = 134, abilities = ["Water Absorb"], weight_hg = 290 }
+"Venomoth" = { stats = [70, 65, 60, 90, 75, 90], growth = "medium_fast", id = 49, abilities = ["Shield Dust"], weight_hg = 125 }
+"Venonat" = { stats = [60, 55, 50, 40, 55, 45], growth = "medium_fast", id = 48, abilities = ["Compound Eyes"], weight_hg = 300 }
+"Venusaur" = { stats = [80, 82, 83, 100, 100, 80], growth = "medium_slow", id = 3, abilities = ["Overgrow"], weight_hg = 1000 }
+"Vibrava" = { stats = [50, 70, 50, 50, 50, 70], growth = "medium_slow", id = 329, abilities = ["Levitate"], weight_hg = 153 }
+"Victreebel" = { stats = [80, 105, 65, 100, 60, 70], growth = "medium_slow", id = 71, abilities = ["Chlorophyll"], weight_hg = 155 }
+"Vigoroth" = { stats = [80, 80, 80, 55, 55, 90], growth = "slow", id = 288, abilities = ["Vital Spirit"], weight_hg = 465 }
+"Vileplume" = { stats = [75, 80, 85, 100, 90, 50], growth = "medium_slow", id = 45, abilities = ["Chlorophyll"], weight_hg = 186 }
+"Volbeat" = { stats = [65, 73, 55, 47, 75, 85], growth = "erratic", id = 313, abilities = ["Illuminate", "Swarm"], weight_hg = 177 }
+"Voltorb" = { stats = [40, 30, 50, 55, 55, 100], growth = "medium_fast", id = 100, abilities = ["Soundproof", "Static"], weight_hg = 104 }
+"Vulpix" = { stats = [38, 41, 40, 50, 65, 65], growth = "medium_fast", id = 37, abilities = ["Flash Fire"], weight_hg = 99 }
+"Wailmer" = { stats = [130, 70, 35, 70, 35, 60], growth = "fluctuating", id = 320, abilities = ["Water Veil", "Oblivious"], weight_hg = 1300 }
+"Wailord" = { stats = [170, 90, 45, 90, 45, 60], growth = "fluctuating", id = 321, abilities = ["Water Veil", "Oblivious"], weight_hg = 3980 }
+"Walrein" = { stats = [110, 80, 90, 95, 90, 65], growth = "medium_slow", id = 365, abilities = ["Thick Fat"], weight_hg = 1506 }
+"Wartortle" = { stats = [59, 63, 80, 65, 80, 58], growth = "medium_slow", id = 8, abilities = ["Torrent"], weight_hg = 225 }
+"Weedle" = { stats = [40, 35, 30, 20, 20, 50], growth = "medium_fast", id = 13, abilities = ["Shield Dust"], weight_hg = 32 }
+"Weepinbell" = { stats = [65, 90, 50, 85, 45, 55], growth = "medium_slow", id = 70, abilities = ["Chlorophyll"], weight_hg = 64 }
+"Weezing" = { stats = [65, 90, 120, 85, 70, 60], growth = "medium_fast", id = 110, abilities = ["Levitate"], weight_hg = 95 }
+"Whiscash" = { stats = [110, 78, 73, 76, 71, 60], growth = "medium_fast", id = 340, abilities = ["Oblivious"], weight_hg = 236 }
+"Whismur" = { stats = [64, 51, 23, 51, 23, 28], growth = "medium_slow", id = 293, abilities = ["Soundproof"], weight_hg = 163 }
+"Wigglytuff" = { stats = [140, 70, 45, 75, 50, 45], growth = "fast", id = 40, abilities = ["Cute Charm"], weight_hg = 120 }
+"Wingull" = { stats = [40, 30, 30, 55, 30, 85], growth = "medium_fast", id = 278, abilities = ["Keen Eye"], weight_hg = 95 }
+"Wobbuffet" = { stats = [190, 33, 58, 33, 58, 33], growth = "medium_fast", id = 202, abilities = ["Shadow Tag"], weight_hg = 285 }
+"Wooper" = { stats = [55, 45, 45, 25, 25, 15], growth = "medium_fast", id = 194, abilities = ["Damp", "Water Absorb"], weight_hg = 85 }
+"Wurmple" = { stats = [45, 45, 35, 20, 30, 20], growth = "medium_fast", id = 265, abilities = ["Shield Dust"], weight_hg = 36 }
+"Wynaut" = { stats = [95, 23, 48, 23, 48, 23], growth = "medium_fast", id = 360, abilities = ["Shadow Tag"], weight_hg = 140 }
+"Xatu" = { stats = [65, 75, 70, 95, 70, 95], growth = "medium_fast", id = 178, abilities = ["Synchronize", "Early Bird"], weight_hg = 150 }
+"Yanma" = { stats = [65, 65, 45, 75, 45, 95], growth = "medium_fast", id = 193, abilities = ["Speed Boost", "Compound Eyes"], weight_hg = 380 }
+"Zangoose" = { stats = [73, 115, 60, 60, 60, 90], growth = "erratic", id = 335, abilities = ["Immunity"], weight_hg = 403 }
+"Zapdos" = { stats = [90, 90, 85, 125, 90, 100], growth = "slow", id = 145, abilities = ["Pressure"], weight_hg = 526 }
+"Zigzagoon" = { stats = [38, 30, 41, 30, 41, 60], growth = "medium_fast", id = 263, abilities = ["Pickup"], weight_hg = 175 }
+"Zubat" = { stats = [40, 45, 35, 30, 40, 55], growth = "medium_fast", id = 41, abilities = ["Inner Focus"], weight_hg = 75 }

@@ -1,0 +1,687 @@
+move_names = [
+  "", "Pound", "Karate Chop", "Double Slap", "Comet Punch", "Mega Punch", "Pay Day", "Fire Punch",
+  "Ice Punch", "Thunder Punch", "Scratch", "Vise Grip", "Guillotine", "Razor Wind", "Swords Dance", "Cut",
+  "Gust", "Wing Attack", "Whirlwind", "Fly", "Bind", "Slam", "Vine Whip", "Stomp",
+  "Double Kick", "Mega Kick", "Jump Kick", "Rolling Kick", "Sand Attack", "Headbutt", "Horn Attack", "Fury Attack",
+  "Horn Drill", "Tackle", "Body Slam", "Wrap", "Take Down", "Thrash", "Double-Edge", "Tail Whip",
+  "Poison Sting", "Twineedle", "Pin Missile", "Leer", "Bite", "Growl", "Roar", "Sing",
+  "Supersonic", "Sonic Boom", "Disable", "Acid", "Ember", "Flamethrower", "Mist", "Water Gun",
+  "Hydro Pump", "Surf", "Ice Beam", "Blizzard", "Psybeam", "Bubble Beam", "Aurora Beam", "Hyper Beam",
+  "Peck", "Drill Peck", "Submission", "Low Kick", "Counter", "Seismic Toss", "Strength", "Absorb",
+  "Mega Drain", "Leech Seed", "Growth", "Razor Leaf", "Solar Beam", "Poison Powder", "Stun Spore", "Sleep Powder",
+  "Petal Dance", "String Shot", "Dragon Rage", "Fire Spin", "Thunder Shock", "Thunderbolt", "Thunder Wave", "Thunder",
+  "Rock Throw", "Earthquake", "Fissure", "Dig", "Toxic", "Confusion", "Psychic", "Hypnosis",
+  "Meditate", "Agility", "Quick Attack", "Rage", "Teleport", "Night Shade", "Mimic", "Screech",
+  "Double Team", "Recover", "Harden", "Minimize", "Smokescreen", "Confuse Ray", "Withdraw", "Defense Curl",
+  "Barrier", "Light Screen", "Haze", "Reflect", "Focus Energy", "Bide", "Metronome", "Mirror Move",
+  "Self-Destruct", "Egg Bomb", "Lick", "Smog", "Sludge", "Bone Club", "Fire Blast", "Waterfall",
+  "Clamp", "Swift", "Skull Bash", "Spike Cannon", "Constrict", "Amnesia", "Kinesis", "Soft-Boiled",
+  "High Jump Kick", "Glare", "Dream Eater", "Poison Gas", "Barrage", "Leech Life", "Lovely Kiss", "Sky Attack",
+  "Transform", "Bubble", "Dizzy Punch", "Spore", "Flash", "Psywave", "Splash", "Acid Armor",
+  "Crabhammer", "Explosion", "Fury Swipes", "Bonemerang", "Rest", "Rock Slide", "Hyper Fang", "Sharpen",
+  "Conversion", "Tri Attack", "Super Fang", "Slash", "Substitute", "Struggle", "Sketch", "Triple Kick",
+  "Thief", "Spider Web", "Mind Reader", "Nightmare", "Flame Wheel", "Snore", "Curse", "Flail",
+  "Conversion 2", "Aeroblast", "Cotton Spore", "Reversal", "Spite", "Powder Snow", "Protect", "Mach Punch",
+  "Scary Face", "Feint Attack", "Sweet Kiss", "Belly Drum", "Sludge Bomb", "Mud-Slap", "Octazooka", "Spikes",
+  "Zap Cannon", "Foresight", "Destiny Bond", "Perish Song", "Icy Wind", "Detect", "Bone Rush", "Lock-On",
+  "Outrage", "Sandstorm", "Giga Drain", "Endure", "Charm", "Rollout", "False Swipe", "Swagger",
+  "Milk Drink", "Spark", "Fury Cutter", "Steel Wing", "Mean Look", "Attract", "Sleep Talk", "Heal Bell",
+  "Return", "Present", "Frustration", "Safeguard", "Pain Split", "Sacred Fire", "Magnitude", "Dynamic Punch",
+  "Megahorn", "Dragon Breath", "Baton Pass", "Encore", "Pursuit", "Rapid Spin", "Sweet Scent", "Iron Tail",
+  "Metal Claw", "Vital Throw", "Morning Sun", "Synthesis", "Moonlight", "Hidden Power", "Cross Chop", "Twister",
+  "Rain Dance", "Sunny Day", "Crunch", "Mirror Coat", "Psych Up", "Extreme Speed", "Ancient Power", "Shadow Ball",
+  "Future Sight", "Rock Smash", "Whirlpool", "Beat Up", "Fake Out", "Uproar", "Stockpile", "Spit Up",
+  "Swallow", "Heat Wave", "Hail", "Torment", "Flatter", "Will-O-Wisp", "Memento", "Facade",
+  "Focus Punch", "Smelling Salts", "Follow Me", "Nature Power", "Charge", "Taunt", "Helping Hand", "Trick",
+  "Role Play", "Wish", "Assist", "Ingrain", "Superpower", "Magic Coat", "Recycle", "Revenge",
+  "Brick Break", "Yawn", "Knock Off", "Endeavor", "Eruption", "Skill Swap", "Imprison", "Refresh",
+  "Grudge", "Snatch", "Secret Power", "Dive", "Arm Thrust", "Camouflage", "Tail Glow", "Luster Purge",
+  "Mist Ball", "Feather Dance", "Teeter Dance", "Blaze Kick", "Mud Sport", "Ice Ball", "Needle Arm", "Slack Off",
+  "Hyper Voice", "Poison Fang", "Crush Claw", "Blast Burn", "Hydro Cannon", "Meteor Mash", "Astonish", "Weather Ball",
+  "Aromatherapy", "Fake Tears", "Air Cutter", "Overheat", "Odor Sleuth", "Rock Tomb", "Silver Wind", "Metal Sound",
+  "Grass Whistle", "Tickle", "Cosmic Power", "Water Spout", "Signal Beam", "Shadow Punch", "Extrasensory", "Sky Uppercut",
+  "Sand Tomb", "Sheer Cold", "Muddy Water", "Bullet Seed", "Aerial Ace", "Icicle Spear", "Iron Defense", "Block",
+  "Howl", "Dragon Claw", "Frenzy Plant", "Bulk Up", "Bounce", "Mud Shot", "Poison Tail", "Covet",
+  "Volt Tackle", "Magical Leaf", "Water Sport", "Calm Mind", "Leaf Blade", "Dragon Dance", "Rock Blast", "Shock Wave",
+  "Water Pulse", "Doom Desire", "Psycho Boost", "Roost", "Gravity", "Miracle Eye", "Wake-Up Slap", "Hammer Arm",
+  "Gyro Ball", "Healing Wish", "Brine", "Natural Gift", "Feint", "Pluck", "Tailwind", "Acupressure",
+  "Metal Burst", "U-turn", "Close Combat", "Payback", "Assurance", "Embargo", "Fling", "Psycho Shift",
+  "Trump Card", "Heal Block", "Wring Out", "Power Trick", "Gastro Acid", "Lucky Chant", "Me First", "Copycat",
+  "Power Swap", "Guard Swap", "Punishment", "Last Resort", "Worry Seed", "Sucker Punch", "Toxic Spikes", "Heart Swap",
+  "Aqua Ring", "Magnet Rise", "Flare Blitz", "Force Palm", "Aura Sphere", "Rock Polish", "Poison Jab", "Dark Pulse",
+  "Night Slash", "Aqua Tail", "Seed Bomb", "Air Slash", "X-Scissor", "Bug Buzz", "Dragon Pulse", "Dragon Rush",
+  "Power Gem", "Drain Punch", "Vacuum Wave", "Focus Blast", "Energy Ball", "Brave Bird", "Earth Power", "Switcheroo",
+  "Giga Impact", "Nasty Plot", "Bullet Punch", "Avalanche", "Ice Shard", "Shadow Claw", "Thunder Fang", "Ice Fang",
+  "Fire Fang", "Shadow Sneak", "Mud Bomb", "Psycho Cut", "Zen Headbutt", "Mirror Shot", "Flash Cannon", "Rock Climb",
+  "Defog", "Trick Room", "Draco Meteor", "Discharge", "Lava Plume", "Leaf Storm", "Power Whip", "Rock Wrecker",
+  "Cross Poison", "Gunk Shot", "Iron Head", "Magnet Bomb", "Stone Edge", "Captivate", "Stealth Rock", "Grass Knot",
+  "Chatter", "Judgment", "Bug Bite", "Charge Beam", "Wood Hammer", "Aqua Jet", "Attack Order", "Defend Order",
+  "Heal Order", "Head Smash", "Double Hit", "Roar of Time", "Spacial Rend", "Lunar Dance", "Crush Grip", "Magma Storm",
+  "Dark Void", "Seed Flare", "Ominous Wind", "Shadow Force", "Hone Claws", "Wide Guard", "Guard Split", "Power Split",
+  "Wonder Room", "Psyshock", "Venoshock", "Autotomize", "Rage Powder", "Telekinesis", "Magic Room", "Smack Down",
+  "Storm Throw", "Flame Burst", "Sludge Wave", "Quiver Dance", "Heavy Slam", "Synchronoise", "Electro Ball", "Soak",
+  "Flame Charge", "Coil", "Low Sweep", "Acid Spray", "Foul Play", "Simple Beam", "Entrainment", "After You",
+  "Round", "Echoed Voice", "Chip Away", "Clear Smog", "Stored Power", "Quick Guard", "Ally Switch", "Scald",
+  "Shell Smash", "Heal Pulse", "Hex", "Sky Drop", "Shift Gear", "Circle Throw", "Incinerate", "Quash",
+  "Acrobatics", "Reflect Type", "Retaliate", "Final Gambit", "Bestow", "Inferno", "Water Pledge", "Fire Pledge",
+  "Grass Pledge", "Volt Switch", "Struggle Bug", "Bulldoze", "Frost Breath", "Dragon Tail", "Work Up", "Electroweb",
+  "Wild Charge", "Drill Run", "Dual Chop", "Heart Stamp", "Horn Leech", "Sacred Sword", "Razor Shell", "Heat Crash",
+  "Leaf Tornado", "Steamroller", "Cotton Guard", "Night Daze", "Psystrike", "Tail Slap", "Hurricane", "Head Charge",
+  "Gear Grind", "Searing Shot", "Techno Blast", "Relic Song", "Secret Sword", "Glaciate", "Bolt Strike", "Blue Flare",
+  "Fiery Dance", "Freeze Shock", "Ice Burn", "Snarl", "Icicle Crash", "V-create", "Fusion Flare", "Fusion Bolt",
+]
+item_names = [
+  "None", "Master Ball", "Ultra Ball", "Great Ball", "Poké Ball", "Safari Ball", "Net Ball", "Dive Ball",
+  "Nest Ball", "Repeat Ball", "Timer Ball", "Luxury Ball", "Premier Ball", "Dusk Ball", "Heal Ball", "Quick Ball",
+  "Cherish Ball", "Potion", "Antidote", "Burn Heal", "Ice Heal", "Awakening", "Paralyze Heal", "Full Restore",
+  "Max Potion", "Hyper Potion", "Super Potion", "Full Heal", "Revive", "Max Revive", "Fresh Water", "Soda Pop",
+  "Lemonade", "Moomoo Milk", "Energy Powder", "Energy Root", "Heal Powder", "Revival Herb", "Ether", "Max Ether",
+  "Elixir", "Max Elixir", "Lava Cookie", "Berry Juice", "Sacred Ash", "HP Up", "Protein", "Iron",
+  "Carbos", "Calcium", "Rare Candy", "PP Up", "Zinc", "PP Max", "Old Gateau", "Guard Spec.",
+  "Dire Hit", "X Attack", "X Defense", "X Speed", "X Accuracy", "X Sp. Atk", "X Sp. Def", "Poké Doll",
+  "Fluffy Tail", "Blue Flute", "Yellow Flute", "Red Flute", "Black Flute", "White Flute", "Shoal Salt", "Shoal Shell",
+  "Red Shard", "Blue Shard", "Yellow Shard", "Green Shard", "Super Repel", "Max Repel", "Escape Rope", "Repel",
+  "Sun Stone", "Moon Stone", "Fire Stone", "Thunder Stone", "Water Stone", "Leaf Stone", "Tiny Mushroom", "Big Mushroom",
+  "Pearl", "Big Pearl", "Stardust", "Star Piece", "Nugget", "Heart Scale", "Honey", "Growth Mulch",
+  "Damp Mulch", "Stable Mulch", "Gooey Mulch", "Root Fossil", "Claw Fossil", "Helix Fossil", "Dome Fossil", "Old Amber",
+  "Armor Fossil", "Skull Fossil", "Rare Bone", "Shiny Stone", "Dusk Stone", "Dawn Stone", "Oval Stone", "Odd Keystone",
+  "Griseous Orb", "Tea", "???", "Autograph", "Douse Drive", "Shock Drive", "Burn Drive", "Chill Drive",
+  "???", "Pokémon Box Link", "Medicine Pocket", "TM Case", "Candy Jar", "Power-Up Pocket", "Clothing Trunk", "Catching Pocket",
+  "Battle Pocket", "???", "???", "???", "???", "???", "Sweet Heart", "Adamant Orb",
+  "Lustrous Orb", "Greet Mail", "Favored Mail", "RSVP Mail", "Thanks Mail", "Inquiry Mail", "Like Mail", "Reply Mail",
+  "Bridge Mail S", "Bridge Mail D", "Bridge Mail T", "Bridge Mail V", "Bridge Mail M", "Cheri Berry", "Chesto Berry", "Pecha Berry",
+  "Rawst Berry", "Aspear Berry", "Leppa Berry", "Oran Berry", "Persim Berry", "Lum Berry", "Sitrus Berry", "Figy Berry",
+  "Wiki Berry", "Mago Berry", "Aguav Berry", "Iapapa Berry", "Razz Berry", "Bluk Berry", "Nanab Berry", "Wepear Berry",
+  "Pinap Berry", "Pomeg Berry", "Kelpsy Berry", "Qualot Berry", "Hondew Berry", "Grepa Berry", "Tamato Berry", "Cornn Berry",
+  "Magost Berry", "Rabuta Berry", "Nomel Berry", "Spelon Berry", "Pamtre Berry", "Watmel Berry", "Durin Berry", "Belue Berry",
+  "Occa Berry", "Passho Berry", "Wacan Berry", "Rindo Berry", "Yache Berry", "Chople Berry", "Kebia Berry", "Shuca Berry",
+  "Coba Berry", "Payapa Berry", "Tanga Berry", "Charti Berry", "Kasib Berry", "Haban Berry", "Colbur Berry", "Babiri Berry",
+  "Chilan Berry", "Liechi Berry", "Ganlon Berry", "Salac Berry", "Petaya Berry", "Apicot Berry", "Lansat Berry", "Starf Berry",
+  "Enigma Berry", "Micle Berry", "Custap Berry", "Jaboca Berry", "Rowap Berry", "Bright Powder", "White Herb", "Macho Brace",
+  "Exp. Share", "Quick Claw", "Soothe Bell", "Mental Herb", "Choice Band", "King’s Rock", "Silver Powder", "Amulet Coin",
+  "Cleanse Tag", "Soul Dew", "Deep Sea Tooth", "Deep Sea Scale", "Smoke Ball", "Everstone", "Focus Band", "Lucky Egg",
+  "Scope Lens", "Metal Coat", "Leftovers", "Dragon Scale", "Light Ball", "Soft Sand", "Hard Stone", "Miracle Seed",
+  "Black Glasses", "Black Belt", "Magnet", "Mystic Water", "Sharp Beak", "Poison Barb", "Never-Melt Ice", "Spell Tag",
+  "Twisted Spoon", "Charcoal", "Dragon Fang", "Silk Scarf", "Upgrade", "Shell Bell", "Sea Incense", "Lax Incense",
+  "Lucky Punch", "Metal Powder", "Thick Club", "Leek", "Red Scarf", "Blue Scarf", "Pink Scarf", "Green Scarf",
+  "Yellow Scarf", "Wide Lens", "Muscle Band", "Wise Glasses", "Expert Belt", "Light Clay", "Life Orb", "Power Herb",
+  "Toxic Orb", "Flame Orb", "Quick Powder", "Focus Sash", "Zoom Lens", "Metronome", "Iron Ball", "Lagging Tail",
+  "Destiny Knot", "Black Sludge", "Icy Rock", "Smooth Rock", "Heat Rock", "Damp Rock", "Grip Claw", "Choice Scarf",
+  "Sticky Barb", "Power Bracer", "Power Belt", "Power Lens", "Power Band", "Power Anklet", "Power Weight", "Shed Shell",
+  "Big Root", "Choice Specs", "Flame Plate", "Splash Plate", "Zap Plate", "Meadow Plate", "Icicle Plate", "Fist Plate",
+  "Toxic Plate", "Earth Plate", "Sky Plate", "Mind Plate", "Insect Plate", "Stone Plate", "Spooky Plate", "Draco Plate",
+  "Dread Plate", "Iron Plate", "Odd Incense", "Rock Incense", "Full Incense", "Wave Incense", "Rose Incense", "Luck Incense",
+  "Pure Incense", "Protector", "Electirizer", "Magmarizer", "Dubious Disc", "Reaper Cloth", "Razor Claw", "Razor Fang",
+  "TM01", "TM02", "TM03", "TM04", "TM05", "TM06", "TM07", "TM08",
+  "TM09", "TM10", "TM11", "TM12", "TM13", "TM14", "TM15", "TM16",
+  "TM17", "TM18", "TM19", "TM20", "TM21", "TM22", "TM23", "TM24",
+  "TM25", "TM26", "TM27", "TM28", "TM29", "TM30", "TM31", "TM32",
+  "TM33", "TM34", "TM35", "TM36", "TM37", "TM38", "TM39", "TM40",
+  "TM41", "TM42", "TM43", "TM44", "TM45", "TM46", "TM47", "TM48",
+  "TM49", "TM50", "TM51", "TM52", "TM53", "TM54", "TM55", "TM56",
+  "TM57", "TM58", "TM59", "TM60", "TM61", "TM62", "TM63", "TM64",
+  "TM65", "TM66", "TM67", "TM68", "TM69", "TM70", "TM71", "TM72",
+  "TM73", "TM74", "TM75", "TM76", "TM77", "TM78", "TM79", "TM80",
+  "TM81", "TM82", "TM83", "TM84", "TM85", "TM86", "TM87", "TM88",
+  "TM89", "TM90", "TM91", "TM92", "HM01", "HM02", "HM03", "HM04",
+  "HM05", "HM06", "???", "???", "Explorer Kit", "Loot Sack", "Rule Book", "Poké Radar",
+  "Point Card", "Journal", "Seal Case", "Fashion Case", "Seal Bag", "Pal Pad", "Works Key", "Old Charm",
+  "Galactic Key", "Red Chain", "Town Map", "Vs. Seeker", "Coin Case", "Old Rod", "Good Rod", "Super Rod",
+  "Sprayduck", "Poffin Case", "Bike", "Suite Key", "Oak’s Letter", "Lunar Feather", "Member Card", "Azure Flute",
+  "S.S. Ticket", "Contest Pass", "Magma Stone", "Parcel", "Coupon 1", "Coupon 2", "Coupon 3", "Storage Key",
+  "Secret Medicine", "Vs. Recorder", "Gracidea", "Secret Key", "Apricorn Box", "Unown Report", "Berry Pots", "Dowsing Machine",
+  "Blue Card", "Slowpoke Tail", "Clear Bell", "Card Key", "Basement Key", "Squirt Bottle", "Red Scale", "Lost Item",
+  "Pass", "Machine Part", "Silver Wing", "Rainbow Wing", "Mystery Egg", "Red Apricorn", "Blue Apricorn", "Yellow Apricorn",
+  "Green Apricorn", "Pink Apricorn", "White Apricorn", "Black Apricorn", "Fast Ball", "Level Ball", "Lure Ball", "Heavy Ball",
+  "Love Ball", "Friend Ball", "Moon Ball", "Sport Ball", "Park Ball", "Photo Album", "GB Sounds", "Tidal Bell",
+  "Rage Candy Bar", "Data Card 01", "Data Card 02", "Data Card 03", "Data Card 04", "Data Card 05", "Data Card 06", "Data Card 07",
+  "Data Card 08", "Data Card 09", "Data Card 10", "Data Card 11", "Data Card 12", "Data Card 13", "Data Card 14", "Data Card 15",
+  "Data Card 16", "Data Card 17", "Data Card 18", "Data Card 19", "Data Card 20", "Data Card 21", "Data Card 22", "Data Card 23",
+  "Data Card 24", "Data Card 25", "Data Card 26", "Data Card 27", "Jade Orb", "Lock Capsule", "Red Orb", "Blue Orb",
+  "Enigma Stone", "Prism Scale", "Eviolite", "Float Stone", "Rocky Helmet", "Air Balloon", "Red Card", "Ring Target",
+  "Binding Band", "Absorb Bulb", "Cell Battery", "Eject Button", "Fire Gem", "Water Gem", "Electric Gem", "Grass Gem",
+  "Ice Gem", "Fighting Gem", "Poison Gem", "Ground Gem", "Flying Gem", "Psychic Gem", "Bug Gem", "Rock Gem",
+  "Ghost Gem", "Dragon Gem", "Dark Gem", "Steel Gem", "Normal Gem", "Health Feather", "Muscle Feather", "Resist Feather",
+  "Genius Feather", "Clever Feather", "Swift Feather", "Pretty Feather", "Cover Fossil", "Plume Fossil", "Liberty Pass", "Pass Orb",
+  "Dream Ball", "Poké Toy", "Prop Case", "Dragon Skull", "Balm Mushroom", "Big Nugget", "Pearl String", "Comet Shard",
+  "Relic Copper", "Relic Silver", "Relic Gold", "Relic Vase", "Relic Band", "Relic Statue", "Relic Crown", "Casteliacone",
+  "Dire Hit 2", "X Speed 2", "X Sp. Atk 2", "X Sp. Def 2", "X Defense 2", "X Attack 2", "X Accuracy 2", "X Speed 3",
+  "X Sp. Atk 3", "X Sp. Def 3", "X Defense 3", "X Attack 3", "X Accuracy 3", "X Speed 6", "X Sp. Atk 6", "X Sp. Def 6",
+  "X Defense 6", "X Attack 6", "X Accuracy 6", "Ability Urge", "Item Drop", "Item Urge", "Reset Urge", "Dire Hit 3",
+  "Light Stone", "Dark Stone", "TM93", "TM94", "TM95", "Xtransceiver", "???", "Gram 1",
+  "Gram 2", "Gram 3", "Xtransceiver", "Medal Box", "DNA Splicers", "DNA Splicers", "Permit", "Oval Charm",
+  "Shiny Charm", "Plasma Card", "Grubby Hanky", "Colress Machine", "Dropped Item", "Dropped Item", "Reveal Glass",
+]
+ability_names = [
+  "—", "Stench", "Drizzle", "Speed Boost", "Battle Armor", "Sturdy", "Damp", "Limber",
+  "Sand Veil", "Static", "Volt Absorb", "Water Absorb", "Oblivious", "Cloud Nine", "Compound Eyes", "Insomnia",
+  "Color Change", "Immunity", "Flash Fire", "Shield Dust", "Own Tempo", "Suction Cups", "Intimidate", "Shadow Tag",
+  "Rough Skin", "Wonder Guard", "Levitate", "Effect Spore", "Synchronize", "Clear Body", "Natural Cure", "Lightning Rod",
+  "Serene Grace", "Swift Swim", "Chlorophyll", "Illuminate", "Trace", "Huge Power", "Poison Point", "Inner Focus",
+  "Magma Armor", "Water Veil", "Magnet Pull", "Soundproof", "Rain Dish", "Sand Stream", "Pressure", "Thick Fat",
+  "Early Bird", "Flame Body", "Run Away", "Keen Eye", "Hyper Cutter", "Pickup", "Truant", "Hustle",
+  "Cute Charm", "Plus", "Minus", "Forecast", "Sticky Hold", "Shed Skin", "Guts", "Marvel Scale",
+  "Liquid Ooze", "Overgrow", "Blaze", "Torrent", "Swarm", "Rock Head", "Drought", "Arena Trap",
+  "Vital Spirit", "White Smoke", "Pure Power", "Shell Armor", "Air Lock", "Tangled Feet", "Motor Drive", "Rivalry",
+  "Steadfast", "Snow Cloak", "Gluttony", "Anger Point", "Unburden", "Heatproof", "Simple", "Dry Skin",
+  "Download", "Iron Fist", "Poison Heal", "Adaptability", "Skill Link", "Hydration", "Solar Power", "Quick Feet",
+  "Normalize", "Sniper", "Magic Guard", "No Guard", "Stall", "Technician", "Leaf Guard", "Klutz",
+  "Mold Breaker", "Super Luck", "Aftermath", "Anticipation", "Forewarn", "Unaware", "Tinted Lens", "Filter",
+  "Slow Start", "Scrappy", "Storm Drain", "Ice Body", "Solid Rock", "Snow Warning", "Honey Gather", "Frisk",
+  "Reckless", "Multitype", "Flower Gift", "Bad Dreams", "Pickpocket", "Sheer Force", "Contrary", "Unnerve",
+  "Defiant", "Defeatist", "Cursed Body", "Healer", "Friend Guard", "Weak Armor", "Heavy Metal", "Light Metal",
+  "Multiscale", "Toxic Boost", "Flare Boost", "Harvest", "Telepathy", "Moody", "Overcoat", "Poison Touch",
+  "Regenerator", "Big Pecks", "Sand Rush", "Wonder Skin", "Analytic", "Illusion", "Imposter", "Infiltrator",
+  "Mummy", "Moxie", "Justified", "Rattled", "Magic Bounce", "Sap Sipper", "Prankster", "Sand Force",
+  "Iron Barbs", "Zen Mode", "Victory Star", "Turboblaze", "Teravolt",
+]
+
+[species]
+"Bulbasaur" = { stats = [45, 49, 49, 65, 65, 45], growth = "medium_slow", id = 1, abilities = ["Overgrow"], weight_hg = 69 }
+"Ivysaur" = { stats = [60, 62, 63, 80, 80, 60], growth = "medium_slow", id = 2, abilities = ["Overgrow"], weight_hg = 130 }
+"Venusaur" = { stats = [80, 82, 83, 100, 100, 80], growth = "medium_slow", id = 3, abilities = ["Overgrow"], weight_hg = 1000 }
+"Charmander" = { stats = [39, 52, 43, 60, 50, 65], growth = "medium_slow", id = 4, abilities = ["Blaze"], weight_hg = 85 }
+"Charmeleon" = { stats = [58, 64, 58, 80, 65, 80], growth = "medium_slow", id = 5, abilities = ["Blaze"], weight_hg = 190 }
+"Charizard" = { stats = [78, 84, 78, 109, 85, 100], growth = "medium_slow", id = 6, abilities = ["Blaze"], weight_hg = 905 }
+"Squirtle" = { stats = [44, 48, 65, 50, 64, 43], growth = "medium_slow", id = 7, abilities = ["Torrent"], weight_hg = 90 }
+"Wartortle" = { stats = [59, 63, 80, 65, 80, 58], growth = "medium_slow", id = 8, abilities = ["Torrent"], weight_hg = 225 }
+"Blastoise" = { stats = [79, 83, 100, 85, 105, 78], growth = "medium_slow", id = 9, abilities = ["Torrent"], weight_hg = 855 }
+"Caterpie" = { stats = [45, 30, 35, 20, 20, 45], growth = "medium_fast", id = 10, abilities = ["Shield Dust"], weight_hg = 29 }
+"Metapod" = { stats = [50, 20, 55, 25, 25, 30], growth = "medium_fast", id = 11, abilities = ["Shed Skin"], weight_hg = 99 }
+"Butterfree" = { stats = [60, 45, 50, 80, 80, 70], growth = "medium_fast", id = 12, abilities = ["Compound Eyes"], weight_hg = 320 }
+"Weedle" = { stats = [40, 35, 30, 20, 20, 50], growth = "medium_fast", id = 13, abilities = ["Shield Dust"], weight_hg = 32 }
+"Kakuna" = { stats = [45, 25, 50, 25, 25, 35], growth = "medium_fast", id = 14, abilities = ["Shed Skin"], weight_hg = 100 }
+"Beedrill" = { stats = [65, 80, 40, 45, 80, 75], growth = "medium_fast", id = 15, abilities = ["Swarm"], weight_hg = 295 }
+"Pidgey" = { stats = [40, 45, 40, 35, 35, 56], growth = "medium_slow", id = 16, abilities = ["Keen Eye", "Tangled Feet"], weight_hg = 18 }
+"Pidgeotto" = { stats = [63, 60, 55, 50, 50, 71], growth = "medium_slow", id = 17, abilities = ["Keen Eye", "Tangled Feet"], weight_hg = 300 }
+"Pidgeot" = { stats = [83, 80, 75, 70, 70, 91], growth = "medium_slow", id = 18, abilities = ["Keen Eye", "Tangled Feet"], weight_hg = 395 }
+"Rattata" = { stats = [30, 56, 35, 25, 35, 72], growth = "medium_fast", id = 19, abilities = ["Run Away", "Guts"], weight_hg = 35 }
+"Raticate" = { stats = [55, 81, 60, 50, 70, 97], growth = "medium_fast", id = 20, abilities = ["Run Away", "Guts"], weight_hg = 185 }
+"Spearow" = { stats = [40, 60, 30, 31, 31, 70], growth = "medium_fast", id = 21, abilities = ["Keen Eye"], weight_hg = 20 }
+"Fearow" = { stats = [65, 90, 65, 61, 61, 100], growth = "medium_fast", id = 22, abilities = ["Keen Eye"], weight_hg = 380 }
+"Ekans" = { stats = [35, 60, 44, 40, 54, 55], growth = "medium_fast", id = 23, abilities = ["Intimidate", "Shed Skin"], weight_hg = 69 }
+"Arbok" = { stats = [60, 85, 69, 65, 79, 80], growth = "medium_fast", id = 24, abilities = ["Intimidate", "Shed Skin"], weight_hg = 650 }
+"Pikachu" = { stats = [35, 55, 30, 50, 40, 90], growth = "medium_fast", id = 25, abilities = ["Static"], weight_hg = 60 }
+"Raichu" = { stats = [60, 90, 55, 90, 80, 100], growth = "medium_fast", id = 26, abilities = ["Static"], weight_hg = 300 }
+"Sandshrew" = { stats = [50, 75, 85, 20, 30, 40], growth = "medium_fast", id = 27, abilities = ["Sand Veil"], weight_hg = 120 }
+"Sandslash" = { stats = [75, 100, 110, 45, 55, 65], growth = "medium_fast", id = 28, abilities = ["Sand Veil"], weight_hg = 295 }
+"Nidoran♀" = { stats = [55, 47, 52, 40, 40, 41], growth = "medium_slow", id = 29, abilities = ["Poison Point", "Rivalry"], weight_hg = 70 }
+"Nidorina" = { stats = [70, 62, 67, 55, 55, 56], growth = "medium_slow", id = 30, abilities = ["Poison Point", "Rivalry"], weight_hg = 200 }
+"Nidoqueen" = { stats = [90, 82, 87, 75, 85, 76], growth = "medium_slow", id = 31, abilities = ["Poison Point", "Rivalry"], weight_hg = 600 }
+"Nidoran♂" = { stats = [46, 57, 40, 40, 40, 50], growth = "medium_slow", id = 32, abilities = ["Poison Point", "Rivalry"], weight_hg = 90 }
+"Nidorino" = { stats = [61, 72, 57, 55, 55, 65], growth = "medium_slow", id = 33, abilities = ["Poison Point", "Rivalry"], weight_hg = 195 }
+"Nidoking" = { stats = [81, 92, 77, 85, 75, 85], growth = "medium_slow", id = 34, abilities = ["Poison Point", "Rivalry"], weight_hg = 620 }
+"Clefairy" = { stats = [70, 45, 48, 60, 65, 35], growth = "fast", id = 35, abilities = ["Cute Charm", "Magic Guard"], weight_hg = 75 }
+"Clefable" = { stats = [95, 70, 73, 85, 90, 60], growth = "fast", id = 36, abilities = ["Cute Charm", "Magic Guard"], weight_hg = 400 }
+"Vulpix" = { stats = [38, 41, 40, 50, 65, 65], growth = "medium_fast", id = 37, abilities = ["Flash Fire"], weight_hg = 99 }
+"Ninetales" = { stats = [73, 76, 75, 81, 100, 100], growth = "medium_fast", id = 38, abilities = ["Flash Fire"], weight_hg = 199 }
+"Jigglypuff" = { stats = [115, 45, 20, 45, 25, 20], growth = "fast", id = 39, abilities = ["Cute Charm"], weight_hg = 55 }
+"Wigglytuff" = { stats = [140, 70, 45, 75, 50, 45], growth = "fast", id = 40, abilities = ["Cute Charm"], weight_hg = 120 }
+"Zubat" = { stats = [40, 45, 35, 30, 40, 55], growth = "medium_fast", id = 41, abilities = ["Inner Focus"], weight_hg = 75 }
+"Golbat" = { stats = [75, 80, 70, 65, 75, 90], growth = "medium_fast", id = 42, abilities = ["Inner Focus"], weight_hg = 550 }
+"Oddish" = { stats = [45, 50, 55, 75, 65, 30], growth = "medium_slow", id = 43, abilities = ["Chlorophyll"], weight_hg = 54 }
+"Gloom" = { stats = [60, 65, 70, 85, 75, 40], growth = "medium_slow", id = 44, abilities = ["Chlorophyll"], weight_hg = 86 }
+"Vileplume" = { stats = [75, 80, 85, 100, 90, 50], growth = "medium_slow", id = 45, abilities = ["Chlorophyll"], weight_hg = 186 }
+"Paras" = { stats = [35, 70, 55, 45, 55, 25], growth = "medium_fast", id = 46, abilities = ["Effect Spore", "Dry Skin"], weight_hg = 54 }
+"Parasect" = { stats = [60, 95, 80, 60, 80, 30], growth = "medium_fast", id = 47, abilities = ["Effect Spore", "Dry Skin"], weight_hg = 295 }
+"Venonat" = { stats = [60, 55, 50, 40, 55, 45], growth = "medium_fast", id = 48, abilities = ["Compound Eyes", "Tinted Lens"], weight_hg = 300 }
+"Venomoth" = { stats = [70, 65, 60, 90, 75, 90], growth = "medium_fast", id = 49, abilities = ["Shield Dust", "Tinted Lens"], weight_hg = 125 }
+"Diglett" = { stats = [10, 55, 25, 35, 45, 95], growth = "medium_fast", id = 50, abilities = ["Sand Veil", "Arena Trap"], weight_hg = 8 }
+"Dugtrio" = { stats = [35, 80, 50, 50, 70, 120], growth = "medium_fast", id = 51, abilities = ["Sand Veil", "Arena Trap"], weight_hg = 333 }
+"Meowth" = { stats = [40, 45, 35, 40, 40, 90], growth = "medium_fast", id = 52, abilities = ["Pickup", "Technician"], weight_hg = 42 }
+"Persian" = { stats = [65, 70, 60, 65, 65, 115], growth = "medium_fast", id = 53, abilities = ["Limber", "Technician"], weight_hg = 320 }
+"Psyduck" = { stats = [50, 52, 48, 65, 50, 55], growth = "medium_fast", id = 54, abilities = ["Damp", "Cloud Nine"], weight_hg = 196 }
+"Golduck" = { stats = [80, 82, 78, 95, 80, 85], growth = "medium_fast", id = 55, abilities = ["Damp", "Cloud Nine"], weight_hg = 766 }
+"Mankey" = { stats = [40, 80, 35, 35, 45, 70], growth = "medium_fast", id = 56, abilities = ["Vital Spirit", "Anger Point"], weight_hg = 280 }
+"Primeape" = { stats = [65, 105, 60, 60, 70, 95], growth = "medium_fast", id = 57, abilities = ["Vital Spirit", "Anger Point"], weight_hg = 320 }
+"Growlithe" = { stats = [55, 70, 45, 70, 50, 60], growth = "slow", id = 58, abilities = ["Intimidate", "Flash Fire"], weight_hg = 190 }
+"Arcanine" = { stats = [90, 110, 80, 100, 80, 95], growth = "slow", id = 59, abilities = ["Intimidate", "Flash Fire"], weight_hg = 1550 }
+"Poliwag" = { stats = [40, 50, 40, 40, 40, 90], growth = "medium_slow", id = 60, abilities = ["Water Absorb", "Damp"], weight_hg = 124 }
+"Poliwhirl" = { stats = [65, 65, 65, 50, 50, 90], growth = "medium_slow", id = 61, abilities = ["Water Absorb", "Damp"], weight_hg = 200 }
+"Poliwrath" = { stats = [90, 85, 95, 70, 90, 70], growth = "medium_slow", id = 62, abilities = ["Water Absorb", "Damp"], weight_hg = 540 }
+"Abra" = { stats = [25, 20, 15, 105, 55, 90], growth = "medium_slow", id = 63, abilities = ["Synchronize", "Inner Focus"], weight_hg = 195 }
+"Kadabra" = { stats = [40, 35, 30, 120, 70, 105], growth = "medium_slow", id = 64, abilities = ["Synchronize", "Inner Focus"], weight_hg = 565 }
+"Alakazam" = { stats = [55, 50, 45, 135, 85, 120], growth = "medium_slow", id = 65, abilities = ["Synchronize", "Inner Focus"], weight_hg = 480 }
+"Machop" = { stats = [70, 80, 50, 35, 35, 35], growth = "medium_slow", id = 66, abilities = ["Guts", "No Guard"], weight_hg = 195 }
+"Machoke" = { stats = [80, 100, 70, 50, 60, 45], growth = "medium_slow", id = 67, abilities = ["Guts", "No Guard"], weight_hg = 705 }
+"Machamp" = { stats = [90, 130, 80, 65, 85, 55], growth = "medium_slow", id = 68, abilities = ["Guts", "No Guard"], weight_hg = 1300 }
+"Bellsprout" = { stats = [50, 75, 35, 70, 30, 40], growth = "medium_slow", id = 69, abilities = ["Chlorophyll"], weight_hg = 40 }
+"Weepinbell" = { stats = [65, 90, 50, 85, 45, 55], growth = "medium_slow", id = 70, abilities = ["Chlorophyll"], weight_hg = 64 }
+"Victreebel" = { stats = [80, 105, 65, 100, 60, 70], growth = "medium_slow", id = 71, abilities = ["Chlorophyll"], weight_hg = 155 }
+"Tentacool" = { stats = [40, 40, 35, 50, 100, 70], growth = "slow", id = 72, abilities = ["Clear Body", "Liquid Ooze"], weight_hg = 455 }
+"Tentacruel" = { stats = [80, 70, 65, 80, 120, 100], growth = "slow", id = 73, abilities = ["Clear Body", "Liquid Ooze"], weight_hg = 550 }
+"Geodude" = { stats = [40, 80, 100, 30, 30, 20], growth = "medium_slow", id = 74, abilities = ["Rock Head", "Sturdy"], weight_hg = 200 }
+"Graveler" = { stats = [55, 95, 115, 45, 45, 35], growth = "medium_slow", id = 75, abilities = ["Rock Head", "Sturdy"], weight_hg = 1050 }
+"Golem" = { stats = [80, 110, 130, 55, 65, 45], growth = "medium_slow", id = 76, abilities = ["Rock Head", "Sturdy"], weight_hg = 3000 }
+"Ponyta" = { stats = [50, 85, 55, 65, 65, 90], growth = "medium_fast", id = 77, abilities = ["Run Away", "Flash Fire"], weight_hg = 300 }
+"Rapidash" = { stats = [65, 100, 70, 80, 80, 105], growth = "medium_fast", id = 78, abilities = ["Run Away", "Flash Fire"], weight_hg = 950 }
+"Slowpoke" = { stats = [90, 65, 65, 40, 40, 15], growth = "medium_fast", id = 79, abilities = ["Oblivious", "Own Tempo"], weight_hg = 360 }
+"Slowbro" = { stats = [95, 75, 110, 100, 80, 30], growth = "medium_fast", id = 80, abilities = ["Oblivious", "Own Tempo"], weight_hg = 785 }
+"Magnemite" = { stats = [25, 35, 70, 95, 55, 45], growth = "medium_fast", id = 81, abilities = ["Magnet Pull", "Sturdy"], weight_hg = 60 }
+"Magneton" = { stats = [50, 60, 95, 120, 70, 70], growth = "medium_fast", id = 82, abilities = ["Magnet Pull", "Sturdy"], weight_hg = 600 }
+"Farfetch’d" = { stats = [52, 65, 55, 58, 62, 60], growth = "medium_fast", id = 83, abilities = ["Keen Eye", "Inner Focus"], weight_hg = 150 }
+"Doduo" = { stats = [35, 85, 45, 35, 35, 75], growth = "medium_fast", id = 84, abilities = ["Run Away", "Early Bird"], weight_hg = 392 }
+"Dodrio" = { stats = [60, 110, 70, 60, 60, 100], growth = "medium_fast", id = 85, abilities = ["Run Away", "Early Bird"], weight_hg = 852 }
+"Seel" = { stats = [65, 45, 55, 45, 70, 45], growth = "medium_fast", id = 86, abilities = ["Thick Fat", "Hydration"], weight_hg = 900 }
+"Dewgong" = { stats = [90, 70, 80, 70, 95, 70], growth = "medium_fast", id = 87, abilities = ["Thick Fat", "Hydration"], weight_hg = 1200 }
+"Grimer" = { stats = [80, 80, 50, 40, 50, 25], growth = "medium_fast", id = 88, abilities = ["Stench", "Sticky Hold"], weight_hg = 300 }
+"Muk" = { stats = [105, 105, 75, 65, 100, 50], growth = "medium_fast", id = 89, abilities = ["Stench", "Sticky Hold"], weight_hg = 300 }
+"Shellder" = { stats = [30, 65, 100, 45, 25, 40], growth = "slow", id = 90, abilities = ["Shell Armor", "Skill Link"], weight_hg = 40 }
+"Cloyster" = { stats = [50, 95, 180, 85, 45, 70], growth = "slow", id = 91, abilities = ["Shell Armor", "Skill Link"], weight_hg = 1325 }
+"Gastly" = { stats = [30, 35, 30, 100, 35, 80], growth = "medium_slow", id = 92, abilities = ["Levitate"], weight_hg = 1 }
+"Haunter" = { stats = [45, 50, 45, 115, 55, 95], growth = "medium_slow", id = 93, abilities = ["Levitate"], weight_hg = 1 }
+"Gengar" = { stats = [60, 65, 60, 130, 75, 110], growth = "medium_slow", id = 94, abilities = ["Levitate"], weight_hg = 405 }
+"Onix" = { stats = [35, 45, 160, 30, 45, 70], growth = "medium_fast", id = 95, abilities = ["Rock Head", "Sturdy"], weight_hg = 2100 }
+"Drowzee" = { stats = [60, 48, 45, 43, 90, 42], growth = "medium_fast", id = 96, abilities = ["Insomnia", "Forewarn"], weight_hg = 324 }
+"Hypno" = { stats = [85, 73, 70, 73, 115, 67], growth = "medium_fast", id = 97, abilities = ["Insomnia", "Forewarn"], weight_hg = 756 }
+"Krabby" = { stats = [30, 105, 90, 25, 25, 50], growth = "medium_fast", id = 98, abilities = ["Hyper Cutter", "Shell Armor"], weight_hg = 65 }
+"Kingler" = { stats = [55, 130, 115, 50, 50, 75], growth = "medium_fast", id = 99, abilities = ["Hyper Cutter", "Shell Armor"], weight_hg = 600 }
+"Voltorb" = { stats = [40, 30, 50, 55, 55, 100], growth = "medium_fast", id = 100, abilities = ["Soundproof", "Static"], weight_hg = 104 }
+"Electrode" = { stats = [60, 50, 70, 80, 80, 140], growth = "medium_fast", id = 101, abilities = ["Soundproof", "Static"], weight_hg = 666 }
+"Exeggcute" = { stats = [60, 40, 80, 60, 45, 40], growth = "slow", id = 102, abilities = ["Chlorophyll"], weight_hg = 25 }
+"Exeggutor" = { stats = [95, 95, 85, 125, 65, 55], growth = "slow", id = 103, abilities = ["Chlorophyll"], weight_hg = 1200 }
+"Cubone" = { stats = [50, 50, 95, 40, 50, 35], growth = "medium_fast", id = 104, abilities = ["Rock Head", "Lightning Rod"], weight_hg = 65 }
+"Marowak" = { stats = [60, 80, 110, 50, 80, 45], growth = "medium_fast", id = 105, abilities = ["Rock Head", "Lightning Rod"], weight_hg = 450 }
+"Hitmonlee" = { stats = [50, 120, 53, 35, 110, 87], growth = "medium_fast", id = 106, abilities = ["Limber", "Reckless"], weight_hg = 498 }
+"Hitmonchan" = { stats = [50, 105, 79, 35, 110, 76], growth = "medium_fast", id = 107, abilities = ["Keen Eye", "Iron Fist"], weight_hg = 502 }
+"Lickitung" = { stats = [90, 55, 75, 60, 75, 30], growth = "medium_fast", id = 108, abilities = ["Own Tempo", "Oblivious"], weight_hg = 655 }
+"Koffing" = { stats = [40, 65, 95, 60, 45, 35], growth = "medium_fast", id = 109, abilities = ["Levitate"], weight_hg = 10 }
+"Weezing" = { stats = [65, 90, 120, 85, 70, 60], growth = "medium_fast", id = 110, abilities = ["Levitate"], weight_hg = 95 }
+"Rhyhorn" = { stats = [80, 85, 95, 30, 30, 25], growth = "slow", id = 111, abilities = ["Lightning Rod", "Rock Head"], weight_hg = 1150 }
+"Rhydon" = { stats = [105, 130, 120, 45, 45, 40], growth = "slow", id = 112, abilities = ["Lightning Rod", "Rock Head"], weight_hg = 1200 }
+"Chansey" = { stats = [250, 5, 5, 35, 105, 50], growth = "fast", id = 113, abilities = ["Natural Cure", "Serene Grace"], weight_hg = 346 }
+"Tangela" = { stats = [65, 55, 115, 100, 40, 60], growth = "medium_fast", id = 114, abilities = ["Chlorophyll", "Leaf Guard"], weight_hg = 350 }
+"Kangaskhan" = { stats = [105, 95, 80, 40, 80, 90], growth = "medium_fast", id = 115, abilities = ["Early Bird", "Scrappy"], weight_hg = 800 }
+"Horsea" = { stats = [30, 40, 70, 70, 25, 60], growth = "medium_fast", id = 116, abilities = ["Swift Swim", "Sniper"], weight_hg = 80 }
+"Seadra" = { stats = [55, 65, 95, 95, 45, 85], growth = "medium_fast", id = 117, abilities = ["Poison Point", "Sniper"], weight_hg = 250 }
+"Goldeen" = { stats = [45, 67, 60, 35, 50, 63], growth = "medium_fast", id = 118, abilities = ["Swift Swim", "Water Veil"], weight_hg = 150 }
+"Seaking" = { stats = [80, 92, 65, 65, 80, 68], growth = "medium_fast", id = 119, abilities = ["Swift Swim", "Water Veil"], weight_hg = 390 }
+"Staryu" = { stats = [30, 45, 55, 70, 55, 85], growth = "slow", id = 120, abilities = ["Illuminate", "Natural Cure"], weight_hg = 345 }
+"Starmie" = { stats = [60, 75, 85, 100, 85, 115], growth = "slow", id = 121, abilities = ["Illuminate", "Natural Cure"], weight_hg = 800 }
+"Mr. Mime" = { stats = [40, 45, 65, 100, 120, 90], growth = "medium_fast", id = 122, abilities = ["Soundproof", "Filter"], weight_hg = 545 }
+"Scyther" = { stats = [70, 110, 80, 55, 80, 105], growth = "medium_fast", id = 123, abilities = ["Swarm", "Technician"], weight_hg = 560 }
+"Jynx" = { stats = [65, 50, 35, 115, 95, 95], growth = "medium_fast", id = 124, abilities = ["Oblivious", "Forewarn"], weight_hg = 406 }
+"Electabuzz" = { stats = [65, 83, 57, 95, 85, 105], growth = "medium_fast", id = 125, abilities = ["Static"], weight_hg = 300 }
+"Magmar" = { stats = [65, 95, 57, 100, 85, 93], growth = "medium_fast", id = 126, abilities = ["Flame Body"], weight_hg = 445 }
+"Pinsir" = { stats = [65, 125, 100, 55, 70, 85], growth = "slow", id = 127, abilities = ["Hyper Cutter", "Mold Breaker"], weight_hg = 550 }
+"Tauros" = { stats = [75, 100, 95, 40, 70, 110], growth = "slow", id = 128, abilities = ["Intimidate", "Anger Point"], weight_hg = 884 }
+"Magikarp" = { stats = [20, 10, 55, 15, 20, 80], growth = "slow", id = 129, abilities = ["Swift Swim"], weight_hg = 100 }
+"Gyarados" = { stats = [95, 125, 79, 60, 100, 81], growth = "slow", id = 130, abilities = ["Intimidate"], weight_hg = 2350 }
+"Lapras" = { stats = [130, 85, 80, 85, 95, 60], growth = "slow", id = 131, abilities = ["Water Absorb", "Shell Armor"], weight_hg = 2200 }
+"Ditto" = { stats = [48, 48, 48, 48, 48, 48], growth = "medium_fast", id = 132, abilities = ["Limber"], weight_hg = 40 }
+"Eevee" = { stats = [55, 55, 50, 45, 65, 55], growth = "medium_fast", id = 133, abilities = ["Run Away", "Adaptability"], weight_hg = 65 }
+"Vaporeon" = { stats = [130, 65, 60, 110, 95, 65], growth = "medium_fast", id = 134, abilities = ["Water Absorb"], weight_hg = 290 }
+"Jolteon" = { stats = [65, 65, 60, 110, 95, 130], growth = "medium_fast", id = 135, abilities = ["Volt Absorb"], weight_hg = 245 }
+"Flareon" = { stats = [65, 130, 60, 95, 110, 65], growth = "medium_fast", id = 136, abilities = ["Flash Fire"], weight_hg = 250 }
+"Porygon" = { stats = [65, 60, 70, 85, 75, 40], growth = "medium_fast", id = 137, abilities = ["Trace", "Download"], weight_hg = 365 }
+"Omanyte" = { stats = [35, 40, 100, 90, 55, 35], growth = "medium_fast", id = 138, abilities = ["Swift Swim", "Shell Armor"], weight_hg = 75 }
+"Omastar" = { stats = [70, 60, 125, 115, 70, 55], growth = "medium_fast", id = 139, abilities = ["Swift Swim", "Shell Armor"], weight_hg = 350 }
+"Kabuto" = { stats = [30, 80, 90, 55, 45, 55], growth = "medium_fast", id = 140, abilities = ["Swift Swim", "Battle Armor"], weight_hg = 115 }
+"Kabutops" = { stats = [60, 115, 105, 65, 70, 80], growth = "medium_fast", id = 141, abilities = ["Swift Swim", "Battle Armor"], weight_hg = 405 }
+"Aerodactyl" = { stats = [80, 105, 65, 60, 75, 130], growth = "slow", id = 142, abilities = ["Rock Head", "Pressure"], weight_hg = 590 }
+"Snorlax" = { stats = [160, 110, 65, 65, 110, 30], growth = "slow", id = 143, abilities = ["Immunity", "Thick Fat"], weight_hg = 4600 }
+"Articuno" = { stats = [90, 85, 100, 95, 125, 85], growth = "slow", id = 144, abilities = ["Pressure"], weight_hg = 554 }
+"Zapdos" = { stats = [90, 90, 85, 125, 90, 100], growth = "slow", id = 145, abilities = ["Pressure"], weight_hg = 526 }
+"Moltres" = { stats = [90, 100, 90, 125, 85, 90], growth = "slow", id = 146, abilities = ["Pressure"], weight_hg = 600 }
+"Dratini" = { stats = [41, 64, 45, 50, 50, 50], growth = "slow", id = 147, abilities = ["Shed Skin"], weight_hg = 33 }
+"Dragonair" = { stats = [61, 84, 65, 70, 70, 70], growth = "slow", id = 148, abilities = ["Shed Skin"], weight_hg = 165 }
+"Dragonite" = { stats = [91, 134, 95, 100, 100, 80], growth = "slow", id = 149, abilities = ["Inner Focus"], weight_hg = 2100 }
+"Mewtwo" = { stats = [106, 110, 90, 154, 90, 130], growth = "slow", id = 150, abilities = ["Pressure"], weight_hg = 1220 }
+"Mew" = { stats = [100, 100, 100, 100, 100, 100], growth = "medium_slow", id = 151, abilities = ["Synchronize"], weight_hg = 40 }
+"Chikorita" = { stats = [45, 49, 65, 49, 65, 45], growth = "medium_slow", id = 152, abilities = ["Overgrow"], weight_hg = 64 }
+"Bayleef" = { stats = [60, 62, 80, 63, 80, 60], growth = "medium_slow", id = 153, abilities = ["Overgrow"], weight_hg = 158 }
+"Meganium" = { stats = [80, 82, 100, 83, 100, 80], growth = "medium_slow", id = 154, abilities = ["Overgrow"], weight_hg = 1005 }
+"Cyndaquil" = { stats = [39, 52, 43, 60, 50, 65], growth = "medium_slow", id = 155, abilities = ["Blaze"], weight_hg = 79 }
+"Quilava" = { stats = [58, 64, 58, 80, 65, 80], growth = "medium_slow", id = 156, abilities = ["Blaze"], weight_hg = 190 }
+"Typhlosion" = { stats = [78, 84, 78, 109, 85, 100], growth = "medium_slow", id = 157, abilities = ["Blaze"], weight_hg = 795 }
+"Totodile" = { stats = [50, 65, 64, 44, 48, 43], growth = "medium_slow", id = 158, abilities = ["Torrent"], weight_hg = 95 }
+"Croconaw" = { stats = [65, 80, 80, 59, 63, 58], growth = "medium_slow", id = 159, abilities = ["Torrent"], weight_hg = 250 }
+"Feraligatr" = { stats = [85, 105, 100, 79, 83, 78], growth = "medium_slow", id = 160, abilities = ["Torrent"], weight_hg = 888 }
+"Sentret" = { stats = [35, 46, 34, 35, 45, 20], growth = "medium_fast", id = 161, abilities = ["Run Away", "Keen Eye"], weight_hg = 60 }
+"Furret" = { stats = [85, 76, 64, 45, 55, 90], growth = "medium_fast", id = 162, abilities = ["Run Away", "Keen Eye"], weight_hg = 325 }
+"Hoothoot" = { stats = [60, 30, 30, 36, 56, 50], growth = "medium_fast", id = 163, abilities = ["Insomnia", "Keen Eye"], weight_hg = 212 }
+"Noctowl" = { stats = [100, 50, 50, 76, 96, 70], growth = "medium_fast", id = 164, abilities = ["Insomnia", "Keen Eye"], weight_hg = 408 }
+"Ledyba" = { stats = [40, 20, 30, 40, 80, 55], growth = "fast", id = 165, abilities = ["Swarm", "Early Bird"], weight_hg = 108 }
+"Ledian" = { stats = [55, 35, 50, 55, 110, 85], growth = "fast", id = 166, abilities = ["Swarm", "Early Bird"], weight_hg = 356 }
+"Spinarak" = { stats = [40, 60, 40, 40, 40, 30], growth = "fast", id = 167, abilities = ["Swarm", "Insomnia"], weight_hg = 85 }
+"Ariados" = { stats = [70, 90, 70, 60, 60, 40], growth = "fast", id = 168, abilities = ["Swarm", "Insomnia"], weight_hg = 335 }
+"Crobat" = { stats = [85, 90, 80, 70, 80, 130], growth = "medium_fast", id = 169, abilities = ["Inner Focus"], weight_hg = 750 }
+"Chinchou" = { stats = [75, 38, 38, 56, 56, 67], growth = "slow", id = 170, abilities = ["Volt Absorb", "Illuminate"], weight_hg = 120 }
+"Lanturn" = { stats = [125, 58, 58, 76, 76, 67], growth = "slow", id = 171, abilities = ["Volt Absorb", "Illuminate"], weight_hg = 225 }
+"Pichu" = { stats = [20, 40, 15, 35, 35, 60], growth = "medium_fast", id = 172, abilities = ["Static"], weight_hg = 20 }
+"Cleffa" = { stats = [50, 25, 28, 45, 55, 15], growth = "fast", id = 173, abilities = ["Cute Charm", "Magic Guard"], weight_hg = 30 }
+"Igglybuff" = { stats = [90, 30, 15, 40, 20, 15], growth = "fast", id = 174, abilities = ["Cute Charm"], weight_hg = 10 }
+"Togepi" = { stats = [35, 20, 65, 40, 65, 20], growth = "fast", id = 175, abilities = ["Hustle", "Serene Grace"], weight_hg = 15 }
+"Togetic" = { stats = [55, 40, 85, 80, 105, 40], growth = "fast", id = 176, abilities = ["Hustle", "Serene Grace"], weight_hg = 32 }
+"Natu" = { stats = [40, 50, 45, 70, 45, 70], growth = "medium_fast", id = 177, abilities = ["Synchronize", "Early Bird"], weight_hg = 20 }
+"Xatu" = { stats = [65, 75, 70, 95, 70, 95], growth = "medium_fast", id = 178, abilities = ["Synchronize", "Early Bird"], weight_hg = 150 }
+"Mareep" = { stats = [55, 40, 40, 65, 45, 35], growth = "medium_slow", id = 179, abilities = ["Static"], weight_hg = 78 }
+"Flaaffy" = { stats = [70, 55, 55, 80, 60, 45], growth = "medium_slow", id = 180, abilities = ["Static"], weight_hg = 133 }
+"Ampharos" = { stats = [90, 75, 75, 115, 90, 55], growth = "medium_slow", id = 181, abilities = ["Static"], weight_hg = 615 }
+"Bellossom" = { stats = [75, 80, 85, 90, 100, 50], growth = "medium_slow", id = 182, abilities = ["Chlorophyll"], weight_hg = 58 }
+"Marill" = { stats = [70, 20, 50, 20, 50, 40], growth = "fast", id = 183, abilities = ["Thick Fat", "Huge Power"], weight_hg = 85 }
+"Azumarill" = { stats = [100, 50, 80, 50, 80, 50], growth = "fast", id = 184, abilities = ["Thick Fat", "Huge Power"], weight_hg = 285 }
+"Sudowoodo" = { stats = [70, 100, 115, 30, 65, 30], growth = "medium_fast", id = 185, abilities = ["Sturdy", "Rock Head"], weight_hg = 380 }
+"Politoed" = { stats = [90, 75, 75, 90, 100, 70], growth = "medium_slow", id = 186, abilities = ["Water Absorb", "Damp"], weight_hg = 339 }
+"Hoppip" = { stats = [35, 35, 40, 35, 55, 50], growth = "medium_slow", id = 187, abilities = ["Chlorophyll", "Leaf Guard"], weight_hg = 5 }
+"Skiploom" = { stats = [55, 45, 50, 45, 65, 80], growth = "medium_slow", id = 188, abilities = ["Chlorophyll", "Leaf Guard"], weight_hg = 10 }
+"Jumpluff" = { stats = [75, 55, 70, 55, 85, 110], growth = "medium_slow", id = 189, abilities = ["Chlorophyll", "Leaf Guard"], weight_hg = 30 }
+"Aipom" = { stats = [55, 70, 55, 40, 55, 85], growth = "fast", id = 190, abilities = ["Run Away", "Pickup"], weight_hg = 115 }
+"Sunkern" = { stats = [30, 30, 30, 30, 30, 30], growth = "medium_slow", id = 191, abilities = ["Chlorophyll", "Solar Power"], weight_hg = 18 }
+"Sunflora" = { stats = [75, 75, 55, 105, 85, 30], growth = "medium_slow", id = 192, abilities = ["Chlorophyll", "Solar Power"], weight_hg = 85 }
+"Yanma" = { stats = [65, 65, 45, 75, 45, 95], growth = "medium_fast", id = 193, abilities = ["Speed Boost", "Compound Eyes"], weight_hg = 380 }
+"Wooper" = { stats = [55, 45, 45, 25, 25, 15], growth = "medium_fast", id = 194, abilities = ["Damp", "Water Absorb"], weight_hg = 85 }
+"Quagsire" = { stats = [95, 85, 85, 65, 65, 35], growth = "medium_fast", id = 195, abilities = ["Damp", "Water Absorb"], weight_hg = 750 }
+"Espeon" = { stats = [65, 65, 60, 130, 95, 110], growth = "medium_fast", id = 196, abilities = ["Synchronize"], weight_hg = 265 }
+"Umbreon" = { stats = [95, 65, 110, 60, 130, 65], growth = "medium_fast", id = 197, abilities = ["Synchronize"], weight_hg = 270 }
+"Murkrow" = { stats = [60, 85, 42, 85, 42, 91], growth = "medium_slow", id = 198, abilities = ["Insomnia", "Super Luck"], weight_hg = 21 }
+"Slowking" = { stats = [95, 75, 80, 100, 110, 30], growth = "medium_fast", id = 199, abilities = ["Oblivious", "Own Tempo"], weight_hg = 795 }
+"Misdreavus" = { stats = [60, 60, 60, 85, 85, 85], growth = "fast", id = 200, abilities = ["Levitate"], weight_hg = 10 }
+"Unown" = { stats = [48, 72, 48, 72, 48, 48], growth = "medium_fast", id = 201, abilities = ["Levitate"], weight_hg = 50 }
+"Wobbuffet" = { stats = [190, 33, 58, 33, 58, 33], growth = "medium_fast", id = 202, abilities = ["Shadow Tag"], weight_hg = 285 }
+"Girafarig" = { stats = [70, 80, 65, 90, 65, 85], growth = "medium_fast", id = 203, abilities = ["Inner Focus", "Early Bird"], weight_hg = 415 }
+"Pineco" = { stats = [50, 65, 90, 35, 35, 15], growth = "medium_fast", id = 204, abilities = ["Sturdy"], weight_hg = 72 }
+"Forretress" = { stats = [75, 90, 140, 60, 60, 40], growth = "medium_fast", id = 205, abilities = ["Sturdy"], weight_hg = 1258 }
+"Dunsparce" = { stats = [100, 70, 70, 65, 65, 45], growth = "medium_fast", id = 206, abilities = ["Serene Grace", "Run Away"], weight_hg = 140 }
+"Gligar" = { stats = [65, 75, 105, 35, 65, 85], growth = "medium_slow", id = 207, abilities = ["Hyper Cutter", "Sand Veil"], weight_hg = 648 }
+"Steelix" = { stats = [75, 85, 200, 55, 65, 30], growth = "medium_fast", id = 208, abilities = ["Rock Head", "Sturdy"], weight_hg = 4000 }
+"Snubbull" = { stats = [60, 80, 50, 40, 40, 30], growth = "fast", id = 209, abilities = ["Intimidate", "Run Away"], weight_hg = 78 }
+"Granbull" = { stats = [90, 120, 75, 60, 60, 45], growth = "fast", id = 210, abilities = ["Intimidate", "Quick Feet"], weight_hg = 487 }
+"Qwilfish" = { stats = [65, 95, 75, 55, 55, 85], growth = "medium_fast", id = 211, abilities = ["Poison Point", "Swift Swim"], weight_hg = 39 }
+"Scizor" = { stats = [70, 130, 100, 55, 80, 65], growth = "medium_fast", id = 212, abilities = ["Swarm", "Technician"], weight_hg = 1180 }
+"Shuckle" = { stats = [20, 10, 230, 10, 230, 5], growth = "medium_slow", id = 213, abilities = ["Sturdy", "Gluttony"], weight_hg = 205 }
+"Heracross" = { stats = [80, 125, 75, 40, 95, 85], growth = "slow", id = 214, abilities = ["Swarm", "Guts"], weight_hg = 540 }
+"Sneasel" = { stats = [55, 95, 55, 35, 75, 115], growth = "medium_slow", id = 215, abilities = ["Inner Focus", "Keen Eye"], weight_hg = 280 }
+"Teddiursa" = { stats = [60, 80, 50, 50, 50, 40], growth = "medium_fast", id = 216, abilities = ["Pickup", "Quick Feet"], weight_hg = 88 }
+"Ursaring" = { stats = [90, 130, 75, 75, 75, 55], growth = "medium_fast", id = 217, abilities = ["Guts", "Quick Feet"], weight_hg = 1258 }
+"Slugma" = { stats = [40, 40, 40, 70, 40, 20], growth = "medium_fast", id = 218, abilities = ["Magma Armor", "Flame Body"], weight_hg = 350 }
+"Magcargo" = { stats = [50, 50, 120, 80, 80, 30], growth = "medium_fast", id = 219, abilities = ["Magma Armor", "Flame Body"], weight_hg = 550 }
+"Swinub" = { stats = [50, 50, 40, 30, 30, 50], growth = "slow", id = 220, abilities = ["Oblivious", "Snow Cloak"], weight_hg = 65 }
+"Piloswine" = { stats = [100, 100, 80, 60, 60, 50], growth = "slow", id = 221, abilities = ["Oblivious", "Snow Cloak"], weight_hg = 558 }
+"Corsola" = { stats = [55, 55, 85, 65, 85, 35], growth = "fast", id = 222, abilities = ["Hustle", "Natural Cure"], weight_hg = 50 }
+"Remoraid" = { stats = [35, 65, 35, 65, 35, 65], growth = "medium_fast", id = 223, abilities = ["Hustle", "Sniper"], weight_hg = 120 }
+"Octillery" = { stats = [75, 105, 75, 105, 75, 45], growth = "medium_fast", id = 224, abilities = ["Suction Cups", "Sniper"], weight_hg = 285 }
+"Delibird" = { stats = [45, 55, 45, 65, 45, 75], growth = "fast", id = 225, abilities = ["Vital Spirit", "Hustle"], weight_hg = 160 }
+"Mantine" = { stats = [65, 40, 70, 80, 140, 70], growth = "slow", id = 226, abilities = ["Swift Swim", "Water Absorb"], weight_hg = 2200 }
+"Skarmory" = { stats = [65, 80, 140, 40, 70, 70], growth = "slow", id = 227, abilities = ["Keen Eye", "Sturdy"], weight_hg = 505 }
+"Houndour" = { stats = [45, 60, 30, 80, 50, 65], growth = "slow", id = 228, abilities = ["Early Bird", "Flash Fire"], weight_hg = 108 }
+"Houndoom" = { stats = [75, 90, 50, 110, 80, 95], growth = "slow", id = 229, abilities = ["Early Bird", "Flash Fire"], weight_hg = 350 }
+"Kingdra" = { stats = [75, 95, 95, 95, 95, 85], growth = "medium_fast", id = 230, abilities = ["Swift Swim", "Sniper"], weight_hg = 1520 }
+"Phanpy" = { stats = [90, 60, 60, 40, 40, 40], growth = "medium_fast", id = 231, abilities = ["Pickup"], weight_hg = 335 }
+"Donphan" = { stats = [90, 120, 120, 60, 60, 50], growth = "medium_fast", id = 232, abilities = ["Sturdy"], weight_hg = 1200 }
+"Porygon2" = { stats = [85, 80, 90, 105, 95, 60], growth = "medium_fast", id = 233, abilities = ["Trace", "Download"], weight_hg = 325 }
+"Stantler" = { stats = [73, 95, 62, 85, 65, 85], growth = "slow", id = 234, abilities = ["Intimidate", "Frisk"], weight_hg = 712 }
+"Smeargle" = { stats = [55, 20, 35, 20, 45, 75], growth = "fast", id = 235, abilities = ["Own Tempo", "Technician"], weight_hg = 580 }
+"Tyrogue" = { stats = [35, 35, 35, 35, 35, 35], growth = "medium_fast", id = 236, abilities = ["Guts", "Steadfast"], weight_hg = 210 }
+"Hitmontop" = { stats = [50, 95, 95, 35, 110, 70], growth = "medium_fast", id = 237, abilities = ["Intimidate", "Technician"], weight_hg = 480 }
+"Smoochum" = { stats = [45, 30, 15, 85, 65, 65], growth = "medium_fast", id = 238, abilities = ["Oblivious", "Forewarn"], weight_hg = 60 }
+"Elekid" = { stats = [45, 63, 37, 65, 55, 95], growth = "medium_fast", id = 239, abilities = ["Static"], weight_hg = 235 }
+"Magby" = { stats = [45, 75, 37, 70, 55, 83], growth = "medium_fast", id = 240, abilities = ["Flame Body"], weight_hg = 214 }
+"Miltank" = { stats = [95, 80, 105, 40, 70, 100], growth = "slow", id = 241, abilities = ["Thick Fat", "Scrappy"], weight_hg = 755 }
+"Blissey" = { stats = [255, 10, 10, 75, 135, 55], growth = "fast", id = 242, abilities = ["Natural Cure", "Serene Grace"], weight_hg = 468 }
+"Raikou" = { stats = [90, 85, 75, 115, 100, 115], growth = "slow", id = 243, abilities = ["Pressure"], weight_hg = 1780 }
+"Entei" = { stats = [115, 115, 85, 90, 75, 100], growth = "slow", id = 244, abilities = ["Pressure"], weight_hg = 1980 }
+"Suicune" = { stats = [100, 75, 115, 90, 115, 85], growth = "slow", id = 245, abilities = ["Pressure"], weight_hg = 1870 }
+"Larvitar" = { stats = [50, 64, 50, 45, 50, 41], growth = "slow", id = 246, abilities = ["Guts"], weight_hg = 720 }
+"Pupitar" = { stats = [70, 84, 70, 65, 70, 51], growth = "slow", id = 247, abilities = ["Shed Skin"], weight_hg = 1520 }
+"Tyranitar" = { stats = [100, 134, 110, 95, 100, 61], growth = "slow", id = 248, abilities = ["Sand Stream"], weight_hg = 2020 }
+"Lugia" = { stats = [106, 90, 130, 90, 154, 110], growth = "slow", id = 249, abilities = ["Pressure"], weight_hg = 2160 }
+"Ho-Oh" = { stats = [106, 130, 90, 110, 154, 90], growth = "slow", id = 250, abilities = ["Pressure"], weight_hg = 1990 }
+"Celebi" = { stats = [100, 100, 100, 100, 100, 100], growth = "medium_slow", id = 251, abilities = ["Natural Cure"], weight_hg = 50 }
+"Treecko" = { stats = [40, 45, 35, 65, 55, 70], growth = "medium_slow", id = 252, abilities = ["Overgrow"], weight_hg = 50 }
+"Grovyle" = { stats = [50, 65, 45, 85, 65, 95], growth = "medium_slow", id = 253, abilities = ["Overgrow"], weight_hg = 216 }
+"Sceptile" = { stats = [70, 85, 65, 105, 85, 120], growth = "medium_slow", id = 254, abilities = ["Overgrow"], weight_hg = 522 }
+"Torchic" = { stats = [45, 60, 40, 70, 50, 45], growth = "medium_slow", id = 255, abilities = ["Blaze"], weight_hg = 25 }
+"Combusken" = { stats = [60, 85, 60, 85, 60, 55], growth = "medium_slow", id = 256, abilities = ["Blaze"], weight_hg = 195 }
+"Blaziken" = { stats = [80, 120, 70, 110, 70, 80], growth = "medium_slow", id = 257, abilities = ["Blaze"], weight_hg = 520 }
+"Mudkip" = { stats = [50, 70, 50, 50, 50, 40], growth = "medium_slow", id = 258, abilities = ["Torrent"], weight_hg = 76 }
+"Marshtomp" = { stats = [70, 85, 70, 60, 70, 50], growth = "medium_slow", id = 259, abilities = ["Torrent"], weight_hg = 280 }
+"Swampert" = { stats = [100, 110, 90, 85, 90, 60], growth = "medium_slow", id = 260, abilities = ["Torrent"], weight_hg = 819 }
+"Poochyena" = { stats = [35, 55, 35, 30, 30, 35], growth = "medium_fast", id = 261, abilities = ["Run Away", "Quick Feet"], weight_hg = 136 }
+"Mightyena" = { stats = [70, 90, 70, 60, 60, 70], growth = "medium_fast", id = 262, abilities = ["Intimidate", "Quick Feet"], weight_hg = 370 }
+"Zigzagoon" = { stats = [38, 30, 41, 30, 41, 60], growth = "medium_fast", id = 263, abilities = ["Pickup", "Gluttony"], weight_hg = 175 }
+"Linoone" = { stats = [78, 70, 61, 50, 61, 100], growth = "medium_fast", id = 264, abilities = ["Pickup", "Gluttony"], weight_hg = 325 }
+"Wurmple" = { stats = [45, 45, 35, 20, 30, 20], growth = "medium_fast", id = 265, abilities = ["Shield Dust"], weight_hg = 36 }
+"Silcoon" = { stats = [50, 35, 55, 25, 25, 15], growth = "medium_fast", id = 266, abilities = ["Shed Skin"], weight_hg = 100 }
+"Beautifly" = { stats = [60, 70, 50, 90, 50, 65], growth = "medium_fast", id = 267, abilities = ["Swarm"], weight_hg = 284 }
+"Cascoon" = { stats = [50, 35, 55, 25, 25, 15], growth = "medium_fast", id = 268, abilities = ["Shed Skin"], weight_hg = 115 }
+"Dustox" = { stats = [60, 50, 70, 50, 90, 65], growth = "medium_fast", id = 269, abilities = ["Shield Dust"], weight_hg = 316 }
+"Lotad" = { stats = [40, 30, 30, 40, 50, 30], growth = "medium_slow", id = 270, abilities = ["Swift Swim", "Rain Dish"], weight_hg = 26 }
+"Lombre" = { stats = [60, 50, 50, 60, 70, 50], growth = "medium_slow", id = 271, abilities = ["Swift Swim", "Rain Dish"], weight_hg = 325 }
+"Ludicolo" = { stats = [80, 70, 70, 90, 100, 70], growth = "medium_slow", id = 272, abilities = ["Swift Swim", "Rain Dish"], weight_hg = 550 }
+"Seedot" = { stats = [40, 40, 50, 30, 30, 30], growth = "medium_slow", id = 273, abilities = ["Chlorophyll", "Early Bird"], weight_hg = 40 }
+"Nuzleaf" = { stats = [70, 70, 40, 60, 40, 60], growth = "medium_slow", id = 274, abilities = ["Chlorophyll", "Early Bird"], weight_hg = 280 }
+"Shiftry" = { stats = [90, 100, 60, 90, 60, 80], growth = "medium_slow", id = 275, abilities = ["Chlorophyll", "Early Bird"], weight_hg = 596 }
+"Taillow" = { stats = [40, 55, 30, 30, 30, 85], growth = "medium_slow", id = 276, abilities = ["Guts"], weight_hg = 23 }
+"Swellow" = { stats = [60, 85, 60, 50, 50, 125], growth = "medium_slow", id = 277, abilities = ["Guts"], weight_hg = 198 }
+"Wingull" = { stats = [40, 30, 30, 55, 30, 85], growth = "medium_fast", id = 278, abilities = ["Keen Eye"], weight_hg = 95 }
+"Pelipper" = { stats = [60, 50, 100, 85, 70, 65], growth = "medium_fast", id = 279, abilities = ["Keen Eye"], weight_hg = 280 }
+"Ralts" = { stats = [28, 25, 25, 45, 35, 40], growth = "slow", id = 280, abilities = ["Synchronize", "Trace"], weight_hg = 66 }
+"Kirlia" = { stats = [38, 35, 35, 65, 55, 50], growth = "slow", id = 281, abilities = ["Synchronize", "Trace"], weight_hg = 202 }
+"Gardevoir" = { stats = [68, 65, 65, 125, 115, 80], growth = "slow", id = 282, abilities = ["Synchronize", "Trace"], weight_hg = 484 }
+"Surskit" = { stats = [40, 30, 32, 50, 52, 65], growth = "medium_fast", id = 283, abilities = ["Swift Swim"], weight_hg = 17 }
+"Masquerain" = { stats = [70, 60, 62, 80, 82, 60], growth = "medium_fast", id = 284, abilities = ["Intimidate"], weight_hg = 36 }
+"Shroomish" = { stats = [60, 40, 60, 40, 60, 35], growth = "fluctuating", id = 285, abilities = ["Effect Spore", "Poison Heal"], weight_hg = 45 }
+"Breloom" = { stats = [60, 130, 80, 60, 60, 70], growth = "fluctuating", id = 286, abilities = ["Effect Spore", "Poison Heal"], weight_hg = 392 }
+"Slakoth" = { stats = [60, 60, 60, 35, 35, 30], growth = "slow", id = 287, abilities = ["Truant"], weight_hg = 240 }
+"Vigoroth" = { stats = [80, 80, 80, 55, 55, 90], growth = "slow", id = 288, abilities = ["Vital Spirit"], weight_hg = 465 }
+"Slaking" = { stats = [150, 160, 100, 95, 65, 100], growth = "slow", id = 289, abilities = ["Truant"], weight_hg = 1305 }
+"Nincada" = { stats = [31, 45, 90, 30, 30, 40], growth = "erratic", id = 290, abilities = ["Compound Eyes"], weight_hg = 55 }
+"Ninjask" = { stats = [61, 90, 45, 50, 50, 160], growth = "erratic", id = 291, abilities = ["Speed Boost"], weight_hg = 120 }
+"Shedinja" = { stats = [1, 90, 45, 30, 30, 40], growth = "erratic", id = 292, abilities = ["Wonder Guard"], weight_hg = 12 }
+"Whismur" = { stats = [64, 51, 23, 51, 23, 28], growth = "medium_slow", id = 293, abilities = ["Soundproof"], weight_hg = 163 }
+"Loudred" = { stats = [84, 71, 43, 71, 43, 48], growth = "medium_slow", id = 294, abilities = ["Soundproof"], weight_hg = 405 }
+"Exploud" = { stats = [104, 91, 63, 91, 63, 68], growth = "medium_slow", id = 295, abilities = ["Soundproof"], weight_hg = 840 }
+"Makuhita" = { stats = [72, 60, 30, 20, 30, 25], growth = "fluctuating", id = 296, abilities = ["Thick Fat", "Guts"], weight_hg = 864 }
+"Hariyama" = { stats = [144, 120, 60, 40, 60, 50], growth = "fluctuating", id = 297, abilities = ["Thick Fat", "Guts"], weight_hg = 2538 }
+"Azurill" = { stats = [50, 20, 40, 20, 40, 20], growth = "fast", id = 298, abilities = ["Thick Fat", "Huge Power"], weight_hg = 20 }
+"Nosepass" = { stats = [30, 45, 135, 45, 90, 30], growth = "medium_fast", id = 299, abilities = ["Sturdy", "Magnet Pull"], weight_hg = 970 }
+"Skitty" = { stats = [50, 45, 45, 35, 35, 50], growth = "fast", id = 300, abilities = ["Cute Charm", "Normalize"], weight_hg = 110 }
+"Delcatty" = { stats = [70, 65, 65, 55, 55, 70], growth = "fast", id = 301, abilities = ["Cute Charm", "Normalize"], weight_hg = 326 }
+"Sableye" = { stats = [50, 75, 75, 65, 65, 50], growth = "medium_slow", id = 302, abilities = ["Keen Eye", "Stall"], weight_hg = 110 }
+"Mawile" = { stats = [50, 85, 85, 55, 55, 50], growth = "fast", id = 303, abilities = ["Hyper Cutter", "Intimidate"], weight_hg = 115 }
+"Aron" = { stats = [50, 70, 100, 40, 40, 30], growth = "slow", id = 304, abilities = ["Sturdy", "Rock Head"], weight_hg = 600 }
+"Lairon" = { stats = [60, 90, 140, 50, 50, 40], growth = "slow", id = 305, abilities = ["Sturdy", "Rock Head"], weight_hg = 1200 }
+"Aggron" = { stats = [70, 110, 180, 60, 60, 50], growth = "slow", id = 306, abilities = ["Sturdy", "Rock Head"], weight_hg = 3600 }
+"Meditite" = { stats = [30, 40, 55, 40, 55, 60], growth = "medium_fast", id = 307, abilities = ["Pure Power"], weight_hg = 112 }
+"Medicham" = { stats = [60, 60, 75, 60, 75, 80], growth = "medium_fast", id = 308, abilities = ["Pure Power"], weight_hg = 315 }
+"Electrike" = { stats = [40, 45, 40, 65, 40, 65], growth = "slow", id = 309, abilities = ["Static", "Lightning Rod"], weight_hg = 152 }
+"Manectric" = { stats = [70, 75, 60, 105, 60, 105], growth = "slow", id = 310, abilities = ["Static", "Lightning Rod"], weight_hg = 402 }
+"Plusle" = { stats = [60, 50, 40, 85, 75, 95], growth = "medium_fast", id = 311, abilities = ["Plus"], weight_hg = 42 }
+"Minun" = { stats = [60, 40, 50, 75, 85, 95], growth = "medium_fast", id = 312, abilities = ["Minus"], weight_hg = 42 }
+"Volbeat" = { stats = [65, 73, 55, 47, 75, 85], growth = "erratic", id = 313, abilities = ["Illuminate", "Swarm"], weight_hg = 177 }
+"Illumise" = { stats = [65, 47, 55, 73, 75, 85], growth = "fluctuating", id = 314, abilities = ["Oblivious", "Tinted Lens"], weight_hg = 177 }
+"Roselia" = { stats = [50, 60, 45, 100, 80, 65], growth = "medium_slow", id = 315, abilities = ["Natural Cure", "Poison Point"], weight_hg = 20 }
+"Gulpin" = { stats = [70, 43, 53, 43, 53, 40], growth = "fluctuating", id = 316, abilities = ["Liquid Ooze", "Sticky Hold"], weight_hg = 103 }
+"Swalot" = { stats = [100, 73, 83, 73, 83, 55], growth = "fluctuating", id = 317, abilities = ["Liquid Ooze", "Sticky Hold"], weight_hg = 800 }
+"Carvanha" = { stats = [45, 90, 20, 65, 20, 65], growth = "slow", id = 318, abilities = ["Rough Skin"], weight_hg = 208 }
+"Sharpedo" = { stats = [70, 120, 40, 95, 40, 95], growth = "slow", id = 319, abilities = ["Rough Skin"], weight_hg = 888 }
+"Wailmer" = { stats = [130, 70, 35, 70, 35, 60], growth = "fluctuating", id = 320, abilities = ["Water Veil", "Oblivious"], weight_hg = 1300 }
+"Wailord" = { stats = [170, 90, 45, 90, 45, 60], growth = "fluctuating", id = 321, abilities = ["Water Veil", "Oblivious"], weight_hg = 3980 }
+"Numel" = { stats = [60, 60, 40, 65, 45, 35], growth = "medium_fast", id = 322, abilities = ["Oblivious", "Simple"], weight_hg = 240 }
+"Camerupt" = { stats = [70, 100, 70, 105, 75, 40], growth = "medium_fast", id = 323, abilities = ["Magma Armor", "Solid Rock"], weight_hg = 2200 }
+"Torkoal" = { stats = [70, 85, 140, 85, 70, 20], growth = "medium_fast", id = 324, abilities = ["White Smoke"], weight_hg = 804 }
+"Spoink" = { stats = [60, 25, 35, 70, 80, 60], growth = "fast", id = 325, abilities = ["Thick Fat", "Own Tempo"], weight_hg = 306 }
+"Grumpig" = { stats = [80, 45, 65, 90, 110, 80], growth = "fast", id = 326, abilities = ["Thick Fat", "Own Tempo"], weight_hg = 715 }
+"Spinda" = { stats = [60, 60, 60, 60, 60, 60], growth = "fast", id = 327, abilities = ["Own Tempo", "Tangled Feet"], weight_hg = 50 }
+"Trapinch" = { stats = [45, 100, 45, 45, 45, 10], growth = "medium_slow", id = 328, abilities = ["Hyper Cutter", "Arena Trap"], weight_hg = 150 }
+"Vibrava" = { stats = [50, 70, 50, 50, 50, 70], growth = "medium_slow", id = 329, abilities = ["Levitate"], weight_hg = 153 }
+"Flygon" = { stats = [80, 100, 80, 80, 80, 100], growth = "medium_slow", id = 330, abilities = ["Levitate"], weight_hg = 820 }
+"Cacnea" = { stats = [50, 85, 40, 85, 40, 35], growth = "medium_slow", id = 331, abilities = ["Sand Veil"], weight_hg = 513 }
+"Cacturne" = { stats = [70, 115, 60, 115, 60, 55], growth = "medium_slow", id = 332, abilities = ["Sand Veil"], weight_hg = 774 }
+"Swablu" = { stats = [45, 40, 60, 40, 75, 50], growth = "erratic", id = 333, abilities = ["Natural Cure"], weight_hg = 12 }
+"Altaria" = { stats = [75, 70, 90, 70, 105, 80], growth = "erratic", id = 334, abilities = ["Natural Cure"], weight_hg = 206 }
+"Zangoose" = { stats = [73, 115, 60, 60, 60, 90], growth = "erratic", id = 335, abilities = ["Immunity"], weight_hg = 403 }
+"Seviper" = { stats = [73, 100, 60, 100, 60, 65], growth = "fluctuating", id = 336, abilities = ["Shed Skin"], weight_hg = 525 }
+"Lunatone" = { stats = [70, 55, 65, 95, 85, 70], growth = "fast", id = 337, abilities = ["Levitate"], weight_hg = 1680 }
+"Solrock" = { stats = [70, 95, 85, 55, 65, 70], growth = "fast", id = 338, abilities = ["Levitate"], weight_hg = 1540 }
+"Barboach" = { stats = [50, 48, 43, 46, 41, 60], growth = "medium_fast", id = 339, abilities = ["Oblivious", "Anticipation"], weight_hg = 19 }
+"Whiscash" = { stats = [110, 78, 73, 76, 71, 60], growth = "medium_fast", id = 340, abilities = ["Oblivious", "Anticipation"], weight_hg = 236 }
+"Corphish" = { stats = [43, 80, 65, 50, 35, 35], growth = "fluctuating", id = 341, abilities = ["Hyper Cutter", "Shell Armor"], weight_hg = 115 }
+"Crawdaunt" = { stats = [63, 120, 85, 90, 55, 55], growth = "fluctuating", id = 342, abilities = ["Hyper Cutter", "Shell Armor"], weight_hg = 328 }
+"Baltoy" = { stats = [40, 40, 55, 40, 70, 55], growth = "medium_fast", id = 343, abilities = ["Levitate"], weight_hg = 215 }
+"Claydol" = { stats = [60, 70, 105, 70, 120, 75], growth = "medium_fast", id = 344, abilities = ["Levitate"], weight_hg = 1080 }
+"Lileep" = { stats = [66, 41, 77, 61, 87, 23], growth = "erratic", id = 345, abilities = ["Suction Cups"], weight_hg = 238 }
+"Cradily" = { stats = [86, 81, 97, 81, 107, 43], growth = "erratic", id = 346, abilities = ["Suction Cups"], weight_hg = 604 }
+"Anorith" = { stats = [45, 95, 50, 40, 50, 75], growth = "erratic", id = 347, abilities = ["Battle Armor"], weight_hg = 125 }
+"Armaldo" = { stats = [75, 125, 100, 70, 80, 45], growth = "erratic", id = 348, abilities = ["Battle Armor"], weight_hg = 682 }
+"Feebas" = { stats = [20, 15, 20, 10, 55, 80], growth = "erratic", id = 349, abilities = ["Swift Swim"], weight_hg = 74 }
+"Milotic" = { stats = [95, 60, 79, 100, 125, 81], growth = "erratic", id = 350, abilities = ["Marvel Scale"], weight_hg = 1620 }
+"Castform" = { stats = [70, 70, 70, 70, 70, 70], growth = "medium_fast", id = 351, abilities = ["Forecast"], weight_hg = 8 }
+"Castform (Sunny)" = { stats = [70, 70, 70, 70, 70, 70], growth = "medium_fast", id = 351, abilities = ["Forecast"], weight_hg = 8, form = 1 }
+"Castform (Rainy)" = { stats = [70, 70, 70, 70, 70, 70], growth = "medium_fast", id = 351, abilities = ["Forecast"], weight_hg = 8, form = 2 }
+"Castform (Snowy)" = { stats = [70, 70, 70, 70, 70, 70], growth = "medium_fast", id = 351, abilities = ["Forecast"], weight_hg = 8, form = 3 }
+"Kecleon" = { stats = [60, 90, 70, 60, 120, 40], growth = "medium_slow", id = 352, abilities = ["Color Change"], weight_hg = 220 }
+"Shuppet" = { stats = [44, 75, 35, 63, 33, 45], growth = "fast", id = 353, abilities = ["Insomnia", "Frisk"], weight_hg = 23 }
+"Banette" = { stats = [64, 115, 65, 83, 63, 65], growth = "fast", id = 354, abilities = ["Insomnia", "Frisk"], weight_hg = 125 }
+"Duskull" = { stats = [20, 40, 90, 30, 90, 25], growth = "fast", id = 355, abilities = ["Levitate"], weight_hg = 150 }
+"Dusclops" = { stats = [40, 70, 130, 60, 130, 25], growth = "fast", id = 356, abilities = ["Pressure"], weight_hg = 306 }
+"Tropius" = { stats = [99, 68, 83, 72, 87, 51], growth = "slow", id = 357, abilities = ["Chlorophyll", "Solar Power"], weight_hg = 1000 }
+"Chimecho" = { stats = [65, 50, 70, 95, 80, 65], growth = "fast", id = 358, abilities = ["Levitate"], weight_hg = 10 }
+"Absol" = { stats = [65, 130, 60, 75, 60, 75], growth = "medium_slow", id = 359, abilities = ["Pressure", "Super Luck"], weight_hg = 470 }
+"Wynaut" = { stats = [95, 23, 48, 23, 48, 23], growth = "medium_fast", id = 360, abilities = ["Shadow Tag"], weight_hg = 140 }
+"Snorunt" = { stats = [50, 50, 50, 50, 50, 50], growth = "medium_fast", id = 361, abilities = ["Inner Focus", "Ice Body"], weight_hg = 168 }
+"Glalie" = { stats = [80, 80, 80, 80, 80, 80], growth = "medium_fast", id = 362, abilities = ["Inner Focus", "Ice Body"], weight_hg = 2565 }
+"Spheal" = { stats = [70, 40, 50, 55, 50, 25], growth = "medium_slow", id = 363, abilities = ["Thick Fat", "Ice Body"], weight_hg = 395 }
+"Sealeo" = { stats = [90, 60, 70, 75, 70, 45], growth = "medium_slow", id = 364, abilities = ["Thick Fat", "Ice Body"], weight_hg = 876 }
+"Walrein" = { stats = [110, 80, 90, 95, 90, 65], growth = "medium_slow", id = 365, abilities = ["Thick Fat", "Ice Body"], weight_hg = 1506 }
+"Clamperl" = { stats = [35, 64, 85, 74, 55, 32], growth = "erratic", id = 366, abilities = ["Shell Armor"], weight_hg = 525 }
+"Huntail" = { stats = [55, 104, 105, 94, 75, 52], growth = "erratic", id = 367, abilities = ["Swift Swim"], weight_hg = 270 }
+"Gorebyss" = { stats = [55, 84, 105, 114, 75, 52], growth = "erratic", id = 368, abilities = ["Swift Swim"], weight_hg = 226 }
+"Relicanth" = { stats = [100, 90, 130, 45, 65, 55], growth = "slow", id = 369, abilities = ["Swift Swim", "Rock Head"], weight_hg = 234 }
+"Luvdisc" = { stats = [43, 30, 55, 40, 65, 97], growth = "fast", id = 370, abilities = ["Swift Swim"], weight_hg = 87 }
+"Bagon" = { stats = [45, 75, 60, 40, 30, 50], growth = "slow", id = 371, abilities = ["Rock Head"], weight_hg = 421 }
+"Shelgon" = { stats = [65, 95, 100, 60, 50, 50], growth = "slow", id = 372, abilities = ["Rock Head"], weight_hg = 1105 }
+"Salamence" = { stats = [95, 135, 80, 110, 80, 100], growth = "slow", id = 373, abilities = ["Intimidate"], weight_hg = 1026 }
+"Beldum" = { stats = [40, 55, 80, 35, 60, 30], growth = "slow", id = 374, abilities = ["Clear Body"], weight_hg = 952 }
+"Metang" = { stats = [60, 75, 100, 55, 80, 50], growth = "slow", id = 375, abilities = ["Clear Body"], weight_hg = 2025 }
+"Metagross" = { stats = [80, 135, 130, 95, 90, 70], growth = "slow", id = 376, abilities = ["Clear Body"], weight_hg = 5500 }
+"Regirock" = { stats = [80, 100, 200, 50, 100, 50], growth = "slow", id = 377, abilities = ["Clear Body"], weight_hg = 2300 }
+"Regice" = { stats = [80, 50, 100, 100, 200, 50], growth = "slow", id = 378, abilities = ["Clear Body"], weight_hg = 1750 }
+"Registeel" = { stats = [80, 75, 150, 75, 150, 50], growth = "slow", id = 379, abilities = ["Clear Body"], weight_hg = 2050 }
+"Latias" = { stats = [80, 80, 90, 110, 130, 110], growth = "slow", id = 380, abilities = ["Levitate"], weight_hg = 400 }
+"Latios" = { stats = [80, 90, 80, 130, 110, 110], growth = "slow", id = 381, abilities = ["Levitate"], weight_hg = 600 }
+"Kyogre" = { stats = [100, 100, 90, 150, 140, 90], growth = "slow", id = 382, abilities = ["Drizzle"], weight_hg = 3520 }
+"Groudon" = { stats = [100, 150, 140, 100, 90, 90], growth = "slow", id = 383, abilities = ["Drought"], weight_hg = 9500 }
+"Rayquaza" = { stats = [105, 150, 90, 150, 90, 95], growth = "slow", id = 384, abilities = ["Air Lock"], weight_hg = 2065 }
+"Jirachi" = { stats = [100, 100, 100, 100, 100, 100], growth = "slow", id = 385, abilities = ["Serene Grace"], weight_hg = 11 }
+"Deoxys" = { stats = [50, 150, 50, 150, 50, 150], growth = "slow", id = 386, abilities = ["Pressure"], weight_hg = 608 }
+"Deoxys (Attack)" = { stats = [50, 180, 20, 180, 20, 150], growth = "slow", id = 386, abilities = ["Pressure"], weight_hg = 608, form = 1 }
+"Deoxys (Defense)" = { stats = [50, 70, 160, 70, 160, 90], growth = "slow", id = 386, abilities = ["Pressure"], weight_hg = 608, form = 2 }
+"Deoxys (Speed)" = { stats = [50, 95, 90, 95, 90, 180], growth = "slow", id = 386, abilities = ["Pressure"], weight_hg = 608, form = 3 }
+"Turtwig" = { stats = [55, 68, 64, 45, 55, 31], growth = "medium_slow", id = 387, abilities = ["Overgrow"], weight_hg = 102 }
+"Grotle" = { stats = [75, 89, 85, 55, 65, 36], growth = "medium_slow", id = 388, abilities = ["Overgrow"], weight_hg = 970 }
+"Torterra" = { stats = [95, 109, 105, 75, 85, 56], growth = "medium_slow", id = 389, abilities = ["Overgrow"], weight_hg = 3100 }
+"Chimchar" = { stats = [44, 58, 44, 58, 44, 61], growth = "medium_slow", id = 390, abilities = ["Blaze"], weight_hg = 62 }
+"Monferno" = { stats = [64, 78, 52, 78, 52, 81], growth = "medium_slow", id = 391, abilities = ["Blaze"], weight_hg = 220 }
+"Infernape" = { stats = [76, 104, 71, 104, 71, 108], growth = "medium_slow", id = 392, abilities = ["Blaze"], weight_hg = 550 }
+"Piplup" = { stats = [53, 51, 53, 61, 56, 40], growth = "medium_slow", id = 393, abilities = ["Torrent"], weight_hg = 52 }
+"Prinplup" = { stats = [64, 66, 68, 81, 76, 50], growth = "medium_slow", id = 394, abilities = ["Torrent"], weight_hg = 230 }
+"Empoleon" = { stats = [84, 86, 88, 111, 101, 60], growth = "medium_slow", id = 395, abilities = ["Torrent"], weight_hg = 845 }
+"Starly" = { stats = [40, 55, 30, 30, 30, 60], growth = "medium_slow", id = 396, abilities = ["Keen Eye"], weight_hg = 20 }
+"Staravia" = { stats = [55, 75, 50, 40, 40, 80], growth = "medium_slow", id = 397, abilities = ["Intimidate"], weight_hg = 155 }
+"Staraptor" = { stats = [85, 120, 70, 50, 50, 100], growth = "medium_slow", id = 398, abilities = ["Intimidate"], weight_hg = 249 }
+"Bidoof" = { stats = [59, 45, 40, 35, 40, 31], growth = "medium_fast", id = 399, abilities = ["Simple", "Unaware"], weight_hg = 200 }
+"Bibarel" = { stats = [79, 85, 60, 55, 60, 71], growth = "medium_fast", id = 400, abilities = ["Simple", "Unaware"], weight_hg = 315 }
+"Kricketot" = { stats = [37, 25, 41, 25, 41, 25], growth = "medium_slow", id = 401, abilities = ["Shed Skin"], weight_hg = 22 }
+"Kricketune" = { stats = [77, 85, 51, 55, 51, 65], growth = "medium_slow", id = 402, abilities = ["Swarm"], weight_hg = 255 }
+"Shinx" = { stats = [45, 65, 34, 40, 34, 45], growth = "medium_slow", id = 403, abilities = ["Rivalry", "Intimidate"], weight_hg = 95 }
+"Luxio" = { stats = [60, 85, 49, 60, 49, 60], growth = "medium_slow", id = 404, abilities = ["Rivalry", "Intimidate"], weight_hg = 305 }
+"Luxray" = { stats = [80, 120, 79, 95, 79, 70], growth = "medium_slow", id = 405, abilities = ["Rivalry", "Intimidate"], weight_hg = 420 }
+"Budew" = { stats = [40, 30, 35, 50, 70, 55], growth = "medium_slow", id = 406, abilities = ["Natural Cure", "Poison Point"], weight_hg = 12 }
+"Roserade" = { stats = [60, 70, 55, 125, 105, 90], growth = "medium_slow", id = 407, abilities = ["Natural Cure", "Poison Point"], weight_hg = 145 }
+"Cranidos" = { stats = [67, 125, 40, 30, 30, 58], growth = "erratic", id = 408, abilities = ["Mold Breaker"], weight_hg = 315 }
+"Rampardos" = { stats = [97, 165, 60, 65, 50, 58], growth = "erratic", id = 409, abilities = ["Mold Breaker"], weight_hg = 1025 }
+"Shieldon" = { stats = [30, 42, 118, 42, 88, 30], growth = "erratic", id = 410, abilities = ["Sturdy"], weight_hg = 570 }
+"Bastiodon" = { stats = [60, 52, 168, 47, 138, 30], growth = "erratic", id = 411, abilities = ["Sturdy"], weight_hg = 1495 }
+"Burmy" = { stats = [40, 29, 45, 29, 45, 36], growth = "medium_fast", id = 412, abilities = ["Shed Skin"], weight_hg = 34 }
+"Wormadam" = { stats = [60, 59, 85, 79, 105, 36], growth = "medium_fast", id = 413, abilities = ["Anticipation"], weight_hg = 65 }
+"Wormadam (Sandy)" = { stats = [60, 79, 105, 59, 85, 36], growth = "medium_fast", id = 413, abilities = ["Anticipation"], weight_hg = 65, form = 1 }
+"Wormadam (Trash)" = { stats = [60, 69, 95, 69, 95, 36], growth = "medium_fast", id = 413, abilities = ["Anticipation"], weight_hg = 65, form = 2 }
+"Mothim" = { stats = [70, 94, 50, 94, 50, 66], growth = "medium_fast", id = 414, abilities = ["Swarm"], weight_hg = 233 }
+"Combee" = { stats = [30, 30, 42, 30, 42, 70], growth = "medium_slow", id = 415, abilities = ["Honey Gather"], weight_hg = 55 }
+"Vespiquen" = { stats = [70, 80, 102, 80, 102, 40], growth = "medium_slow", id = 416, abilities = ["Pressure"], weight_hg = 385 }
+"Pachirisu" = { stats = [60, 45, 70, 45, 90, 95], growth = "medium_fast", id = 417, abilities = ["Run Away", "Pickup"], weight_hg = 39 }
+"Buizel" = { stats = [55, 65, 35, 60, 30, 85], growth = "medium_fast", id = 418, abilities = ["Swift Swim"], weight_hg = 295 }
+"Floatzel" = { stats = [85, 105, 55, 85, 50, 115], growth = "medium_fast", id = 419, abilities = ["Swift Swim"], weight_hg = 335 }
+"Cherubi" = { stats = [45, 35, 45, 62, 53, 35], growth = "medium_fast", id = 420, abilities = ["Chlorophyll"], weight_hg = 33 }
+"Cherrim" = { stats = [70, 60, 70, 87, 78, 85], growth = "medium_fast", id = 421, abilities = ["Flower Gift"], weight_hg = 93 }
+"Shellos" = { stats = [76, 48, 48, 57, 62, 34], growth = "medium_fast", id = 422, abilities = ["Sticky Hold", "Storm Drain"], weight_hg = 63 }
+"Gastrodon" = { stats = [111, 83, 68, 92, 82, 39], growth = "medium_fast", id = 423, abilities = ["Sticky Hold", "Storm Drain"], weight_hg = 299 }
+"Ambipom" = { stats = [75, 100, 66, 60, 66, 115], growth = "fast", id = 424, abilities = ["Technician", "Pickup"], weight_hg = 203 }
+"Drifloon" = { stats = [90, 50, 34, 60, 44, 70], growth = "fluctuating", id = 425, abilities = ["Aftermath", "Unburden"], weight_hg = 12 }
+"Drifblim" = { stats = [150, 80, 44, 90, 54, 80], growth = "fluctuating", id = 426, abilities = ["Aftermath", "Unburden"], weight_hg = 150 }
+"Buneary" = { stats = [55, 66, 44, 44, 56, 85], growth = "medium_fast", id = 427, abilities = ["Run Away", "Klutz"], weight_hg = 55 }
+"Lopunny" = { stats = [65, 76, 84, 54, 96, 105], growth = "medium_fast", id = 428, abilities = ["Cute Charm", "Klutz"], weight_hg = 333 }
+"Mismagius" = { stats = [60, 60, 60, 105, 105, 105], growth = "fast", id = 429, abilities = ["Levitate"], weight_hg = 44 }
+"Honchkrow" = { stats = [100, 125, 52, 105, 52, 71], growth = "medium_slow", id = 430, abilities = ["Insomnia", "Super Luck"], weight_hg = 273 }
+"Glameow" = { stats = [49, 55, 42, 42, 37, 85], growth = "fast", id = 431, abilities = ["Limber", "Own Tempo"], weight_hg = 39 }
+"Purugly" = { stats = [71, 82, 64, 64, 59, 112], growth = "fast", id = 432, abilities = ["Thick Fat", "Own Tempo"], weight_hg = 438 }
+"Chingling" = { stats = [45, 30, 50, 65, 50, 45], growth = "fast", id = 433, abilities = ["Levitate"], weight_hg = 6 }
+"Stunky" = { stats = [63, 63, 47, 41, 41, 74], growth = "medium_fast", id = 434, abilities = ["Stench", "Aftermath"], weight_hg = 192 }
+"Skuntank" = { stats = [103, 93, 67, 71, 61, 84], growth = "medium_fast", id = 435, abilities = ["Stench", "Aftermath"], weight_hg = 380 }
+"Bronzor" = { stats = [57, 24, 86, 24, 86, 23], growth = "medium_fast", id = 436, abilities = ["Levitate", "Heatproof"], weight_hg = 605 }
+"Bronzong" = { stats = [67, 89, 116, 79, 116, 33], growth = "medium_fast", id = 437, abilities = ["Levitate", "Heatproof"], weight_hg = 1870 }
+"Bonsly" = { stats = [50, 80, 95, 10, 45, 10], growth = "medium_fast", id = 438, abilities = ["Sturdy", "Rock Head"], weight_hg = 150 }
+"Mime Jr." = { stats = [20, 25, 45, 70, 90, 60], growth = "medium_fast", id = 439, abilities = ["Soundproof", "Filter"], weight_hg = 130 }
+"Happiny" = { stats = [100, 5, 5, 15, 65, 30], growth = "fast", id = 440, abilities = ["Natural Cure", "Serene Grace"], weight_hg = 244 }
+"Chatot" = { stats = [76, 65, 45, 92, 42, 91], growth = "medium_slow", id = 441, abilities = ["Keen Eye", "Tangled Feet"], weight_hg = 19 }
+"Spiritomb" = { stats = [50, 92, 108, 92, 108, 35], growth = "medium_fast", id = 442, abilities = ["Pressure"], weight_hg = 1080 }
+"Gible" = { stats = [58, 70, 45, 40, 45, 42], growth = "slow", id = 443, abilities = ["Sand Veil"], weight_hg = 205 }
+"Gabite" = { stats = [68, 90, 65, 50, 55, 82], growth = "slow", id = 444, abilities = ["Sand Veil"], weight_hg = 560 }
+"Garchomp" = { stats = [108, 130, 95, 80, 85, 102], growth = "slow", id = 445, abilities = ["Sand Veil"], weight_hg = 950 }
+"Munchlax" = { stats = [135, 85, 40, 40, 85, 5], growth = "slow", id = 446, abilities = ["Pickup", "Thick Fat"], weight_hg = 1050 }
+"Riolu" = { stats = [40, 70, 40, 35, 40, 60], growth = "medium_slow", id = 447, abilities = ["Steadfast", "Inner Focus"], weight_hg = 202 }
+"Lucario" = { stats = [70, 110, 70, 115, 70, 90], growth = "medium_slow", id = 448, abilities = ["Steadfast", "Inner Focus"], weight_hg = 540 }
+"Hippopotas" = { stats = [68, 72, 78, 38, 42, 32], growth = "slow", id = 449, abilities = ["Sand Stream"], weight_hg = 495 }
+"Hippowdon" = { stats = [108, 112, 118, 68, 72, 47], growth = "slow", id = 450, abilities = ["Sand Stream"], weight_hg = 3000 }
+"Skorupi" = { stats = [40, 50, 90, 30, 55, 65], growth = "slow", id = 451, abilities = ["Battle Armor", "Sniper"], weight_hg = 120 }
+"Drapion" = { stats = [70, 90, 110, 60, 75, 95], growth = "slow", id = 452, abilities = ["Battle Armor", "Sniper"], weight_hg = 615 }
+"Croagunk" = { stats = [48, 61, 40, 61, 40, 50], growth = "medium_fast", id = 453, abilities = ["Anticipation", "Dry Skin"], weight_hg = 230 }
+"Toxicroak" = { stats = [83, 106, 65, 86, 65, 85], growth = "medium_fast", id = 454, abilities = ["Anticipation", "Dry Skin"], weight_hg = 444 }
+"Carnivine" = { stats = [74, 100, 72, 90, 72, 46], growth = "slow", id = 455, abilities = ["Levitate"], weight_hg = 270 }
+"Finneon" = { stats = [49, 49, 56, 49, 61, 66], growth = "erratic", id = 456, abilities = ["Swift Swim", "Storm Drain"], weight_hg = 70 }
+"Lumineon" = { stats = [69, 69, 76, 69, 86, 91], growth = "erratic", id = 457, abilities = ["Swift Swim", "Storm Drain"], weight_hg = 240 }
+"Mantyke" = { stats = [45, 20, 50, 60, 120, 50], growth = "slow", id = 458, abilities = ["Swift Swim", "Water Absorb"], weight_hg = 650 }
+"Snover" = { stats = [60, 62, 50, 62, 60, 40], growth = "slow", id = 459, abilities = ["Snow Warning"], weight_hg = 505 }
+"Abomasnow" = { stats = [90, 92, 75, 92, 85, 60], growth = "slow", id = 460, abilities = ["Snow Warning"], weight_hg = 1355 }
+"Weavile" = { stats = [70, 120, 65, 45, 85, 125], growth = "medium_slow", id = 461, abilities = ["Pressure"], weight_hg = 340 }
+"Magnezone" = { stats = [70, 70, 115, 130, 90, 60], growth = "medium_fast", id = 462, abilities = ["Magnet Pull", "Sturdy"], weight_hg = 1800 }
+"Lickilicky" = { stats = [110, 85, 95, 80, 95, 50], growth = "medium_fast", id = 463, abilities = ["Own Tempo", "Oblivious"], weight_hg = 1400 }
+"Rhyperior" = { stats = [115, 140, 130, 55, 55, 40], growth = "slow", id = 464, abilities = ["Lightning Rod", "Solid Rock"], weight_hg = 2828 }
+"Tangrowth" = { stats = [100, 100, 125, 110, 50, 50], growth = "medium_fast", id = 465, abilities = ["Chlorophyll", "Leaf Guard"], weight_hg = 1286 }
+"Electivire" = { stats = [75, 123, 67, 95, 85, 95], growth = "medium_fast", id = 466, abilities = ["Motor Drive"], weight_hg = 1386 }
+"Magmortar" = { stats = [75, 95, 67, 125, 95, 83], growth = "medium_fast", id = 467, abilities = ["Flame Body"], weight_hg = 680 }
+"Togekiss" = { stats = [85, 50, 95, 120, 115, 80], growth = "fast", id = 468, abilities = ["Hustle", "Serene Grace"], weight_hg = 380 }
+"Yanmega" = { stats = [86, 76, 86, 116, 56, 95], growth = "medium_fast", id = 469, abilities = ["Speed Boost", "Tinted Lens"], weight_hg = 515 }
+"Leafeon" = { stats = [65, 110, 130, 60, 65, 95], growth = "medium_fast", id = 470, abilities = ["Leaf Guard"], weight_hg = 255 }
+"Glaceon" = { stats = [65, 60, 110, 130, 95, 65], growth = "medium_fast", id = 471, abilities = ["Snow Cloak"], weight_hg = 259 }
+"Gliscor" = { stats = [75, 95, 125, 45, 75, 95], growth = "medium_slow", id = 472, abilities = ["Hyper Cutter", "Sand Veil"], weight_hg = 425 }
+"Mamoswine" = { stats = [110, 130, 80, 70, 60, 80], growth = "slow", id = 473, abilities = ["Oblivious", "Snow Cloak"], weight_hg = 2910 }
+"Porygon-Z" = { stats = [85, 80, 70, 135, 75, 90], growth = "medium_fast", id = 474, abilities = ["Adaptability", "Download"], weight_hg = 340 }
+"Gallade" = { stats = [68, 125, 65, 65, 115, 80], growth = "slow", id = 475, abilities = ["Steadfast"], weight_hg = 520 }
+"Probopass" = { stats = [60, 55, 145, 75, 150, 40], growth = "medium_fast", id = 476, abilities = ["Sturdy", "Magnet Pull"], weight_hg = 3400 }
+"Dusknoir" = { stats = [45, 100, 135, 65, 135, 45], growth = "fast", id = 477, abilities = ["Pressure"], weight_hg = 1066 }
+"Froslass" = { stats = [70, 80, 70, 80, 70, 110], growth = "medium_fast", id = 478, abilities = ["Snow Cloak"], weight_hg = 266 }
+"Rotom" = { stats = [50, 50, 77, 95, 77, 91], growth = "medium_fast", id = 479, abilities = ["Levitate"], weight_hg = 3 }
+"Rotom (Heat)" = { stats = [50, 65, 107, 105, 107, 86], growth = "medium_fast", id = 479, abilities = ["Levitate"], weight_hg = 3, form = 1 }
+"Rotom (Wash)" = { stats = [50, 65, 107, 105, 107, 86], growth = "medium_fast", id = 479, abilities = ["Levitate"], weight_hg = 3, form = 2 }
+"Rotom (Frost)" = { stats = [50, 65, 107, 105, 107, 86], growth = "medium_fast", id = 479, abilities = ["Levitate"], weight_hg = 3, form = 3 }
+"Rotom (Fan)" = { stats = [50, 65, 107, 105, 107, 86], growth = "medium_fast", id = 479, abilities = ["Levitate"], weight_hg = 3, form = 4 }
+"Rotom (Mow)" = { stats = [50, 65, 107, 105, 107, 86], growth = "medium_fast", id = 479, abilities = ["Levitate"], weight_hg = 3, form = 5 }
+"Uxie" = { stats = [75, 75, 130, 75, 130, 95], growth = "slow", id = 480, abilities = ["Levitate"], weight_hg = 3 }
+"Mesprit" = { stats = [80, 105, 105, 105, 105, 80], growth = "slow", id = 481, abilities = ["Levitate"], weight_hg = 3 }
+"Azelf" = { stats = [75, 125, 70, 125, 70, 115], growth = "slow", id = 482, abilities = ["Levitate"], weight_hg = 3 }
+"Dialga" = { stats = [100, 120, 120, 150, 100, 90], growth = "slow", id = 483, abilities = ["Pressure"], weight_hg = 6830 }
+"Palkia" = { stats = [90, 120, 100, 150, 120, 100], growth = "slow", id = 484, abilities = ["Pressure"], weight_hg = 3360 }
+"Heatran" = { stats = [91, 90, 106, 130, 106, 77], growth = "slow", id = 485, abilities = ["Flash Fire"], weight_hg = 4300 }
+"Regigigas" = { stats = [110, 160, 110, 80, 110, 100], growth = "slow", id = 486, abilities = ["Slow Start"], weight_hg = 4200 }
+"Giratina" = { stats = [150, 100, 120, 100, 120, 90], growth = "slow", id = 487, abilities = ["Pressure"], weight_hg = 7500 }
+"Giratina (Origin)" = { stats = [150, 120, 100, 120, 100, 90], growth = "slow", id = 487, abilities = ["Levitate"], weight_hg = 6500, form = 1 }
+"Cresselia" = { stats = [120, 70, 120, 75, 130, 85], growth = "slow", id = 488, abilities = ["Levitate"], weight_hg = 856 }
+"Phione" = { stats = [80, 80, 80, 80, 80, 80], growth = "slow", id = 489, abilities = ["Hydration"], weight_hg = 31 }
+"Manaphy" = { stats = [100, 100, 100, 100, 100, 100], growth = "slow", id = 490, abilities = ["Hydration"], weight_hg = 14 }
+"Darkrai" = { stats = [70, 90, 90, 135, 90, 125], growth = "slow", id = 491, abilities = ["Bad Dreams"], weight_hg = 505 }
+"Shaymin" = { stats = [100, 100, 100, 100, 100, 100], growth = "medium_slow", id = 492, abilities = ["Natural Cure"], weight_hg = 21 }
+"Shaymin (Sky)" = { stats = [100, 103, 75, 120, 75, 127], growth = "medium_slow", id = 492, abilities = ["Serene Grace"], weight_hg = 52, form = 1 }
+"Arceus" = { stats = [120, 120, 120, 120, 120, 120], growth = "slow", id = 493, abilities = ["Multitype"], weight_hg = 3200 }

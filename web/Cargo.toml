@@ -1,0 +1,18 @@
+[package]
+name = "waypoint"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+axum = "0.8"
+hyper = { version = "1", features = ["client", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+ring = "0.17"
+nuzlocke-core = { path = "../core" }
+serde.workspace = true
+serde_json.workspace = true
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net"] }
+toml.workspace = true
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
