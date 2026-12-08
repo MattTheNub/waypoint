@@ -564,7 +564,7 @@ run.view_options.show_area_locks = false;
 tracker.reply("/api/runs/1", {id: 1, run, summary}, {
   action: "toggle_view_option", option: "area_locks", revision: 9,
 });
-assert.match(tracker.html, /aria-pressed="false">Show area locks/);
+assert.match(tracker.html, /aria-pressed="false"><span>Show area locks<\/span><span class="setting-state">Off<\/span>/);
 assert.doesNotMatch(tracker.html, /id="inline-woods"/);
 assert.match(tracker.html, /id="milestone-aqua-grunt"/);
 assert.doesNotMatch(tracker.html, /data-command="record_win" data-value="aqua-grunt"/);
@@ -593,7 +593,7 @@ run.view_options.show_trainer_teams = true;
 tracker.reply("/api/runs/1", {id: 1, run, summary}, {
   action: "toggle_view_option", option: "trainer_teams", revision: 12,
 });
-assert.match(tracker.html, /aria-pressed="true">Show trainer teams/);
+assert.match(tracker.html, /aria-pressed="true"><span>Show trainer teams<\/span><span class="setting-state"><span aria-hidden="true">✓<\/span> On<\/span>/);
 assert.match(tracker.html, /id="trainer-woods-1">[\s\S]*?trainer-team-preview[^>]*>[\s\S]*?local-sprite[^<]*<\/span>[\s\S]*?Required<\/span>/);
 
 const unova = boot("/");

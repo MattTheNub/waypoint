@@ -318,12 +318,22 @@ fn view_controls(options: ViewOptions, include_kanto: Option<bool>) -> String {
 	]
 	.into_iter()
 	.map(|(value, label, pressed)| {
-		format!(r#"<button class="journey-filter" type="button" id="view-{value}" data-command="toggle_view_option" data-value="{value}" aria-pressed="{pressed}">{label}</button>"#)
+		let state = if pressed {
+			r#"<span class="setting-state"><span aria-hidden="true">✓</span> On</span>"#
+		} else {
+			r#"<span class="setting-state">Off</span>"#
+		};
+		format!(r#"<button class="journey-filter" type="button" id="view-{value}" data-command="toggle_view_option" data-value="{value}" aria-pressed="{pressed}"><span>{label}</span>{state}</button>"#)
 	})
 	.collect();
 	let kanto = include_kanto.map_or_else(String::new, |included| {
+		let state = if included {
+			r#"<span class="setting-state"><span aria-hidden="true">✓</span> On</span>"#
+		} else {
+			r#"<span class="setting-state">Off</span>"#
+		};
 		format!(
-			r#"<button class="journey-filter" type="button" id="include-kanto" data-command="toggle_kanto_sequence" aria-pressed="{included}">Include Kanto</button>"#
+			r#"<button class="journey-filter" type="button" id="include-kanto" data-command="toggle_kanto_sequence" aria-pressed="{included}"><span>Include Kanto</span>{state}</button>"#
 		)
 	});
 	format!(

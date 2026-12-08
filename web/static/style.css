@@ -111,6 +111,8 @@ small, .empty, footer.wrap, .page-intro p { color: var(--muted); }
 .run-menu-choice.danger { color: var(--danger); }
 .menu-divider { height: 1px; margin: 4px 3px; background: #414141; }
 .toolbar-menu-panel .journey-filters { display: grid; }
+.toolbar-menu-panel .journey-filter { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.toolbar-menu-panel .setting-state { font-size: .75rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .toolbar-menu-panel .journey-filter[aria-pressed="true"] { color: var(--success); }
 .run-create-options { display: grid; gap: 6px; margin: 12px 0 0; padding: 8px 0 0; border: 0; }
 .run-create-options legend { color: var(--muted); font-size: .875rem; }
