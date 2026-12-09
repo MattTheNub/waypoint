@@ -31,10 +31,11 @@ const labels = runs => Object.entries(runs).map(([id, run]) => ({id: Number(id),
 const gameId = (edit, runs) => edit.change.game_id ?? runs[edit.run_id]?.game_id;
 
 export class OfflineTracker {
-  constructor({register, execute, changed}) {
+  constructor({register, execute, changed, preferredRun}) {
     this.register = register;
     this.execute = execute;
     this.changed = changed;
+    this.preferredRun = preferredRun;
     this.catalogs = new Map();
     this.connected = false;
     this.syncing = null;
@@ -95,7 +96,9 @@ export class OfflineTracker {
   async request(url, body) {
     await this.transaction();
     if (url === "/api/runs" && !body) {
-      if (this.state.cursor === null && navigator.onLine) await this.sync();
+      if (this.state.cursor === null && navigator.onLine && !Object.keys(this.state.runs).length) await this.sync();
+      const selected = this.state.runs[this.preferredRun] ?? Object.values(this.state.runs).at(-1);
+      if (selected) void this.catalog(selected.game_id).catch(() => {});
       return labels(this.state.runs);
     }
     const match = /^\/api\/runs\/(\d+)(\/delete)?$/.exec(url);

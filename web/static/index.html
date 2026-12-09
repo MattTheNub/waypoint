@@ -7,13 +7,17 @@
   <meta name="theme-color" content="#151515">
   <title>Waypoint · Nuzlocke Tracker</title>
   <link rel="stylesheet" href="/style.css">
+  <link rel="preload" href="/app.wasm" as="fetch" type="application/wasm" crossorigin="anonymous">
+  <link rel="modulepreload" href="/offline.js">
+  <link rel="modulepreload" href="/devices.js">
+  <link rel="modulepreload" href="/save-files.js">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="/icon-192.png">
   <script type="module" src="/app.js"></script>
 </head>
 <body>
-  <div id="app"><main class="loading">Loading Waypoint…</main></div>
+  <div id="app"></div>
   <div id="notice" role="status" aria-live="polite"></div>
   <dialog id="modal" aria-labelledby="dialog-title"></dialog>
   <dialog id="device-dialog" aria-labelledby="device-title">

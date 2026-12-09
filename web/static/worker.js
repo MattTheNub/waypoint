@@ -29,20 +29,15 @@ async function cacheFirst(request, name, key = request) {
   return await cache.match(key) || fetch(request);
 }
 
-async function refresh(request) {
+async function cachedCatalog(request) {
   const cache = await caches.open(games);
-  try {
-    const result = await fetch(request, {signal: AbortSignal.timeout(2500)});
-    if (result.ok) {
-      await cache.put(request, result.clone());
-      return result;
-    }
-    return result.status >= 500 ? await cache.match(request) || result : result;
-  } catch (error) {
-    const saved = await cache.match(request);
-    if (saved) return saved;
-    throw error;
+  const saved = await cache.match(request);
+  if (saved) return saved;
+  const result = await fetch(request);
+  if (result.ok) {
+    try { await cache.put(request, result.clone()); } catch { /* The fetched catalog still works if storage is full. */ }
   }
+  return result;
 }
 
 async function cacheSprite(request) {
@@ -72,7 +67,7 @@ self.addEventListener("fetch", event => {
     } else if (assets.includes(pathname)) {
       event.respondWith(cacheFirst(request, shell, pathname));
     } else if (pathname === "/api/games" || pathname.startsWith("/api/games/")) {
-      event.respondWith(refresh(request));
+      event.respondWith(cachedCatalog(request));
     }
   } else if (request.destination === "image" && protocol === "https:") {
     event.respondWith(cacheSprite(request));

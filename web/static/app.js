@@ -24,12 +24,29 @@ import {SaveFiles} from "./save-files.js";
   let offlineOutput;
   let refreshNeeded = false;
   let activeRequests = 0;
+  let gameLabels;
+  let startedBackgroundWork = false;
   const overlay = location.pathname.startsWith("/overlay/");
-
-  if (!overlay && "serviceWorker" in navigator) {
-    navigator.serviceWorker.register("/worker.js").catch(error => console.warn("Offline installer:", error));
+  if (!overlay) {
+    gameLabels = fetch("/api/games").then(async response => {
+      if (!response.ok) throw new Error("Could not load the games.");
+      return response.text();
+    }).catch(error => {
+      gameLabels = null;
+      throw error;
+    });
+    gameLabels.catch(() => {});
   }
 
+  const afterFirstRender = () => {
+    if (overlay || startedBackgroundWork) return;
+    startedBackgroundWork = true;
+    if (!tracker.connected) void tracker.sync();
+    if ("serviceWorker" in navigator) {
+      setTimeout(() => navigator.serviceWorker.register("/worker.js")
+        .catch(error => console.warn("Offline installer:", error)), 300);
+    }
+  };
 
   const pickerField = id => document.getElementById(id.startsWith("calc:") ? id : `encounter-${id}`);
   const pickerQuery = field => field.value === field.dataset.selectionLabel ? "" : field.value;
@@ -59,6 +76,7 @@ import {SaveFiles} from "./save-files.js";
   };
 
   const tracker = new OfflineTracker({
+    preferredRun: Number(new URLSearchParams(location.search).get("run")) || null,
     register: json => send("offline_catalog", json),
     execute: input => {
       send("offline_operation", JSON.stringify(input));
@@ -193,6 +211,7 @@ import {SaveFiles} from "./save-files.js";
       }));
       controls?.update();
       void updateSaveControls();
+      afterFirstRender();
     },
     modal(pointer, length) {
       const html = read(pointer, length);
@@ -275,6 +294,7 @@ import {SaveFiles} from "./save-files.js";
         if (url.startsWith("/api/games/")) {
           return tracker.catalog(decodeURIComponent(url.slice("/api/games/".length)));
         }
+        if (url === "/api/games" && gameLabels) return gameLabels;
         const response = await fetch(url);
         if (!response.ok) throw Object.assign(new Error("Could not load the games."), {status: response.status});
         return response.text();
@@ -811,7 +831,6 @@ import {SaveFiles} from "./save-files.js";
         refreshTracker();
       }
     }, 5000);
-    void tracker.sync();
   }
   emit("location", location.pathname + location.search + location.hash);
 })().catch(error => {
