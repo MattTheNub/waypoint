@@ -94,6 +94,13 @@ fn jump_button(class: &str) -> String {
 	)
 }
 
+fn settings_menu(content: &str) -> String {
+	format!(
+		r#"<details class="toolbar-menu" id="run-settings"><summary class="button icon-only" aria-label="Run settings" title="Run settings">{}</summary><div class="toolbar-menu-panel">{content}</div></details>"#,
+		control_icon("settings"),
+	)
+}
+
 fn control_icon(name: &str) -> String {
 	let path = match name {
 		"search" => r#"<circle cx="6.5" cy="6.5" r="3.5"/><path d="m9.25 9.25 3.5 3.5"/>"#,
@@ -111,9 +118,20 @@ fn control_icon(name: &str) -> String {
 		"heal" => r#"<path d="M8 4v8M4 8h8"/>"#,
 		"warning" => r#"<path d="M8 2 1.75 13h12.5L8 2Z"/><path d="M8 6v3.5m0 1.7v.1"/>"#,
 		"sync" => r#"<path d="M12.5 5.5A5 5 0 1 0 13 9m-.5-5v2.5H10"/>"#,
+		"settings" => {
+			r#"<path d="M6.6 1.5h2.8l.35 1.35 1.13.47 1.2-.7 1.98 1.98-.7 1.2.47 1.13 1.35.35v2.8l-1.35.35-.47 1.13.7 1.2-1.98 1.98-1.2-.7-1.13.47-.35 1.35H6.6l-.35-1.35-1.13-.47-1.2.7-1.98-1.98.7-1.2-.47-1.13L.82 9.4V6.6l1.35-.35.47-1.13-.7-1.2 1.98-1.98 1.2.7 1.13-.47z"/><circle cx="8" cy="8" r="2.1"/>"#
+		}
+		"save" => {
+			r#"<path d="M2.2 1.5h10.2l3.4 3.4v11.6H2.2z"/><path d="M4.5 1.5v5.2h8.2V1.5M5 10.2h8v6.3M10.6 3v2.1"/>"#
+		}
 		_ => "",
 	};
-	format!(r#"<svg class="control-icon" viewBox="0 0 16 16" aria-hidden="true">{path}</svg>"#)
+	let view_box = if name == "save" {
+		"0 0 18 18"
+	} else {
+		"0 0 16 16"
+	};
+	format!(r#"<svg class="control-icon" viewBox="{view_box}" aria-hidden="true">{path}</svg>"#)
 }
 
 fn picked(selected: bool) -> &'static str {
@@ -179,8 +197,8 @@ pub fn page(app: &App, snapshot: &Snapshot, game: &Game) -> String {
 	let sync = device_controls();
 	let save_controls = if nuzlocke_core::supports_save_import(game) {
 		format!(
-			r#"<span class="save-controls">{}<button class="button plain" type="button" data-check-save hidden>Check save</button></span>"#,
-			button("save_review_open", "", "Import save", "plain"),
+			r#"<span class="save-controls"><button type="button" class="button plain icon-only" data-command="save_review_open" data-value="" aria-label="Import save" title="Import save">{}</button><button class="button plain" type="button" data-check-save hidden>Check save</button></span>"#,
+			control_icon("save"),
 		)
 	} else {
 		String::new()
@@ -293,12 +311,13 @@ fn tracker(app: &App, snapshot: &Snapshot, game: &Game) -> String {
 		escape(&run_label),
 		button("new", "", "New run", "plain")
 	);
+	let settings = settings_menu(&format!("{view_controls}{stop_save_sync}"));
 	format!(
 		r#"
     <header class="page-intro"><h1 id="page-title" tabindex="-1">{game_name}</h1>{page_jump}</header>
     <div class="toolbar">
       <div class="toolbar-group">
-		{run_menu}<details class="toolbar-menu" id="run-settings"><summary class="button">Run settings<span class="menu-caret" aria-hidden="true"></span></summary><div class="toolbar-menu-panel">{view_controls}{stop_save_sync}</div></details>
+		{run_menu}{settings}
       </div>
       <div class="toolbar-group">
 		{jump}
@@ -1386,13 +1405,13 @@ fn planner(snapshot: &Snapshot, game: &Game) -> String {
 		})
 		.map(|entry| entry.id.as_str());
 	let mut html = format!(
-		r#"<header class="page-intro"><h1 id="page-title" tabindex="-1">Planner</h1>{}</header><div class="toolbar"><details class="toolbar-menu" id="run-settings"><summary class="button">Run settings<span class="menu-caret" aria-hidden="true"></span></summary><div class="toolbar-menu-panel">{}</div></details>{}</div>"#,
+		r#"<header class="page-intro"><h1 id="page-title" tabindex="-1">Planner</h1>{}</header><div class="toolbar">{}{}</div>"#,
 		jump_button("page-jump"),
-		view_controls(
+		settings_menu(&view_controls(
 			run.view_options,
 			matches!(game.id.as_str(), "heartgold" | "soulsilver")
 				.then_some(run.include_kanto_sequence),
-		),
+		)),
 		if game.calc.is_some() {
 			button("calc", "", "Damage calc", "plain")
 		} else {

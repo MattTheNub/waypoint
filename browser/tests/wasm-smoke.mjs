@@ -158,7 +158,7 @@ for (const id of ["heartgold", "soulsilver"]) {
   version.reply("/api/games", [{id, name: versionGame.name}]);
   version.reply("/api/runs/1", {id: 1, run: versionRun, summary});
   version.reply(`/api/games/${id}`, versionGame);
-  assert.match(version.html, /data-command="save_review_open"[^>]*>Import save<\/button>/);
+  assert.match(version.html, /data-command="save_review_open"[^>]*aria-label="Import save"[^>]*><svg class="control-icon" viewBox="0 0 18 18"/);
   version.event("save_review_open");
   assert.match(version.modal, /id="dialog-title">Import save<\/h2>/);
 }
@@ -392,6 +392,7 @@ assert.match(tracker.html, /data-encounter-state="missed"[^\n]*>Miss<\/button>/)
 assert.match(tracker.html, /<h1[^>]*>Pokémon Emerald<\/h1>/);
 assert.match(tracker.html, /class="run-menu-choice" data-command="choose_run" data-value="1" aria-current="true">Pokémon Emerald<\/button>/);
 assert.match(tracker.html, /id="run-settings"/);
+assert.match(tracker.html, /id="run-settings"><summary class="button icon-only" aria-label="Run settings"[^>]*><svg class="control-icon"/);
 tracker.event("new");
 assert.match(tracker.modal, /<select name="game_id"/);
 assert.match(tracker.modal, /name="show_area_locks" checked/);
