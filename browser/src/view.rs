@@ -102,36 +102,41 @@ fn settings_menu(content: &str) -> String {
 }
 
 fn control_icon(name: &str) -> String {
-	let path = match name {
-		"search" => r#"<circle cx="6.5" cy="6.5" r="3.5"/><path d="m9.25 9.25 3.5 3.5"/>"#,
-		"miss" => r#"<path d="m4.5 4.5 7 7m0-7-7 7"/>"#,
-		"faint" => {
-			r#"<path d="M3.5 11.5V7a4.5 4.5 0 0 1 9 0v4.5L10 10l-2 2-2-2Z"/><path d="M6.25 7h.1m3.3 0h.1"/>"#
-		}
-		"undo" => r#"<path d="M5.5 3.5 2 7l3.5 3.5M2 7h8a3 3 0 0 1 0 6"/>"#,
-		"locked" => {
-			r#"<rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2m-3 3v1"/>"#
-		}
-		"unlocked" => {
-			r#"<rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0m-3 5v1"/>"#
-		}
-		"heal" => r#"<path d="M8 4v8M4 8h8"/>"#,
-		"warning" => r#"<path d="M8 2 1.75 13h12.5L8 2Z"/><path d="M8 6v3.5m0 1.7v.1"/>"#,
-		"sync" => r#"<path d="M12.5 5.5A5 5 0 1 0 13 9m-.5-5v2.5H10"/>"#,
-		"settings" => {
-			r#"<path d="M6.6 1.5h2.8l.35 1.35 1.13.47 1.2-.7 1.98 1.98-.7 1.2.47 1.13 1.35.35v2.8l-1.35.35-.47 1.13.7 1.2-1.98 1.98-1.2-.7-1.13.47-.35 1.35H6.6l-.35-1.35-1.13-.47-1.2.7-1.98-1.98.7-1.2-.47-1.13L.82 9.4V6.6l1.35-.35.47-1.13-.7-1.2 1.98-1.98 1.2.7 1.13-.47z"/><circle cx="8" cy="8" r="2.1"/>"#
-		}
-		"save" => {
-			r#"<path d="M2.2 1.5h10.2l3.4 3.4v11.6H2.2z"/><path d="M4.5 1.5v5.2h8.2V1.5M5 10.2h8v6.3M10.6 3v2.1"/>"#
-		}
-		_ => "",
+	control_icon_with_class(name, "")
+}
+
+fn control_icon_with_class(name: &str, extra_class: &str) -> String {
+	let svg = match name {
+		"search" => include_str!("../icons/search.svg"),
+		"miss" => include_str!("../icons/x.svg"),
+		"faint" => include_str!("../icons/skull.svg"),
+		"undo" => include_str!("../icons/undo-2.svg"),
+		"locked" => include_str!("../icons/lock-keyhole.svg"),
+		"unlocked" => include_str!("../icons/lock-keyhole-open.svg"),
+		"heal" => include_str!("../icons/plus.svg"),
+		"warning" => include_str!("../icons/triangle-alert.svg"),
+		"sync" => include_str!("../icons/refresh-cw.svg"),
+		"settings" => include_str!("../icons/settings.svg"),
+		"save" => include_str!("../icons/save.svg"),
+		"devices" => include_str!("../icons/monitor-smartphone.svg"),
+		"sync-ok" => include_str!("../icons/circle-check.svg"),
+		"sync-wait" => include_str!("../icons/clock-3.svg"),
+		"sync-alert" => include_str!("../icons/circle-alert.svg"),
+		"trainer" => include_str!("../icons/user-round.svg"),
+		"double" => include_str!("../icons/users-round.svg"),
+		"multi" => include_str!("../icons/users.svg"),
+		_ => return String::new(),
 	};
-	let view_box = if name == "save" {
-		"0 0 18 18"
-	} else {
-		"0 0 16 16"
-	};
-	format!(r#"<svg class="control-icon" viewBox="{view_box}" aria-hidden="true">{path}</svg>"#)
+	let (_, svg) = svg
+		.split_once("<svg")
+		.expect("Lucide asset should contain SVG");
+	format!("<svg aria-hidden=\"true\"{svg}")
+		.replacen(
+			"class=\"lucide",
+			&format!("class=\"control-icon {extra_class}lucide"),
+			1,
+		)
+		.replace('\n', "")
 }
 
 fn picked(selected: bool) -> &'static str {
@@ -1529,12 +1534,13 @@ fn battle_format_label(format: Option<BattleFormat>) -> String {
 	let Some(format) = format else {
 		return String::new();
 	};
-	let label = match format {
-		BattleFormat::Double => "Double",
-		BattleFormat::Multi => "Multi",
+	let (label, icon) = match format {
+		BattleFormat::Double => ("Double", "double"),
+		BattleFormat::Multi => ("Multi", "multi"),
 	};
 	format!(
-		r#"<span class="battle-format" title="{label} battle"><svg viewBox="0 0 20 12" width="20" height="12" aria-hidden="true"><circle cx="5" cy="6" r="3"/><circle cx="15" cy="6" r="3"/></svg>{label}</span>"#
+		r#"<span class="battle-format" title="{label} battle">{}{label}</span>"#,
+		control_icon(icon)
 	)
 }
 
@@ -1922,7 +1928,7 @@ fn trainer_portrait(game: &Game, name: &str, url: Option<&str>, size: u8) -> Str
 	let fallback = if game.pokemon(species).and_then(|mon| mon.icon()).is_some() {
 		pokemon_sprite(game, species)
 	} else {
-		r#"<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="10" cy="6" r="3"/><path d="M3.5 17v-1a6.5 6.5 0 0 1 13 0v1" stroke-linecap="round"/></svg>"#.into()
+		control_icon("trainer")
 	};
 	format!(
 		r#"<span class="trainer-portrait" style="--portrait-size: {size}px" aria-hidden="true">{sprite}<span class="trainer-portrait-fallback">{fallback}</span></span>"#
@@ -2186,8 +2192,14 @@ pub fn loading_error(message: &str) -> String {
 	)
 }
 
-fn device_controls() -> &'static str {
-	r#"<div class="sync-controls"><button type="button" class="button plain icon-button" data-pair-device title="Devices" aria-label="Devices"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="11" height="9" rx="1.5"/><path d="M5 15h5"/><rect x="14" y="7" width="4" height="9" rx="1"/></svg><span class="sr-only">Devices</span></button><button type="button" class="button plain icon-button" data-sync-status aria-live="polite" title="Synced" aria-label="Synced" hidden><svg class="sync-icon sync-ok" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m6.5 10 2.3 2.3 4.7-4.8"/></svg><svg class="sync-icon sync-wait" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 1.5"/></svg><svg class="sync-icon sync-alert" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v5m0 2.5v.2"/></svg><span class="sr-only">Synced</span></button></div>"#
+fn device_controls() -> String {
+	format!(
+		r#"<div class="sync-controls"><button type="button" class="button plain icon-button" data-pair-device title="Devices" aria-label="Devices">{}<span class="sr-only">Devices</span></button><button type="button" class="button plain icon-button" data-sync-status aria-live="polite" title="Synced" aria-label="Synced" hidden>{}{}{}<span class="sr-only">Synced</span></button></div>"#,
+		control_icon("devices"),
+		control_icon_with_class("sync-ok", "sync-icon sync-ok "),
+		control_icon_with_class("sync-wait", "sync-icon sync-wait "),
+		control_icon_with_class("sync-alert", "sync-icon sync-alert "),
+	)
 }
 
 pub fn empty_runs() -> String {

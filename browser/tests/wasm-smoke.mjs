@@ -158,7 +158,7 @@ for (const id of ["heartgold", "soulsilver"]) {
   version.reply("/api/games", [{id, name: versionGame.name}]);
   version.reply("/api/runs/1", {id: 1, run: versionRun, summary});
   version.reply(`/api/games/${id}`, versionGame);
-  assert.match(version.html, /data-command="save_review_open"[^>]*aria-label="Import save"[^>]*><svg class="control-icon" viewBox="0 0 18 18"/);
+  assert.match(version.html, /data-command="save_review_open"[^>]*aria-label="Import save"[^>]*><svg aria-hidden="true"\s+class="control-icon lucide lucide-save"[\s\S]*?viewBox="0 0 24 24"/);
   version.event("save_review_open");
   assert.match(version.modal, /id="dialog-title">Import save<\/h2>/);
 }
@@ -392,7 +392,7 @@ assert.match(tracker.html, /data-encounter-state="missed"[^\n]*>Miss<\/button>/)
 assert.match(tracker.html, /<h1[^>]*>Pokémon Emerald<\/h1>/);
 assert.match(tracker.html, /class="run-menu-choice" data-command="choose_run" data-value="1" aria-current="true">Pokémon Emerald<\/button>/);
 assert.match(tracker.html, /id="run-settings"/);
-assert.match(tracker.html, /id="run-settings"><summary class="button icon-only" aria-label="Run settings"[^>]*><svg class="control-icon"/);
+assert.match(tracker.html, /id="run-settings"><summary class="button icon-only" aria-label="Run settings"[^>]*><svg aria-hidden="true"\s+class="control-icon lucide lucide-settings"[\s\S]*?viewBox="0 0 24 24"/);
 tracker.event("new");
 assert.match(tracker.modal, /<select name="game_id"/);
 assert.match(tracker.modal, /name="show_area_locks" checked/);
@@ -521,7 +521,7 @@ run.locks.woods = "active";
 tracker.reply("/api/runs/1", {id: 1, run, summary}, {
   action: "set_lock", id: "woods", status: "active", revision: 5,
 });
-assert.match(tracker.html, /class="status lock-status locked"><svg[^>]*>.*v2m-3 3v1.*<\/svg>Locked/);
+assert.match(tracker.html, /class="status lock-status locked"><svg[^>]*class="control-icon lucide lucide-lock-keyhole"[^>]*>.*<\/svg>Locked/);
 tracker.event("mode", "planner");
 assert.match(tracker.html, /class="status lock-status locked".*<\/svg>Locked/);
 
@@ -533,7 +533,7 @@ tracker.reply("/api/runs/1", {id: 1, run, summary}, {
   action: "set_lock", id: "woods", status: "cleared", revision: 6,
 });
 assert.doesNotMatch(tracker.html, /lock-status locked/);
-assert.match(tracker.html, /class="status lock-status unlocked"><svg[^>]*>.*a3 3 0 0 1 6 0m-3 5v1.*<\/svg>Unlocked/);
+assert.match(tracker.html, /class="status lock-status unlocked"><svg[^>]*class="control-icon lucide lucide-lock-keyhole-open"[^>]*>.*<\/svg>Unlocked/);
 tracker.event("mode", "planner");
 assert.match(tracker.html, /class="status lock-status unlocked".*<\/svg>Unlocked/);
 
@@ -641,7 +641,7 @@ assert.equal([...unova.html.matchAll(/class="lock-waypoint">Route 5<\/span>/g)].
 assert.doesNotMatch(unova.html, /Cheren heals your party/);
 assert.match(unova.html, /id="inline-nimbasa-to-driftveil"[^>]*>\s*<summary>.*?<small>Area Lock · 2 required trainers · Lv 24–26<\/small>/);
 assert.doesNotMatch(unova.html.match(/id="inline-nimbasa-to-driftveil"[^>]*>\s*<summary>.*?<\/summary>/)[0], /Forced heal/);
-assert.match(unova.html, /<strong>Cheren<\/strong>[\s\S]*?Ability · Limber[\s\S]*?<li class="route-heal"><span class="heal-icon"><svg[^>]*aria-hidden="true">.*?<\/svg><\/span><span>Forced heal<\/span><\/li>[\s\S]*?<strong>Sarah &amp; Billy<\/strong>/);
+assert.match(unova.html, /<strong>Cheren<\/strong>[\s\S]*?Ability · Limber[\s\S]*?<li class="route-heal"><span class="heal-icon"><svg[^>]*class="control-icon lucide lucide-plus"[^>]*>.*?<\/svg><\/span><span>Forced heal<\/span><\/li>[\s\S]*?<strong>Sarah &amp; Billy<\/strong>/);
 unova.event("edit_encounter", "starter", {species: "Oshawott", method: "starter", state: "alive", version: "1"});
 whiteRun.revision = 1;
 const otter = {species: "Oshawott", nickname: ""};

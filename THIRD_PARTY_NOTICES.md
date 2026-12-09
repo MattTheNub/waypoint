@@ -17,3 +17,7 @@ The bundled Pokémon icon, badge, and trainer portrait sheets and the Pokémon a
 ## GitHub icon
 
 The footer's GitHub mark comes from [Primer Octicons](https://github.com/primer/octicons/blob/main/icons/mark-github-16.svg). Its MIT notice is preserved in [`web/LICENSE.octicons`](web/LICENSE.octicons).
+
+## Control icons
+
+The control icons are from [Lucide](https://lucide.dev/) (`lucide-static` 0.468.0). Their ISC notice is preserved in [`browser/icons/LICENSE.lucide`](browser/icons/LICENSE.lucide).

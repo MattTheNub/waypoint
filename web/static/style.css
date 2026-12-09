@@ -181,7 +181,6 @@ small, .empty, footer.wrap, .page-intro p { color: var(--muted); }
 .status.finished { color: var(--success); }
 .status.pending { color: var(--active); }
 .lock-status { display: inline-flex; align-items: center; gap: 4px; }
-.lock-status .control-icon { width: 14px; height: 14px; }
 .lock-status.locked { color: var(--danger); }
 .lock-status.unlocked { color: var(--success); }
 [data-area-lock] > summary:has(.lock-status.locked) { --lock-bg: #52282d; }
@@ -200,7 +199,6 @@ small, .empty, footer.wrap, .page-intro p { color: var(--muted); }
 .species-input .species-picker { flex: 1; }
 .sync-control-slot:empty { display: none; }
 .sync-entry-button { width: 32px; min-width: 32px; justify-content: center; padding-inline: 6px; color: var(--active); }
-.sync-entry-button .control-icon { width: 17px; height: 17px; }
 .encounter-icon {
   position: absolute;
   inset: 0 auto 0 3px;
@@ -220,7 +218,6 @@ small, .empty, footer.wrap, .page-intro p { color: var(--muted); }
 }
 .encounter-actions { display: flex; gap: 3px; justify-content: flex-end; align-items: center; flex-wrap: wrap; }
 .encounter-actions .button { padding-inline: 5px; }
-.encounter-action .control-icon { width: 13px; height: 13px; }
 .encounter-action[data-encounter-state="fainted"]:hover { color: var(--danger); }
 .quick-entry[data-state="open"]:has(.species:not(:placeholder-shown)) .encounter-actions { visibility: hidden; }
 .quick-entry[data-state="open"] { --encounter-accent: var(--active); }
@@ -235,14 +232,9 @@ small, .empty, footer.wrap, .page-intro p { color: var(--muted); }
 .species-picker { grid-area: 1 / 1; position: relative; min-width: 0; }
 .quick-entry .species { width: 100%; padding-left: 46px; scroll-margin-block: 15px; }
 .control-icon {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
   flex: 0 0 auto;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 .button:has(.control-icon) { gap: 6px; }
 .picker-list {
@@ -340,7 +332,6 @@ small, .empty, footer.wrap, .page-intro p { color: var(--muted); }
   white-space: nowrap;
   vertical-align: middle;
 }
-.battle-format svg { fill: none; stroke: currentColor; stroke-width: 1.5; }
 .trainer-sprite, .pokemon-sprite, .item-sprite { flex: 0 0 auto; object-fit: contain; image-rendering: pixelated; }
 .trainer-portrait, .trainer-portrait-fallback { display: inline-grid; place-items: center; }
 .trainer-portrait { flex: 0 0 auto; width: var(--portrait-size); height: var(--portrait-size); }
@@ -741,8 +732,8 @@ footer.wrap .footer-github:hover { color: var(--text); }
 
 .sync-controls { display: flex; align-items: center; gap: 2px; }
 .sync-controls .button { font-size: .76rem; padding-inline: 6px; }
-.sync-controls .icon-button { width: 30px; height: 34px; justify-content: center; color: var(--muted); }
-.sync-controls .icon-button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.sync-controls .icon-button { width: 34px; height: 34px; justify-content: center; color: var(--muted); }
+.sync-controls .icon-button svg { width: 18px; height: 18px; }
 .sync-controls [data-sync-status] .sync-icon { display: none; }
 .sync-controls [data-sync-status]:not(.sync-pending, .sync-conflict) .sync-ok { display: block; }
 .sync-controls [data-sync-status].sync-pending .sync-wait { display: block; }
