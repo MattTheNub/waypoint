@@ -224,18 +224,14 @@ suggestions = ["Tentacool", "Tentacruel", "Magikarp", "Krabby", "Corsola", "Star
 [[stages.entries]]
 id = "first-rival-lock"
 type = "area_lock"
-start = "Cherrygrove City"
-end = "New Bark Town"
+start = "Cherrygrove City Pokémon Center"
+end = "Cherrygrove City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 30"
 
 [[stages.entries.steps]]
 name = "Mr. Pokémon's house"
-
-[[stages.entries.steps]]
-name = "Cherrygrove City"
-trainers = [{ name = "Silver", location = "Cherrygrove City (east exit)", required = true, team = [{ species = "Cyndaquil", level = 5, ability = "Blaze", moves = ["Tackle", "Leer"], stats = [18, 10, 8, 11, 11, 11], nature = 21 }], battle = "silver", starter_teams = { Cyndaquil = [{ species = "Totodile", level = 5, ability = "Torrent", moves = ["Scratch", "Leer"], stats = [20, 11, 12, 9, 8, 9], nature = 9 }], Totodile = [{ species = "Chikorita", level = 5, ability = "Overgrow", moves = ["Tackle", "Growl"], stats = [19, 9, 11, 9, 12, 8], nature = 22 }], Chikorita = [{ species = "Cyndaquil", level = 5, ability = "Blaze", moves = ["Tackle", "Leer"], stats = [18, 10, 8, 11, 11, 11], nature = 21 }] }, sprite = "/trainer-portraits.png#632" }]
 
 [[stages.entries]]
 id = "route-30"
@@ -258,8 +254,8 @@ starter_teams = { Cyndaquil = { team = [{ species = "Totodile", level = 5, abili
 [[stages.entries]]
 id = "route-30-31-lock"
 type = "area_lock"
-start = "Cherrygrove City"
-end = "Violet City"
+start = "Cherrygrove City Pokémon Center"
+end = "Violet City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 30"
@@ -293,8 +289,8 @@ suggestions = ["Poliwag", "Poliwhirl", "Magikarp", "Whiscash", "Hoothoot", "Pine
 [[stages.entries]]
 id = "violet-city-sprout-tower-lock"
 type = "area_lock"
-start = "Violet City"
-end = "Violet City"
+start = "Violet City Pokémon Center"
+end = "Violet City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Sprout Tower"
@@ -359,8 +355,8 @@ name = "Hive Badge"
 [[stages.entries]]
 id = "route-32-lock"
 type = "area_lock"
-start = "Violet City"
-end = "Route 32"
+start = "Violet City Pokémon Center"
+end = "Route 32 Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 32"
@@ -383,8 +379,8 @@ suggestions = ["Natu", "Smeargle", "Linoone", "Whismur", "Bidoof", "Buizel", "Wo
 [[stages.entries]]
 id = "union-cave-lock"
 type = "area_lock"
-start = "Route 32"
-end = "Azalea Town"
+start = "Route 32 Pokémon Center"
+end = "Azalea Town Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 32"
@@ -422,8 +418,8 @@ suggestions = ["Spearow", "Heracross", "Aipom"]
 [[stages.entries]]
 id = "azalea-town-to-azalea-town-slowpoke-well"
 type = "area_lock"
-start = "Azalea Town"
-end = "Azalea Town"
+start = "Azalea Town Pokémon Center"
+end = "Azalea Town Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Slowpoke Well"
@@ -473,8 +469,8 @@ name = "Plain Badge"
 [[stages.entries]]
 id = "ilex-route34-lock"
 type = "area_lock"
-start = "Azalea Town"
-end = "Goldenrod City"
+start = "Azalea Town Pokémon Center"
+end = "Goldenrod City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Azalea Town"
@@ -546,8 +542,8 @@ name = "Fog Badge"
 [[stages.entries]]
 id = "goldenrod-ecruteak-lock"
 type = "area_lock"
-start = "Goldenrod City"
-end = "Ecruteak City"
+start = "Goldenrod City Pokémon Center"
+end = "Ecruteak City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 35"
@@ -600,8 +596,8 @@ suggestions = ["Poliwag", "Poliwhirl", "Magikarp", "Hoothoot", "Pineco", "Exeggc
 [[stages.entries]]
 id = "burned-tower-lock"
 type = "area_lock"
-start = "Ecruteak City"
-end = "Ecruteak City"
+start = "Ecruteak City Pokémon Center"
+end = "Ecruteak City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Burned Tower"
@@ -631,8 +627,8 @@ starter_teams = { Cyndaquil = { team = [{ species = "Gastly", level = 20, abilit
 [[stages.entries]]
 id = "dance-theater-grunt-lock"
 type = "area_lock"
-start = "Ecruteak City"
-end = "Ecruteak City"
+start = "Ecruteak City Pokémon Center"
+end = "Ecruteak City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Ecruteak Dance Theater"
@@ -665,8 +661,8 @@ name = "Glacier Badge"
 [[stages.entries]]
 id = "route42-lock"
 type = "area_lock"
-start = "Ecruteak City"
-end = "Mahogany Town"
+start = "Ecruteak City Pokémon Center"
+end = "Mahogany Town Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 42"
@@ -695,8 +691,8 @@ suggestions = ["Graveler", "Machoke", "Geodude", "Raticate", "Golbat", "Machop",
 [[stages.entries]]
 id = "lake-of-rage-lock"
 type = "area_lock"
-start = "Mahogany Town"
-end = "Mahogany Town"
+start = "Mahogany Town Pokémon Center"
+end = "Mahogany Town Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 43"
@@ -724,8 +720,8 @@ suggestions = ["Magikarp", "Gyarados", "Hoothoot", "Pineco", "Exeggcute", "Venon
 [[stages.entries]]
 id = "mahogany-town-rocket-hideout-lock"
 type = "area_lock"
-start = "Mahogany Town"
-end = "Mahogany Town"
+start = "Mahogany Town Pokémon Center"
+end = "Mahogany Town Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Team Rocket HQ"
@@ -811,8 +807,8 @@ name = "Storm Badge"
 [[stages.entries]]
 id = "maho-olivine-lock"
 type = "area_lock"
-start = "Mahogany Town"
-end = "Olivine City"
+start = "Mahogany Town Pokémon Center"
+end = "Olivine City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 42"
@@ -855,8 +851,8 @@ suggestions = ["Tentacool", "Tentacruel", "Magikarp", "Krabby", "Corsola", "Star
 [[stages.entries]]
 id = "lighthouse-lock"
 type = "area_lock"
-start = "Olivine City"
-end = "Olivine City"
+start = "Olivine City Pokémon Center"
+end = "Olivine City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Olivine Lighthouse"
@@ -880,8 +876,8 @@ name = "Olivine Lighthouse"
 [[stages.entries]]
 id = "route40-41-lock"
 type = "area_lock"
-start = "Olivine City"
-end = "Cianwood City"
+start = "Olivine City Pokémon Center"
+end = "Cianwood City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 40"
@@ -1013,8 +1009,8 @@ name = "Rising Badge"
 [[stages.entries]]
 id = "goldenrod-city-radio-tower-lock"
 type = "area_lock"
-start = "Goldenrod City"
-end = "Goldenrod City"
+start = "Goldenrod City Pokémon Center"
+end = "Goldenrod City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Goldenrod Radio Tower"
@@ -1049,8 +1045,8 @@ sprite = "/trainer-portraits.png#653"
 [[stages.entries]]
 id = "goldenrod-underground-rescue-lock"
 type = "area_lock"
-start = "Goldenrod City"
-end = "Goldenrod City"
+start = "Goldenrod City Pokémon Center"
+end = "Goldenrod City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Goldenrod Underground"
@@ -1081,8 +1077,8 @@ starter_teams = { Cyndaquil = { team = [{ species = "Golbat", level = 32, abilit
 [[stages.entries]]
 id = "radio-tower-return-lock"
 type = "area_lock"
-start = "Goldenrod City"
-end = "Goldenrod City"
+start = "Goldenrod City Pokémon Center"
+end = "Goldenrod City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Goldenrod Radio Tower"
@@ -1133,8 +1129,8 @@ sprite = "/trainer-portraits.png#662"
 [[stages.entries]]
 id = "ice-path-lock"
 type = "area_lock"
-start = "Mahogany Town"
-end = "Blackthorn City"
+start = "Mahogany Town Pokémon Center"
+end = "Blackthorn City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 44"
@@ -1198,8 +1194,8 @@ name = "Pokémon League"
 [[stages.entries]]
 id = "dragons-den-lock"
 type = "area_lock"
-start = "Blackthorn City"
-end = "Blackthorn City"
+start = "Blackthorn City Pokémon Center"
+end = "Blackthorn City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Dragon's Den"
@@ -1215,8 +1211,8 @@ suggestions = ["Magikarp", "Dratini", "Dragonair"]
 [[stages.entries]]
 id = "ecruteak-city-dance-theater-lock"
 type = "area_lock"
-start = "Ecruteak City"
-end = "Ecruteak City"
+start = "Ecruteak City Pokémon Center"
+end = "Ecruteak City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Ecruteak Dance Theater"
@@ -1235,8 +1231,8 @@ sprite = "/trainer-portraits.png#294"
 [[stages.entries]]
 id = "bell-tower-lock"
 type = "area_lock"
-start = "Ecruteak City"
-end = "Ecruteak City"
+start = "Ecruteak City Pokémon Center"
+end = "Ecruteak City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Ecruteak City"
@@ -1258,8 +1254,8 @@ suggestions = ["Gastly", "Rattata", "Spinda", "Zigzagoon", "Meditite", "Chatot",
 [[stages.entries]]
 id = "new-bark-town-indigo-plateau-lock"
 type = "area_lock"
-start = "New Bark Town"
-end = "Indigo Plateau"
+start = "New Bark Town (player's house)"
+end = "Indigo Plateau Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 27"
@@ -1386,8 +1382,8 @@ kanto = true
 [[stages.entries]]
 id = "ss-aqua-lock"
 type = "area_lock"
-start = "Olivine City"
-end = "Vermilion City"
+start = "Olivine City Pokémon Center"
+end = "Vermilion City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "S.S. Aqua"
@@ -1403,8 +1399,8 @@ suggestions = ["Spearow", "Diglett", "Tentacool", "Tentacruel", "Shellder", "Mag
 [[stages.entries]]
 id = "vermilion-saffron-lock"
 type = "area_lock"
-start = "Vermilion City"
-end = "Saffron City"
+start = "Vermilion City Pokémon Center"
+end = "Saffron City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 6"
@@ -1466,8 +1462,8 @@ suggestions = ["Goldeen", "Seaking", "Magikarp", "Hoothoot", "Pineco", "Combee"]
 [[stages.entries]]
 id = "route9-power-lock"
 type = "area_lock"
-start = "Cerulean City"
-end = "Route 10"
+start = "Cerulean City Pokémon Center"
+end = "Route 10 Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 9"
@@ -1500,8 +1496,8 @@ suggestions = ["Magneton"]
 [[stages.entries]]
 id = "cerulean-rocket-cape-lock"
 type = "area_lock"
-start = "Cerulean City"
-end = "Cerulean City"
+start = "Cerulean City Pokémon Center"
+end = "Cerulean City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Cerulean City Gym"
@@ -1559,8 +1555,8 @@ kanto = true
 [[stages.entries]]
 id = "rock-tunnel-lavender-lock"
 type = "area_lock"
-start = "Route 10"
-end = "Lavender Town"
+start = "Route 10 Pokémon Center"
+end = "Lavender Town Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Rock Tunnel"
@@ -1614,8 +1610,8 @@ kanto = true
 [[stages.entries]]
 id = "diglett-pewter-lock"
 type = "area_lock"
-start = "Vermilion City"
-end = "Pewter City"
+start = "Vermilion City Pokémon Center"
+end = "Pewter City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 11"
@@ -1733,8 +1729,8 @@ suggestions = ["Poliwag", "Poliwhirl", "Magikarp", "Hoothoot", "Pineco", "Wurmpl
 [[stages.entries]]
 id = "viridian-cinnabar-lock"
 type = "area_lock"
-start = "Viridian City"
-end = "Cinnabar Island"
+start = "Viridian City Pokémon Center"
+end = "Cinnabar Island Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 1"
@@ -1778,8 +1774,8 @@ suggestions = ["Tentacool", "Tentacruel", "Magikarp", "Chinchou", "Shellder", "L
 [[stages.entries]]
 id = "seafoam-lock"
 type = "area_lock"
-start = "Cinnabar Island"
-end = "Cinnabar Island"
+start = "Cinnabar Island Pokémon Center"
+end = "Cinnabar Island Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 20"
@@ -1862,8 +1858,8 @@ kanto = true
 [[stages.entries]]
 id = "cycling-road-lock"
 type = "area_lock"
-start = "Celadon City"
-end = "Fuchsia City"
+start = "Celadon City Pokémon Center"
+end = "Fuchsia City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 16"

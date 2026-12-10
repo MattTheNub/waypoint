@@ -247,16 +247,18 @@ fn hgss_area_locks_cover_both_regions_and_keep_leaders_after_gym_goals() {
 				unreachable!()
 			};
 			assert!(
-				route
-					.stops()
-					.iter()
-					.any(|stop| { !stop.trainers.is_empty() || !stop.forced_wild.is_empty() }),
-				"{version}/{} has no battles",
+				!route.stops().is_empty(),
+				"{version}/{} has no stops",
 				lock.id
 			);
 			let places: Vec<_> = match scope {
 				LockScope::Location { location } => vec![location.as_str()],
-				LockScope::Route { start, end } => vec![start.as_str(), end.as_str()],
+				LockScope::Route { start, end } => {
+					assert!([start, end].iter().all(|place| {
+						place.contains("Pokémon Center") || place.contains("player's house")
+					}));
+					vec![start.as_str(), end.as_str()]
+				}
 			};
 			assert!(places.iter().all(|place| !place.contains("after ")
 				&& !place.contains("defeated")
@@ -285,6 +287,14 @@ fn hgss_area_locks_cover_both_regions_and_keep_leaders_after_gym_goals() {
 				}
 			}
 		}
+		let Detail::AreaLock { scope, route } = &game.entry("first-rival-lock").unwrap().detail
+		else {
+			panic!("{version}: first route lock is missing");
+		};
+		assert!(matches!(scope, LockScope::Route { start, end }
+			if start == "Cherrygrove City Pokémon Center" && end == start));
+		assert!(route.entries().all(|(trainer, _)| trainer.name != "Silver"));
+		assert!(game.containing_lock("silver").is_none());
 		for gym in entries.iter().filter(|e| {
 			matches!(
 				e.detail,
