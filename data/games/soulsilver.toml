@@ -222,18 +222,6 @@ area = "Cherrygrove City"
 suggestions = ["Tentacool", "Tentacruel", "Magikarp", "Krabby", "Corsola", "Staryu", "Kingler", "Hoothoot", "Pineco", "Exeggcute", "Ledyba", "Taillow"]
 
 [[stages.entries]]
-id = "first-rival-lock"
-type = "area_lock"
-start = "Cherrygrove City Pokémon Center"
-end = "Cherrygrove City Pokémon Center"
-
-[[stages.entries.steps]]
-name = "Route 30"
-
-[[stages.entries.steps]]
-name = "Mr. Pokémon's house"
-
-[[stages.entries]]
 id = "route-30"
 type = "encounter"
 name = "Route 30"

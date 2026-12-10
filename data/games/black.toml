@@ -1612,15 +1612,6 @@ area = "Challenger's Cave"
 suggestions = ["Boldore", "Woobat", "Lickitung", "Graveler", "Mawile", "Sableye", "Excadrill", "Riolu", "Basculin", "Basculin (Blue Striped)", "Poliwag", "Poliwhirl", "Poliwrath"]
 
 [[stages.entries]]
-id = "castelia-city-liberty-garden-lock"
-type = "area_lock"
-start = "Castelia City Pokémon Center"
-end = "Castelia City Pokémon Center"
-
-[[stages.entries.steps]]
-name = "Liberty Garden"
-
-[[stages.entries]]
 id = "liberty-garden"
 type = "encounter"
 name = "Liberty Garden"

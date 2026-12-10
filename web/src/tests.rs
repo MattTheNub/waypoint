@@ -5,6 +5,9 @@ use axum::{
 };
 use tower::ServiceExt;
 
+// Catalogs whose area-lock lineups have moved beyond placeholders.
+const POPULATED_LOCK_CATALOGS: &[&str] = &["black", "white", "heartgold", "soulsilver"];
+
 #[test]
 fn locked_battles_follow_the_lock_and_driftveil_bianca_stays_standalone() {
 	use nuzlocke_core::{Action, Detail, LockStatus};
@@ -246,11 +249,6 @@ fn hgss_area_locks_cover_both_regions_and_keep_leaders_after_gym_goals() {
 			let Detail::AreaLock { scope, route } = &lock.detail else {
 				unreachable!()
 			};
-			assert!(
-				!route.stops().is_empty(),
-				"{version}/{} has no stops",
-				lock.id
-			);
 			let places: Vec<_> = match scope {
 				LockScope::Location { location } => vec![location.as_str()],
 				LockScope::Route { start, end } => {
@@ -287,13 +285,7 @@ fn hgss_area_locks_cover_both_regions_and_keep_leaders_after_gym_goals() {
 				}
 			}
 		}
-		let Detail::AreaLock { scope, route } = &game.entry("first-rival-lock").unwrap().detail
-		else {
-			panic!("{version}: first route lock is missing");
-		};
-		assert!(matches!(scope, LockScope::Route { start, end }
-			if start == "Cherrygrove City Pokémon Center" && end == start));
-		assert!(route.entries().all(|(trainer, _)| trainer.name != "Silver"));
+		assert!(game.entry("first-rival-lock").is_none());
 		assert!(game.containing_lock("silver").is_none());
 		for gym in entries.iter().filter(|e| {
 			matches!(
@@ -376,6 +368,28 @@ fn hgss_area_locks_cover_both_regions_and_keep_leaders_after_gym_goals() {
 				unreachable!()
 			};
 			assert_eq!(badge.name, badge_name);
+		}
+	}
+}
+
+#[test]
+fn populated_area_locks_require_a_trainer_or_forced_wild_battle() {
+	use nuzlocke_core::Detail;
+
+	let games = bundled_games().unwrap();
+	for &version in POPULATED_LOCK_CATALOGS {
+		for entry in games[version].entries() {
+			let Detail::AreaLock { route, .. } = &entry.detail else {
+				continue;
+			};
+			assert!(
+				route
+					.stops()
+					.iter()
+					.any(|stop| !stop.trainers.is_empty() || !stop.forced_wild.is_empty()),
+				"{version}/{} has neither trainers nor forced wild battles",
+				entry.id
+			);
 		}
 	}
 }
