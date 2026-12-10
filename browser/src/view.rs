@@ -510,7 +510,7 @@ fn lock_heading(scope: &LockScope, route: &TrainerRoute, starter: Option<&str>) 
 }
 
 fn lock_path(start: &str, end: &str, route: &TrainerRoute) -> String {
-	let endpoint = |name: &str| escape(name.strip_suffix(" Pokémon Center").unwrap_or(name));
+	let endpoint = |name: &str| escape(&name.replace(" Pokémon Center", ""));
 	let arrow = r#"<span class="lock-arrow" aria-hidden="true">→</span>"#;
 	let mut html = format!(
 		r#"<span class="lock-path"><strong title="{}">{}</strong>"#,
