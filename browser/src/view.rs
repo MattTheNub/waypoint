@@ -208,11 +208,11 @@ pub fn page(app: &App, snapshot: &Snapshot, game: &Game) -> String {
 	} else {
 		String::new()
 	};
-	let jump = jump_button(if matches!(app.view, View::Box | View::Dex) {
-		"sticky-jump always-jump"
+	let header_jump = if matches!(app.view, View::Tracker | View::Planner) {
+		jump_button("header-jump")
 	} else {
-		"sticky-jump"
-	});
+		String::new()
+	};
 	let mut html = format!(
 		r#"<header class="topbar"><div class="wrap">
       <a href="/?run={id}" class="brand" data-command="mode" data-value="tracker">Waypoint</a>
@@ -222,8 +222,8 @@ pub fn page(app: &App, snapshot: &Snapshot, game: &Game) -> String {
         <a href="/?run={id}#planner"{planner_link} data-command="mode" data-value="planner">Planner</a>
 		<a href="/?run={id}#dex"{dex_link} data-command="mode" data-value="dex">Pokédex</a>
       </nav>
-	  <div class="run-overview"><dl class="run-stats" aria-label="Run statistics">{stats}</dl>{save_controls}</div>
-      {sync}{jump}
+	  <div class="run-overview">{header_jump}<dl class="run-stats" aria-label="Run statistics">{stats}</dl>{save_controls}</div>
+      {sync}
     </div></header>
     <main class="wrap" data-run="{id}" data-save-sync="{save_sync}">"#,
 		stats = run_stats(&snapshot.summary),

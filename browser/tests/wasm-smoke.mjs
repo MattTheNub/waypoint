@@ -180,10 +180,13 @@ assert.match(tracker.html, /data-command="jump_next"[^>]*><span class="jump-labe
 tracker.event("jump_next");
 assert.equal(tracker.focus, "inline-woods");
 tracker.event("mode", "box");
-assert.match(tracker.html, /class="button jump-button sticky-jump always-jump" data-command="jump_next"/);
-tracker.event("jump_next");
+assert.doesNotMatch(tracker.html, /data-command="jump_next"/);
+tracker.event("mode", "dex");
+assert.doesNotMatch(tracker.html, /data-command="jump_next"/);
+tracker.event("mode", "tracker");
+assert.match(tracker.html, /class="button jump-button header-jump" data-command="jump_next"/);
 assert.match(tracker.html, /<h1 id="page-title" tabindex="-1">Pokémon Emerald<\/h1>/);
-assert.equal(tracker.focus, "inline-woods");
+assert.equal(tracker.focus, "page-title");
 assert.match(tracker.html, /<header class="topbar">[\s\S]*?<dl class="run-stats"[\s\S]*?<\/dl>[\s\S]*?<\/header>\s*<main/);
 assert.doesNotMatch(tracker.html, /href="\/overlay\//);
 assert.doesNotMatch(tracker.html.match(/<header class="topbar">[\s\S]*?<\/header>/)[0], /badge-icon/);
