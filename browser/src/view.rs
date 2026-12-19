@@ -1693,9 +1693,10 @@ fn write_route_step(
 				r#"<li class="trainer"><div class="trainer-name"><strong>{name}</strong>{state}</div></li>"#
 			);
 		} else {
+			let preview = trainer_team_preview(&battle.team, game, run);
 			let _ = write!(
 				html,
-				r#"<li class="trainer"><details id="wild-{escaped_id}-{step_index}-{index}"><summary class="trainer-name"><span class="landmark"><span class="chevron" aria-hidden="true"></span><strong>{name}</strong></span>{state}</summary>{}</details></li>"#,
+				r#"<li class="trainer"><details id="wild-{escaped_id}-{step_index}-{index}"><summary class="trainer-name"><span class="landmark"><span class="chevron" aria-hidden="true"></span><strong>{name}</strong></span><span class="trainer-summary-end">{preview}{state}</span></summary>{}</details></li>"#,
 				opponents(&battle.team, game)
 			);
 		}
@@ -1753,17 +1754,7 @@ fn write_trainer(
 		);
 		return;
 	}
-	let preview = if run.view_options.show_trainer_teams {
-		let icons: String = team
-			.iter()
-			.map(|mon| pokemon_sprite(game, &mon.species))
-			.collect();
-		format!(
-			r#"<span class="roster-preview trainer-team-preview" aria-hidden="true">{icons}</span>"#
-		)
-	} else {
-		String::new()
-	};
+	let preview = trainer_team_preview(team, game, run);
 	let _ = write!(
 		html,
 		r#"<li class="trainer"><details id="{id}">
@@ -1775,6 +1766,19 @@ fn write_trainer(
 		format = battle_format_label(trainer.format),
 		bag = bag_items(&trainer.bag_items)
 	);
+}
+
+fn trainer_team_preview(team: &[Opponent], game: &Game, run: &Run) -> String {
+	if !run.view_options.show_trainer_teams {
+		return String::new();
+	}
+	let icons: String = team
+		.iter()
+		.map(|mon| pokemon_sprite(game, &mon.species))
+		.collect();
+	format!(
+		r#"<span class="roster-preview trainer-team-preview" aria-hidden="true">{icons}</span>"#
+	)
 }
 
 fn bag_items(items: &[BagItem]) -> String {

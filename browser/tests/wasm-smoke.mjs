@@ -129,7 +129,7 @@ const game = {id: "emerald", name: "Pokémon Emerald", region: "Hoenn", generati
     {type: "area_lock", id: "roxanne-lock", location: "Rustboro Gym",
       steps: [{name: "Rustboro Gym", trainers: [
         {name: "Youngster Josh", location: "Rustboro Gym", team: [{species: "Geodude", level: 10, moves: ["Rock Tomb"]}]},
-      ]}]},
+      ], forced_wild: [{name: "Wild Poochyena", team: [{species: "Poochyena", level: 10}]}]}]},
     {type: "battle", id: "roxanne", name: "Roxanne", kind: "gym", location: "Rustboro Gym", specialty: "Rock",
       badge: {name: "Stone Badge", icon: [101, 269, 16, 14]},
       bag_items: [{name: "Potion", count: 2}],
@@ -196,6 +196,7 @@ assert.match(tracker.html, /id="inline-woods" data-area-lock>\s*<summary>.*<smal
 assert.match(tracker.html, /id="inline-museum" data-area-lock>\s*<summary>.*Oceanic Museum.*<small>Area Lock<\/small>/);
 assert.doesNotMatch(tracker.html, /id="milestone-aqua-grunt"/);
 assert.doesNotMatch(tracker.html, /trainer-team-preview/);
+assert.match(tracker.html, /<strong>Wild Poochyena<\/strong>.*>Forced wild<\/span>.*<\/summary>/);
 assert.doesNotMatch(tracker.html, /data-command="record_win" data-value="aqua-grunt"/);
 assert.match(tracker.html, /class="battle-bag"><dt>Bag items<\/dt><dd>.*\/items\/potion\.png[^>]*>Potion ×2/);
 assert.match(tracker.html, /data-command="calc" data-value="roxanne">Damage calc<\/button>/);
@@ -599,6 +600,10 @@ tracker.reply("/api/runs/1", {id: 1, run, summary}, {
 });
 assert.match(tracker.html, /aria-pressed="true"><span>Show trainer teams<\/span><span class="setting-state"><span aria-hidden="true">✓<\/span> On<\/span>/);
 assert.match(tracker.html, /id="trainer-woods-1">[\s\S]*?trainer-team-preview[^>]*>[\s\S]*?local-sprite[^<]*<\/span>[\s\S]*?Required<\/span>/);
+const forcedWildPreview = /<strong>Wild Poochyena<\/strong><\/span><span class="trainer-summary-end"><span class="roster-preview trainer-team-preview"[^>]*>.*local-sprite.*>Forced wild<\/span>.*<\/summary>/;
+assert.match(tracker.html, forcedWildPreview);
+tracker.event("mode", "tracker");
+assert.match(tracker.html, forcedWildPreview);
 
 const unova = boot("/");
 const white = {id: "white", name: "Pokémon White", region: "Unova", generation: 5, starter_families: {
