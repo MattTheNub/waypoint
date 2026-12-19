@@ -69,7 +69,7 @@ impl Change {
 					json!({ "encounter": value })
 				}
 				Action::Defeat { id } | Action::ReopenBattle { id } => {
-					json!(run.defeated.contains(id))
+					json!(run.recorded_battle_win(id))
 				}
 				Action::StartLeague | Action::ReopenLeague => json!(run.league_started),
 				Action::ToggleKantoSequence => json!(run.include_kanto_sequence),

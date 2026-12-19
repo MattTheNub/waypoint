@@ -53,6 +53,57 @@ fn locked_battles_follow_the_lock_and_driftveil_bianca_stays_standalone() {
 	assert!(run.battle_completed(game, &battle));
 }
 
+#[test]
+fn azalea_rival_win_is_separate_from_the_route_34_lock() {
+	use nuzlocke_core::{Action, Detail, LockStatus};
+
+	const RIVAL: &str = "silver-2";
+	const LOCK: &str = "ilex-route34-lock";
+	let games = bundled_games().unwrap();
+	for version in ["heartgold", "soulsilver"] {
+		let game = &games[version];
+		let position = |id| game.entries().position(|entry| entry.id == id).unwrap();
+		assert!(position(RIVAL) < position("ilex-forest"));
+		assert!(position("route-34") < position(LOCK));
+		assert!(position(LOCK) < position("goldenrod-city"));
+		assert!(game.containing_lock(RIVAL).is_none());
+		let Detail::AreaLock { route, .. } = &game.entry(LOCK).unwrap().detail else {
+			panic!("Missing the Route 34 lock");
+		};
+		assert!(route.stops().iter().all(|stop| stop.name == "Route 34"));
+
+		let mut run = Run::new(game);
+		run.apply(
+			game,
+			Action::SetLock {
+				id: LOCK.into(),
+				status: LockStatus::Cleared,
+			},
+		)
+		.unwrap();
+		assert!(!run.battle_completed(game, RIVAL));
+		run.apply(game, Action::Defeat { id: RIVAL.into() })
+			.unwrap();
+		assert!(run.battle_completed(game, RIVAL));
+
+		let mut old_run = Run::new(game);
+		old_run.locks.insert(LOCK.into(), LockStatus::Cleared);
+		assert!(old_run.battle_completed(game, RIVAL));
+		let mut reopen_rival = old_run.clone();
+		reopen_rival
+			.apply(game, Action::ReopenBattle { id: RIVAL.into() })
+			.unwrap();
+		assert!(!reopen_rival.battle_completed(game, RIVAL));
+		assert_eq!(reopen_rival.lock_status(LOCK), LockStatus::Cleared);
+
+		old_run
+			.apply(game, Action::ReopenLock { id: LOCK.into() })
+			.unwrap();
+		assert!(old_run.battle_completed(game, RIVAL));
+		assert_eq!(old_run.lock_status(LOCK), LockStatus::Pending);
+	}
+}
+
 fn test_app(path: PathBuf) -> Router {
 	let games = bundled_games().unwrap();
 	let run = Run::new(&games["emerald"]);

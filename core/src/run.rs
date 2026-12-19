@@ -17,6 +17,9 @@ pub enum RunError {
 
 type Result<T> = std::result::Result<T, RunError>;
 
+const AZALEA_RIVAL: &str = "silver-2";
+const ROUTE_34_LOCK: &str = "ilex-route34-lock";
+
 #[derive(Debug, Clone, Copy, Serialize, Deserialize)]
 #[serde(default)]
 pub struct ViewOptions {
@@ -162,6 +165,8 @@ pub struct Run {
 	pub include_kanto_sequence: bool,
 	#[serde(deserialize_with = "deserialize_locks")]
 	pub locks: BTreeMap<String, LockStatus>,
+	#[serde(default, skip_serializing_if = "std::ops::Not::not")]
+	route_34_lock_separated: bool,
 }
 
 fn deserialize_locks<'de, D>(
@@ -281,6 +286,7 @@ impl Run {
 			league_started: false,
 			include_kanto_sequence: true,
 			locks: BTreeMap::new(),
+			route_34_lock_separated: false,
 		}
 	}
 
@@ -424,6 +430,9 @@ impl Run {
 				if !matches!(Self::entry(game, &id)?, Detail::Battle { .. }) {
 					return Err(RunError::WrongEntry);
 				}
+				if id == AZALEA_RIVAL {
+					self.separate_azalea_rival_win(game);
+				}
 				self.defeated.remove(&id);
 			}
 			Action::StartLeague => {
@@ -470,6 +479,9 @@ impl Run {
 				if self.lock_status(&id) == LockStatus::Cleared {
 					return Err(RunError::Invalid("A cleared area cannot lock again"));
 				}
+				if id == ROUTE_34_LOCK {
+					self.separate_azalea_rival_win(game);
+				}
 				if status == LockStatus::Pending {
 					self.locks.remove(&id);
 				} else {
@@ -479,6 +491,9 @@ impl Run {
 			Action::ReopenLock { id } => {
 				if !matches!(Self::entry(game, &id)?, Detail::AreaLock { .. }) {
 					return Err(RunError::WrongEntry);
+				}
+				if id == ROUTE_34_LOCK {
+					self.separate_azalea_rival_win(game);
 				}
 				self.locks.remove(&id);
 			}
@@ -635,8 +650,29 @@ impl Run {
 			})
 	}
 
-	pub fn battle_completed(&self, game: &Game, id: &str) -> bool {
+	fn azalea_rival_win_is_bundled(&self) -> bool {
+		!self.route_34_lock_separated && matches!(self.game_id.as_str(), "heartgold" | "soulsilver")
+	}
+
+	fn separate_azalea_rival_win(&mut self, game: &Game) {
+		// Older runs recorded Silver's win by clearing the Route 34 lock.
+		if self.azalea_rival_win_is_bundled() && game.containing_lock(AZALEA_RIVAL).is_none() {
+			if self.lock_status(ROUTE_34_LOCK) == LockStatus::Cleared {
+				self.defeated.insert(AZALEA_RIVAL.into());
+			}
+			self.route_34_lock_separated = true;
+		}
+	}
+
+	pub(crate) fn recorded_battle_win(&self, id: &str) -> bool {
 		self.defeated.contains(id)
+			|| (id == AZALEA_RIVAL
+				&& self.azalea_rival_win_is_bundled()
+				&& self.lock_status(ROUTE_34_LOCK) == LockStatus::Cleared)
+	}
+
+	pub fn battle_completed(&self, game: &Game, id: &str) -> bool {
+		self.recorded_battle_win(id)
 			|| game
 				.containing_lock(id)
 				.is_some_and(|lock| self.lock_status(lock) == LockStatus::Cleared)
