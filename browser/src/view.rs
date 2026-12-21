@@ -172,8 +172,7 @@ fn kind_label(kind: BattleKind) -> &'static str {
 		BattleKind::EliteFour => "Elite Four",
 		BattleKind::EliteFourRematch => "Elite Four rematch",
 		BattleKind::Champion => "Champion",
-		BattleKind::Story => "Story battle",
-		BattleKind::Participation => "Story event",
+		BattleKind::Story | BattleKind::Participation => "Story battle",
 	}
 }
 
@@ -631,20 +630,20 @@ fn timeline(
 				actions.push_str(&button(command, id, label, "plain"));
 			}
 			let title = format!(
-				r#"{portrait}<span><strong>{name}</strong> {format} {kind_type}{badge}<small>{caption}</small></span>"#,
+				r#"{portrait}<span><strong>{name}</strong> {format} {kind_type}{badge}<small>{caption}</small>{credit}</span>"#,
 				name = escape(battle.name),
 				format = battle_format_label(battle.format),
 				portrait = trainer_portrait(game, battle.name, battle.sprite, 48),
 				kind_type = type_label(battle.specialty),
 				badge = battle_badge(badge.as_ref(), defeated),
-				caption = battle_caption(&battle, run.view_options.show_team_caps)
+				caption = battle_caption(&battle, run.view_options.show_team_caps),
+				credit = trainer_credit_label(battle.sprite),
 			);
 			Some(format!(
 				r#"{warning}<li class="entry milestone battle" id="milestone-{id}" data-type="{element}">{details}
-          <div class="milestone-controls">{state}<div class="entry-actions">{actions}</div>{credit}</div></li>"#,
+          <div class="milestone-controls">{state}<div class="entry-actions">{actions}</div></div></li>"#,
 				id = escape(id),
 				element = escape(&battle.specialty.to_ascii_lowercase()),
-				credit = trainer_credit_label(battle.sprite),
 				warning = warning_before
 					.as_deref()
 					.map_or_else(String::new, |text| battle_warning(text, true)),
@@ -1438,13 +1437,14 @@ fn planner(snapshot: &Snapshot, game: &Game) -> String {
 						continue;
 					}
 					let heading = format!(
-						r#"{portrait}<span><strong>{name}</strong> {format} {specialty}{badge}<small>{caption}</small></span>"#,
+						r#"{portrait}<span><strong>{name}</strong> {format} {specialty}{badge}<small>{caption}</small>{credit}</span>"#,
 						portrait = trainer_portrait(game, battle.name, battle.sprite, 48),
 						name = escape(battle.name),
 						format = battle_format_label(battle.format),
 						specialty = type_label(battle.specialty),
 						badge = battle_badge(badge.as_ref(), defeated),
 						caption = battle_caption(&battle, run.view_options.show_team_caps),
+						credit = trainer_credit_label(battle.sprite),
 					);
 					let preview = if defeated {
 						status(
@@ -1478,21 +1478,10 @@ fn planner(snapshot: &Snapshot, game: &Game) -> String {
 			} else {
 				""
 			};
-			let credit = match &entry.detail {
-				Detail::Battle { .. } => entry
-					.battle(run.starter(game))
-					.map_or_else(String::new, |battle| trainer_credit_label(battle.sprite)),
-				_ => String::new(),
-			};
-			let summary_end = if credit.is_empty() {
-				preview
-			} else {
-				format!(r#"<span class="plan-summary-end">{preview}{credit}</span>"#)
-			};
 			let _ = write!(
 				content,
 				r#"{warning}<details class="plan-entry" id="plan-{id}"{area_lock}{open}>
-              <summary><span class="landmark"><span class="chevron" aria-hidden="true"></span>{heading}</span>{summary_end}</summary>
+              <summary><span class="landmark"><span class="chevron" aria-hidden="true"></span>{heading}</span>{preview}</summary>
               <div class="plan-body">{plan}</div></details>"#,
 				id = escape(&entry.id),
 				warning = match &entry.detail {
@@ -1549,6 +1538,11 @@ fn battle_caption(battle: &BattlePlan<'_>, show_team_caps: bool) -> String {
 	if show_team_caps && battle.kind.matches_team_size() {
 		let _ = write!(caption, " · Team Size Limit {}", battle.team.len());
 	}
+	for mon in battle.team {
+		if let Some(aura) = mon.aura {
+			let _ = write!(caption, " · Aura · {}", escape(&aura.label()));
+		}
+	}
 	caption
 }
 
@@ -1567,7 +1561,7 @@ fn plan_content(entry: &Entry, run: &Run, game: &Game) -> String {
 				String::new()
 			};
 			html.push_str(&bag_items(battle.bag_items));
-			html.push_str(&opponents(battle.team, game));
+			html.push_str(&opponents(battle.team, game, None));
 			let calc = if game.calc.is_some() {
 				button("calc", &entry.id, "Damage calc", "plain")
 			} else {
@@ -1623,13 +1617,20 @@ fn lock_itinerary(
 			!part.trainers.is_empty() || !part.forced_wild.is_empty() || part.forced_heal.is_some()
 		}) {
 			html.push_str(r#"<ol class="trainer-route">"#);
-			for part in parts {
-				trainer_index =
-					write_route_step(&mut html, part, id, step_index, trainer_index, run, game);
-				step_index += 1;
+			for (offset, part) in parts.iter().enumerate() {
+				trainer_index = write_route_step(
+					&mut html,
+					part,
+					id,
+					step_index + offset,
+					trainer_index,
+					run,
+					game,
+				);
 			}
 			html.push_str("</ol>");
 		}
+		step_index += parts.len();
 		html.push_str("</li>");
 	}
 	if let LockScope::Route { end, .. } = scope {
@@ -1687,19 +1688,30 @@ fn write_route_step(
 		}
 		let name = escape(&battle.name);
 		let state = status("Forced wild", "");
-		if battle.team.is_empty() {
-			let _ = write!(
-				html,
-				r#"<li class="trainer"><div class="trainer-name"><strong>{name}</strong>{state}</div></li>"#
-			);
+		let preview = trainer_team_preview(&battle.team, game, run);
+		let heading = battle.team.iter().find_map(|mon| mon.aura).map_or_else(
+			|| format!("<strong>{name}</strong>"),
+			|aura| {
+				format!(
+					"<span><strong>{name}</strong><small>Aura · {}</small></span>",
+					escape(&aura.label())
+				)
+			},
+		);
+		let calc = if game.calc.is_some() {
+			let target = format!("{lock_id}:wild:{step_index}:{index}");
+			format!(
+				r#"<div class="plan-actions">{}</div>"#,
+				button("calc", &target, "Damage calc", "plain")
+			)
 		} else {
-			let preview = trainer_team_preview(&battle.team, game, run);
-			let _ = write!(
-				html,
-				r#"<li class="trainer"><details id="wild-{escaped_id}-{step_index}-{index}"><summary class="trainer-name"><span class="landmark"><span class="chevron" aria-hidden="true"></span><strong>{name}</strong></span><span class="trainer-summary-end">{preview}{state}</span></summary>{}</details></li>"#,
-				opponents(&battle.team, game)
-			);
-		}
+			String::new()
+		};
+		let _ = write!(
+			html,
+			r#"<li class="trainer"><details id="wild-{escaped_id}-{step_index}-{index}"><summary class="trainer-name"><span class="landmark"><span class="chevron" aria-hidden="true"></span>{heading}</span><span class="trainer-summary-end">{preview}{state}</span></summary>{}{calc}</details></li>"#,
+			opponents(&battle.team, game, Some(&battle.name))
+		);
 	}
 	if stop.forced_heal.is_some() {
 		let _ = write!(
@@ -1748,7 +1760,7 @@ fn write_trainer(
 	if team.is_empty() {
 		let _ = write!(
 			html,
-			r#"<li class="trainer"><div class="trainer-name"><span class="landmark">{portrait}<span><strong>{}</strong> {format}{location}</span></span><span class="trainer-summary-end">{status}{credit}</span></div></li>"#,
+			r#"<li class="trainer"><div class="trainer-name"><span class="landmark">{portrait}<span><strong>{}</strong> {format}{location}{credit}</span></span><span class="trainer-summary-end">{status}</span></div></li>"#,
 			escape(&trainer.name),
 			format = battle_format_label(trainer.format),
 		);
@@ -1759,10 +1771,10 @@ fn write_trainer(
 		html,
 		r#"<li class="trainer"><details id="{id}">
       <summary class="trainer-name"><span class="landmark"><span class="chevron" aria-hidden="true"></span>{portrait}<span>
-			  <strong>{}</strong> {format}{location}</span></span><span class="trainer-summary-end">{preview}{status}{credit}</span></summary>
+			  <strong>{}</strong> {format}{location}{credit}</span></span><span class="trainer-summary-end">{preview}{status}</span></summary>
 		{bag}{}{calc}</details></li>"#,
 		escape(&trainer.name),
-		opponents(team, game),
+		opponents(team, game, None),
 		format = battle_format_label(trainer.format),
 		bag = bag_items(&trainer.bag_items)
 	);
@@ -1792,7 +1804,7 @@ fn bag_items(items: &[BagItem]) -> String {
 	format!(r#"<dl class="battle-bag"><dt>Bag items</dt><dd>{items}</dd></dl>"#)
 }
 
-fn opponents(team: &[Opponent], game: &Game) -> String {
+fn opponents(team: &[Opponent], game: &Game, wild_heading: Option<&str>) -> String {
 	let mut html = String::from(r#"<ol class="party">"#);
 	for mon in team {
 		let item = mon
@@ -1807,12 +1819,22 @@ fn opponents(team: &[Opponent], game: &Game) -> String {
 		});
 		let types = pokemon_types(game.pokemon(&mon.species));
 		let moves = moveset(&mon.moves, game);
+		let species = if let Some((name, form)) = wild_heading
+			.and_then(|_| mon.species.strip_suffix(')'))
+			.and_then(|name| name.split_once(" ("))
+		{
+			wild_heading
+				.filter(|_| team.len() == 1)
+				.map_or_else(|| format!("{name} · {form}"), str::to_owned)
+		} else {
+			mon.species.clone()
+		};
 		let _ = write!(
 			html,
 			r#"<li class="opponent">
           {sprite}<div class="opponent-body"><div class="opponent-title"><strong>{}</strong><span>Lv {}</span>{types}{ability}{item}</div>
           {moves}</div></li>"#,
-			escape(&mon.species),
+			escape(&species),
 			mon.level,
 			sprite = pokemon_sprite(game, &mon.species)
 		);

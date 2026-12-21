@@ -485,6 +485,43 @@ impl TrainerRoute {
 	}
 }
 
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, Default)]
+#[serde(default, deny_unknown_fields)]
+pub struct BattleAura {
+	pub attack: i8,
+	pub defense: i8,
+	pub special_attack: i8,
+	pub special_defense: i8,
+	pub speed: i8,
+}
+
+impl BattleAura {
+	pub fn stages(self) -> [i8; 6] {
+		[
+			0,
+			self.attack,
+			self.defense,
+			self.special_attack,
+			self.special_defense,
+			self.speed,
+		]
+	}
+
+	pub fn label(self) -> String {
+		let stages = self.stages();
+		if stages[1] != 0 && stages[1..].iter().all(|stage| *stage == stages[1]) {
+			return format!("All stats {:+}", stages[1]);
+		}
+		["Attack", "Defense", "Sp. Atk", "Sp. Def", "Speed"]
+			.into_iter()
+			.zip(stages.into_iter().skip(1))
+			.filter(|&(_, stage)| stage != 0)
+			.map(|(stat, stage)| format!("{stat} {stage:+}"))
+			.collect::<Vec<_>>()
+			.join(", ")
+	}
+}
+
 #[derive(Debug, Serialize, Deserialize)]
 pub struct Opponent {
 	pub species: String,
@@ -499,6 +536,10 @@ pub struct Opponent {
 	pub nature: Option<u8>,
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	pub ivs: Option<[u8; 6]>,
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	pub aura: Option<BattleAura>,
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	pub weight_hg: Option<u16>,
 	#[serde(default)]
 	pub moves: Vec<String>,
 	#[serde(default, skip_serializing_if = "Option::is_none")]
@@ -516,7 +557,15 @@ impl Opponent {
 
 impl Game {
 	pub fn load_calc(&mut self, source: &str) -> Result<(), String> {
-		let data: crate::CalcData = toml::from_str(source).map_err(|error| error.to_string())?;
+		#[derive(Deserialize)]
+		struct CalcCatalog {
+			#[serde(flatten)]
+			data: crate::CalcData,
+			#[serde(default)]
+			moves: BTreeMap<String, MoveInfo>,
+		}
+		let CalcCatalog { data, moves } =
+			toml::from_str(source).map_err(|error| error.to_string())?;
 		if self
 			.pokedex
 			.keys()
@@ -525,6 +574,7 @@ impl Game {
 			return Err(format!("Missing calculator species for {}", self.id));
 		}
 		self.calc = Some(data);
+		self.moves.extend(moves);
 		Ok(())
 	}
 	pub fn from_toml(source: &str) -> Result<Self, String> {
@@ -583,11 +633,10 @@ impl Game {
 					}
 				}
 				Detail::Battle {
-					kind,
 					team,
 					starter_teams,
 					..
-				} if (team.is_empty() && *kind != BattleKind::Participation)
+				} if team.is_empty()
 					|| !valid_team(team)
 					|| starter_teams
 						.values()
@@ -607,7 +656,9 @@ impl Game {
 				} if steps.iter().any(|step| {
 					step.name.trim().is_empty()
 						|| step.forced_wild.iter().any(|battle| {
-							battle.name.trim().is_empty() || !valid_team(&battle.team)
+							battle.name.trim().is_empty()
+								|| battle.team.is_empty()
+								|| !valid_team(&battle.team)
 						})
 				}) =>
 				{

@@ -1615,7 +1615,7 @@ trainers = [
 
 [[stages.entries.steps]]
 name = "Distortion World"
-forced_wild = [{ name = "Giratina", team = [{ species = "Giratina (Origin)", level = 47, ability = "Levitate", moves = ["Ominous Wind", "Ancient Power", "Dragon Claw", "Shadow Force"] }] }]
+forced_wild = [{ name = "Origin Forme Giratina", team = [{ species = "Giratina (Origin)", level = 47, ability = "Levitate", moves = ["Ominous Wind", "Ancient Power", "Dragon Claw", "Shadow Force"] }] }]
 
 [[stages.entries.steps]]
 name = "Sendoff Spring"

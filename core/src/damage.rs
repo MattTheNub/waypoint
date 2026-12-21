@@ -24,6 +24,8 @@ pub struct Personal {
 	pub stats: [u8; 6],
 	pub growth: Growth,
 	pub id: u16,
+	#[serde(default, skip_serializing_if = "Vec::is_empty")]
+	pub types: Vec<String>,
 	#[serde(default, skip_serializing_if = "is_zero")]
 	pub form: u8,
 	#[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -106,7 +108,10 @@ pub struct CalcSet {
 impl CalcSet {
 	pub fn new(game: &Game, species: &str, level: u8) -> Option<Self> {
 		let personal = game.calc.as_ref()?.species.get(species)?;
-		let types = game.pokemon(species)?.types().to_vec();
+		let types = game
+			.pokemon(species)
+			.map_or(personal.types.as_slice(), |info| info.types())
+			.to_vec();
 		let stats = calculate_stats(
 			personal.stats,
 			level,

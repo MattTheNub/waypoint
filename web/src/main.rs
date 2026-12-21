@@ -144,6 +144,14 @@ fn router(app: App) -> Router {
 		.route("/style.css", get(styles))
 		.route("/app.js", get(script))
 		.route(
+			"/showdown-bridge.mjs",
+			get(|| async { javascript(SHOWDOWN_BRIDGE) }),
+		)
+		.route(
+			"/showdown-calc.mjs",
+			get(|| async { javascript(SHOWDOWN_CALC) }),
+		)
+		.route(
 			"/offline.js",
 			get(|| async { javascript(include_str!("../static/offline.js")) }),
 		)
@@ -223,6 +231,9 @@ async fn script() -> impl IntoResponse {
 	javascript(include_str!("../static/app.js"))
 }
 
+const SHOWDOWN_BRIDGE: &str = include_str!("../static/showdown-bridge.mjs");
+const SHOWDOWN_CALC: &str = include_str!("../static/showdown-calc.mjs");
+
 async fn worker(State(app): State<Shared>) -> impl IntoResponse {
 	let mut digest = Context::new(&SHA256);
 	for resource in [
@@ -230,6 +241,8 @@ async fn worker(State(app): State<Shared>) -> impl IntoResponse {
 		include_bytes!("../static/index.html").as_slice(),
 		include_bytes!("../static/style.css").as_slice(),
 		include_bytes!("../static/app.js").as_slice(),
+		SHOWDOWN_BRIDGE.as_bytes(),
+		SHOWDOWN_CALC.as_bytes(),
 		include_bytes!("../static/offline.js").as_slice(),
 		include_bytes!("../static/devices.js").as_slice(),
 		include_bytes!("../static/save-files.js").as_slice(),
@@ -494,8 +507,14 @@ fn bundled_games() -> Result<BTreeMap<String, Game>, String> {
 		.into_iter()
 		.map(|source| {
 			let mut game = Game::from_toml(source)?;
-			if matches!(game.id.as_str(), "heartgold" | "soulsilver") {
-				game.load_calc(include_str!("../../data/calc/hgss.toml"))?;
+			match game.id.as_str() {
+				"heartgold" | "soulsilver" => {
+					game.load_calc(include_str!("../../data/calc/hgss.toml"))?;
+				}
+				"ultra-sun" | "ultra-moon" => {
+					game.load_calc(include_str!("../../data/calc/usum.toml"))?;
+				}
+				_ => {}
 			}
 			let learnsets = match game.id.as_str() {
 				"red" | "blue" | "yellow" => include_str!("../../data/learnsets/gen1.toml"),

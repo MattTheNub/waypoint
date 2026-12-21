@@ -1,5 +1,6 @@
 use crate::{
 	app::{Event, PickerChoice},
+	bridge,
 	view::{escape, option, pokemon_sprite, sprite_html},
 };
 use nuzlocke_core::{
@@ -7,6 +8,7 @@ use nuzlocke_core::{
 	Weather, MAX_SAVE_BYTES, NATURES,
 };
 use serde::{Deserialize, Serialize};
+use serde_json::{json, Value};
 use std::{collections::BTreeMap, fmt::Write};
 
 const STATS: [&str; 6] = ["HP", "Attack", "Defense", "Sp. Atk", "Sp. Def", "Speed"];
@@ -15,12 +17,250 @@ const NATURE_ORDER: [usize; 5] = [1, 2, 5, 3, 4];
 const PLAYER: usize = 0;
 const OPPONENT: usize = 1;
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Terrain {
+	None,
+	Electric,
+	Grassy,
+	Misty,
+	Psychic,
+}
+
+const FIELD_CONDITIONS: &[(&str, &str)] = &[
+	("isGravity", "Gravity"),
+	("isMagicRoom", "Magic Room"),
+	("isWonderRoom", "Wonder Room"),
+	("isFairyAura", "Fairy Aura"),
+	("isDarkAura", "Dark Aura"),
+	("isAuraBreak", "Aura Break"),
+];
+const SIDE_CONDITIONS: &[(&str, &str)] = &[
+	("isSR", "Stealth Rock"),
+	("isProtected", "Protect"),
+	("isSeeded", "Leech Seed"),
+	("isNightmared", "Nightmare"),
+	("isForesight", "Foresight"),
+	("isCharge", "Charge"),
+	("isTailwind", "Tailwind"),
+	("isHelpingHand", "Helping Hand"),
+	("isFlowerGift", "Flower Gift"),
+	("isPowerTrick", "Power Trick"),
+	("isFriendGuard", "Friend Guard"),
+	("isBattery", "Battery"),
+];
+const CONDITIONS: &[(&str, &str)] = &[
+	("none", "Healthy"),
+	("burn", "Burned"),
+	("psn", "Poisoned"),
+	("tox", "Badly poisoned"),
+	("par", "Paralyzed"),
+	("slp", "Asleep"),
+	("frz", "Frozen"),
+];
+const SWITCHES: &[(&str, &str)] = &[
+	("", "Staying in"),
+	("in", "Switching in"),
+	("out", "Switching out"),
+];
+const GENDERS: &[(&str, &str)] = &[
+	("", "Default"),
+	("M", "Male"),
+	("F", "Female"),
+	("N", "Genderless"),
+];
+
+fn optional_text(value: &str) -> Option<String> {
+	(!value.is_empty()).then(|| value.into())
+}
+
+fn read_conditions<'a>(
+	controls: &[(&str, &str)],
+	read: impl Fn(&str) -> &'a str,
+) -> BTreeMap<String, bool> {
+	controls
+		.iter()
+		.filter(|(key, _)| read(key) == "on")
+		.map(|(key, _)| ((*key).into(), true))
+		.collect()
+}
+
+fn condition_controls(
+	prefix: &str,
+	controls: &[(&str, &str)],
+	enabled: &BTreeMap<String, bool>,
+) -> String {
+	controls
+		.iter()
+		.map(|(key, label)| checkbox(&format!("{prefix}{key}"), label, enabled.contains_key(*key)))
+		.collect()
+}
+
+fn select_field(name: &str, label: &str, value: &str, choices: &[(&str, &str)]) -> String {
+	let choices: String = choices
+		.iter()
+		.map(|(key, text)| option(key, text, *key == value))
+		.collect();
+	format!(
+		r#"<label>{label}<select class="field select" name="{name}">{choices}</select></label>"#
+	)
+}
+
+#[derive(Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+struct ShowdownSide {
+	status: String,
+	ability_on: bool,
+	gender: String,
+	toxic_counter: u8,
+	spikes: u8,
+	switching: String,
+	flags: BTreeMap<String, bool>,
+}
+
+impl ShowdownSide {
+	fn read<'a>(&mut self, read: impl Fn(&str) -> &'a str) {
+		self.status = read("status")
+			.strip_prefix("none")
+			.unwrap_or(read("status"))
+			.into();
+		self.gender = read("gender").into();
+		self.ability_on = read("ability_on") == "on";
+		self.toxic_counter = read("toxic_counter").parse::<u8>().unwrap_or(0).min(15);
+		self.spikes = read("spikes").parse::<u8>().unwrap_or(0).min(3);
+		self.switching = read("switching").into();
+		self.flags = read_conditions(SIDE_CONDITIONS, read);
+	}
+
+	fn controls(&self, key: &str) -> String {
+		let gender = select_field(&format!("{key}_gender"), "Gender", &self.gender, GENDERS);
+		let switching = select_field(
+			&format!("{key}_switching"),
+			"Switching",
+			&self.switching,
+			SWITCHES,
+		);
+		let ability = checkbox(
+			&format!("{key}_ability_on"),
+			"Ability active",
+			self.ability_on,
+		);
+		let flags = condition_controls(&format!("{key}_"), SIDE_CONDITIONS, &self.flags);
+		format!(
+			r#"<details class="calc-stats"><summary>Battle effects</summary>
+			<div class="calc-identity">{gender}{switching}
+			<label>Spikes<input class="field" type="number" min="0" max="3" name="{key}_spikes" value="{}"></label>
+			<label>Toxic counter<input class="field" type="number" min="0" max="15" name="{key}_toxic_counter" value="{}"></label></div>
+			<div class="calc-screens">{ability}{flags}</div></details>"#,
+			self.spikes, self.toxic_counter
+		)
+	}
+}
+
+#[derive(Deserialize)]
+#[serde(untagged)]
+enum ShowdownRolls {
+	Fixed(u32),
+	Unequal(Vec<Vec<u32>>),
+	Rolls(Vec<u32>),
+}
+
+#[derive(Deserialize)]
+struct ShowdownDamage {
+	low: u32,
+	high: u32,
+	max_hp: u16,
+	#[serde(rename = "move")]
+	move_name: String,
+	power: u16,
+	rolls: ShowdownRolls,
+	description: String,
+	recovery: String,
+	recoil: String,
+}
+
+impl ShowdownDamage {
+	fn html(&self) -> String {
+		let rolls = |values: &[u32]| {
+			values
+				.iter()
+				.map(u32::to_string)
+				.collect::<Vec<_>>()
+				.join(", ")
+		};
+		let values = match &self.rolls {
+			ShowdownRolls::Fixed(value) => format!("<p>Possible damage amounts: ({value})</p>"),
+			ShowdownRolls::Rolls(values) if values.len() > 1 && values.len() < 16 => values
+				.iter()
+				.enumerate()
+				.map(|(index, value)| format!("<p>Hit {}: ({value})</p>", index + 1))
+				.collect(),
+			ShowdownRolls::Rolls(values) => {
+				format!("<p>Possible damage amounts: ({})</p>", rolls(values))
+			}
+			ShowdownRolls::Unequal(hits) => hits
+				.iter()
+				.enumerate()
+				.map(|(index, values)| format!("<p>Hit {}: ({})</p>", index + 1, rolls(values)))
+				.collect(),
+		};
+		let effects: String = [&self.recoil, &self.recovery]
+			.into_iter()
+			.filter(|text| !text.is_empty())
+			.map(|text| format!("<p>{}</p>", escape(text)))
+			.collect();
+		format!(
+			"<strong>{}</strong>{values}{effects}",
+			escape(&self.description)
+		)
+	}
+}
+
+#[derive(Deserialize)]
+#[serde(untagged)]
+enum ShowdownResponse {
+	Damage(ShowdownDamage),
+	Error { error: String },
+}
+
+enum DamageReport {
+	Legacy(Damage),
+	Showdown(ShowdownDamage),
+}
+
+impl DamageReport {
+	fn range(&self) -> (u32, u32, u16) {
+		match self {
+			Self::Legacy(damage) => {
+				let (low, high) = damage_range(damage);
+				(low, high, damage.max_hp)
+			}
+			Self::Showdown(damage) => (damage.low, damage.high, damage.max_hp),
+		}
+	}
+
+	fn power(&self) -> u16 {
+		match self {
+			Self::Legacy(damage) => damage.base_power,
+			Self::Showdown(damage) => damage.power,
+		}
+	}
+}
+
 #[derive(Default, Clone, PartialEq, Eq, Serialize, Deserialize)]
 struct MoveSlot {
 	name: String,
 	critical: bool,
+	#[serde(default)]
+	z_move: bool,
 	power: Option<u16>,
 	hits: Option<u8>,
+	#[serde(default)]
+	times_used: Option<u8>,
+	#[serde(default)]
+	metronome: Option<u8>,
+	#[serde(default)]
+	move_type: Option<String>,
+	#[serde(default)]
+	category: Option<String>,
 }
 
 #[derive(Clone, Serialize, Deserialize)]
@@ -34,10 +274,41 @@ struct Side {
 	burned: bool,
 	reflect: bool,
 	light_screen: bool,
+	#[serde(default)]
+	aurora_veil: bool,
+	#[serde(default)]
+	showdown: ShowdownSide,
 	edited: bool,
 }
 
 impl Side {
+	fn showdown_field(&self) -> Value {
+		let mut field = json!(self.showdown.flags);
+		field["spikes"] = json!(self.showdown.spikes);
+		field["isSwitching"] = json!(self.showdown.switching);
+		field["isReflect"] = json!(self.reflect);
+		field["isLightScreen"] = json!(self.light_screen);
+		field["isAuroraVeil"] = json!(self.aurora_veil);
+		field
+	}
+
+	fn showdown_pokemon(&self, game: &Game) -> Value {
+		let personal = &game.calc.as_ref().expect("calculator catalog").species[&self.set.species];
+		json!({
+			"set": self.set,
+			"baseStats": personal.stats,
+			"nature": NATURES[usize::from(self.set.nature.min(24))],
+			"stages": self.stages,
+			"moves": self.moves.iter().map(|slot| slot.name.as_str()).collect::<Vec<_>>(),
+			"options": {
+				"status": if self.burned { "brn" } else { self.showdown.status.as_str() },
+				"gender": self.showdown.gender,
+				"abilityOn": self.showdown.ability_on,
+				"toxicCounter": self.showdown.toxic_counter,
+			},
+		})
+	}
+
 	fn new(key: String, set: CalcSet, game: &Game) -> Self {
 		let moves = std::array::from_fn(|index| MoveSlot {
 			name: set.moves.get(index).cloned().unwrap_or_else(|| {
@@ -60,6 +331,8 @@ impl Side {
 			burned: false,
 			reflect: false,
 			light_screen: false,
+			aurora_veil: false,
+			showdown: ShowdownSide::default(),
 			edited: false,
 		}
 	}
@@ -127,8 +400,10 @@ impl Side {
 		self.set.item = read("item").trim().chars().take(40).collect();
 		self.set.friendship = number("friendship", self.set.friendship);
 		self.burned = read("status") == "burn";
+		self.showdown.read(&read);
 		self.reflect = read("reflect") == "on";
 		self.light_screen = read("light_screen") == "on";
+		self.aurora_veil = read("aurora_veil") == "on";
 		let mut move_change = false;
 		for (index, slot) in self.moves.iter_mut().enumerate() {
 			let name = read(&format!("move{index}")).trim();
@@ -140,6 +415,7 @@ impl Side {
 			move_change |= slot.name != resolved;
 			slot.name = resolved;
 			slot.critical = read(&format!("critical{index}")) == "on";
+			slot.z_move = read(&format!("z_move{index}")) == "on";
 			slot.power = read(&format!("power{index}"))
 				.parse::<u16>()
 				.ok()
@@ -147,7 +423,23 @@ impl Side {
 			slot.hits = read(&format!("hits{index}"))
 				.parse::<u8>()
 				.ok()
-				.filter(|&n| (2..=5).contains(&n));
+				.filter(|&n| {
+					if game.generation == 7 {
+						(1..=10).contains(&n)
+					} else {
+						(2..=5).contains(&n)
+					}
+				});
+			slot.times_used = read(&format!("turns{index}"))
+				.parse::<u8>()
+				.ok()
+				.filter(|&n| (1..=9).contains(&n));
+			slot.metronome = read(&format!("metronome{index}"))
+				.parse::<u8>()
+				.ok()
+				.filter(|&n| n <= 5);
+			slot.move_type = optional_text(read(&format!("move_type{index}")));
+			slot.category = optional_text(read(&format!("category{index}")));
 		}
 		let evolved = if event.value == format!("{prefix}_evolution") {
 			self.temporary_evolve(game, read("evolution"))
@@ -167,7 +459,9 @@ impl Side {
 			|| self.stages != before.stages
 			|| self.burned != before.burned
 			|| self.reflect != before.reflect
-			|| self.light_screen != before.light_screen;
+			|| self.light_screen != before.light_screen
+			|| self.aurora_veil != before.aurora_veil
+			|| self.showdown != before.showdown;
 		stat_change || move_change || evolved
 	}
 
@@ -243,11 +537,14 @@ pub struct Calculator {
 	pub level_override: LevelOverride,
 	default_level: u8,
 	title: String,
-	enemies: Vec<CalcSet>,
+	enemies: Vec<Side>,
 	sides: [Side; 2],
 	selection: (usize, usize),
 	manual_selection: bool,
 	weather: Weather,
+	terrain: Terrain,
+	showdown_field: BTreeMap<String, bool>,
+	extreme_weather: String,
 	doubles: bool,
 	spread: bool,
 	drafts: CalcDrafts,
@@ -284,9 +581,28 @@ impl Calculator {
 					set.current_hp = stats[0];
 					set.source = "Trainer preset".into();
 				} else {
+					let personal = &catalog.species[&set.species];
+					set.stats = calculate_stats(
+						personal.stats,
+						set.level,
+						set.nature,
+						set.ivs,
+						set.evs,
+						set.species == "Shedinja",
+					);
+					set.current_hp = set.stats[0];
 					set.source = "Estimated trainer stats".into();
 				}
-				Some(set)
+				set.weight_hg = opponent.weight_hg.or(set.weight_hg);
+				Some((set, opponent.aura))
+			})
+			.enumerate()
+			.map(|(index, (set, aura))| {
+				let mut side = Side::new(format!("team:{index}"), set, game);
+				if let Some(aura) = aura {
+					side.stages = aura.stages();
+				}
+				side
 			})
 			.collect();
 		let starter = starter
@@ -318,10 +634,12 @@ impl Calculator {
 			player.set.level = level_override.level.unwrap_or(default_level);
 			player.set_stats(game);
 		}
-		let enemy = enemies.first().map_or_else(
-			|| Side::new(format!("dex:{starter}"), initial.clone(), game),
-			|set| Side::new("team:0".into(), set.clone(), game),
-		);
+		let enemy = enemies
+			.iter()
+			.find(|side| side.stages != [0; 6])
+			.or(enemies.first())
+			.cloned()
+			.unwrap_or_else(|| Side::new(format!("dex:{starter}"), initial, game));
 		let mut calculator = Self {
 			game_id: game.id.clone(),
 			title: title.into(),
@@ -330,6 +648,9 @@ impl Calculator {
 			manual_selection: false,
 			sides: [player, enemy],
 			weather: Weather::None,
+			terrain: Terrain::None,
+			showdown_field: BTreeMap::new(),
+			extreme_weather: String::new(),
 			doubles: false,
 			spread: false,
 			default_level,
@@ -391,16 +712,8 @@ impl Calculator {
 		self.drafts.0.clear();
 		for index in [PLAYER, OPPONENT] {
 			let key = self.sides[index].key.clone();
-			let set = key.split_once(':').and_then(|(group, value)| match group {
-				"save" if index == PLAYER => imported.get(value.parse::<usize>().ok()?).cloned(),
-				"team" if index == OPPONENT => {
-					self.enemies.get(value.parse::<usize>().ok()?).cloned()
-				}
-				"dex" => CalcSet::new(game, value, self.sides[index].natural_level),
-				_ => None,
-			});
-			if let Some(set) = set {
-				self.sides[index] = Side::new(key, set, game);
+			if let Some(side) = self.choose_side(game, imported, index, &key) {
+				self.sides[index] = side;
 			}
 		}
 		if let Some(level) = self.player_level_override() {
@@ -418,9 +731,13 @@ impl Calculator {
 		imported: &[CalcSet],
 		query: &str,
 	) -> Vec<PickerChoice> {
-		let (prefix, group, sets) = match side {
-			"player" => ("save", "Your Pokémon", imported),
-			"enemy" => ("team", "Trainer team", self.enemies.as_slice()),
+		let (prefix, group, sets): (_, _, Vec<&CalcSet>) = match side {
+			"player" => ("save", "Your Pokémon", imported.iter().collect()),
+			"enemy" => (
+				"team",
+				"Trainer team",
+				self.enemies.iter().map(|side| &side.set).collect(),
+			),
 			_ => return Vec::new(),
 		};
 		let query = species_key(query);
@@ -484,6 +801,21 @@ impl Calculator {
 			"hail" => Weather::Hail,
 			_ => Weather::None,
 		};
+		self.extreme_weather = match event.field("weather") {
+			"harsh-sun" => "Harsh Sunshine",
+			"heavy-rain" => "Heavy Rain",
+			"strong-winds" => "Strong Winds",
+			_ => "",
+		}
+		.into();
+		self.showdown_field = read_conditions(FIELD_CONDITIONS, |key| event.field(key));
+		self.terrain = match event.field("terrain") {
+			"electric" => Terrain::Electric,
+			"grassy" => Terrain::Grassy,
+			"misty" => Terrain::Misty,
+			"psychic" => Terrain::Psychic,
+			_ => Terrain::None,
+		};
 		if event.value == "attack"
 			&& let Some((side, index)) = event.field("attack").split_once(':')
 			&& let Ok(index) = index.parse::<usize>()
@@ -496,24 +828,12 @@ impl Calculator {
 			if index == PLAYER && event.field(prefix) != self.sides[index].key {
 				self.remember_player();
 			}
-			let side = &mut self.sides[index];
 			let selection = event.field(prefix);
 			let level_override = player_override.filter(|_| index == PLAYER);
-			if selection != side.key {
-				let next = selection
-					.split_once(':')
-					.and_then(|(group, value)| match group {
-						"save" if index == PLAYER => {
-							imported.get(value.parse::<usize>().ok()?).cloned()
-						}
-						"team" if index == OPPONENT => {
-							self.enemies.get(value.parse::<usize>().ok()?).cloned()
-						}
-						"dex" => CalcSet::new(game, value, side.natural_level),
-						_ => None,
-					});
-				if let Some(set) = next {
-					*side = Side::new(selection.into(), set, game);
+			if selection != self.sides[index].key {
+				if let Some(next) = self.choose_side(game, imported, index, selection) {
+					let side = &mut self.sides[index];
+					*side = next;
 					if index == PLAYER
 						&& let Some(mut saved) = self.drafts.0.remove(&draft_key(side))
 					{
@@ -528,13 +848,32 @@ impl Calculator {
 					rerender = true;
 				}
 			} else {
-				rerender |= side.read(game, event, prefix, level_override);
+				rerender |= self.sides[index].read(game, event, prefix, level_override);
 			}
 		}
 		if !self.manual_selection {
 			self.selection = self.best_move(game);
 		}
 		rerender
+	}
+
+	fn choose_side(
+		&self,
+		game: &Game,
+		imported: &[CalcSet],
+		index: usize,
+		key: &str,
+	) -> Option<Side> {
+		let (group, value) = key.split_once(':')?;
+		let set = match group {
+			"save" if index == PLAYER => imported.get(value.parse::<usize>().ok()?)?.clone(),
+			"team" if index == OPPONENT => {
+				return self.enemies.get(value.parse::<usize>().ok()?).cloned()
+			}
+			"dex" => CalcSet::new(game, value, self.sides[index].natural_level)?,
+			_ => return None,
+		};
+		Some(Side::new(key.into(), set, game))
 	}
 
 	fn best_move(&self, game: &Game) -> (usize, usize) {
@@ -560,6 +899,7 @@ impl Calculator {
 				Weather::Rain => ability.eq_ignore_ascii_case("Swift Swim"),
 				Weather::Sun => ability.eq_ignore_ascii_case("Chlorophyll"),
 				Weather::Sand => ability.eq_ignore_ascii_case("Sand Rush"),
+				Weather::Hail => ability.eq_ignore_ascii_case("Slush Rush"),
 				_ => false,
 			};
 			let boosted = if weather_boost { boosted * 2 } else { boosted };
@@ -575,22 +915,14 @@ impl Calculator {
 			}
 		};
 		let from = usize::from(speed(&self.sides[OPPONENT]) > speed(&self.sides[PLAYER]));
-		let attacker = &self.sides[from];
-		let defender = &self.sides[1 - from];
-		let index = attacker
+		let index = self.sides[from]
 			.moves
 			.iter()
 			.enumerate()
 			.filter_map(|(index, slot)| {
-				calculate_damage(
-					game,
-					&attacker.set,
-					&defender.set,
-					&slot.name,
-					&self.options(from, slot),
-				)
-				.ok()
-				.map(|damage| (index, damage_range(&damage).1))
+				self.damage(game, from, slot, false)
+					.ok()
+					.map(|damage| (index, damage.range().1))
 			})
 			.max_by_key(|&(index, damage)| (damage, std::cmp::Reverse(index)))
 			.map_or(0, |(index, _)| index);
@@ -614,6 +946,60 @@ impl Calculator {
 		}
 	}
 
+	fn damage(
+		&self,
+		game: &Game,
+		from: usize,
+		slot: &MoveSlot,
+		detailed: bool,
+	) -> Result<DamageReport, String> {
+		let attacker = &self.sides[from];
+		let defender = &self.sides[1 - from];
+		if game.generation != 7 {
+			return calculate_damage(
+				game,
+				&attacker.set,
+				&defender.set,
+				&slot.name,
+				&self.options(from, slot),
+			)
+			.map(DamageReport::Legacy)
+			.map_err(str::to_owned);
+		}
+		let mut field = json!(self.showdown_field);
+		field["gameType"] = json!(if self.doubles { "Doubles" } else { "Singles" });
+		field["weather"] = json!(match self.weather {
+			Weather::None => self.extreme_weather.as_str(),
+			Weather::Sun => "Sun",
+			Weather::Rain => "Rain",
+			Weather::Sand => "Sand",
+			Weather::Hail => "Hail",
+		});
+		field["terrain"] = json!(match self.terrain {
+			Terrain::None => "",
+			Terrain::Electric => "Electric",
+			Terrain::Grassy => "Grassy",
+			Terrain::Misty => "Misty",
+			Terrain::Psychic => "Psychic",
+		});
+		field["attackerSide"] = attacker.showdown_field();
+		field["defenderSide"] = defender.showdown_field();
+		let request = json!({
+			"generation": game.generation,
+			"field": field,
+			"slot": slot,
+			"spread": self.spread,
+			"detailed": detailed,
+			"attacker": attacker.showdown_pokemon(game),
+			"defender": defender.showdown_pokemon(game),
+		});
+		match bridge::calculate_showdown(&request) {
+			Some(ShowdownResponse::Damage(damage)) => Ok(DamageReport::Showdown(damage)),
+			Some(ShowdownResponse::Error { error }) => Err(error),
+			None => Err("Showdown damage calculator unavailable".into()),
+		}
+	}
+
 	pub fn html(&self, game: &Game, imported: &[CalcSet]) -> String {
 		let player = combatant(
 			game,
@@ -623,8 +1009,11 @@ impl Calculator {
 			imported,
 			&[],
 			self.level_override.enabled,
-			&self.sides[OPPONENT].set,
-			std::array::from_fn(|index| self.options(PLAYER, &self.sides[PLAYER].moves[index])),
+			std::array::from_fn(|index| {
+				self.damage(game, PLAYER, &self.sides[PLAYER].moves[index], false)
+					.ok()
+					.map(|d| d.power())
+			}),
 		);
 		let enemy = combatant(
 			game,
@@ -634,10 +1023,13 @@ impl Calculator {
 			&[],
 			&self.enemies,
 			false,
-			&self.sides[PLAYER].set,
-			std::array::from_fn(|index| self.options(OPPONENT, &self.sides[OPPONENT].moves[index])),
+			std::array::from_fn(|index| {
+				self.damage(game, OPPONENT, &self.sides[OPPONENT].moves[index], false)
+					.ok()
+					.map(|d| d.power())
+			}),
 		);
-		let weather: String = [
+		let mut weather: String = [
 			("none", "None", Weather::None),
 			("sun", "Sun", Weather::Sun),
 			("rain", "Rain", Weather::Rain),
@@ -645,8 +1037,64 @@ impl Calculator {
 			("hail", "Hail", Weather::Hail),
 		]
 		.iter()
-		.map(|(value, label, weather)| radio("weather", value, label, *weather == self.weather))
+		.map(|(value, label, weather)| {
+			radio(
+				"weather",
+				value,
+				label,
+				*weather == self.weather && self.extreme_weather.is_empty(),
+			)
+		})
 		.collect();
+		let field_options = if game.generation == 7 {
+			for (value, label) in [
+				("harsh-sun", "Harsh Sunshine"),
+				("heavy-rain", "Heavy Rain"),
+				("strong-winds", "Strong Winds"),
+			] {
+				weather.push_str(&radio(
+					"weather",
+					value,
+					label,
+					self.extreme_weather == label,
+				));
+			}
+			format!(
+				r#"<details class="calc-stats"><summary>Field effects</summary><div class="calc-screens">{}</div></details>"#,
+				condition_controls("", FIELD_CONDITIONS, &self.showdown_field)
+			)
+		} else {
+			String::new()
+		};
+		let (terrain, player_veil, enemy_veil) = if game.generation == 7 {
+			let choices: String = [
+				("none", "None", Terrain::None),
+				("electric", "Electric", Terrain::Electric),
+				("grassy", "Grassy", Terrain::Grassy),
+				("misty", "Misty", Terrain::Misty),
+				("psychic", "Psychic", Terrain::Psychic),
+			]
+			.iter()
+			.map(|(value, label, terrain)| option(value, label, *terrain == self.terrain))
+			.collect();
+			(
+				format!(
+					r#"<label>Terrain<select class="field select" name="terrain">{choices}</select></label>"#
+				),
+				checkbox(
+					"player_aurora_veil",
+					"Aurora Veil",
+					self.sides[PLAYER].aurora_veil,
+				),
+				checkbox(
+					"enemy_aurora_veil",
+					"Aurora Veil",
+					self.sides[OPPONENT].aurora_veil,
+				),
+			)
+		} else {
+			(String::new(), String::new(), String::new())
+		};
 		let set_level = checkbox(
 			"set_level",
 			"Set Pokémon to level",
@@ -690,10 +1138,10 @@ impl Calculator {
             <fieldset class="calc-field"><legend>Field</legend>
               <div class="calc-segments" role="group" aria-label="Battle format">{singles}{doubles}</div>
               <div class="calc-segments" role="group" aria-label="Weather">{weather}</div>
-              {spread}
+              {terrain}{spread}{field_options}
               <div class="calc-screens">
-                <span>Pokémon 1</span>{player_reflect}{player_screen}
-                <span>Pokémon 2</span>{enemy_reflect}{enemy_screen}
+                <span>Pokémon 1</span>{player_reflect}{player_screen}{player_veil}
+                <span>Pokémon 2</span>{enemy_reflect}{enemy_screen}{enemy_veil}
               </div>
             </fieldset>
           {enemy}</div>
@@ -704,6 +1152,7 @@ impl Calculator {
 				3 => "ADV",
 				5 if matches!(game.id.as_str(), "black-2" | "white-2") => "B2/W2",
 				5 => "B/W",
+				7 => "US/UM",
 				_ => "",
 			},
 			results = self.result(game),
@@ -739,26 +1188,21 @@ impl Calculator {
 			for (index, slot) in self.sides[from].moves.iter().enumerate() {
 				let active = self.selection == (from, index);
 				let value = format!("{key}:{index}");
-				let options = self.options(from, slot);
-				let damage = calculate_damage(game, attacker, defender, &slot.name, &options);
+				let damage = self.damage(game, from, slot, active);
 				let summary = damage.as_ref().map_or_else(
 					|_| "—".into(),
 					|damage| {
-						let (low, high) = damage_range(damage);
-						format!(
-							"{} - {}%",
-							percent(low, damage.max_hp),
-							percent(high, damage.max_hp)
-						)
+						let (low, high, hp) = damage.range();
+						format!("{} - {}%", percent(low, hp), percent(high, hp))
 					},
 				);
 				let power_attr = damage.as_ref().ok().map_or_else(String::new, |damage| {
-					format!(r#" data-base-power="{}""#, damage.base_power)
+					format!(r#" data-base-power="{}""#, damage.power())
 				});
-				let name = if slot.name.is_empty() {
-					"(No move)"
-				} else {
-					&slot.name
+				let name = match &damage {
+					Ok(DamageReport::Showdown(damage)) => damage.move_name.as_str(),
+					_ if slot.name.is_empty() => "(No move)",
+					_ => &slot.name,
 				};
 				let _ = write!(
 					panels,
@@ -767,10 +1211,11 @@ impl Calculator {
 					checked = if active { " checked" } else { "" },
 				);
 				if active {
-					detail = match damage {
-						Ok(damage) => {
-							battle_result(attacker, defender, slot, &damage, game.generation)
+					detail = match &damage {
+						Ok(DamageReport::Legacy(damage)) => {
+							battle_result(attacker, defender, slot, damage, game.generation)
 						}
+						Ok(DamageReport::Showdown(damage)) => damage.html(),
 						Err(_) if slot.name.is_empty() => "<strong>Choose a move</strong>".into(),
 						Err(message) => format!(
 							"<strong>{}</strong><p>{}</p>",
@@ -850,7 +1295,7 @@ fn battle_result(
 		(Weather::Sand, _, "Weather Ball" | "Solar Beam") => " in Sand",
 		(Weather::Hail, _, "Weather Ball" | "Solar Beam") => " in Hail",
 		(Weather::Sand, _, _)
-			if generation == 5
+			if generation >= 4
 				&& damage.defense_stat == 4
 				&& defender.types.iter().any(|kind| kind == "Rock") =>
 		{
@@ -858,18 +1303,23 @@ fn battle_result(
 		}
 		_ => "",
 	};
-	let show_power =
-		slot.power.is_some()
-			|| matches!(
-				slot.name.as_str(),
-				"Return"
-					| "Frustration" | "Hidden Power"
-					| "Gyro Ball" | "Electro Ball"
-					| "Water Spout" | "Eruption"
-					| "Low Kick" | "Grass Knot"
-					| "Flail" | "Reversal"
-					| "Weather Ball"
-			);
+	let show_power = slot.z_move
+		|| slot.power.is_some()
+		|| matches!(
+			slot.name.as_str(),
+			"Return"
+				| "Frustration"
+				| "Hidden Power"
+				| "Gyro Ball"
+				| "Electro Ball"
+				| "Water Spout"
+				| "Eruption"
+				| "Low Kick"
+				| "Grass Knot"
+				| "Flail"
+				| "Reversal"
+				| "Weather Ball"
+		);
 	let move_type = if matches!(slot.name.as_str(), "Hidden Power" | "Weather Ball") {
 		let mut type_name = damage.element.clone();
 		type_name[0..1].make_ascii_uppercase();
@@ -886,6 +1336,11 @@ fn battle_result(
 		)
 	} else {
 		format!("{}{}", escape(&slot.name), move_type)
+	};
+	let attack = if slot.z_move {
+		format!("Z-{attack}")
+	} else {
+		attack
 	};
 	let critical = if damage.critical {
 		" on a critical hit"
@@ -908,8 +1363,9 @@ fn battle_result(
 	} else {
 		damage.rolls.map(|value| value.to_string()).join(", ")
 	};
-	let recoil = damage
-		.recoil_range(&slot.name, generation, attacker, defender)
+	let recoil = (!slot.z_move)
+		.then(|| damage.recoil_range(&slot.name, generation, attacker, defender))
+		.flatten()
 		.map_or_else(String::new, |(minimum, maximum)| {
 			let amount = if minimum == maximum {
 				minimum.to_string()
@@ -987,9 +1443,8 @@ fn ko_description(
 		.any(|ability| attacker.ability.eq_ignore_ascii_case(ability));
 	if damage.hits.0 == 1
 		&& full
-		&& generation == 5
-		&& (defender.item.eq_ignore_ascii_case("Focus Sash")
-			|| (!mold && defender.ability.eq_ignore_ascii_case("Sturdy")))
+		&& ((generation >= 4 && defender.item.eq_ignore_ascii_case("Focus Sash"))
+			|| (generation >= 5 && !mold && defender.ability.eq_ignore_ascii_case("Sturdy")))
 		&& damage.rolls[15] >= u32::from(defender.current_hp)
 	{
 		return " -- survives one hit at full HP".into();
@@ -1077,10 +1532,9 @@ fn combatant(
 	label: &str,
 	side: &Side,
 	imported: &[CalcSet],
-	team: &[CalcSet],
+	team: &[Side],
 	level_disabled: bool,
-	defender: &CalcSet,
-	options: [DamageOptions; 4],
+	powers: [Option<u16>; 4],
 ) -> String {
 	let catalog = game.calc.as_ref().expect("calculator catalog");
 	let set = &side.set;
@@ -1088,12 +1542,13 @@ fn combatant(
 		.key
 		.split_once(':')
 		.and_then(|(group, index)| {
-			let sets = match group {
-				"save" => imported,
-				"team" => team,
+			let index = index.parse::<usize>().ok()?;
+			let set = match group {
+				"save" => imported.get(index)?,
+				"team" => &team.get(index)?.set,
 				_ => return None,
 			};
-			Some(set_label(sets.get(index.parse::<usize>().ok()?)?, group))
+			Some(set_label(set, group))
 		})
 		.unwrap_or_else(|| set.species.clone());
 	let base = catalog
@@ -1133,10 +1588,9 @@ fn combatant(
 		.map(|(index, nature)| option(&index.to_string(), nature, usize::from(set.nature) == index))
 		.collect();
 	let mut moves = String::new();
+	let mut move_options = String::new();
 	for (index, slot) in side.moves.iter().enumerate() {
-		let base_power = calculate_damage(game, set, defender, &slot.name, &options[index])
-			.ok()
-			.map(|damage| damage.base_power)
+		let base_power = powers[index]
 			.or_else(|| {
 				game.moves
 					.get(&slot.name)
@@ -1156,12 +1610,69 @@ fn combatant(
 			r#"<div class="calc-edit-move">
           <input class="field" list="calc-move-names" name="{key}_move{index}" aria-label="Move {number}" placeholder="Move {number}" maxlength="60" value="{move_name}">
 			    <input class="field" type="number" name="{key}_power{index}" min="1" max="999" value="{power}" placeholder="{base_power}" aria-label="Base power override (calculated: {base_power})">
-          <input class="field" type="number" name="{key}_hits{index}" min="2" max="5" value="{hits}" placeholder="Auto" aria-label="Number of hits">
-          {crit}</div>"#,
+          <input class="field" type="number" name="{key}_hits{index}" min="{min_hits}" max="{max_hits}" value="{hits}" placeholder="Auto" aria-label="Number of hits">
+          {crit}{z_move}</div>"#,
 			number = index + 1,
+			min_hits = if game.generation == 7 { 1 } else { 2 },
+			max_hits = if game.generation == 7 { 10 } else { 5 },
 			move_name = escape(&slot.name),
-			crit = checkbox(&format!("{key}_critical{index}"), "Crit", slot.critical)
+			crit = checkbox(&format!("{key}_critical{index}"), "Crit", slot.critical),
+			z_move = if game.generation == 7 {
+				checkbox(&format!("{key}_z_move{index}"), "Z-Move", slot.z_move)
+			} else {
+				String::new()
+			},
 		);
+		if game.generation == 7 {
+			let number = index + 1;
+			let move_type = select_field(
+				&format!("{key}_move_type{index}"),
+				"Type",
+				slot.move_type.as_deref().unwrap_or(""),
+				&[
+					("", "Default"),
+					("Normal", "Normal"),
+					("Fire", "Fire"),
+					("Water", "Water"),
+					("Electric", "Electric"),
+					("Grass", "Grass"),
+					("Ice", "Ice"),
+					("Fighting", "Fighting"),
+					("Poison", "Poison"),
+					("Ground", "Ground"),
+					("Flying", "Flying"),
+					("Psychic", "Psychic"),
+					("Bug", "Bug"),
+					("Rock", "Rock"),
+					("Ghost", "Ghost"),
+					("Dragon", "Dragon"),
+					("Dark", "Dark"),
+					("Steel", "Steel"),
+					("Fairy", "Fairy"),
+				],
+			);
+			let category = select_field(
+				&format!("{key}_category{index}"),
+				"Category",
+				slot.category.as_deref().unwrap_or(""),
+				&[
+					("", "Default"),
+					("Physical", "Physical"),
+					("Special", "Special"),
+					("Status", "Status"),
+				],
+			);
+			let turns = slot.times_used.unwrap_or(1);
+			let metronome = slot.metronome.unwrap_or(0);
+			let _ = write!(
+				move_options,
+				r#"<fieldset><legend>Move {number}</legend><div class="calc-identity">
+				{move_type}{category}
+				<label>Turns used<input class="field" type="number" min="1" max="9" name="{key}_turns{index}" value="{turns}"></label>
+				<label>Prior Metronome uses<input class="field" type="number" min="0" max="5" name="{key}_metronome{index}" value="{metronome}"></label>
+				</div></fieldset>"#
+			);
+		}
 	}
 	let sprite = game.pokemon_id(&set.species).map_or_else(String::new, |dex| {
 		let url = format!("https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/{dex}.png");
@@ -1206,7 +1717,7 @@ fn combatant(
         <input class="field" id="calc:{key}" data-picker="calc:{key}" data-calc-set="{key}" data-selection-label="{selected}" value="{selected}" aria-label="{label} set" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="choices-calc:{key}" autocomplete="off" spellcheck="false">
         <ul id="choices-calc:{key}" class="picker-list" role="listbox" aria-label="{label} sets" hidden></ul>
       </div>
-      <div class="calc-mon"><span class="calc-portrait">{sprite}{fallback}</span><div><strong>{species}</strong><button class="button plain calc-data-link" type="button" data-command="calc_data" data-value="{species}">View data</button><div class="calc-types">{types}</div><small>{source}</small>{evolution_note}</div></div>
+      <div class="calc-mon"><span class="calc-portrait">{sprite}{fallback}</span><div><strong>{species}</strong>{dex_link}<div class="calc-types">{types}</div><small>{source}</small>{evolution_note}</div></div>
       {temporary_evolution}
       <div class="calc-identity">
         <label>Level<input class="field" type="number" min="1" max="100" name="{key}_level" value="{level}"{disabled}></label>
@@ -1216,17 +1727,36 @@ fn combatant(
       <div class="calc-identity">
         <label>Ability<input class="field" maxlength="40" name="{key}_ability" value="{ability}"></label>
         <label>Item<input class="field" maxlength="40" name="{key}_item" value="{item}"></label>
-        <label>Status<select class="field select" name="{key}_status">{healthy}{burned}</select></label>
+        {status}
         <label>Current HP / {max_hp}<input class="field" type="number" min="0" max="{max_hp}" name="{key}_hp" value="{hp}"></label>
       </div>
-      <div class="calc-moves">
-        <div class="calc-edit-move calc-move-head"><span>Move</span><span>BP</span><span>Hits</span><span>Crit</span></div>
+      <div class="calc-moves{move_layout}">
+        <div class="calc-edit-move calc-move-head"><span>Move</span><span>BP</span><span>Hits</span><span>Crit</span>{z_heading}</div>
         {moves}
       </div>
+      {battle_options}{move_options}
       <details class="calc-stats"><summary>Friendship</summary><label>Friendship<input class="field" type="number" min="0" max="255" name="{key}_friendship" value="{friendship}"></label></details>
       </fieldset>"#,
 		fainted = if set.fainted { " is-fainted" } else { "" },
+		move_layout = if game.generation == 7 {
+			" calc-moves-usum"
+		} else {
+			""
+		},
+		z_heading = if game.generation == 7 {
+			"<span>Z</span>"
+		} else {
+			""
+		},
 		species = escape(&set.species),
+		dex_link = if game.pokemon(&set.species).is_some() {
+			format!(
+				r#"<button class="button plain calc-data-link" type="button" data-command="calc_data" data-value="{}">View data</button>"#,
+				escape(&set.species)
+			)
+		} else {
+			String::new()
+		},
 		source = escape(&set.source),
 		evolution_note = evolution_note,
 		temporary_evolution = temporary_evolution,
@@ -1240,8 +1770,34 @@ fn combatant(
 		item = escape(&set.item),
 		friendship = set.friendship,
 		fallback = pokemon_sprite(game, &set.species),
-		healthy = option("none", "Healthy", !side.burned),
-		burned = option("burn", "Burned", side.burned)
+		status = select_field(
+			&format!("{key}_status"),
+			"Status",
+			if side.burned {
+				"burn"
+			} else if side.showdown.status.is_empty() {
+				"none"
+			} else {
+				&side.showdown.status
+			},
+			if game.generation == 7 {
+				CONDITIONS
+			} else {
+				&CONDITIONS[..2]
+			}
+		),
+		battle_options = if game.generation == 7 {
+			side.showdown.controls(key)
+		} else {
+			String::new()
+		},
+		move_options = if move_options.is_empty() {
+			String::new()
+		} else {
+			format!(
+				r#"<details class="calc-stats"><summary>Move effects</summary>{move_options}</details>"#
+			)
+		},
 	)
 }
 
@@ -1253,10 +1809,18 @@ pub fn battle_target<'a>(
 	if let Some(battle) = game.entry(value).and_then(|entry| entry.battle(starter)) {
 		return Some((battle.name, battle.team));
 	}
-	let (id, trainer) = value.rsplit_once(':')?;
+	let wild = value.rsplit_once(":wild:");
+	let (id, target) = wild.or_else(|| value.rsplit_once(':'))?;
 	let nuzlocke_core::Detail::AreaLock { route, .. } = &game.entry(id)?.detail else {
 		return None;
 	};
-	let (trainer, _) = route.entries().nth(trainer.parse().ok()?)?;
+	if wild.is_some() {
+		let (step, index) = target.split_once(':')?;
+		let stops = route.stops();
+		let step = stops.get(step.parse::<usize>().ok()?)?;
+		let battle = step.forced_wild.get(index.parse::<usize>().ok()?)?;
+		return Some((&battle.name, &battle.team));
+	}
+	let (trainer, _) = route.entries().nth(target.parse().ok()?)?;
 	Some((&trainer.name, trainer.team(starter)))
 }

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
+import {showdownDamage, writeShowdownResult} from "../../web/static/showdown-bridge.mjs";
 
 const path = process.argv[2] ?? new URL("../../target/wasm32-unknown-unknown/release/waypoint_browser.wasm", import.meta.url);
 const module = await WebAssembly.compile(await readFile(path));
@@ -44,6 +45,9 @@ function boot(url) {
     },
   };
   wasm = new WebAssembly.Instance(module, {browser: {
+    showdown_damage(input, length, output, capacity) {
+      return writeShowdownResult(wasm.memory, read, input, length, output, capacity);
+    },
     request(token, post, p, n, bp, bn) {
       requests.push({token, url: read(p, n), body: post ? JSON.parse(read(bp, bn)) : undefined});
     },
@@ -902,6 +906,78 @@ artistTracker.reply("/api/runs", [{id: 1, game_id: artistGame.id}]);
 artistTracker.reply("/api/games", [{id: artistGame.id, name: artistGame.name}]);
 artistTracker.reply("/api/runs/1", {id: 1, run: artistRun, summary});
 artistTracker.reply(`/api/games/${artistGame.id}`, artistGame);
-assert.match(artistTracker.html, /data-source-sprite="acerola\.png"><\/span>[\s\S]*?<div class="milestone-controls">[\s\S]*?<small class="sprite-credit">Sprite by Beliot419<\/small>/);
+const creditedHeading = /data-source-sprite="acerola\.png"><\/span><span><strong>Acerola<\/strong>.*<small class="sprite-credit">Sprite by Beliot419<\/small><\/span><\/span>/;
+assert.match(artistTracker.html, creditedHeading);
 artistTracker.event("mode", "planner");
-assert.match(artistTracker.html, /class="plan-summary-end">[\s\S]*?<small class="sprite-credit">Sprite by Beliot419<\/small>/);
+assert.match(artistTracker.html, creditedHeading);
+
+const ultraTracker = boot("/?run=1#planner");
+const ultraGame = {...game, id: "ultra-moon", name: "Pokémon Ultra Moon", generation: 7,
+  calc: {...game.calc, species: {...game.calc.species,
+    Poochyena: {id: 261, stats: [35, 55, 35, 30, 30, 35], growth: "medium_fast", abilities: ["Run Away"]},
+  }},
+  stages: [{name: "Trial", entries: [
+    {type: "area_lock", id: "trial", location: "Woods", steps: [
+      {name: "Entrance"},
+      {name: "Woods", forced_wild: [{name: "Wild Poochyena", team: [
+        {species: "Poochyena", level: 10, moves: ["Tackle"], aura: {defense: 2}},
+        {species: "Mudkip", level: 10, moves: ["Tackle"]},
+      ]}]},
+    ]},
+    {type: "battle", id: "practice", name: "Practice battle", location: "Woods", kind: "participation",
+      specialty: "", team: [{species: "Mudkip", level: 10, moves: ["Tackle"]}]},
+  ]}],
+};
+const ultraRun = {...run, game_id: ultraGame.id};
+ultraTracker.reply("/api/runs", [{id: 1, game_id: ultraGame.id}]);
+ultraTracker.reply("/api/games", [{id: ultraGame.id, name: ultraGame.name}]);
+ultraTracker.reply("/api/runs/1", {id: 1, run: ultraRun, summary});
+ultraTracker.reply(`/api/games/${ultraGame.id}`, ultraGame);
+assert.match(ultraTracker.html, /Woods · Story battle/);
+assert.doesNotMatch(ultraTracker.html, /Story event/);
+ultraTracker.event("mode", "tracker");
+assert.match(ultraTracker.html, /data-command="record_win" data-value="practice"[^>]*>Complete/);
+const wildCalc = ultraTracker.html.match(/data-command="calc" data-value="([^"]+:wild:[^"]+)"/)?.[1];
+assert.ok(wildCalc);
+assert.ok(ultraTracker.html.includes("Wild Poochyena</strong><small>Aura · Defense +2</small>"));
+function enemyDefense(html) {
+  const options = html.split('name="enemy_stage2"')[1]?.split("</select>")[0];
+  return Number(options?.match(/<option value="([^"]+)" selected>/)?.[1]);
+}
+ultraTracker.event("calc", wildCalc);
+assert.match(ultraTracker.modal, /Wild Poochyena/);
+assert.match(ultraTracker.modal, /name="enemy_move0"[^>]*value="Tackle"/);
+assert.equal(enemyDefense(ultraTracker.modal), 2);
+assert.match(ultraTracker.modal, /name="terrain"/);
+assert.match(ultraTracker.modal, /name="enemy_aurora_veil"/);
+assert.match(ultraTracker.modal, /name="enemy_z_move0"/);
+ultraTracker.event("calc_update", "enemy", {player: "dex:Mudkip", enemy: "team:1"});
+assert.equal(enemyDefense(ultraTracker.modal), 0);
+ultraTracker.event("calc_update", "enemy", {player: "dex:Mudkip", enemy: "team:0"});
+assert.equal(enemyDefense(ultraTracker.modal), 2);
+
+function showdownMon(species, ability, type, stats) {
+  return {
+    set: {species, ability, item: "", level: 50, ivs: Array(6).fill(31), evs: Array(6).fill(0),
+      stats, types: [type], current_hp: stats[0], friendship: 255},
+    baseStats: stats, nature: "Hardy", stages: Array(6).fill(0), options: {},
+  };
+}
+const machamp = showdownMon("Machamp", "No Guard", "Fighting", [160, 120, 100, 89, 100, 120]);
+const kangaskhan = showdownMon("Mega Kangaskhan", "Parental Bond", "Normal", [180, 170, 120, 120, 120, 120]);
+const hitmontop = showdownMon("Hitmontop", "Technician", "Fighting", [180, 170, 120, 120, 120, 120]);
+const bondedReturn = showdownDamage({generation: 7, field: {}, slot: {name: "Return"}, attacker: kangaskhan, defender: machamp});
+assert.deepEqual([bondedReturn.low, bondedReturn.high], [123, 145]);
+assert.equal(bondedReturn.rolls.length, 2);
+assert.ok(bondedReturn.rolls[0][0] > bondedReturn.rolls[1].at(-1));
+const tripleKick = showdownDamage({generation: 7, field: {}, slot: {name: "Triple Kick"}, attacker: hitmontop, defender: machamp});
+assert.deepEqual([tripleKick.low, tripleKick.high], [89, 107]);
+assert.deepEqual(tripleKick.rolls.map(rolls => rolls[0]), [16, 30, 43]);
+const oneKick = showdownDamage({generation: 7, field: {}, slot: {name: "Triple Kick", hits: 1}, attacker: hitmontop, defender: machamp});
+assert.deepEqual([oneKick.low, oneKick.high], [16, 19]);
+const golem = showdownMon("Golem", "Sturdy", "Rock", [155, 140, 150, 75, 85, 65]);
+golem.set.types.push("Ground");
+const dragonite = showdownMon("Dragonite", "Multiscale", "Dragon", [166, 154, 115, 120, 120, 100]);
+dragonite.set.types.push("Flying");
+const rockBlast = showdownDamage({generation: 7, field: {}, slot: {name: "Rock Blast", hits: 5}, attacker: golem, defender: dragonite});
+assert.deepEqual(rockBlast.rolls.map(rolls => rolls[0]), [18, 36, 36, 36, 36]);

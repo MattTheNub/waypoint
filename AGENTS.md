@@ -28,6 +28,10 @@
 - Save import is reviewed by the user. It may propose captures, evolutions, nicknames, and badges, but manual tracker changes stay protected. Do not show a review when there are no proposed changes. File-change detection can offer **Check save**; it must not import or apply changes in the background. Imported calculator sets and the comparison baseline belong to the run.
 - Direct emulator or live game-state integration is future work. Keep the shared Rust model suitable for it without treating current save-file review as background live sync.
 
+## Completing changes
+
+- Implement requested features in full by default. If any part would be omitted or left incomplete, account for every gap and get the user's agreement before proceeding with a reduced scope. Documenting gaps does not substitute for completing the feature or getting that agreement.
+
 ## Verification
 
 - Do not hardcode assertions about mutable data, including record counts, ordering, or incidental values. Validate documented invariants and relationships instead. Use logging for observational properties and reserve exact-value assertions for fixed specifications and test fixtures.

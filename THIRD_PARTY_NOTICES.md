@@ -6,6 +6,8 @@ Waypoint's original source code is licensed under [GNU GPL version 3 or any late
 
 Waypoint's Rust damage calculator is adapted from the [Pokémon Showdown Damage Calculator](https://github.com/smogon/damage-calc) by Honko and contributors. The upstream project is MIT licensed; its copyright and permission notice is preserved in [`core/LICENSE.smogon-damage-calc`](core/LICENSE.smogon-damage-calc).
 
+Ultra Sun and Ultra Moon use the bundled `@smogon/calc` 0.12.0 engine and its Gen 7 calculation data. The bundle includes the same MIT notice and runs locally, including offline.
+
 ## Pokémon Showdown learnsets
 
 The TOML learnsets are generated from a pinned revision of [Pokémon Showdown](https://github.com/smogon/pokemon-showdown). The source revision is recorded in [`data/generate_learnsets.py`](data/generate_learnsets.py). The upstream MIT notice is preserved in [`data/learnsets/LICENSE.pokemon-showdown`](data/learnsets/LICENSE.pokemon-showdown).

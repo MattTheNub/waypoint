@@ -343,7 +343,7 @@ small, .empty, footer.wrap, .page-intro p { color: var(--muted); }
 .trainer-sprite, .pokemon-sprite, .item-sprite { flex: 0 0 auto; object-fit: contain; image-rendering: pixelated; }
 .trainer-portrait, .trainer-portrait-fallback { display: inline-grid; place-items: center; }
 .trainer-portrait { flex: 0 0 auto; width: var(--portrait-size); height: var(--portrait-size); }
-.sprite-credit { color: var(--muted); font-size: .6875rem; font-weight: 400; line-height: 1.1; white-space: nowrap; }
+.sprite-credit { color: var(--muted); font-size: .6875rem; font-weight: 400; line-height: 1.1; }
 .trainer-portrait-local { background: url("/trainer-portraits.png") no-repeat; image-rendering: pixelated; }
 .trainer-portrait-fallback { color: var(--muted); }
 .trainer-portrait > .trainer-sprite:not([hidden]) + .trainer-portrait-fallback { display: none; }
@@ -367,8 +367,6 @@ small, .empty, footer.wrap, .page-intro p { color: var(--muted); }
   pointer-events: none;
 }
 .milestone-controls button { pointer-events: auto; }
-.milestone-controls:has(.sprite-credit) { flex-wrap: wrap; align-content: center; row-gap: 1px; }
-.milestone-controls .sprite-credit { flex-basis: 100%; text-align: right; }
 .milestone-plan > summary, .plan-entry > summary {
   list-style: none;
   border-radius: 8px;
@@ -393,7 +391,6 @@ small, .empty, footer.wrap, .page-intro p { color: var(--muted); }
 .restoring-layout details[open] > :is(.inline-plan, .plan-body),
 .restoring-layout .optional-group details[open] > ol { animation: none !important; }
 .plan-entry > summary { display: flex; align-items: center; justify-content: space-between; min-height: 54px; }
-.plan-summary-end { display: inline-flex; flex: 0 0 auto; flex-direction: column; align-items: flex-end; gap: 2px; }
 .plan-entry > summary:has(.roster-preview) .chevron { border-color: var(--active); }
 .plan-entry > summary:has(.lock-heading) { gap: 12px; }
 .plan-entry > summary:has(.lock-heading) > .status { text-align: right; white-space: normal; }
@@ -523,8 +520,6 @@ details[open] > summary .chevron { transform: translateY(-2px) rotate(135deg); }
 .trainer-name:hover { background: var(--input); }
 .trainer-name .status { margin-left: auto; }
 .trainer-summary-end { display: flex; align-items: center; gap: 8px; margin-left: auto; }
-.trainer-summary-end:has(.sprite-credit) { flex-wrap: wrap; justify-content: flex-end; }
-.trainer-summary-end .sprite-credit { flex-basis: 100%; text-align: right; }
 .trainer-team-preview { padding-inline: 0; }
 .trainer details[open] > summary .trainer-team-preview { display: none; }
 .trainer .party { margin-left: 22px; }
@@ -589,6 +584,7 @@ dialog.calc-dialog { width: min(1080px, calc(100% - 28px)); max-height: calc(100
 .calc-stat-table .select { background-image: none; }
 .calc-moves { display: grid; gap: 4px; }
 .calc-edit-move { grid-template-columns: minmax(0, 1fr) minmax(40px, .45fr) minmax(40px, .35fr) 36px; gap: 4px; align-items: center; }
+.calc-moves-usum .calc-edit-move { grid-template-columns: minmax(0, 1fr) minmax(40px, .45fr) minmax(40px, .35fr) 30px 30px; }
 .calc-edit-move .field { padding-inline: 4px; }
 .calc-move-head { font-size: .75rem; color: var(--muted); }
 .calc-edit-move .calc-check { font-size: 0; justify-content: center; }

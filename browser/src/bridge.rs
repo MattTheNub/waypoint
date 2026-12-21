@@ -5,6 +5,7 @@ unsafe extern "C" {
 	fn render(pointer: *const u8, length: usize);
 	fn modal(pointer: *const u8, length: usize);
 	fn calc_output(error: bool, pointer: *const u8, length: usize);
+	fn showdown_damage(input: *const u8, length: usize, output: *mut u8, capacity: usize) -> usize;
 	fn form_error(pointer: *const u8, length: usize);
 	fn notify(pointer: *const u8, length: usize);
 	fn request(
@@ -100,6 +101,25 @@ pub fn store_calc_drafts(id: u64, data: &str) {
 
 pub fn show_calc_output(value: &str, error: bool) {
 	unsafe { calc_output(error, value.as_ptr(), value.len()) }
+}
+
+pub fn calculate_showdown<T: serde::de::DeserializeOwned>(input: &serde_json::Value) -> Option<T> {
+	let input = serde_json::to_vec(input).ok()?;
+	let mut output = vec![0; 4096];
+	let read = |output: &mut [u8]| unsafe {
+		showdown_damage(
+			input.as_ptr(),
+			input.len(),
+			output.as_mut_ptr(),
+			output.len(),
+		)
+	};
+	let mut length = read(&mut output);
+	if length > output.len() {
+		output.resize(length, 0);
+		length = read(&mut output);
+	}
+	serde_json::from_slice(output.get(..length)?).ok()
 }
 
 pub fn show_form_error(message: &str) {

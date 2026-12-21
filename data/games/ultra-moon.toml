@@ -314,7 +314,7 @@ trainers = [
 [[stages.entries.steps]]
 name = "Mahalo Trail"
 forced_wild = [
-  { name = "Spearow (scripted Nebby rescue)" },
+  { name = "Spearow", team = [{ species = "Spearow", level = 4, ability = "Keen Eye", moves = ["Leer", "Pursuit"] }] },
 ]
 forced_heal = "Hala"
 
@@ -389,10 +389,10 @@ end = "Route 1 Pokémon Center"
 [[stages.entries.steps]]
 name = "Trainers' School"
 trainers = [
-  { name = "Youngster Joey", location = "Trainers' School", required = true, team = [{ species = "Alolan Grimer", level = 7 }], sprite = "/trainer-portraits.png#117" },
-  { name = "Preschooler Mia", location = "Trainers' School", required = true, team = [{ species = "Metapod", level = 7 }], sprite = "/trainer-portraits.png#143" },
-  { name = "Youth Athlete Hiromi", location = "Trainers' School", required = true, team = [{ species = "Bonsly", level = 7 }], sprite = "https://archives.bulbagarden.net/media/upload/7/7b/VSYouth_Athlete_F_SM.png" },
-  { name = "Rising Star Joseph", location = "Trainers' School", required = true, team = [{ species = "Ekans", level = 8 }], sprite = "https://archives.bulbagarden.net/media/upload/4/47/VSRising_Star_M_SM.png" },
+  { name = "Youngster Joey", location = "Trainers' School", required = true, team = [{ species = "Alolan Grimer", level = 7, ability = "Gluttony", nature = 12, ivs = [5, 0, 5, 0, 5, 0], moves = ["Pound", "Poison Gas"] }], sprite = "/trainer-portraits.png#117" },
+  { name = "Preschooler Mia", location = "Trainers' School", required = true, team = [{ species = "Metapod", level = 7, ability = "Shed Skin", nature = 12, ivs = [5, 0, 5, 0, 5, 0], item = "Oran Berry", moves = ["Harden", "Tackle"] }], sprite = "/trainer-portraits.png#143" },
+  { name = "Youth Athlete Hiromi", location = "Trainers' School", required = true, team = [{ species = "Bonsly", level = 7, ability = "Rock Head", nature = 12, ivs = [5, 0, 5, 0, 5, 0], moves = ["Fake Tears", "Flail"] }], sprite = "https://archives.bulbagarden.net/media/upload/7/7b/VSYouth_Athlete_F_SM.png" },
+  { name = "Rising Star Joseph", location = "Trainers' School", required = true, team = [{ species = "Ekans", level = 8, ability = "Intimidate", nature = 12, ivs = [15, 15, 15, 15, 15, 15], moves = ["Wrap", "Bite"] }], sprite = "https://archives.bulbagarden.net/media/upload/4/47/VSRising_Star_M_SM.png" },
   { name = "Teacher Emily", location = "Trainers' School", required = true, team = [{ species = "Litten", level = 10, ability = "Blaze", nature = 12, moves = ["Scratch", "Ember"] }], starter_teams = { Rowlet = [{ species = "Litten", level = 10, ability = "Blaze", nature = 12, moves = ["Scratch", "Ember"] }], Litten = [{ species = "Popplio", level = 10, ability = "Torrent", nature = 12, moves = ["Pound", "Water Gun"] }], Popplio = [{ species = "Rowlet", level = 10, ability = "Overgrow", nature = 12, moves = ["Tackle", "Leafage"] }] }, sprite = "/trainer-portraits.png#413" },
 ]
 
@@ -514,7 +514,7 @@ name = "Totem Alolan Raticate"
 location = "Verdant Cavern"
 kind = "totem"
 specialty = "Normal"
-team = [{ species = "Alolan Raticate", level = 12, ability = "Gluttony", item = "Pecha Berry", moves = ["Super Fang", "Bite", "Fury Swipes", "Scary Face"] }, { species = "Alolan Rattata", level = 10, ability = "Hustle", moves = ["Tackle", "Tail Whip", "Quick Attack", "Pursuit"] }]
+team = [{ species = "Alolan Raticate", level = 12, aura = { defense = 1 }, weight_hg = 1050, ability = "Gluttony", item = "Pecha Berry", moves = ["Super Fang", "Bite", "Fury Swipes", "Scary Face"] }, { species = "Alolan Rattata", level = 10, ability = "Hustle", moves = ["Tackle", "Tail Whip", "Quick Attack", "Pursuit"] }]
 sprite = "/trainer-portraits.png#280"
 
 [[stages]]
@@ -775,7 +775,8 @@ location = "Brooklet Hill"
 [[stages.entries.steps]]
 name = "Brooklet Hill"
 forced_wild = [
-  { name = "Wishiwashi × 2 (required whirlpool encounters)" },
+  { name = "Wishiwashi", team = [{ species = "Wishiwashi", level = 17, ability = "Schooling", moves = ["Helping Hand", "Feint Attack", "Brine", "Aqua Ring"] }] },
+  { name = "Wishiwashi", team = [{ species = "Wishiwashi", level = 18, ability = "Schooling", moves = ["Helping Hand", "Feint Attack", "Brine", "Aqua Ring"] }] },
 ]
 
 [[stages.entries]]
@@ -785,7 +786,7 @@ name = "Totem Araquanid"
 location = "Brooklet Hill"
 kind = "totem"
 specialty = "Water"
-team = [{ species = "Araquanid", level = 20, ability = "Water Bubble", item = "Wacan Berry", moves = ["Leech Life", "Bubble", "Bite", "Aurora Beam"] }, { species = "Masquerain", level = 18, ability = "Intimidate", moves = ["Scary Face", "Stun Spore", "Tailwind", "Bug Bite"] }, { species = "Dewpider", level = 18, ability = "Water Bubble", moves = ["Sticky Web", "Rain Dance", "Bug Bite", "Bubble"] }]
+team = [{ species = "Araquanid", level = 20, aura = { speed = 1 }, weight_hg = 2175, ability = "Water Bubble", item = "Wacan Berry", moves = ["Leech Life", "Bubble", "Bite", "Aurora Beam"] }, { species = "Masquerain", level = 18, ability = "Intimidate", moves = ["Scary Face", "Stun Spore", "Tailwind", "Bug Bite"] }, { species = "Dewpider", level = 18, ability = "Water Bubble", moves = ["Sticky Web", "Rain Dance", "Bug Bite", "Bubble"] }]
 sprite = "/trainer-portraits.png#304"
 
 [[stages]]
@@ -840,7 +841,31 @@ name = "Battle Royal"
 kind = "participation"
 location = "Battle Royal Dome"
 specialty = ""
-team = []
+team = [
+  { species = "Rockruff", level = 20, ability = "Vital Spirit", nature = 12, ivs = [15, 15, 15, 15, 15, 15], moves = ["Rock Throw", "Bite", "Protect"] },
+  { species = "Type: Null", level = 20, ability = "Battle Armor", nature = 12, ivs = [30, 30, 30, 30, 30, 30], moves = ["Tackle", "Pursuit"] },
+]
+
+[stages.entries.starter_teams."Rowlet"]
+team = [
+  { species = "Rockruff", level = 20, ability = "Vital Spirit", nature = 12, ivs = [15, 15, 15, 15, 15, 15], moves = ["Rock Throw", "Bite", "Protect"] },
+  { species = "Type: Null", level = 20, ability = "Battle Armor", nature = 12, ivs = [30, 30, 30, 30, 30, 30], moves = ["Tackle", "Pursuit"] },
+  { species = "Brionne", level = 20, ability = "Torrent", nature = 12, ivs = [25, 25, 25, 25, 25, 25], item = "Normalium Z", moves = ["Aqua Jet", "Disarming Voice", "Pound"] },
+]
+
+[stages.entries.starter_teams."Litten"]
+team = [
+  { species = "Rockruff", level = 20, ability = "Vital Spirit", nature = 12, ivs = [15, 15, 15, 15, 15, 15], moves = ["Rock Throw", "Bite", "Protect"] },
+  { species = "Type: Null", level = 20, ability = "Battle Armor", nature = 12, ivs = [30, 30, 30, 30, 30, 30], moves = ["Tackle", "Pursuit"] },
+  { species = "Dartrix", level = 20, ability = "Overgrow", nature = 12, ivs = [25, 25, 25, 25, 25, 25], item = "Normalium Z", moves = ["Razor Leaf", "Peck", "Tackle"] },
+]
+
+[stages.entries.starter_teams."Popplio"]
+team = [
+  { species = "Rockruff", level = 20, ability = "Vital Spirit", nature = 12, ivs = [15, 15, 15, 15, 15, 15], moves = ["Rock Throw", "Bite", "Protect"] },
+  { species = "Type: Null", level = 20, ability = "Battle Armor", nature = 12, ivs = [30, 30, 30, 30, 30, 30], moves = ["Tackle", "Pursuit"] },
+  { species = "Torracat", level = 20, ability = "Blaze", nature = 12, ivs = [25, 25, 25, 25, 25, 25], item = "Normalium Z", moves = ["Fire Fang", "Lick", "Scratch"] },
+]
 
 [[stages.entries]]
 id = "route-7-8-to-center"
@@ -897,7 +922,7 @@ location = "Wela Volcano Park"
 [[stages.entries.steps]]
 name = "Wela Volcano Park"
 forced_wild = [
-  { name = "Alolan Marowak (first dance)", team = [{ species = "Alolan Marowak", level = 18, moves = ["Flame Wheel", "Bone Club", "Tail Whip", "Growl"], ability = "Cursed Body" }] },
+  { name = "Alolan Marowak", team = [{ species = "Alolan Marowak", level = 18, moves = ["Flame Wheel", "Bone Club", "Tail Whip", "Growl"], ability = "Cursed Body" }] },
 ]
 
 [[stages.entries.steps]]
@@ -914,7 +939,7 @@ name = "Totem Alolan Marowak"
 location = "Wela Volcano Park"
 kind = "totem"
 specialty = "Fire"
-team = [{ species = "Alolan Marowak", level = 22, ability = "Cursed Body", item = "Thick Club", moves = ["Hex", "Flame Wheel", "Brick Break", "Detect"] }, { species = "Salazzle", level = 20, ability = "Corrosion", moves = ["Poison Gas", "Venoshock", "Flame Burst", "Torment"] }]
+team = [{ species = "Alolan Marowak", level = 22, aura = { speed = 2 }, weight_hg = 980, ability = "Cursed Body", item = "Thick Club", moves = ["Hex", "Flame Wheel", "Brick Break", "Detect"] }, { species = "Salazzle", level = 20, ability = "Corrosion", moves = ["Poison Gas", "Venoshock", "Flame Burst", "Torment"] }]
 sprite = "/trainer-portraits.png#293"
 
 [[stages]]
@@ -963,9 +988,9 @@ location = "Lush Jungle"
 [[stages.entries.steps]]
 name = "Lush Jungle"
 trainers = [
-  { name = "Fomantis", location = "Lush Jungle", team = [{ species = "Fomantis", level = 17 }] },
-  { name = "Comfey", location = "Lush Jungle", team = [{ species = "Comfey", level = 20 }] },
-  { name = "Sudowoodo", location = "Lush Jungle", team = [{ species = "Sudowoodo", level = 24 }] },
+  { name = "Fomantis", location = "Lush Jungle", team = [{ species = "Fomantis", level = 17, ability = "Leaf Guard", moves = ["Razor Leaf", "Leafage", "Fury Cutter", "Growth"] }] },
+  { name = "Comfey", location = "Lush Jungle", team = [{ species = "Comfey", level = 21, ability = "Flower Veil", moves = ["Vine Whip", "Draining Kiss", "Sweet Kiss", "Leech Seed"] }] },
+  { name = "Sudowoodo", location = "Lush Jungle", team = [{ species = "Sudowoodo", level = 24, ability = "Sturdy", moves = ["Rock Throw", "Rock Tomb", "Wood Hammer", "Flail"] }] },
 ]
 
 [[stages.entries]]
@@ -975,7 +1000,7 @@ name = "Totem Lurantis"
 location = "Lush Jungle"
 kind = "totem"
 specialty = "Grass"
-team = [{ species = "Lurantis", level = 24, ability = "Leaf Guard", item = "Power Herb", moves = ["Low Sweep", "X-Scissor", "Solar Blade", "Synthesis"] }, { species = "Comfey", level = 22, ability = "Flower Veil", moves = ["Sunny Day", "Floral Healing", "Flower Shield", "Magical Leaf"] }, { species = "Kecleon", level = 22, ability = "Color Change", moves = ["Sunny Day", "Ancient Power", "Dizzy Punch", "Screech"] }]
+team = [{ species = "Lurantis", level = 24, aura = { speed = 2 }, weight_hg = 580, ability = "Leaf Guard", item = "Power Herb", moves = ["Low Sweep", "X-Scissor", "Solar Blade", "Synthesis"] }, { species = "Comfey", level = 22, ability = "Flower Veil", moves = ["Sunny Day", "Floral Healing", "Flower Shield", "Magical Leaf"] }, { species = "Kecleon", level = 22, ability = "Color Change", moves = ["Sunny Day", "Ancient Power", "Dizzy Punch", "Screech"] }]
 sprite = "/trainer-portraits.png#325"
 
 [[stages]]
@@ -1161,8 +1186,8 @@ location = "Hokulani Observatory"
 [[stages.entries.steps]]
 name = "Hokulani Observatory"
 forced_wild = [
-  { name = "Elekid (puzzle 1)", team = [{ species = "Elekid", level = 29 }] },
-  { name = "Electabuzz (puzzle 2)", team = [{ species = "Electabuzz", level = 30 }] },
+  { name = "Elekid", team = [{ species = "Elekid", level = 29, ability = "Static", moves = ["Quick Attack", "Thunder Punch", "Low Kick", "Leer"] }] },
+  { name = "Electabuzz", team = [{ species = "Electabuzz", level = 30, ability = "Static", moves = ["Electro Ball", "Light Screen", "Swift", "Thunder Wave"] }] },
 ]
 
 [[stages.entries]]
@@ -1172,7 +1197,7 @@ name = "Totem Togedemaru"
 location = "Hokulani Observatory"
 kind = "totem"
 specialty = "Electric"
-team = [{ species = "Togedemaru", level = 33, ability = "Lightning Rod", item = "Sitrus Berry", moves = ["Zing Zap", "Spiky Shield", "Iron Head", "Bounce"] }, { species = "Skarmory", level = 32, ability = "Sturdy", moves = ["Stealth Rock", "Steel Wing", "Tailwind", "Torment"] }, { species = "Dedenne", level = 31, ability = "Pickup", moves = ["Super Fang", "Eerie Impulse", "Charm", "Discharge"] }]
+team = [{ species = "Togedemaru", level = 33, aura = { defense = 2 }, weight_hg = 130, ability = "Lightning Rod", item = "Sitrus Berry", moves = ["Zing Zap", "Spiky Shield", "Iron Head", "Bounce"] }, { species = "Skarmory", level = 32, ability = "Sturdy", moves = ["Stealth Rock", "Steel Wing", "Tailwind", "Torment"] }, { species = "Dedenne", level = 31, ability = "Pickup", moves = ["Super Fang", "Eerie Impulse", "Charm", "Discharge"] }]
 sprite = "/trainer-portraits.png#405"
 
 [[stages]]
@@ -1344,9 +1369,9 @@ location = "Thrifty Megamart (Abandoned Site)"
 [[stages.entries.steps]]
 name = "Thrifty Megamart (Abandoned Site)"
 forced_wild = [
-  { name = "Gastly (photo)", team = [{ species = "Gastly", level = 30 }] },
-  { name = "Haunter (photo)", team = [{ species = "Haunter", level = 30 }] },
-  { name = "Gengar (photo)", team = [{ species = "Gengar", level = 30 }] },
+  { name = "Gastly", team = [{ species = "Gastly", level = 30, ability = "Levitate", moves = ["Curse", "Confuse Ray", "Mean Look", "Hypnosis"] }] },
+  { name = "Haunter", team = [{ species = "Haunter", level = 30, ability = "Levitate", moves = ["Lick", "Night Shade", "Sucker Punch", "Hypnosis"] }] },
+  { name = "Gengar", team = [{ species = "Gengar", level = 30, ability = "Cursed Body", moves = ["Night Shade", "Shadow Punch", "Shadow Ball", "Hypnosis"] }] },
 ]
 
 [[stages.entries]]
@@ -1356,7 +1381,7 @@ name = "Totem Mimikyu"
 location = "Thrifty Megamart"
 kind = "totem"
 specialty = "Ghost"
-team = [{ species = "Mimikyu", level = 35, ability = "Disguise", item = "Lum Berry", moves = ["Shadow Claw", "Play Rough", "Leech Life", "Slash"] }, { species = "Banette", level = 32, ability = "Insomnia", moves = ["Screech", "Will-O-Wisp", "Feint Attack", "Curse"] }, { species = "Jellicent", level = 33, ability = "Cursed Body", moves = ["Water Pulse", "Snore", "Spite", "Night Shade"] }]
+team = [{ species = "Mimikyu", level = 35, aura = { attack = 1, defense = 1, special_attack = 1, special_defense = 1, speed = 1 }, weight_hg = 28, ability = "Disguise", item = "Lum Berry", moves = ["Shadow Claw", "Play Rough", "Leech Life", "Slash"] }, { species = "Banette", level = 32, ability = "Insomnia", moves = ["Screech", "Will-O-Wisp", "Feint Attack", "Curse"] }, { species = "Jellicent", level = 33, ability = "Cursed Body", moves = ["Water Pulse", "Snore", "Spite", "Night Shade"] }]
 sprite = "/trainer-portraits.png#176"
 
 [[stages]]
@@ -1696,7 +1721,9 @@ end = "Seafolk Village Pokémon Center"
 [[stages.entries.steps]]
 name = "Exeggutor Island"
 forced_wild = [
-  { name = "Pinsir × 3 (scripted)" },
+  { name = "Pinsir", team = [{ species = "Pinsir", level = 42, moves = ["X-Scissor", "Submission", "Storm Throw", "Swords Dance"] }] },
+  { name = "Pinsir", team = [{ species = "Pinsir", level = 43, moves = ["Submission", "Storm Throw", "Swords Dance", "Thrash"] }] },
+  { name = "Pinsir", team = [{ species = "Pinsir", level = 42, moves = ["X-Scissor", "Submission", "Storm Throw", "Swords Dance"] }] },
 ]
 
 [[stages.entries]]
@@ -1765,8 +1792,8 @@ location = "Vast Poni Canyon trial site"
 [[stages.entries.steps]]
 name = "Vast Poni Canyon"
 forced_wild = [
-  { name = "Jangmo-o (scripted trial target)", team = [{ species = "Jangmo-o", level = 40 }] },
-  { name = "Hakamo-o (scripted trial target)", team = [{ species = "Hakamo-o", level = 40 }] },
+  { name = "Jangmo-o", team = [{ species = "Jangmo-o", level = 42, ability = "Bulletproof", moves = ["Bide", "Tackle", "Leer", "Headbutt"] }] },
+  { name = "Hakamo-o", team = [{ species = "Hakamo-o", level = 44, ability = "Bulletproof", moves = ["Headbutt", "Autotomize", "Work Up", "Sky Uppercut"] }] },
 ]
 
 [[stages.entries]]
@@ -1776,7 +1803,7 @@ name = "Totem Kommo-o"
 location = "Vast Poni Canyon"
 kind = "totem"
 specialty = "Dragon"
-team = [{ species = "Kommo-o", level = 49, ability = "Soundproof", item = "Roseli Berry", moves = ["Drain Punch", "Dragon Claw", "Thunder Punch", "Poison Jab"] }, { species = "Noivern", level = 48, ability = "Infiltrator", moves = ["Boomburst", "Screech", "Dragon Pulse", "Air Slash"] }, { species = "Scizor", level = 46, ability = "Technician", moves = ["Light Screen", "Pursuit", "Bullet Punch", "X-Scissor"] }]
+team = [{ species = "Kommo-o", level = 49, aura = { attack = 1, defense = 1, special_attack = 1, special_defense = 1, speed = 1 }, weight_hg = 2075, ability = "Soundproof", item = "Roseli Berry", moves = ["Drain Punch", "Dragon Claw", "Thunder Punch", "Poison Jab"] }, { species = "Noivern", level = 48, ability = "Infiltrator", moves = ["Boomburst", "Screech", "Dragon Pulse", "Air Slash"] }, { species = "Scizor", level = 46, ability = "Technician", moves = ["Light Screen", "Pursuit", "Bullet Punch", "X-Scissor"] }]
 sprite = "pokemon:Kommo-o"
 
 [[stages]]
@@ -1791,13 +1818,13 @@ end = "Seafolk Village Pokémon Center"
 [[stages.entries.steps]]
 name = "Altar of the Moone"
 forced_wild = [
-  { name = "Dawn Wings Necrozma", team = [{ species = "Necrozma", level = 50, ability = "Prism Armor", moves = ["Moongeist Beam", "Moonlight", "Psychic", "Power Gem"] }] },
+  { name = "Dawn Wings Necrozma", team = [{ species = "Necrozma (Dawn)", level = 50, ability = "Prism Armor", moves = ["Moongeist Beam", "Moonlight", "Psychic", "Power Gem"] }] },
 ]
 
 [[stages.entries.steps]]
 name = "Ultra Megalopolis"
 forced_wild = [
-  { name = "Ultra Necrozma", battle = "necrozma", team = [{ species = "Necrozma (Ultra)", level = 60, ability = "Neuroforce", moves = ["Photon Geyser", "Smart Strike", "Power Gem", "Dragon Pulse"] }] },
+  { name = "Ultra Necrozma", battle = "necrozma", team = [{ species = "Necrozma (Ultra)", level = 60, aura = { attack = 1, defense = 1, special_attack = 1, special_defense = 1, speed = 1 }, ability = "Neuroforce", moves = ["Photon Geyser", "Smart Strike", "Power Gem", "Dragon Pulse"] }] },
 ]
 
 [[stages.entries]]
@@ -1807,7 +1834,7 @@ name = "Necrozma"
 location = "Megalopolis"
 kind = "story"
 specialty = "Psychic"
-team = [{ species = "Necrozma", level = 50, ability = "Prism Armor", moves = ["Moongeist Beam", "Moonlight", "Psychic", "Power Gem"] }, { species = "Necrozma", level = 60, ability = "Neuroforce", moves = ["Photon Geyser", "Smart Strike", "Power Gem", "Dragon Pulse"] }]
+team = [{ species = "Necrozma (Dawn)", level = 50, ability = "Prism Armor", moves = ["Moongeist Beam", "Moonlight", "Psychic", "Power Gem"] }, { species = "Necrozma (Ultra)", level = 60, aura = { attack = 1, defense = 1, special_attack = 1, special_defense = 1, speed = 1 }, ability = "Neuroforce", moves = ["Photon Geyser", "Smart Strike", "Power Gem", "Dragon Pulse"] }]
 sprite = "pokemon:Necrozma (Ultra)"
 
 [[stages.entries]]
@@ -1866,7 +1893,7 @@ name = "Totem Ribombee"
 location = "Seafolk Village"
 kind = "totem"
 specialty = "Fairy"
-team = [{ species = "Blissey", level = 53, ability = "Serene Grace", moves = ["Heal Pulse", "Light Screen", "Helping Hand", "Dazzling Gleam"] }, { species = "Pelipper", level = 52, ability = "Drizzle", moves = ["Stockpile", "Scald", "Spit Up", "Seed Bomb"] }, { species = "Ribombee", level = 55, ability = "Shield Dust", item = "Occa Berry", moves = ["Bug Buzz", "Draining Kiss", "Quiver Dance", "Dazzling Gleam"] }]
+team = [{ species = "Blissey", level = 53, ability = "Serene Grace", moves = ["Heal Pulse", "Light Screen", "Helping Hand", "Dazzling Gleam"] }, { species = "Pelipper", level = 52, ability = "Drizzle", moves = ["Stockpile", "Scald", "Spit Up", "Seed Bomb"] }, { species = "Ribombee", level = 55, aura = { attack = 2, defense = 2, special_attack = 2, special_defense = 2, speed = 2 }, weight_hg = 20, ability = "Shield Dust", item = "Occa Berry", moves = ["Bug Buzz", "Draining Kiss", "Quiver Dance", "Dazzling Gleam"] }]
 sprite = "/trainer-portraits.png#340"
 
 [[stages]]

@@ -1283,7 +1283,7 @@ name = "Route 21"
 [[stages.entries.steps]]
 name = "Seaside Cave"
 forced_wild = [
-  { name = "Crustle" },
+  { name = "Crustle", team = [{ species = "Crustle", level = 42, moves = ["Stealth Rock", "Rock Slide", "Slash", "X-Scissor"] }] },
 ]
 
 [[stages.entries.steps]]
@@ -1355,7 +1355,7 @@ trainers = [
 [[stages.entries.steps]]
 name = "Giant Chasm"
 forced_wild = [
-  { name = "Black Kyurem" },
+  { name = "Black Kyurem", team = [{ species = "Kyurem (Black)", level = 55, ability = "Teravolt", moves = ["Dragon Breath", "Slash", "Fusion Bolt", "Freeze Shock"] }] },
 ]
 
 [[stages.entries.steps]]

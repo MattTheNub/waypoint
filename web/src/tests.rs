@@ -476,6 +476,159 @@ fn audited_area_locks_include_battle_lineups() {
 }
 
 #[test]
+fn bundled_wild_battles_have_plain_headings_and_opponents() {
+	use nuzlocke_core::Detail;
+
+	for game in bundled_games().unwrap().values() {
+		for entry in game.entries() {
+			if let Detail::AreaLock { route, .. } = &entry.detail {
+				for battle in route.stops().into_iter().flat_map(|stop| stop.forced_wild) {
+					assert!(
+						!battle.name.contains(['(', ')']),
+						"{}/{} has a parenthetical in {}",
+						game.id,
+						entry.id,
+						battle.name
+					);
+					assert!(
+						!battle.team.is_empty(),
+						"{}/{}: {}",
+						game.id,
+						entry.id,
+						battle.name
+					);
+				}
+			}
+		}
+	}
+}
+
+#[test]
+fn battle_royal_presets_keep_the_fixed_opponents_and_add_haus_starter() {
+	use nuzlocke_core::{BattleKind, Detail};
+	use std::collections::BTreeSet;
+
+	let games = bundled_games().unwrap();
+	for id in ["ultra-sun", "ultra-moon"] {
+		let game = &games[id];
+		let royal = game.entry("battle-royal-story").unwrap();
+		let base = royal.battle(None).unwrap();
+		assert_eq!(base.kind, BattleKind::Participation);
+		let Detail::Battle { starter_teams, .. } = &royal.detail else {
+			unreachable!()
+		};
+		assert_eq!(
+			starter_teams.keys().collect::<BTreeSet<_>>(),
+			game.starter_families.keys().collect::<BTreeSet<_>>(),
+		);
+		for starter in starter_teams.keys() {
+			let plan = royal.battle(Some(starter)).unwrap();
+			assert!(base
+				.team
+				.iter()
+				.all(|fixed| plan.team.iter().any(|mon| mon.species == fixed.species)));
+			assert!(plan.team.iter().any(|mon| {
+				mon.item.as_deref() == Some("Normalium Z")
+					&& !base.team.iter().any(|fixed| fixed.species == mon.species)
+			}));
+			for mon in plan.team {
+				assert!(game.pokemon(&mon.species).is_some());
+				assert!(
+					!mon.moves.is_empty()
+						&& mon.moves.iter().all(|name| game.moves.contains_key(name))
+				);
+			}
+		}
+	}
+}
+
+#[test]
+fn usum_lock_lineups_have_moves_and_calculator_species() {
+	use nuzlocke_core::Detail;
+
+	let games = bundled_games().unwrap();
+	for version in ["ultra-sun", "ultra-moon"] {
+		let game = &games[version];
+		let calc = game.calc.as_ref().unwrap();
+		for entry in game.entries() {
+			let Detail::AreaLock { route, .. } = &entry.detail else {
+				continue;
+			};
+			let verify_team = |name: &str, team: &[nuzlocke_core::Opponent]| {
+				assert!(!team.is_empty(), "{version}/{}: {name}", entry.id);
+				for mon in team {
+					assert!(
+						calc.species.contains_key(&mon.species),
+						"{version}/{name}: {}",
+						mon.species
+					);
+					assert!(!mon.moves.is_empty(), "{version}/{name}: {}", mon.species);
+					assert!(
+						mon.moves.iter().all(|name| game.moves.contains_key(name)),
+						"{version}/{name}: {:?}",
+						mon.moves
+					);
+				}
+			};
+			for (trainer, _) in route.entries() {
+				verify_team(&trainer.name, &trainer.team);
+			}
+			for stop in route.stops() {
+				for wild in stop.forced_wild {
+					verify_team(&wild.name, &wild.team);
+				}
+			}
+		}
+	}
+}
+
+#[test]
+fn alola_totem_auras_only_boost_battle_stats() {
+	use nuzlocke_core::{BattleKind, Detail};
+	let games = bundled_games().unwrap();
+	for id in ["sun", "moon", "ultra-sun", "ultra-moon"] {
+		let game = &games[id];
+		for entry in game.entries() {
+			if let Some(plan) = entry.battle(None)
+				&& plan.kind == BattleKind::Totem
+			{
+				let aura = plan
+					.team
+					.iter()
+					.find_map(|mon| mon.aura)
+					.unwrap_or_else(|| panic!("{id}/{} is missing its aura", entry.id));
+				let [hp, stats @ ..] = aura.stages();
+				assert_eq!(hp, 0);
+				assert!(stats.iter().any(|&stage| stage > 0));
+				assert!(stats.iter().all(|stage| (0..=6).contains(stage)));
+			}
+		}
+		if id.starts_with("ultra-") {
+			let Detail::AreaLock { route, .. } = &game.entry("altar-necrozma").unwrap().detail
+			else {
+				panic!("{id} should have an Altar lock");
+			};
+			let nested = route
+				.stops()
+				.into_iter()
+				.flat_map(|stop| stop.forced_wild)
+				.find(|wild| wild.name == "Ultra Necrozma")
+				.unwrap();
+			let plan = game.entry("necrozma").unwrap().battle(None).unwrap();
+			let standalone = plan
+				.team
+				.iter()
+				.find(|mon| mon.species == nested.team[0].species)
+				.unwrap();
+			assert_eq!(
+				standalone.aura.unwrap().stages(),
+				nested.team[0].aura.unwrap().stages()
+			);
+		}
+	}
+}
+
+#[test]
 fn sinnoh_locks_follow_each_versions_story() {
 	use nuzlocke_core::{BattleKind, Detail};
 

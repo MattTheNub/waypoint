@@ -1,6 +1,7 @@
 import {OfflineTracker} from "./offline.js";
 import {deviceControls} from "./devices.js";
 import {SaveFiles} from "./save-files.js";
+import {writeShowdownResult} from "./showdown-bridge.mjs";
 
 // Bridge browser APIs to the Rust UI. Run state, commands, and rendering live in WebAssembly.
 (async () => {
@@ -138,6 +139,9 @@ import {SaveFiles} from "./save-files.js";
   }
 
   const {instance} = await WebAssembly.instantiateStreaming(fetch("/app.wasm"), {browser: {
+    showdown_damage(input, length, output, capacity) {
+      return writeShowdownResult(wasm.memory, read, input, length, output, capacity);
+    },
     render(pointer, length) {
       const active = document.activeElement;
       const previousRun = root.querySelector("[data-run]")?.dataset.run;

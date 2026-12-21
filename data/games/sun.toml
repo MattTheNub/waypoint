@@ -443,7 +443,7 @@ name = "Totem Gumshoos"
 location = "Verdant Cavern"
 kind = "totem"
 specialty = "Normal"
-team = [{ species = "Gumshoos", level = 12, ability = "Adaptability", item = "Pecha Berry", moves = ["Super Fang", "Bite", "Scary Face", "Leer"] }, { species = "Yungoos", level = 10, ability = "Stakeout", moves = ["Leer", "Tackle", "Bide", "Pursuit"] }]
+team = [{ species = "Gumshoos", level = 12, aura = { defense = 1 }, weight_hg = 600, ability = "Adaptability", item = "Pecha Berry", moves = ["Super Fang", "Bite", "Scary Face", "Leer"] }, { species = "Yungoos", level = 10, ability = "Stakeout", moves = ["Leer", "Tackle", "Bide", "Pursuit"] }]
 sprite = "/trainer-portraits.png#280"
 
 [[stages]]
@@ -625,7 +625,7 @@ name = "Totem Wishiwashi"
 location = "Brooklet Hill"
 kind = "totem"
 specialty = "Water"
-team = [{ species = "Wishiwashi", level = 20, ability = "Schooling", item = "Sitrus Berry", moves = ["Water Gun", "Rain Dance", "Soak", "Growl"] }, { species = "Wishiwashi", level = 18, ability = "Schooling", moves = ["Helping Hand", "Feint Attack", "Brine", "Aqua Ring"] }, { species = "Alomomola", level = 18, ability = "Healer", moves = ["Helping Hand", "Double Slap", "Heal Pulse", "Water Gun"] }]
+team = [{ species = "Wishiwashi (School)", level = 20, aura = { defense = 1 }, ability = "Schooling", item = "Sitrus Berry", moves = ["Water Gun", "Rain Dance", "Soak", "Growl"] }, { species = "Wishiwashi", level = 18, ability = "Schooling", moves = ["Helping Hand", "Feint Attack", "Brine", "Aqua Ring"] }, { species = "Alomomola", level = 18, ability = "Healer", moves = ["Helping Hand", "Double Slap", "Heal Pulse", "Water Gun"] }]
 sprite = "/trainer-portraits.png#304"
 
 [[stages]]
@@ -671,7 +671,7 @@ name = "Totem Salazzle"
 location = "Wela Volcano Park"
 kind = "totem"
 specialty = "Fire"
-team = [{ species = "Salazzle", level = 22, ability = "Schooling", item = "Petaya Berry", moves = ["Torment", "Flame Burst", "Venom Drench", "Toxic"] }, { species = "Salandit", level = 20, ability = "Corrosion", moves = ["Poison Gas", "Venoshock", "Taunt", "Scratch"] }]
+team = [{ species = "Salazzle", level = 22, aura = { special_defense = 1 }, weight_hg = 810, ability = "Schooling", item = "Petaya Berry", moves = ["Torment", "Flame Burst", "Venom Drench", "Toxic"] }, { species = "Salandit", level = 20, ability = "Corrosion", moves = ["Poison Gas", "Venoshock", "Taunt", "Scratch"] }]
 sprite = "/trainer-portraits.png#293"
 
 [[stages]]
@@ -725,7 +725,7 @@ name = "Totem Lurantis"
 location = "Lush Jungle"
 kind = "totem"
 specialty = "Grass"
-team = [{ species = "Lurantis", level = 24, ability = "Leaf Guard", item = "Power Herb", moves = ["Razor Leaf", "X-Scissor", "Solar Blade", "Synthesis"] }, { species = "Trumbeak", level = 22, ability = "Keen Eye", moves = ["Rock Blast", "Pluck", "Supersonic", "Screech"] }, { species = "Castform (Rainy)", level = 22, ability = "Forecast", moves = ["Sunny Day", "Water Gun", "Headbutt", "Weather Ball"] }]
+team = [{ species = "Lurantis", level = 24, aura = { speed = 2 }, weight_hg = 580, ability = "Leaf Guard", item = "Power Herb", moves = ["Razor Leaf", "X-Scissor", "Solar Blade", "Synthesis"] }, { species = "Trumbeak", level = 22, ability = "Keen Eye", moves = ["Rock Blast", "Pluck", "Supersonic", "Screech"] }, { species = "Castform (Rainy)", level = 22, ability = "Forecast", moves = ["Sunny Day", "Water Gun", "Headbutt", "Weather Ball"] }]
 sprite = "/trainer-portraits.png#325"
 
 [[stages]]
@@ -887,7 +887,7 @@ name = "Totem Vikavolt"
 location = "Hokulani Observatory"
 kind = "totem"
 specialty = "Electric"
-team = [{ species = "Vikavolt", level = 29, ability = "Levitate", item = "Occa Berry", moves = ["Vise Grip", "Charge", "Spark", "Bug Bite"] }, { species = "Charjabug", level = 28, ability = "Battery", moves = ["Thunder Wave", "String Shot", "Mud-Slap", "Vise Grip"] }, { species = "Charjabug", level = 28, ability = "Battery", moves = ["Bite", "Thunder Wave", "Spark"] }]
+team = [{ species = "Vikavolt", level = 29, aura = { attack = 1, defense = 1, special_attack = 1, special_defense = 1, speed = 1 }, weight_hg = 1475, ability = "Levitate", item = "Occa Berry", moves = ["Vise Grip", "Charge", "Spark", "Bug Bite"] }, { species = "Charjabug", level = 28, ability = "Battery", moves = ["Thunder Wave", "String Shot", "Mud-Slap", "Vise Grip"] }, { species = "Charjabug", level = 28, ability = "Battery", moves = ["Bite", "Thunder Wave", "Spark"] }]
 sprite = "/trainer-portraits.png#405"
 
 [[stages]]
@@ -993,7 +993,7 @@ name = "Totem Mimikyu"
 location = "Thrifty Megamart"
 kind = "totem"
 specialty = "Ghost"
-team = [{ species = "Mimikyu", level = 33, ability = "Disguise", item = "Lum Berry", moves = ["Play Rough", "Shadow Claw", "Astonish", "Mimic"] }, { species = "Haunter", level = 27, ability = "Levitate", moves = ["Hypnosis", "Sucker Punch", "Night Shade", "Lick"] }, { species = "Gengar", level = 27, ability = "Cursed Body", moves = ["Shadow Ball", "Hypnosis", "Night Shade", "Shadow Punch"] }]
+team = [{ species = "Mimikyu", level = 33, aura = { attack = 1, defense = 1, special_attack = 1, special_defense = 1, speed = 1 }, weight_hg = 28, ability = "Disguise", item = "Lum Berry", moves = ["Play Rough", "Shadow Claw", "Astonish", "Mimic"] }, { species = "Haunter", level = 27, ability = "Levitate", moves = ["Hypnosis", "Sucker Punch", "Night Shade", "Lick"] }, { species = "Gengar", level = 27, ability = "Cursed Body", moves = ["Shadow Ball", "Hypnosis", "Night Shade", "Shadow Punch"] }]
 sprite = "/trainer-portraits.png#176"
 
 [[stages]]
@@ -1237,7 +1237,7 @@ name = "Totem Kommo-o"
 location = "Vast Poni Canyon"
 kind = "totem"
 specialty = "Dragon"
-team = [{ species = "Kommo-o", level = 45, ability = "Soundproof", item = "Mental Herb", moves = ["Clanging Scales", "Sky Uppercut", "Flash Cannon", "Protect"] }, { species = "Hakamo-o", level = 32, ability = "Bulletproof", moves = ["Sky Uppercut", "Autotomize", "Work Up", "Bide"] }, { species = "Scizor", level = 32, ability = "Technician", moves = ["Metal Claw", "Pursuit", "Leer", "Fury Cutter"] }]
+team = [{ species = "Kommo-o", level = 45, aura = { attack = 1, defense = 1, special_attack = 1, special_defense = 1, speed = 1 }, weight_hg = 2075, ability = "Soundproof", item = "Mental Herb", moves = ["Clanging Scales", "Sky Uppercut", "Flash Cannon", "Protect"] }, { species = "Hakamo-o", level = 32, ability = "Bulletproof", moves = ["Sky Uppercut", "Autotomize", "Work Up", "Bide"] }, { species = "Scizor", level = 32, ability = "Technician", moves = ["Metal Claw", "Pursuit", "Leer", "Fury Cutter"] }]
 sprite = "pokemon:Kommo-o"
 
 [[stages]]
