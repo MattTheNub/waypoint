@@ -333,6 +333,9 @@ end = "Petalburg City Pokémon Center"
 name = "Route 102"
 trainers = [
   { name = "Youngster Calvin", location = "Route 102", team = [{ species = "Zigzagoon", level = 4, ability = "Pickup", moves = ["Tackle", "Growl"] }], sprite = "/trainer-portraits.png#621", required = true },
+  { name = "Bug Catcher Rick", location = "Route 102", team = [{ species = "Wurmple", level = 4, moves = ["Tackle", "String Shot"] }], required = false },
+  { name = "Youngster Allen", location = "Route 102", team = [{ species = "Poochyena", level = 4, moves = ["Tackle", "Howl"] }, { species = "Taillow", level = 2, moves = ["Peck", "Growl"] }], required = false },
+  { name = "Lass Tiana", location = "Route 102", team = [{ species = "Zigzagoon", level = 5, moves = ["Tackle", "Growl", "Tail Whip"] }], required = false },
 ]
 
 [[stages.entries]]
@@ -357,17 +360,26 @@ end = "Rustboro City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 104"
+trainers = [
+  { name = "Youngster Billy", location = "Route 104", team = [{ species = "Seedot", level = 4, moves = ["Bide", "Harden"] }, { species = "Taillow", level = 6, moves = ["Peck", "Growl", "Focus Energy"] }], required = false },
+  { name = "Rich Boy Winston", location = "Route 104", team = [{ species = "Zigzagoon", level = 8, moves = ["Tackle", "Growl", "Tail Whip"] }], required = false },
+]
 
 [[stages.entries.steps]]
 name = "Petalburg Woods"
 trainers = [
+  { name = "Bug Catcher Lyle", location = "Petalburg Woods", team = [{ species = "Wurmple", level = 5, moves = ["Tackle", "String Shot"] }, { species = "Wurmple", level = 5, moves = ["Tackle", "String Shot"] }, { species = "Wurmple", level = 5, moves = ["Tackle", "String Shot"] }], required = false },
   { name = "Team Aqua Grunt", location = "Petalburg Woods", team = [{ species = "Poochyena", level = 9, moves = ["Tackle", "Howl", "Sand Attack"] }], sprite = "/trainer-portraits.png#626", required = true },
+  { name = "Bug Catcher James", location = "Petalburg Woods", team = [{ species = "Nincada", level = 8, moves = ["Scratch", "Harden", "Leech Life"] }], required = false },
 ]
 
 [[stages.entries.steps]]
 name = "Route 104"
 trainers = [
+  { name = "Lady Cindy", location = "Route 104", team = [{ species = "Zigzagoon", level = 10, moves = ["Tackle", "Growl", "Tail Whip"] }], required = false },
+  { name = "Lass Haley", location = "Route 104", team = [{ species = "Lotad", level = 6, moves = ["Astonish", "Growl", "Absorb"] }, { species = "Shroomish", level = 8, moves = ["Absorb", "Tackle", "Stun Spore", "Leech Seed"] }], required = false },
   { format = "double", name = "Twins Gina & Mia", location = "Route 104 (north)", team = [{ species = "Lotad", level = 9, moves = ["Astonish", "Growl", "Absorb", "Bubble"] }, { species = "Seedot", level = 9, moves = ["Bide", "Harden", "Growth"] }], sprite = "/trainer-portraits.png#630", required = true },
+  { name = "Fisherman Ivan", location = "Route 104", team = [{ species = "Magikarp", level = 7, moves = ["Splash"] }, { species = "Magikarp", level = 7, moves = ["Splash"] }, { species = "Magikarp", level = 7, moves = ["Splash"] }], required = false },
 ]
 
 [[stages.entries]]
@@ -427,6 +439,14 @@ end = "Rustboro City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 116"
+trainers = [
+  { name = "Youngster Joey", location = "Route 116", team = [{ species = "Zigzagoon", level = 7, moves = ["Tackle", "Growl", "Tail Whip", "Sand Attack"] }, { species = "Machop", level = 9, moves = ["Leer", "Focus Energy", "Karate Chop", "Foresight"] }], required = false },
+  { name = "Bug Catcher Jose", location = "Route 116", team = [{ species = "Wurmple", level = 7, moves = ["Tackle", "String Shot", "Poison Sting"] }, { species = "Silcoon", level = 7, moves = ["Harden"] }, { species = "Nincada", level = 7, moves = ["Scratch", "Harden", "Leech Life"] }], required = false },
+  { name = "Lass Janice", location = "Route 116", team = [{ species = "Marill", level = 10, moves = ["Water Sport", "Bubble", "Defense Curl", "Rollout"] }], required = false },
+  { name = "Hiker Clark", location = "Route 116", team = [{ species = "Geodude", level = 8, moves = ["Tackle", "Defense Curl", "Mud Sport", "Rock Polish"] }, { species = "Geodude", level = 10, moves = ["Defense Curl", "Mud Sport", "Rock Polish", "Rollout"] }], required = false },
+  { name = "Schoolkid Jerry", location = "Route 116", team = [{ species = "Ralts", level = 10, moves = ["Growl", "Confusion", "Double Team", "Teleport"] }], required = false },
+  { name = "Schoolkid Karen", location = "Route 116", team = [{ species = "Shroomish", level = 8, moves = ["Absorb", "Tackle", "Stun Spore", "Leech Seed"] }, { species = "Whismur", level = 8, moves = ["Pound", "Echoed Voice", "Astonish"] }], required = false },
+]
 
 [[stages.entries.steps]]
 name = "Rusturf Tunnel"
@@ -513,6 +533,11 @@ end = "Dewford Town Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 106"
+trainers = [
+  { name = "Fisherman Ned", location = "Route 106", team = [{ species = "Tentacool", level = 13, moves = ["Supersonic", "Constrict", "Acid", "Toxic Spikes"] }], required = false },
+  { name = "Backpacker Graeme", location = "Route 106", team = [{ species = "Slakoth", level = 13, moves = ["Scratch", "Yawn", "Encore", "Slack Off"] }], required = false },
+  { name = "Fisherman Elliot", location = "Route 106", team = [{ species = "Magikarp", level = 10, moves = ["Splash"] }, { species = "Tentacool", level = 12, moves = ["Poison Sting", "Supersonic", "Constrict", "Acid"] }], required = false },
+]
 
 [[stages.entries.steps]]
 name = "Granite Cave"
@@ -545,6 +570,17 @@ name = "Route 108"
 
 [[stages.entries.steps]]
 name = "Route 109"
+trainers = [
+  { name = "Sailor Huey", location = "Route 109", team = [{ species = "Machop", level = 15, moves = ["Karate Chop", "Foresight", "Low Sweep", "Seismic Toss"] }], required = false },
+  { name = "Sailor Edmond", location = "Route 109", team = [{ species = "Wingull", level = 12, moves = ["Water Gun", "Supersonic", "Wing Attack", "Mist"] }, { species = "Machop", level = 14, moves = ["Focus Energy", "Karate Chop", "Foresight", "Low Sweep"] }], required = false },
+  { name = "Tuber Ricky", location = "Route 109", team = [{ species = "Zigzagoon", level = 14, moves = ["Sand Attack", "Headbutt", "Baby-Doll Eyes", "Surf"] }], required = false },
+  { name = "Tuber Lola", location = "Route 109", team = [{ species = "Azurill", level = 14, moves = ["Water Sport", "Bubble", "Charm", "Bubble Beam"] }], required = false },
+  { name = "Tuber Simon", location = "Route 109", team = [{ species = "Azurill", level = 14, moves = ["Water Sport", "Bubble", "Charm", "Bubble Beam"] }], required = false },
+  { name = "Delinquent Destinee", location = "Route 109", team = [{ species = "Sableye", level = 15, moves = ["Night Shade", "Astonish", "Fury Swipes", "Detect"] }], required = false },
+  { name = "Street Thug Blair", location = "Route 109", team = [{ species = "Poochyena", level = 12, moves = ["Tackle", "Howl", "Sand Attack", "Bite"] }, { species = "Carvanha", level = 14, moves = ["Bite", "Rage", "Focus Energy", "Aqua Jet"] }], required = false },
+  { name = "Beauty Johanna", location = "Route 109", team = [{ species = "Goldeen", level = 15, moves = ["Water Sport", "Supersonic", "Horn Attack", "Flail"] }], required = false },
+  { name = "Sailor Dwayne", location = "Route 109", team = [{ species = "Tentacool", level = 13, moves = ["Supersonic", "Constrict", "Acid", "Toxic Spikes"] }, { species = "Machop", level = 13, moves = ["Focus Energy", "Karate Chop", "Foresight", "Low Sweep"] }], required = false },
+]
 
 [[stages.entries]]
 id = "route-107"
@@ -583,7 +619,11 @@ end = "Mauville City Pokémon Center"
 name = "Route 110"
 trainers = [
   { name = "Poké Fan Isabel", location = "Route 110", team = [{ species = "Plusle", level = 15, ability = "Plus", item = "Oran Berry", moves = ["Helping Hand", "Spark", "Encore", "Bestow"] }, { species = "Minun", level = 15, ability = "Minus", item = "Oran Berry", moves = ["Helping Hand", "Spark", "Encore", "Switcheroo"] }], sprite = "/trainer-portraits.png#624", required = true },
+  { name = "Youngster Timmy", location = "Route 110", team = [{ species = "Poochyena", level = 12, moves = ["Tackle", "Howl", "Sand Attack", "Bite"] }, { species = "Aron", level = 13, moves = ["Mud Slap", "Headbutt", "Metal Claw", "Rock Tomb"] }, { species = "Electrike", level = 14, moves = ["Leer", "Howl", "Quick Attack", "Spark"] }], required = false },
   { name = "May / Brendan", location = "Route 110", team = [{ species = "Wailmer", level = 18, ability = "Water Veil", moves = ["Water Gun", "Whirlpool", "Rollout", "Astonish"] }, { species = "Shroomish", level = 18, ability = "Effect Spore", moves = ["Stun Spore", "Leech Seed", "Mega Drain", "Headbutt"] }, { species = "Combusken", level = 20, ability = "Blaze", moves = ["Sand Attack", "Peck", "Double Kick", "Flame Charge"] }], required = true, battle = "rival-2", sprite = "/trainer-portraits.png#335", starter_teams = { Torchic = [{ species = "Shroomish", level = 18, ability = "Effect Spore", moves = ["Stun Spore", "Leech Seed", "Mega Drain", "Headbutt"] }, { species = "Slugma", level = 18, ability = "Magma Armor", moves = ["Ember", "Incinerate", "Rock Throw", "Harden"] }, { species = "Marshtomp", level = 20, ability = "Torrent", moves = ["Mud-Slap", "Mud Bomb", "Foresight", "Bide"] }], Mudkip = [{ species = "Wailmer", level = 18, ability = "Water Veil", moves = ["Water Gun", "Whirlpool", "Rollout", "Astonish"] }, { species = "Slugma", level = 18, ability = "Magma Armor", moves = ["Ember", "Incinerate", "Rock Throw", "Harden"] }, { species = "Grovyle", level = 20, ability = "Overgrow", moves = ["Quick Attack", "Mega Drain", "Fury Cutter", "Pursuit"] }], Treecko = [{ species = "Wailmer", level = 18, ability = "Water Veil", moves = ["Water Gun", "Whirlpool", "Rollout", "Astonish"] }, { species = "Shroomish", level = 18, ability = "Effect Spore", moves = ["Stun Spore", "Leech Seed", "Mega Drain", "Headbutt"] }, { species = "Combusken", level = 20, ability = "Blaze", moves = ["Sand Attack", "Peck", "Double Kick", "Flame Charge"] }] } },
+  { name = "Collector Edwin", location = "Route 110", team = [{ species = "Lombre", level = 15, moves = ["Growl", "Absorb", "Bubble", "Fury Swipes"] }, { species = "Nuzleaf", level = 15, moves = ["Growth", "Nature Power", "Fake Out", "Razor Leaf"] }], required = false },
+  { name = "Psychic Edward", location = "Route 110", team = [{ species = "Abra", level = 17, moves = ["Hidden Power"] }], required = false },
+  { name = "Fisherman Dale", location = "Route 110", team = [{ species = "Tentacool", level = 14, moves = ["Supersonic", "Constrict", "Acid", "Toxic Spikes"] }, { species = "Wailmer", level = 16, moves = ["Water Gun", "Rollout", "Whirlpool", "Astonish"] }], required = false },
 ]
 
 [[stages.entries]]
@@ -699,11 +739,22 @@ trainers = [
   { name = "Winstrate Victoria", warning_before = "No party change", location = "Route 111", team = [{ species = "Roselia", level = 20, ability = "Natural Cure", item = "Oran Berry", moves = ["Stun Spore", "Mega Drain", "Leech Seed", "Magical Leaf"] }] },
   { name = "Winstrate Vivi", warning_before = "No party change", location = "Route 111", team = [{ species = "Goldeen", level = 16, ability = "Swift Swim", moves = ["Supersonic", "Horn Attack", "Flail", "Water Pulse"] }, { species = "Shroomish", level = 16, ability = "Effect Spore", moves = ["Stun Spore", "Leech Seed", "Mega Drain", "Headbutt"] }, { species = "Numel", level = 16, ability = "Simple", moves = ["Ember", "Focus Energy", "Magnitude", "Flame Burst"] }] },
   { name = "Winstrate Vicky", warning_before = "No party change", location = "Route 111", team = [{ species = "Meditite", level = 22, ability = "Pure Power", moves = ["Force Palm", "Meditate", "Confusion", "Feint"] }] },
+  { name = "Interviewers Gabby & Ty", location = "Route 111", team = [{ species = "Magnemite", level = 20, moves = ["Sonic Boom", "Thunder Wave", "Magnet Bomb", "Spark"] }, { species = "Whismur", level = 20, moves = ["Astonish", "Howl", "Screech", "Supersonic"] }], required = false },
+  { name = "Picnicker Irene", location = "Route 111", team = [{ species = "Plusle", level = 16, moves = ["Spark", "Encore", "Bestow", "Swift"] }, { species = "Illumise", level = 18, moves = ["Sweet Scent", "Charm", "Quick Attack", "Struggle Bug"] }], required = false },
+  { name = "Camper Travis", location = "Route 111", team = [{ species = "Sandshrew", level = 19, moves = ["Rapid Spin", "Fury Cutter", "Magnitude", "Swift"] }], required = false },
+  { name = "Backpacker Emory", location = "Route 111", team = [{ species = "Taillow", level = 21, moves = ["Quick Attack", "Wing Attack", "Double Team", "Aerial Ace"] }], required = false },
 ]
 
 
 [[stages.entries.steps]]
 name = "Route 112"
+trainers = [
+  { name = "Camper Larry", location = "Route 112", team = [{ species = "Taillow", level = 16, moves = ["Growl", "Focus Energy", "Quick Attack", "Wing Attack"] }, { species = "Zubat", level = 18, moves = ["Astonish", "Bite", "Wing Attack", "Confuse Ray"] }], required = false },
+  { name = "Picnicker Carol", location = "Route 112", team = [{ species = "Gulpin", level = 19, moves = ["Poison Gas", "Sludge", "Amnesia", "Acid Spray"] }], required = false },
+  { name = "Hiker Trent", location = "Route 112", team = [{ species = "Geodude", level = 17, moves = ["Rock Polish", "Rollout", "Magnitude", "Rock Throw"] }, { species = "Geodude", level = 17, moves = ["Rock Polish", "Rollout", "Magnitude", "Rock Throw"] }, { species = "Geodude", level = 17, moves = ["Rock Polish", "Rollout", "Magnitude", "Rock Throw"] }], required = false },
+  { name = "Hiker Brice", location = "Route 112", team = [{ species = "Numel", level = 18, moves = ["Ember", "Focus Energy", "Magnitude", "Flame Burst"] }, { species = "Machop", level = 18, moves = ["Karate Chop", "Foresight", "Low Sweep", "Seismic Toss"] }], required = false },
+  { name = "Street Thug Jaylin", location = "Route 112", team = [{ species = "Mightyena", level = 21, moves = ["Odor Sleuth", "Roar", "Snarl", "Swagger"] }], required = false },
+]
 
 [[stages.entries.steps]]
 name = "Fiery Path"
@@ -715,12 +766,20 @@ name = "Route 112"
 name = "Route 111"
 trainers = [
   { name = "Ace Trainer Wilton", location = "Route 111 (north)", team = [{ species = "Electrike", level = 20, ability = "Static", moves = ["Quick Attack", "Spark", "Odor Sleuth", "Thunder Fang"] }, { species = "Makuhita", level = 20, ability = "Thick Fat", moves = ["Fake Out", "Force Palm", "Whirlwind", "Knock Off"] }, { species = "Bagon", level = 20, ability = "Rock Head", moves = ["Leer", "Bite", "Dragon Breath", "Headbutt"] }], sprite = "/trainer-portraits.png#608", required = true },
+  { name = "Fairy Tale Girl Cece", location = "Route 111", team = [{ species = "Spoink", level = 19, moves = ["Odor Sleuth", "Psybeam", "Psych Up", "Confuse Ray"] }, { species = "Mawile", level = 19, moves = ["Fake Tears", "Bite", "Sweet Scent", "Vise Grip"] }], required = false },
+  { name = "Backpacker Deon", location = "Route 111", team = [{ species = "Linoone", level = 21, moves = ["Headbutt", "Odor Sleuth", "Mud Sport", "Fury Swipes"] }], required = false },
+  { name = "Ace Trainer Brooke", location = "Route 111", team = [{ species = "Wingull", level = 20, moves = ["Wing Attack", "Mist", "Water Pulse", "Quick Attack"] }, { species = "Numel", level = 20, moves = ["Focus Energy", "Magnitude", "Flame Burst", "Amnesia"] }, { species = "Roselia", level = 20, moves = ["Stun Spore", "Mega Drain", "Leech Seed", "Magical Leaf"] }], required = false },
 ]
 
 [[stages.entries.steps]]
 name = "Route 113"
 trainers = [
   { name = "Youngster Neal", location = "Route 113", team = [{ species = "Trapinch", level = 19, moves = ["Bulldoze", "Sand Tomb", "Rock Slide", "Dig"] }, { species = "Electrike", level = 19, moves = ["Quick Attack", "Spark", "Odor Sleuth", "Thunder Fang"] }], sprite = "/trainer-portraits.png#621", required = true },
+  { name = "Fairy Tale Girl Franny", location = "Route 113", team = [{ species = "Kirlia", level = 22, moves = ["Disarming Voice", "Lucky Chant", "Magical Leaf", "Heal Pulse"] }], required = false },
+  { name = "Ninja Boy Lao", location = "Route 113", team = [{ species = "Koffing", level = 16, moves = ["Poison Gas", "Tackle", "Smog", "Self-Destruct"] }, { species = "Koffing", level = 17, moves = ["Poison Gas", "Tackle", "Smog"] }, { species = "Koffing", level = 18, moves = ["Poison Gas", "Tackle", "Smog"] }], required = false },
+  { name = "Parasol Lady Madeline", location = "Route 113", team = [{ species = "Numel", level = 22, moves = ["Lava Plume", "Amnesia", "Magnitude", "Sunny Day"] }], required = false },
+  { name = "Youngster Dillion", location = "Route 113", team = [{ species = "Aron", level = 21, moves = ["Metal Claw", "Rock Tomb", "Protect", "Roar"] }], required = false },
+  { name = "Ninja Boy Lung", location = "Route 113", team = [{ species = "Nincada", level = 18, moves = ["Leech Life", "Sand Attack", "Fury Swipes", "Mud Slap"] }, { species = "Ninjask", level = 20, moves = ["Agility", "Double Team", "Fury Cutter", "Screech"] }], required = false },
 ]
 
 [[stages.entries]]
@@ -774,7 +833,14 @@ end = "Fallarbor Town Pokémon Center"
 [[stages.entries.steps]]
 name = "Route 114"
 trainers = [
+  { name = "Fisherman Claude", location = "Route 114", team = [{ species = "Corphish", level = 21, moves = ["Leer", "Bubble Beam", "Protect", "Double Hit"] }, { species = "Wailmer", level = 21, moves = ["Rollout", "Whirlpool", "Astonish", "Water Pulse"] }], required = false },
+  { name = "Fisherman Nolan", location = "Route 114", team = [{ species = "Gyarados", level = 23, moves = ["Thrash", "Bite", "Dragon Rage"] }], required = false },
+  { format = "double", name = "Teammates Tyra & Ivy", location = "Route 114", team = [{ species = "Roselia", level = 21, moves = ["Stun Spore", "Mega Drain", "Leech Seed", "Magical Leaf"] }, { species = "Azumarill", level = 23, moves = ["Rollout", "Bubble Beam", "Helping Hand", "Aqua Tail"] }], required = false },
   { name = "Poké Maniac Steve", location = "Route 114", team = [{ species = "Aron", level = 23, ability = "Sturdy", moves = ["Rock Tomb", "Protect", "Roar", "Iron Head"] }], sprite = "/trainer-portraits.png#625", required = true },
+  { name = "Camper Shane", location = "Route 114", team = [{ species = "Minun", level = 20, moves = ["Encore", "Switcheroo", "Swift", "Electro Ball"] }, { species = "Volbeat", level = 20, moves = ["Confuse Ray", "Quick Attack", "Struggle Bug", "Moonlight"] }], required = false },
+  { name = "Kindler Bernie", location = "Route 114", team = [{ species = "Slugma", level = 20, moves = ["Rock Throw", "Harden", "Incinerate", "Clear Smog"] }, { species = "Wingull", level = 22, moves = ["Mist", "Water Pulse", "Quick Attack", "Air Cutter"] }], required = false },
+  { name = "Hiker Lucas", location = "Route 114", team = [{ species = "Geodude", level = 22, moves = ["Magnitude", "Rock Throw", "Smack Down", "Bulldoze"] }, { species = "Geodude", level = 20, moves = ["Rollout", "Magnitude", "Rock Throw", "Smack Down"] }], required = false },
+  { name = "Hiker Lenny", location = "Route 114", team = [{ species = "Machop", level = 23, moves = ["Low Sweep", "Seismic Toss", "Revenge", "Knock Off"] }], required = false },
 ]
 
 [[stages.entries.steps]]
@@ -828,6 +894,13 @@ trainers = [
 
 [[stages.entries.steps]]
 name = "Jagged Pass"
+trainers = [
+  { name = "Expert Shelby", location = "Jagged Pass", team = [{ species = "Meditite", level = 24, moves = ["Feint", "Force Palm", "Hidden Power", "Calm Mind"] }, { species = "Hariyama", level = 26, moves = ["Whirlwind", "Knock Off", "Vital Throw", "Belly Drum"] }], required = false },
+  { name = "Hiker Eric", location = "Jagged Pass", team = [{ species = "Graveler", level = 25, moves = ["Rock Throw", "Smack Down", "Bulldoze", "Self-Destruct"] }], required = false },
+  { name = "Camper Ethan", location = "Jagged Pass", team = [{ species = "Gulpin", level = 24, moves = ["Sludge", "Amnesia", "Acid Spray", "Encore"] }], required = false },
+  { name = "Fairy Tale Girl Nellie", location = "Jagged Pass", team = [{ species = "Skitty", level = 21, moves = ["Attract", "Disarming Voice", "Double Slap", "Copycat"] }, { species = "Jigglypuff", level = 23, moves = ["Disarming Voice", "Disable", "Double Slap", "Rollout"] }], required = false },
+  { name = "Picnicker Diana", location = "Jagged Pass", team = [{ species = "Gloom", level = 22, moves = ["Poison Powder", "Stun Spore", "Sleep Powder", "Mega Drain"] }, { species = "Swablu", level = 22, moves = ["Disarming Voice", "Mist", "Round", "Natural Gift"] }], required = false },
+]
 
 [[stages.entries]]
 id = "shelly"
@@ -948,6 +1021,11 @@ end = "Fortree City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 118"
+trainers = [
+  { name = "Aroma Lady Rose", location = "Route 118", team = [{ species = "Oddish", level = 16, moves = ["Acid", "Poison Powder", "Stun Spore", "Sleep Powder"] }, { species = "Roselia", level = 16, moves = ["Poison Sting", "Stun Spore", "Mega Drain", "Leech Seed"] }], required = false },
+  { name = "Fisherman Wade", location = "Route 118", team = [{ species = "Carvanha", level = 17, moves = ["Rage", "Focus Energy", "Aqua Jet", "Assurance"] }], required = false },
+  { name = "Guitarist Dalton", location = "Route 118", team = [{ species = "Magnemite", level = 16, moves = ["Supersonic", "Thunder Shock", "Sonic Boom", "Thunder Wave"] }, { species = "Whismur", level = 16, moves = ["Echoed Voice", "Astonish", "Howl", "Screech"] }], required = false },
+]
 
 [[stages.entries.steps]]
 name = "Southern Island"
@@ -959,13 +1037,28 @@ forced_heal = "Forced heal"
 
 [[stages.entries.steps]]
 name = "Route 118"
+trainers = [
+  { name = "Fisherman Barny", location = "Route 118", team = [{ species = "Carvanha", level = 26, moves = ["Assurance", "Screech", "Swagger", "Ice Fang"] }, { species = "Gyarados", level = 26, moves = ["Thrash", "Bite", "Dragon Rage", "Leer"] }], required = false },
+  { name = "Bird Keeper Perry", location = "Route 118", team = [{ species = "Pelipper", level = 29, moves = ["Payback", "Roost", "Protect", "Brine"] }], required = false },
+  { name = "Bird Keeper Chester", location = "Route 118", team = [{ species = "Swablu", level = 26, moves = ["Round", "Natural Gift", "Take Down", "Refresh"] }, { species = "Swellow", level = 28, moves = ["Wing Attack", "Double Team", "Aerial Ace", "Quick Guard"] }], required = false },
+  { name = "Delinquent Miley", location = "Route 118", team = [{ species = "Cacnea", level = 26, moves = ["Needle Arm", "Feint Attack", "Ingrain", "Payback"] }, { species = "Mightyena", level = 28, moves = ["Snarl", "Swagger", "Assurance", "Scary Face"] }], required = false },
+]
 
 [[stages.entries.steps]]
 name = "Route 119"
+trainers = [
+  { name = "Bug Catcher Kent", location = "Route 119", team = [{ species = "Dustox", level = 29, moves = ["Venoshock", "Psybeam", "Silver Wind", "Light Screen"] }], required = false },
+  { name = "Bug Maniac Donald", location = "Route 119", team = [{ species = "Beautifly", level = 30, moves = ["Mega Drain", "Silver Wind", "Attract", "Whirlwind"] }], required = false },
+  { name = "Bug Catcher Greg", location = "Route 119", team = [{ species = "Beautifly", level = 29, moves = ["Air Cutter", "Mega Drain", "Silver Wind", "Attract"] }], required = false },
+  { name = "Bug Maniac Taylor", location = "Route 119", team = [{ species = "Dustox", level = 30, moves = ["Psybeam", "Silver Wind", "Light Screen", "Whirlwind"] }], required = false },
+  { name = "Bug Catcher Doug", location = "Route 119", team = [{ species = "Volbeat", level = 26, moves = ["Struggle Bug", "Moonlight", "Tail Glow", "Signal Beam"] }, { species = "Illumise", level = 28, moves = ["Struggle Bug", "Moonlight", "Wish", "Encore"] }], required = false },
+  { name = "Bug Maniac Brent", location = "Route 119", team = [{ species = "Masquerain", level = 28, moves = ["Gust", "Scary Face", "Air Cutter", "Stun Spore"] }, { species = "Ninjask", level = 28, moves = ["Double Team", "Fury Cutter", "Screech", "Slash"] }], required = false },
+]
 
 [[stages.entries.steps]]
 name = "Weather Institute 1F"
 trainers = [
+  { name = "Team Aqua Grunt", location = "Weather Institute 1F", team = [{ species = "Mightyena", level = 28, moves = ["Snarl", "Swagger", "Assurance", "Scary Face"] }, { species = "Golbat", level = 28, moves = ["Confuse Ray", "Air Cutter", "Swift", "Poison Fang"] }], required = false },
   { name = "Team Aqua Grunt", location = "Weather Institute 1F", team = [{ species = "Grimer", level = 30, moves = ["Mud Bomb", "Minimize", "Fling", "Sludge Bomb"] }], sprite = "/trainer-portraits.png#626", required = true },
 ]
 
@@ -973,12 +1066,21 @@ trainers = [
 name = "Weather Institute 2F"
 trainers = [
   { name = "Team Aqua Grunt", location = "Weather Institute 2F", team = [{ species = "Carvanha", level = 28, ability = "Rough Skin", moves = ["Assurance", "Screech", "Swagger", "Ice Fang"] }, { species = "Mightyena", level = 28, moves = ["Snarl", "Swagger", "Assurance", "Scary Face"] }], sprite = "/trainer-portraits.png#626", required = true },
+  { name = "Team Aqua Grunt", location = "Weather Institute 2F", team = [{ species = "Golbat", level = 30, moves = ["Confuse Ray", "Air Cutter", "Swift", "Poison Fang"] }], required = false },
   { name = "Shelly", location = "Weather Institute 2F", team = [{ species = "Sharpedo", level = 32, ability = "Rough Skin", moves = ["Swagger", "Scary Face", "Slash", "Ice Fang"] }], required = true, battle = "shelly-2", sprite = "/trainer-portraits.png#398" },
 ]
 
 [[stages.entries.steps]]
 name = "Route 119"
 trainers = [
+  { name = "Pokémon Ranger Catherine", location = "Route 119", team = [{ species = "Breloom", level = 31, moves = ["Feint", "Counter", "Mach Punch", "Force Palm"] }], required = false },
+  { name = "Fisherman Eugene", location = "Route 119", team = [{ species = "Carvanha", level = 27, moves = ["Assurance", "Screech", "Swagger", "Ice Fang"] }, { species = "Carvanha", level = 27, moves = ["Assurance", "Screech", "Swagger", "Ice Fang"] }, { species = "Feebas", level = 27, moves = ["Splash", "Tackle"] }], required = false },
+  { format = "double", name = "Brains & Brawn Jael & Kael", location = "Route 119", team = [{ species = "Kadabra", level = 31, moves = ["Miracle Eye", "Reflect", "Psycho Cut", "Recover"] }, { species = "Machoke", level = 31, moves = ["Revenge", "Knock Off", "Vital Throw", "Wake-Up Slap"] }], required = false },
+  { name = "Pokémon Ranger Jackson", location = "Route 119", team = [{ species = "Seviper", level = 29, moves = ["Glare", "Poison Fang", "Venom Drench", "Night Slash"] }, { species = "Vigoroth", level = 29, moves = ["Fury Swipes", "Endure", "Slash", "Chip Away"] }], required = false },
+  { name = "Bird Keeper Phil", location = "Route 119", team = [{ species = "Doduo", level = 30, moves = ["Pursuit", "Pluck", "Double Hit", "Acupressure"] }], required = false },
+  { name = "Ninja Boy Takashi", location = "Route 119", team = [{ species = "Koffing", level = 29, moves = ["Sludge", "Self-Destruct", "Haze", "Gyro Ball"] }], required = false },
+  { name = "Bird Keeper Hugh", location = "Route 119", team = [{ species = "Swellow", level = 30, moves = ["Wing Attack", "Double Team", "Aerial Ace", "Quick Guard"] }], required = false },
+  { name = "Ninja Boy Yasu", location = "Route 119", team = [{ species = "Ninjask", level = 27, moves = ["Double Team", "Fury Cutter", "Screech", "Slash"] }], required = false },
   { name = "May / Brendan", location = "Route 119 (north)", team = [{ species = "Wailmer", level = 31, ability = "Water Veil", moves = ["Water Pulse", "Brine", "Mist", "Rest"] }, { species = "Shroomish", level = 31, ability = "Effect Spore", moves = ["Poison Powder", "Worry Seed", "Giga Drain", "Growth"] }, { species = "Combusken", level = 33, ability = "Blaze", moves = ["Bulk Up", "Double Kick", "Flame Charge", "Quick Attack"] }], required = true, battle = "rival-3", sprite = "/trainer-portraits.png#335", starter_teams = { Torchic = [{ species = "Shroomish", level = 31, ability = "Effect Spore", moves = ["Poison Powder", "Worry Seed", "Giga Drain", "Growth"] }, { species = "Slugma", level = 31, ability = "Magma Armor", moves = ["Flame Burst", "Clear Smog", "Ancient Power", "Rock Slide"] }, { species = "Marshtomp", level = 33, ability = "Torrent", moves = ["Bide", "Protect", "Mud Bomb", "Rock Slide"] }], Mudkip = [{ species = "Wailmer", level = 31, ability = "Water Veil", moves = ["Water Pulse", "Brine", "Mist", "Rest"] }, { species = "Slugma", level = 31, ability = "Magma Armor", moves = ["Flame Burst", "Clear Smog", "Ancient Power", "Rock Slide"] }, { species = "Grovyle", level = 33, ability = "Overgrow", moves = ["Pursuit", "Leaf Blade", "Agility", "Slam"] }], Treecko = [{ species = "Wailmer", level = 31, ability = "Water Veil", moves = ["Water Pulse", "Brine", "Mist", "Rest"] }, { species = "Shroomish", level = 31, ability = "Effect Spore", moves = ["Poison Powder", "Worry Seed", "Giga Drain", "Growth"] }, { species = "Combusken", level = 33, ability = "Blaze", moves = ["Bulk Up", "Double Kick", "Flame Charge", "Quick Attack"] }] } },
 ]
 
@@ -1070,6 +1172,11 @@ end = "Fortree City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 120"
+trainers = [
+  { name = "Parasol Lady Clarissa", location = "Route 120", team = [{ species = "Goldeen", level = 31, moves = ["Water Pulse", "Aqua Ring", "Fury Attack", "Agility"] }, { species = "Seaking", level = 33, moves = ["Aqua Ring", "Fury Attack", "Agility", "Waterfall"] }], required = false },
+  { name = "Bird Keeper Robert", location = "Route 120", team = [{ species = "Swablu", level = 34, moves = ["Take Down", "Refresh", "Mirror Move", "Cotton Guard"] }], required = false },
+  { name = "Bird Keeper Colin", location = "Route 120", team = [{ species = "Swellow", level = 32, moves = ["Wing Attack", "Double Team", "Aerial Ace", "Quick Guard"] }, { species = "Xatu", level = 32, moves = ["Ominous Wind", "Confuse Ray", "Air Slash", "Wish"] }], required = false },
+]
 forced_wild = [{ name = "Kecleon", team = [{ species = "Kecleon", level = 30, ability = "Color Change", moves = ["Psybeam", "Ancient Power", "Slash", "Camouflage"] }] }]
 
 [[stages.entries.steps]]
@@ -1127,15 +1234,45 @@ end = "Slateport City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 120"
+trainers = [
+  { name = "Ninja Boy Tsunao", location = "Route 120", team = [{ species = "Koffing", level = 29, moves = ["Sludge", "Self-Destruct", "Haze", "Gyro Ball"] }, { species = "Koffing", level = 30, moves = ["Sludge", "Self-Destruct", "Haze", "Gyro Ball"] }, { species = "Koffing", level = 31, moves = ["Sludge", "Self-Destruct", "Haze", "Gyro Ball"] }], required = false },
+  { name = "Parasol Lady Angelica", location = "Route 120", team = [{ species = "Castform", level = 34, moves = ["Rain Dance", "Sunny Day", "Hail", "Weather Ball"] }], required = false },
+  { name = "Ace Trainer Jennifer", location = "Route 120", team = [{ species = "Milotic", level = 36, moves = ["Refresh", "Twister", "Recover", "Water Pulse"] }], required = false },
+  { name = "Bug Maniac Brandon", location = "Route 120", team = [{ species = "Masquerain", level = 34, moves = ["Scary Face", "Air Cutter", "Stun Spore", "Silver Wind"] }], required = false },
+  { name = "Street Thug Gomez", location = "Route 120", team = [{ species = "Cacturne", level = 34, moves = ["Ingrain", "Payback", "Spikes", "Spiky Shield"] }], required = false },
+  { name = "Delinquent Sharlene", location = "Route 120", team = [{ species = "Sharpedo", level = 34, moves = ["Ice Fang", "Scary Face", "Slash", "Poison Fang"] }], required = false },
+  { name = "Ninja Boy Keigo", location = "Route 120", team = [{ species = "Ninjask", level = 32, moves = ["Fury Cutter", "Screech", "Slash", "Mind Reader"] }, { species = "Koffing", level = 30, moves = ["Sludge", "Self-Destruct", "Haze", "Gyro Ball"] }], required = false },
+  { name = "Ruin Maniac Chip", location = "Route 120", team = [{ species = "Baltoy", level = 32, moves = ["Cosmic Power", "Power Trick", "Self-Destruct", "Extrasensory"] }, { species = "Nosepass", level = 32, moves = ["Rock Slide", "Power Gem", "Rock Blast", "Discharge"] }], required = false },
+  { name = "Pokémon Ranger Carlos", location = "Route 120", team = [{ species = "Nuzleaf", level = 33, moves = ["Razor Wind", "Feint Attack", "Leaf Blade", "Swagger"] }, { species = "Manectric", level = 33, moves = ["Odor Sleuth", "Thunder Fang", "Bite", "Discharge"] }], required = false },
+  { name = "Pokémon Ranger Jenna", location = "Route 120", team = [{ species = "Lombre", level = 33, moves = ["Water Sport", "Bubble Beam", "Nature Power", "Uproar"] }, { species = "Grumpig", level = 33, moves = ["Magic Coat", "Zen Headbutt", "Power Gem", "Teeter Dance"] }], required = false },
+]
 
 [[stages.entries.steps]]
 name = "Route 121"
+trainers = [
+  { name = "Hex Maniac Tammy", location = "Route 121", team = [{ species = "Duskull", level = 33, moves = ["Pursuit", "Will-O-Wisp", "Confuse Ray", "Curse"] }, { species = "Sableye", level = 33, moves = ["Punishment", "Knock Off", "Shadow Claw", "Confuse Ray"] }], required = false },
+  { name = "Beauty Jessica", location = "Route 121", team = [{ species = "Kecleon", level = 32, moves = ["Psybeam", "Ancient Power", "Slash", "Camouflage"] }, { species = "Seviper", level = 34, moves = ["Venom Drench", "Night Slash", "Gastro Acid", "Poison Jab"] }], required = false },
+  { format = "double", name = "Teammates Kate & Joy", location = "Route 121", team = [{ species = "Spinda", level = 34, moves = ["Hypnosis", "Psybeam", "Dizzy Punch", "Teeter Dance"] }, { species = "Slaking", level = 35, moves = ["Chip Away", "Yawn", "Slack Off", "Feint Attack"] }], required = false },
+  { name = "Gentleman Walter", location = "Route 121", team = [{ species = "Manectric", level = 35, moves = ["Odor Sleuth", "Thunder Fang", "Bite", "Discharge"] }], required = false },
+  { name = "Poké Fan Vanessa", location = "Route 121", team = [{ species = "Pikachu", level = 35, item = "Oran Berry", moves = ["Double Team", "Spark", "Nuzzle", "Discharge"] }], required = false },
+]
 
 [[stages.entries.steps]]
 name = "Route 122"
 
 [[stages.entries.steps]]
 name = "Mt. Pyre (interior)"
+trainers = [
+  { name = "Poké Maniac Mark", location = "Mt. Pyre (interior)", team = [{ species = "Lairon", level = 36, moves = ["Rock Slide", "Take Down", "Metal Sound", "Iron Tail"] }], required = false },
+  { name = "Psychic William", location = "Mt. Pyre (interior)", team = [{ species = "Staryu", level = 35, moves = ["Gyro Ball", "Brine", "Minimize", "Reflect Type"] }, { species = "Grumpig", level = 35, moves = ["Power Gem", "Teeter Dance", "Rest", "Snore"] }], required = false },
+  { name = "Hex Maniac Valerie", location = "Mt. Pyre (interior)", team = [{ species = "Sableye", level = 36, moves = ["Shadow Claw", "Confuse Ray", "Zen Headbutt", "Power Gem"] }], required = false },
+  { name = "Black Belt Atsushi", location = "Mt. Pyre (interior)", team = [{ species = "Machoke", level = 37, moves = ["Vital Throw", "Wake-Up Slap", "Dual Chop", "Submission"] }], required = false },
+  { name = "Fairy Tale Girl Momo", location = "Mt. Pyre (interior)", team = [{ species = "Jigglypuff", level = 35, moves = ["Round", "Wake-Up Slap", "Rest", "Body Slam"] }], required = false },
+  { format = "double", name = "Young Couple Dez & Luke", location = "Mt. Pyre (interior)", team = [{ species = "Delcatty", level = 36, moves = ["Fake Out", "Sing", "Attract", "Double Slap"] }, { species = "Manectric", level = 36, moves = ["Thunder Fang", "Bite", "Discharge", "Roar"] }], required = false },
+  { format = "double", name = "Mysterious Sisters Elle & Aya", location = "Mt. Pyre (interior)", team = [{ species = "Girafarig", level = 36, moves = ["Psybeam", "Agility", "Double Hit", "Zen Headbutt"] }, { species = "Mawile", level = 35, moves = ["Feint Attack", "Baton Pass", "Crunch", "Iron Defense"] }], required = false },
+  { name = "Hex Maniac Tasha", location = "Mt. Pyre (interior)", team = [{ species = "Shuppet", level = 34, moves = ["Hex", "Curse", "Shadow Ball", "Embargo"] }, { species = "Xatu", level = 34, moves = ["Ominous Wind", "Confuse Ray", "Air Slash", "Wish"] }], required = false },
+  { name = "Backpacker Darnell", location = "Mt. Pyre (interior)", team = [{ species = "Kecleon", level = 36, moves = ["Ancient Power", "Slash", "Camouflage", "Shadow Claw"] }], required = false },
+]
 
 [[stages.entries.steps]]
 name = "Mt. Pyre (summit)"
@@ -1253,6 +1390,7 @@ end = "Lilycove City Pokémon Center"
 [[stages.entries.steps]]
 name = "Team Aqua Hideout 1F"
 trainers = [
+  { name = "Team Aqua Grunt", location = "Team Aqua Hideout 1F", team = [{ species = "Grimer", level = 35, moves = ["Minimize", "Fling", "Sludge Bomb", "Sludge Wave"] }, { species = "Carvanha", level = 35, moves = ["Swagger", "Ice Fang", "Scary Face", "Poison Fang"] }], required = false },
   { name = "Team Aqua Grunt", location = "Team Aqua Hideout 1F", team = [{ species = "Golbat", level = 37, ability = "Inner Focus", moves = ["Swift", "Poison Fang", "Mean Look", "Acrobatics"] }], sprite = "/trainer-portraits.png#626", required = true },
 ]
 
@@ -1260,13 +1398,21 @@ trainers = [
 name = "Team Aqua Hideout B1F"
 trainers = [
   { name = "Team Aqua Grunt", location = "Team Aqua Hideout B1F", team = [{ species = "Mightyena", level = 37, moves = ["Assurance", "Scary Face", "Embargo", "Taunt"] }], sprite = "/trainer-portraits.png#627", required = true },
+  { name = "Team Aqua Grunt", location = "Team Aqua Hideout B1F", team = [{ species = "Carvanha", level = 35, moves = ["Swagger", "Ice Fang", "Scary Face", "Poison Fang"] }, { species = "Grimer", level = 35, moves = ["Minimize", "Fling", "Sludge Bomb", "Sludge Wave"] }], required = false },
+  { name = "Team Aqua Grunt", location = "Team Aqua Hideout B1F", team = [{ species = "Mightyena", level = 34, moves = ["Swagger", "Assurance", "Scary Face", "Embargo"] }, { species = "Golbat", level = 36, moves = ["Swift", "Poison Fang", "Mean Look", "Acrobatics"] }], required = false },
+]
+
+[[stages.entries.steps]]
+name = "Team Aqua Hideout"
+trainers = [
+  { name = "Team Aqua Grunt", location = "Team Aqua Hideout submarine approach", team = [{ species = "Carvanha", level = 37, moves = ["Ice Fang", "Scary Face", "Poison Fang", "Crunch"] }], required = true },
 ]
 
 [[stages.entries.steps]]
 name = "Team Aqua Hideout"
 trainers = [
   { name = "Team Aqua Grunts", location = "Team Aqua Hideout submarine room", team = [{ species = "Poochyena", level = 18, moves = ["Sand Attack", "Bite", "Odor Sleuth", "Roar"] }, { species = "Poochyena", level = 18, moves = ["Sand Attack", "Bite", "Odor Sleuth", "Roar"] }, { species = "Poochyena", level = 18, moves = ["Sand Attack", "Bite", "Odor Sleuth", "Roar"] }, { species = "Poochyena", level = 18, moves = ["Sand Attack", "Bite", "Odor Sleuth", "Roar"] }, { species = "Poochyena", level = 18, moves = ["Sand Attack", "Bite", "Odor Sleuth", "Roar"] }], sprite = "/trainer-portraits.png#627", required = true },
-  { name = "Matt", location = "Team Aqua Hideout submarine room", team = [{ species = "Sharpedo", level = 38, ability = "Rough Skin", moves = ["Ice Fang", "Poison Fang", "Scary Face", "Slash"] }], required = true, battle = "matt-2", sprite = "/trainer-portraits.png#331" },
+  { name = "Matt", location = "Team Aqua Hideout submarine room", team = [{ species = "Sharpedo", level = 39, ability = "Rough Skin", moves = ["Ice Fang", "Poison Fang", "Scary Face", "Slash"] }], required = true, battle = "matt-2", sprite = "/trainer-portraits.png#331" },
 ]
 
 [[stages.entries]]
@@ -1283,7 +1429,7 @@ name = "Matt"
 location = "Aqua Hideout B1F"
 kind = "story"
 specialty = ""
-team = [{ species = "Sharpedo", level = 38, ability = "Rough Skin", moves = ["Ice Fang", "Poison Fang", "Scary Face", "Slash"] }]
+team = [{ species = "Sharpedo", level = 39, ability = "Rough Skin", moves = ["Ice Fang", "Poison Fang", "Scary Face", "Slash"] }]
 sprite = "/trainer-portraits.png#331"
 
 [[stages.entries]]
@@ -1294,6 +1440,14 @@ end = "Mossdeep City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 124"
+trainers = [
+  { name = "Swimmer♀ Jenny", location = "Route 124", team = [{ species = "Luvdisc", level = 39, moves = ["Attract", "Flail", "Sweet Kiss", "Take Down"] }], required = false },
+  { name = "Swimmer♂ Roland", location = "Route 124", team = [{ species = "Sealeo", level = 39, moves = ["Rest", "Snore", "Swagger", "Hail"] }], required = false },
+  { name = "Swimmer♀ Grace", location = "Route 124", team = [{ species = "Wailmer", level = 36, moves = ["Mist", "Brine", "Rest", "Dive"] }, { species = "Azumarill", level = 38, moves = ["Aqua Tail", "Play Rough", "Aqua Ring", "Rain Dance"] }], required = false },
+  { format = "double", name = "Sis & Bro Rita & Sam", location = "Route 124", team = [{ species = "Pelipper", level = 39, moves = ["Stockpile", "Swallow", "Spit Up", "Fling"] }, { species = "Whiscash", level = 38, moves = ["Snore", "Aqua Tail", "Zen Headbutt", "Earthquake"] }], required = false },
+  { name = "Swimmer♂ Spencer", location = "Route 124", team = [{ species = "Staryu", level = 37, moves = ["Brine", "Minimize", "Reflect Type", "Power Gem"] }, { species = "Tentacruel", level = 37, moves = ["Bubble Beam", "Barrier", "Poison Jab", "Brine"] }], required = false },
+  { name = "Swimmer♂ Chad", location = "Route 124", team = [{ species = "Golduck", level = 39, moves = ["Zen Headbutt", "Screech", "Aqua Tail", "Soak"] }], required = false },
+]
 
 [[stages.entries]]
 id = "route-124"
@@ -1363,19 +1517,56 @@ end = "Sootopolis City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 127"
+trainers = [
+  { name = "Bird Keeper Byron", location = "Route 127", team = [{ species = "Dodrio", level = 38, moves = ["Pluck", "Tri Attack", "Acupressure", "Agility"] }, { species = "Xatu", level = 38, moves = ["Confuse Ray", "Air Slash", "Wish", "Psychic"] }], required = false },
+  { name = "Fisherman Jonah", location = "Route 127", team = [{ species = "Luvdisc", level = 37, moves = ["Attract", "Flail", "Sweet Kiss", "Take Down"] }, { species = "Relicanth", level = 37, moves = ["Ancient Power", "Dive", "Take Down", "Yawn"] }], required = false },
+  { name = "Fisherman Henry", location = "Route 127", team = [{ species = "Tentacruel", level = 39, moves = ["Bubble Beam", "Barrier", "Poison Jab", "Brine"] }], required = false },
+  { name = "Fisherman Roger", location = "Route 127", team = [{ species = "Wailmer", level = 37, moves = ["Brine", "Rest", "Dive", "Amnesia"] }, { species = "Sharpedo", level = 37, moves = ["Ice Fang", "Scary Face", "Slash", "Poison Fang"] }], required = false },
+  { name = "Ace Trainer Hisato", location = "Route 127", team = [{ species = "Pinsir", level = 41, moves = ["Submission", "X-Scissor", "Storm Throw", "Swords Dance"] }], required = false },
+  { name = "Ace Trainer Claudia", location = "Route 127", team = [{ species = "Snorunt", level = 38, moves = ["Ice Fang", "Headbutt", "Protect", "Frost Breath"] }, { species = "Masquerain", level = 38, moves = ["Air Cutter", "Stun Spore", "Silver Wind", "Air Slash"] }, { species = "Dusclops", level = 38, moves = ["Will-O-Wisp", "Confuse Ray", "Curse", "Shadow Punch"] }], required = false },
+  { name = "Triathlete Jaylon", location = "Route 127", team = [{ species = "Tentacruel", level = 39, moves = ["Bubble Beam", "Barrier", "Poison Jab", "Brine"] }], required = false },
+  { name = "Black Belt Koji", location = "Route 127", team = [{ species = "Machoke", level = 37, moves = ["Vital Throw", "Wake-Up Slap", "Dual Chop", "Submission"] }, { species = "Hariyama", level = 39, moves = ["Belly Drum", "Smelling Salts", "Seismic Toss", "Wake-Up Slap"] }], required = false },
+  { name = "Scuba Diver Javier", location = "Route 127", team = [{ species = "Relicanth", level = 41, moves = ["Dive", "Take Down", "Yawn", "Rest"] }], required = false },
+  { name = "Free Diver Kailyn", location = "Route 127", team = [{ species = "Starmie", level = 41, moves = ["Rapid Spin", "Recover", "Swift", "Confuse Ray"] }], required = false },
+  { name = "Free Diver Aileen", location = "Route 127", team = [{ species = "Sealeo", level = 41, moves = ["Rest", "Snore", "Swagger", "Hail"] }], required = false },
+]
 
 [[stages.entries.steps]]
 name = "Route 128"
+trainers = [
+  { name = "Ace Trainer Cornelius", location = "Route 128", team = [{ species = "Golem", level = 39, moves = ["Bulldoze", "Self-Destruct", "Stealth Rock", "Rock Blast"] }, { species = "Raichu", level = 39, moves = ["Thunder Shock", "Tail Whip", "Quick Attack", "Thunderbolt"] }], required = false },
+  { name = "Fisherman Wayne", location = "Route 128", team = [{ species = "Wailmer", level = 37, moves = ["Brine", "Rest", "Dive", "Amnesia"] }, { species = "Seadra", level = 37, moves = ["Twister", "Bubble Beam", "Focus Energy", "Brine"] }], required = false },
+  { name = "Tuber Delmar", location = "Route 128", team = [{ species = "Luvdisc", level = 38, moves = ["Attract", "Flail", "Sweet Kiss", "Take Down"] }], required = false },
+  { name = "Tuber Marlene", location = "Route 128", team = [{ species = "Luvdisc", level = 38, moves = ["Attract", "Flail", "Sweet Kiss", "Take Down"] }], required = false },
+  { name = "Triathlete Isaiah", location = "Route 128", team = [{ species = "Starmie", level = 36, moves = ["Water Gun", "Rapid Spin", "Recover", "Swift"] }], required = false },
+  { name = "Free Diver Mayu", location = "Route 128", team = [{ species = "Luvdisc", level = 39, moves = ["Attract", "Flail", "Sweet Kiss", "Take Down"] }, { species = "Luvdisc", level = 39, moves = ["Attract", "Flail", "Sweet Kiss", "Take Down"] }], required = false },
+]
 
 [[stages.entries.steps]]
 name = "Seafloor Cavern"
 trainers = [
+  { name = "Team Aqua Grunt", location = "Seafloor Cavern Room 1", team = [{ species = "Carvanha", level = 39, moves = ["Scary Face", "Poison Fang", "Crunch", "Agility"] }, { species = "Mightyena", level = 39, moves = ["Assurance", "Scary Face", "Embargo", "Taunt"] }], required = false },
+  { name = "Team Aqua Grunt", location = "Seafloor Cavern Room 1", team = [{ species = "Golbat", level = 41, moves = ["Poison Fang", "Mean Look", "Acrobatics", "Haze"] }], required = false },
+  { name = "Team Aqua Grunt", location = "Seafloor Cavern Room 2", team = [{ species = "Carvanha", level = 41, moves = ["Scary Face", "Poison Fang", "Crunch", "Agility"] }], required = false },
+  { name = "Team Aqua Grunt", location = "Seafloor Cavern Room 3", team = [{ species = "Muk", level = 41, moves = ["Sludge Wave", "Screech", "Venom Drench", "Gunk Shot"] }], required = false },
   { name = "Team Aqua Grunt", location = "Seafloor Cavern", team = [{ species = "Mightyena", level = 38, moves = ["Assurance", "Scary Face", "Embargo", "Taunt"] }, { species = "Muk", level = 40, moves = ["Sludge Wave", "Screech", "Venom Drench", "Gunk Shot"] }], sprite = "/trainer-portraits.png#626", required = true },
   { name = "Archie", location = "Seafloor Cavern", team = [{ species = "Mightyena", level = 41, ability = "Quick Feet", moves = ["Scary Face", "Take Down", "Taunt", "Embargo"] }, { species = "Muk", level = 41, ability = "Stench", moves = ["Sludge Wave", "Venom Drench", "Gunk Shot", "Screech"] }, { species = "Crobat", level = 41, ability = "Inner Focus", moves = ["Poison Fang", "Acrobatics", "Mean Look", "Haze"] }, { species = "Sharpedo", level = 43, ability = "Rough Skin", item = "Sharpedonite", moves = ["Poison Fang", "Crunch", "Scary Face", "Slash"] }], required = true, battle = "archie-2", sprite = "/trainer-portraits.png#188" },
 ]
 
 [[stages.entries.steps]]
 name = "Route 126"
+trainers = [
+  { name = "Triathlete Denzel", location = "Route 126", team = [{ species = "Azumarill", level = 39, moves = ["Aqua Tail", "Play Rough", "Aqua Ring", "Rain Dance"] }], required = false },
+  { name = "Swimmer♂ Barry", location = "Route 126", team = [{ species = "Gyarados", level = 39, moves = ["Twister", "Ice Fang", "Aqua Tail", "Rain Dance"] }], required = false },
+  { name = "Swimmer♀ Brenda", location = "Route 126", team = [{ species = "Ludicolo", level = 39, moves = ["Astonish", "Growl", "Mega Drain", "Nature Power"] }], required = false },
+  { name = "Ace Trainer Leopold", location = "Route 126", team = [{ species = "Vibrava", level = 39, moves = ["Bug Buzz", "Earthquake", "Dragon Breath", "Sandstorm"] }, { species = "Rhydon", level = 39, moves = ["Chip Away", "Rock Blast", "Drill Run", "Take Down"] }], required = false },
+  { name = "Ace Trainer Harriet", location = "Route 126", team = [{ species = "Crobat", level = 41, moves = ["Poison Fang", "Mean Look", "Acrobatics", "Haze"] }], required = false },
+  { name = "Swimmer♂ Dean", location = "Route 126", team = [{ species = "Wailmer", level = 35, moves = ["Mist", "Brine", "Rest", "Dive"] }, { species = "Staryu", level = 36, moves = ["Gyro Ball", "Brine", "Minimize", "Reflect Type"] }, { species = "Golduck", level = 37, moves = ["Disable", "Zen Headbutt", "Screech", "Aqua Tail"] }], required = false },
+  { name = "Swimmer♀ Nikki", location = "Route 126", team = [{ species = "Luvdisc", level = 36, moves = ["Water Pulse", "Attract", "Flail", "Sweet Kiss"] }, { species = "Tentacruel", level = 38, moves = ["Bubble Beam", "Barrier", "Poison Jab", "Brine"] }], required = false },
+  { name = "Scuba Diver Yutaka", location = "Route 126", team = [{ species = "Pelipper", level = 39, moves = ["Stockpile", "Swallow", "Spit Up", "Fling"] }, { species = "Lanturn", level = 39, moves = ["Spit Up", "Signal Beam", "Flail", "Discharge"] }], required = false },
+  { name = "Scuba Diver Tristan", location = "Route 126", team = [{ species = "Wailord", level = 41, moves = ["Rest", "Brine", "Water Spout", "Amnesia"] }], required = false },
+  { name = "Free Diver Jillian", location = "Route 126", team = [{ species = "Azumarill", level = 41, moves = ["Aqua Tail", "Play Rough", "Aqua Ring", "Rain Dance"] }], required = false },
+]
 
 [[stages.entries]]
 id = "route-127"
@@ -1604,6 +1795,7 @@ end = "Pokémon League Pokémon Center"
 [[stages.entries.steps]]
 name = "Victory Road 1F"
 trainers = [
+  { name = "Ace Trainer Albert", location = "Victory Road 1F", team = [{ species = "Sigilyph", level = 45, moves = ["Mirror Move", "Gravity", "Air Slash", "Psychic"] }, { species = "Rhyperior", level = 45, moves = ["Drill Run", "Take Down", "Stone Edge", "Hammer Arm"] }], required = false },
   { name = "Ace Trainer Hope", location = "Victory Road 1F", team = [{ species = "Froslass", level = 47, ability = "Snow Cloak", moves = ["Confuse Ray", "Wake-Up Slap", "Captivate", "Shadow Ball"] }], sprite = "/trainer-portraits.png#609", required = true },
 ]
 
@@ -1617,12 +1809,16 @@ trainers = [
 name = "Victory Road 1F (return)"
 trainers = [
   { name = "Ace Trainer Edgar", location = "Victory Road 1F (return)", team = [{ species = "Mawile", level = 47, moves = ["Sucker Punch", "Stockpile", "Swallow", "Spit Up"] }], sprite = "/trainer-portraits.png#608", required = true },
+  { name = "Street Thug Regan", location = "Victory Road 1F (return)", team = [{ species = "Houndoom", level = 43, moves = ["Beat Up", "Fire Fang", "Feint Attack", "Embargo"] }, { species = "Shiftry", level = 43, moves = ["Whirlwind", "Nasty Plot", "Leaf Tornado", "Hurricane"] }], required = false },
 ]
 
 [[stages.entries.steps]]
 name = "Victory Road B1F (return)"
 trainers = [
+  { format = "double", name = "Ace Duo Jude & Rory", location = "Victory Road B1F", team = [{ species = "Armaldo", level = 47, moves = ["Slash", "Brine", "Crush Claw", "X-Scissor"] }, { species = "Cradily", level = 47, moves = ["Giga Drain", "Gastro Acid", "Amnesia", "Energy Ball"] }], required = false },
   { name = "Expert Theodore", location = "Victory Road B1F (return)", team = [{ species = "Sawk", level = 47, moves = ["Bulk Up", "Retaliate", "Endure", "Quick Guard"] }], sprite = "/trainer-portraits.png#623", required = true },
+  { name = "Ace Trainer Vito", location = "Victory Road B1F", team = [{ species = "Electrode", level = 44, moves = ["Self-Destruct", "Light Screen", "Magnet Rise", "Discharge"] }, { species = "Swalot", level = 44, moves = ["Spit Up", "Swallow", "Sludge Bomb", "Gastro Acid"] }, { species = "Darmanitan", level = 44, moves = ["Belly Drum", "Flare Blitz", "Hammer Arm", "Taunt"] }], required = false },
+  { name = "Dragon Tamer Egon", location = "Victory Road B1F", team = [{ species = "Kingdra", level = 47, moves = ["Focus Energy", "Brine", "Agility", "Dragon Pulse"] }], required = false },
 ]
 
 [[stages.entries.steps]]
@@ -2879,3 +3075,87 @@ suggestions = ["Donphan", "Forretress", "Kricketune", "Stantler", "Rufflet", "Vu
 "Spit Up" = { type = "Normal", category = "special", accuracy = 100, pp = 10 }
 "Cross Chop" = { type = "Fighting", category = "physical", power = 100, accuracy = 80, pp = 5 }
 "Thrash" = { type = "Normal", category = "physical", power = 120, accuracy = 100, pp = 10 }
+"Acid" = { type = "Poison", category = "special", power = 40, accuracy = 100, pp = 30 }
+"Acid Spray" = { type = "Poison", category = "special", power = 40, accuracy = 100, pp = 20 }
+"Air Slash" = { type = "Flying", category = "special", power = 75, accuracy = 95, pp = 15 }
+"Baby-Doll Eyes" = { type = "Fairy", category = "status", accuracy = 100, pp = 30 }
+"Barrier" = { type = "Psychic", category = "status", pp = 20 }
+"Beat Up" = { type = "Dark", category = "physical", accuracy = 100, pp = 10 }
+"Belly Drum" = { type = "Normal", category = "status", pp = 10 }
+"Bug Buzz" = { type = "Bug", category = "special", power = 90, accuracy = 100, pp = 10 }
+"Constrict" = { type = "Normal", category = "physical", power = 10, accuracy = 100, pp = 35 }
+"Copycat" = { type = "Normal", category = "status", pp = 20 }
+"Cosmic Power" = { type = "Psychic", category = "status", pp = 20 }
+"Dizzy Punch" = { type = "Normal", category = "physical", power = 70, accuracy = 100, pp = 10 }
+"Dragon Rage" = { type = "Dragon", category = "special", accuracy = 100, pp = 10 }
+"Drill Run" = { type = "Ground", category = "physical", power = 80, accuracy = 95, pp = 10 }
+"Echoed Voice" = { type = "Normal", category = "special", power = 40, accuracy = 100, pp = 15 }
+"Electro Ball" = { type = "Electric", category = "special", accuracy = 100, pp = 10 }
+"Energy Ball" = { type = "Grass", category = "special", power = 90, accuracy = 100, pp = 10 }
+"Fake Tears" = { type = "Dark", category = "status", accuracy = 100, pp = 20 }
+"Fire Fang" = { type = "Fire", category = "physical", power = 65, accuracy = 95, pp = 15 }
+"Flare Blitz" = { type = "Fire", category = "physical", power = 120, accuracy = 100, pp = 15 }
+"Frost Breath" = { type = "Ice", category = "special", power = 60, accuracy = 90, pp = 10 }
+"Gastro Acid" = { type = "Poison", category = "status", accuracy = 100, pp = 10 }
+"Glare" = { type = "Normal", category = "status", accuracy = 100, pp = 30 }
+"Gravity" = { type = "Psychic", category = "status", pp = 5 }
+"Gust" = { type = "Flying", category = "special", power = 40, accuracy = 100, pp = 35 }
+"Hammer Arm" = { type = "Fighting", category = "physical", power = 100, accuracy = 90, pp = 10 }
+"Heal Pulse" = { type = "Psychic", category = "status", pp = 10 }
+"Hidden Power" = { type = "Normal", category = "special", power = 60, accuracy = 100, pp = 15 }
+"Horn Attack" = { type = "Normal", category = "physical", power = 65, accuracy = 100, pp = 25 }
+"Hurricane" = { type = "Flying", category = "special", power = 110, accuracy = 70, pp = 10 }
+"Ingrain" = { type = "Grass", category = "status", pp = 20 }
+"Leaf Tornado" = { type = "Grass", category = "special", power = 65, accuracy = 90, pp = 10 }
+"Leech Life" = { type = "Bug", category = "physical", power = 20, accuracy = 100, pp = 15 }
+"Magic Coat" = { type = "Psychic", category = "status", pp = 15 }
+"Magnet Rise" = { type = "Electric", category = "status", pp = 10 }
+"Metal Sound" = { type = "Steel", category = "status", accuracy = 85, pp = 40 }
+"Miracle Eye" = { type = "Psychic", category = "status", pp = 40 }
+"Mirror Move" = { type = "Flying", category = "status", pp = 20 }
+"Moonlight" = { type = "Fairy", category = "status", pp = 5 }
+"Mud Slap" = { type = "Ground", category = "special", power = 20, accuracy = 100, pp = 10 }
+"Nasty Plot" = { type = "Dark", category = "status", pp = 20 }
+"Natural Gift" = { type = "Normal", category = "physical", accuracy = 100, pp = 15 }
+"Nature Power" = { type = "Normal", category = "status", pp = 20 }
+"Night Shade" = { type = "Ghost", category = "special", accuracy = 100, pp = 15 }
+"Nuzzle" = { type = "Electric", category = "physical", power = 20, accuracy = 100, pp = 20 }
+"Poison Gas" = { type = "Poison", category = "status", accuracy = 90, pp = 40 }
+"Poison Jab" = { type = "Poison", category = "physical", power = 80, accuracy = 100, pp = 20 }
+"Poison Sting" = { type = "Poison", category = "physical", power = 15, accuracy = 100, pp = 35 }
+"Punishment" = { type = "Dark", category = "physical", accuracy = 100, pp = 5 }
+"Razor Leaf" = { type = "Grass", category = "physical", power = 55, accuracy = 95, pp = 25 }
+"Razor Wind" = { type = "Normal", category = "special", power = 80, accuracy = 100, pp = 10 }
+"Reflect Type" = { type = "Normal", category = "status", pp = 15 }
+"Refresh" = { type = "Normal", category = "status", pp = 20 }
+"Rock Polish" = { type = "Rock", category = "status", pp = 20 }
+"Round" = { type = "Normal", category = "special", power = 60, accuracy = 100, pp = 15 }
+"Sandstorm" = { type = "Rock", category = "status", pp = 10 }
+"Self-Destruct" = { type = "Normal", category = "physical", power = 200, accuracy = 100, pp = 5 }
+"Signal Beam" = { type = "Bug", category = "special", power = 75, accuracy = 100, pp = 15 }
+"Silver Wind" = { type = "Bug", category = "special", power = 60, accuracy = 100, pp = 5 }
+"Slack Off" = { type = "Normal", category = "status", pp = 10 }
+"Sleep Powder" = { type = "Grass", category = "status", accuracy = 75, pp = 15 }
+"Smack Down" = { type = "Rock", category = "physical", power = 50, accuracy = 100, pp = 15 }
+"Smelling Salts" = { type = "Normal", category = "physical", power = 70, accuracy = 100, pp = 10 }
+"Smog" = { type = "Poison", category = "special", power = 30, accuracy = 70, pp = 20 }
+"Sonic Boom" = { type = "Normal", category = "special", accuracy = 90, pp = 20 }
+"Splash" = { type = "Normal", category = "status", pp = 40 }
+"Stealth Rock" = { type = "Rock", category = "status", pp = 20 }
+"Storm Throw" = { type = "Fighting", category = "physical", power = 60, accuracy = 100, pp = 10 }
+"Struggle Bug" = { type = "Bug", category = "special", power = 50, accuracy = 100, pp = 20 }
+"Submission" = { type = "Fighting", category = "physical", power = 80, accuracy = 80, pp = 20 }
+"Sweet Scent" = { type = "Normal", category = "status", accuracy = 100, pp = 20 }
+"Tail Glow" = { type = "Bug", category = "status", pp = 20 }
+"Tail Whip" = { type = "Normal", category = "status", accuracy = 100, pp = 30 }
+"Thunder Shock" = { type = "Electric", category = "special", power = 40, accuracy = 100, pp = 30 }
+"Thunderbolt" = { type = "Electric", category = "special", power = 90, accuracy = 100, pp = 15 }
+"Toxic Spikes" = { type = "Poison", category = "status", pp = 20 }
+"Twister" = { type = "Dragon", category = "special", power = 40, accuracy = 100, pp = 20 }
+"Venoshock" = { type = "Poison", category = "special", power = 65, accuracy = 100, pp = 10 }
+"Vise Grip" = { type = "Normal", category = "physical", power = 55, accuracy = 100, pp = 30 }
+"Vital Throw" = { type = "Fighting", category = "physical", power = 70, pp = 10 }
+"Water Sport" = { type = "Water", category = "status", pp = 15 }
+"Weather Ball" = { type = "Normal", category = "special", power = 50, accuracy = 100, pp = 10 }
+"Wish" = { type = "Normal", category = "status", pp = 10 }
+"Pin Missile" = { type = "Bug", category = "physical", power = 25, accuracy = 95, pp = 20 }
