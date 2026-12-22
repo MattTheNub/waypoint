@@ -1411,24 +1411,6 @@ area = "Poni Coast"
 suggestions = ["Alolan Dugtrio"]
 
 [[stages.entries]]
-id = "seafolk-village-poni-gauntlet-lock"
-type = "area_lock"
-start = "Seafolk Village Pokémon Center"
-end = "Seafolk Village Pokémon Center"
-
-[[stages.entries.steps]]
-name = "Poni Grove"
-
-[[stages.entries.steps]]
-name = "Poni Plains"
-
-[[stages.entries.steps]]
-name = "Poni Coast"
-
-[[stages.entries.steps]]
-name = "Poni Gauntlet"
-
-[[stages.entries]]
 id = "poni-gauntlet"
 type = "encounter"
 name = "Poni Gauntlet"

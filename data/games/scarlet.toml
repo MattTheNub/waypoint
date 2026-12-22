@@ -1452,26 +1452,6 @@ sprite = "/trainer-portraits.png#353"
 team = [{ species = "Lycanroc", level = 65, ability = "Sand Rush", moves = ["Accelerock", "Drill Run", "Stealth Rock", "Stone Edge"] }, { species = "Goodra", level = 65, ability = "Sap Sipper", moves = ["Dragon Pulse", "Muddy Water", "Ice Beam", "Sludge Bomb"] }, { species = "Dudunsparce", level = 65, ability = "Serene Grace", moves = ["Hyper Drill", "Drill Run", "Dragon Rush", "Coil"] }, { species = "Orthworm", level = 65, ability = "Earth Eater", moves = ["Iron Tail", "Body Press", "Earthquake", "Rock Blast"] }, { species = "Pawmot", level = 65, ability = "Volt Absorb", moves = ["Double Shock", "Close Combat", "Ice Punch", "Quick Attack"] }, { species = "Quaquaval", level = 66, ability = "Torrent", moves = ["Brick Break", "Aqua Step", "Aerial Ace", "Ice Spinner"] }]
 
 [[stages.entries]]
-id = "area-zero-lock"
-type = "area_lock"
-location = "Area Zero"
-
-[[stages.entries.steps]]
-name = "Research Station No. 1"
-
-[[stages.entries.steps]]
-name = "Research Station No. 2"
-
-[[stages.entries.steps]]
-name = "Research Station No. 3"
-
-[[stages.entries.steps]]
-name = "Research Station No. 4"
-
-[[stages.entries.steps]]
-name = "Zero Lab"
-
-[[stages.entries]]
 id = "area-zero"
 type = "encounter"
 name = "Area Zero"

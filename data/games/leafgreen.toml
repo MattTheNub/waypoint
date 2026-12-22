@@ -1090,18 +1090,6 @@ team = [{ species = "Pidgeot", level = 59, ability = "Keen Eye", moves = ["Aeria
 name = "Postgame"
 
 [[stages.entries]]
-id = "one-island-mt-ember-lock"
-type = "area_lock"
-start = "One Island Pokémon Center"
-end = "One Island Pokémon Center"
-
-[[stages.entries.steps]]
-name = "Kindle Road"
-
-[[stages.entries.steps]]
-name = "Mt. Ember"
-
-[[stages.entries]]
 id = "four-island"
 type = "encounter"
 name = "Four Island"
@@ -1114,18 +1102,6 @@ type = "encounter"
 name = "Five Island"
 area = "Five Island"
 suggestions = ["Tentacool", "Hoppip", "Tentacruel", "Magikarp", "Krabby", "Staryu", "Gyarados", "Kingler", "Slowpoke"]
-
-[[stages.entries]]
-id = "five-island-rocket-warehouse-lock"
-type = "area_lock"
-start = "Five Island Pokémon Center"
-end = "Five Island Pokémon Center"
-
-[[stages.entries.steps]]
-name = "Five Isle Meadow"
-
-[[stages.entries.steps]]
-name = "Rocket Warehouse"
 
 [[stages.entries]]
 id = "six-island"

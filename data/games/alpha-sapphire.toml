@@ -1727,50 +1727,6 @@ sprite = "/trainer-portraits.png#407"
 name = "Postgame"
 
 [[stages.entries]]
-id = "rustboro-city-devon-corporation-lock"
-type = "area_lock"
-start = "Rustboro City Pokémon Center"
-end = "Rustboro City Pokémon Center"
-
-[[stages.entries.steps]]
-name = "Devon Corporation"
-trainers = [
-  { name = "Team Aqua Grunt", location = "Devon Corporation", required = true, team = [{ species = "Mightyena", level = 48 }, { species = "Golbat", level = 50 }], sprite = "/trainer-portraits.png#626" },
-  { name = "Team Aqua Grunt", warning_before = "No party change", location = "Devon Corporation", required = true, team = [{ species = "Muk", level = 51 }], sprite = "/trainer-portraits.png#626" },
-  { name = "Team Aqua Grunt", warning_before = "No party change", location = "Devon Corporation", required = true, team = [{ species = "Golbat", level = 49 }, { species = "Sharpedo", level = 49 }], sprite = "/trainer-portraits.png#626" },
-]
-
-[[stages.entries]]
-id = "mossdeep-space-center-lock"
-type = "area_lock"
-start = "Mossdeep City Pokémon Center"
-end = "Mossdeep City Pokémon Center"
-
-[[stages.entries.steps]]
-name = "Mossdeep Space Center"
-
-[[stages.entries]]
-id = "lilycove-delta-hideout-lock"
-type = "area_lock"
-start = "Lilycove City Pokémon Center"
-end = "Lilycove City Pokémon Center"
-
-[[stages.entries.steps]]
-name = "Aqua Hideout"
-
-[[stages.entries]]
-id = "pacifidlog-town-delta-sky-pillar-lock"
-type = "area_lock"
-start = "Pacifidlog Town Pokémon Center"
-end = "Pacifidlog Town Pokémon Center"
-
-[[stages.entries.steps]]
-name = "Route 131"
-
-[[stages.entries.steps]]
-name = "Sky Pillar"
-
-[[stages.entries]]
 id = "s-s-tidal"
 type = "encounter"
 name = "S.S. Tidal"

@@ -263,9 +263,7 @@ fn alola_story_gauntlets_are_in_progression_order() {
 		assert_eq!(route.stops()[0].name, "Aether Paradise");
 
 		if version.starts_with("ultra-") {
-			let castle = position("aether-paradise-team-rockets-castle-lock");
-			assert!(position("lusamine") < castle && castle < position("giovanni"));
-			assert_eq!(route.required_trainer_count(), 17);
+			assert!(position("lusamine") < position("giovanni"));
 			assert_eq!(
 				game.containing_lock("lusamine"),
 				Some("malie-city-aether-paradise-lock")
@@ -278,6 +276,23 @@ fn alola_story_gauntlets_are_in_progression_order() {
 				assert_eq!(employee.name, "Aether Foundation Employee");
 				assert!(!employee.team.is_empty());
 				assert!(employee.sprite.is_some());
+			}
+		}
+	}
+}
+
+#[test]
+fn postgame_stages_have_no_area_locks() {
+	use nuzlocke_core::Detail;
+
+	for game in bundled_games().unwrap().values() {
+		for stage in &game.stages {
+			if stage.name.eq_ignore_ascii_case("postgame") {
+				assert!(
+					stage.entries.iter().all(|entry| !matches!(entry.detail, Detail::AreaLock { .. })),
+					"{} has a postgame area lock",
+					game.id
+				);
 			}
 		}
 	}

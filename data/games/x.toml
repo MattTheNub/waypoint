@@ -1163,18 +1163,6 @@ sprite = "/trainer-portraits.png#242"
 name = "Postgame"
 
 [[stages.entries]]
-id = "lumiose-city-lookers-bureau-lock"
-type = "area_lock"
-start = "Lumiose City Pokémon Center"
-end = "Lumiose City Pokémon Center"
-
-[[stages.entries.steps]]
-name = "Looker Bureau"
-
-[[stages.entries.steps]]
-name = "Lysandre Labs"
-
-[[stages.entries]]
 id = "terminus-cave"
 type = "encounter"
 name = "Terminus Cave"

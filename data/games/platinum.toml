@@ -1912,21 +1912,6 @@ sprite = "/trainer-portraits.png#240"
 name = "Postgame"
 
 [[stages.entries]]
-id = "survival-area-stark-mountain-lock"
-type = "area_lock"
-start = "Survival Area Pokémon Center"
-end = "Survival Area Pokémon Center"
-
-[[stages.entries.steps]]
-name = "Route 226"
-
-[[stages.entries.steps]]
-name = "Route 227"
-
-[[stages.entries.steps]]
-name = "Stark Mountain"
-
-[[stages.entries]]
 id = "snowpoint-temple"
 type = "encounter"
 name = "Snowpoint Temple"

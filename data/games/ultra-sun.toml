@@ -2036,29 +2036,6 @@ area = "Poni Grove"
 suggestions = ["Eelektross", "Blacephalon", "Buneary", "Trumbeak", "Zoroark", "Heracross", "Pinsir", "Riolu", "Toucannon", "Lopunny", "Happiny", "Lucario"]
 
 [[stages.entries]]
-id = "aether-paradise-team-rockets-castle-lock"
-type = "area_lock"
-start = "Hau’oli City Pokémon Center"
-end = "Hau’oli City Pokémon Center"
-
-[[stages.entries.steps]]
-name = "Aether Paradise"
-trainers = [
-  { format = "multi", name = "Faba & Employee", team = [{ species = "Hypno", level = 63, ability = "Insomnia", moves = ["Psychic", "Hypnosis", "Focus Blast", "Dream Eater"] }, { species = "Claydol", level = 63, ability = "Levitate", moves = ["Earth Power", "Extrasensory", "Ancient Power", "Grass Knot"] }, { species = "Bruxish", level = 63, ability = "Strong Jaw", moves = ["Aqua Jet", "Crunch", "Psychic Fangs", "Waterfall"] }, { species = "Granbull", level = 61, ability = "Intimidate", moves = ["Snarl"] }, { species = "Scrafty", level = 61, ability = "Intimidate", moves = ["Snarl"] }, { species = "Shiinotic", level = 61, ability = "Effect Spore", moves = ["Spore", "Dazzling Gleam"] }], sprite = "/trainer-portraits.png#253", required = true, location = "Aether Paradise", battle = "faba-employee-2" },
-]
-
-[[stages.entries.steps]]
-name = "Team Rocket’s Castle"
-trainers = [
-  { name = "Maxie", team = [{ species = "Mightyena", level = 64, ability = "Intimidate", moves = ["Crunch", "Fire Fang", "Thunder Fang", "Ice Fang"] }, { species = "Crobat", level = 64, ability = "Inner Focus", moves = ["Air Slash", "Dark Pulse", "Toxic", "Sludge Bomb"] }, { species = "Weezing", level = 64, ability = "Levitate", moves = ["Sludge Bomb", "Thunderbolt", "Shadow Ball", "Pain Split"] }, { species = "Camerupt", level = 64, ability = "Magma Armor", moves = ["Earthquake", "Stone Edge", "Flamethrower", "Flash Cannon"] }, { species = "Groudon", level = 66, ability = "Drought", moves = ["Earthquake", "Flamethrower", "Ancient Power", "Solar Beam"] }], sprite = "/trainer-portraits.png#333", required = true, location = "Team Rocket’s Castle", battle = "maxie" },
-  { name = "Archie", team = [{ species = "Mightyena", level = 64, ability = "Intimidate", moves = ["Crunch", "Fire Fang", "Thunder Fang", "Ice Fang"] }, { species = "Crobat", level = 64, ability = "Inner Focus", moves = ["Air Slash", "Dark Pulse", "Toxic", "Sludge Bomb"] }, { species = "Muk", level = 64, ability = "Poison Touch", moves = ["Gunk Shot", "Fire Punch", "Thunder Punch", "Ice Punch"] }, { species = "Sharpedo", level = 64, ability = "Rough Skin", moves = ["Night Slash", "Liquidation", "Ice Fang", "Poison Fang"] }, { species = "Kyogre", level = 66, ability = "Drizzle", moves = ["Hydro Pump", "Ice Beam", "Ancient Power", "Thunder"] }], sprite = "/trainer-portraits.png#188", required = true, location = "Team Rocket’s Castle", battle = "archie" },
-  { name = "Cyrus", team = [{ species = "Houndoom", level = 65, ability = "Early Bird", moves = ["Fire Blast", "Dark Pulse", "Sludge Bomb", "Shadow Ball"] }, { species = "Honchkrow", level = 65, ability = "Insomnia", moves = ["Night Slash", "Sky Attack", "Heat Wave", "Icy Wind"] }, { species = "Crobat", level = 65, ability = "Inner Focus", moves = ["Cross Poison", "Zen Headbutt", "X-Scissor", "Super Fang"] }, { species = "Weavile", level = 65, ability = "Pressure", moves = ["Night Slash", "Quick Attack", "Ice Punch", "Brick Break"] }, { species = "Dialga", level = 67, ability = "Pressure", moves = ["Roar of Time", "Flash Cannon", "Earth Power", "Thunderbolt"] }], sprite = "/trainer-portraits.png#241", required = true, location = "Team Rocket’s Castle", battle = "cyrus" },
-  { name = "Lysandre", team = [{ species = "Mienshao", level = 65, ability = "Inner Focus", moves = ["Fake Out", "Dual Chop", "High Jump Kick", "U-turn"] }, { species = "Honchkrow", level = 65, ability = "Insomnia", moves = ["Dark Pulse", "Heat Wave", "Psychic", "Shadow Ball"] }, { species = "Pyroar", level = 65, ability = "Rivalry", moves = ["Flamethrower", "Will-O-Wisp", "Hyper Voice", "Snarl"] }, { species = "Gyarados", level = 65, ability = "Intimidate", item = "Gyaradosite", moves = ["Crunch", "Waterfall", "Earthquake", "Stone Edge"] }, { species = "Xerneas", level = 67, ability = "Fairy Aura", moves = ["Geomancy", "Moonblast", "Thunderbolt", "Psyshock"] }], sprite = "/trainer-portraits.png#323", required = true, location = "Team Rocket’s Castle", battle = "lysandre" },
-  { name = "Ghetsis", team = [{ species = "Cofagrigus", level = 66, ability = "Mummy", moves = ["Will-O-Wisp", "Shadow Ball", "Power Split", "Dark Pulse"] }, { species = "Bouffalant", level = 66, ability = "Reckless", moves = ["Head Charge", "Poison Jab", "Earthquake", "Megahorn"] }, { species = "Bisharp", level = 66, ability = "Defiant", moves = ["Iron Head", "Night Slash", "Stone Edge", "X-Scissor"] }, { species = "Hydreigon", level = 66, ability = "Levitate", moves = ["Dragon Pulse", "Hyper Voice", "Dark Pulse", "Surf"] }, { species = "Zekrom", level = 68, ability = "Teravolt", moves = ["Bolt Strike", "Hyper Voice", "Dragon Claw", "Zen Headbutt"] }], sprite = "/trainer-portraits.png#262", required = true, location = "Team Rocket’s Castle", battle = "ghetsis" },
-  { name = "Giovanni", team = [{ species = "Dugtrio", level = 68, ability = "Sand Veil", item = "Smooth Rock", moves = ["Sandstorm", "Earthquake", "Sucker Punch", "Stealth Rock"] }, { species = "Nidoking", level = 68, ability = "Poison Point", moves = ["Earthquake", "Poison Jab", "Throat Chop", "Aqua Tail"] }, { species = "Nidoqueen", level = 68, ability = "Poison Point", moves = ["Surf", "Sludge Wave", "Earth Power", "Flamethrower"] }, { species = "Rhyperior", level = 68, ability = "Lightning Rod", moves = ["Megahorn", "Earthquake", "Stone Edge", "Thunder Punch"] }, { species = "Mewtwo", level = 70, ability = "Pressure", item = "Mewtwonite X", moves = ["Zen Headbutt", "Earthquake", "Stone Edge", "Drain Punch"] }], sprite = "/trainer-portraits.png#267", required = true, location = "Team Rocket’s Castle", battle = "giovanni" },
-]
-
-[[stages.entries]]
 id = "faba-employee-2"
 type = "battle"
 format = "multi"
@@ -2156,54 +2133,6 @@ type = "encounter"
 name = "Poni Coast"
 area = "Poni Coast"
 suggestions = ["Alolan Dugtrio"]
-
-[[stages.entries]]
-id = "seafolk-village-poni-gauntlet-lock"
-type = "area_lock"
-start = "Seafolk Village Pokémon Center"
-end = "Seafolk Village Pokémon Center"
-
-[[stages.entries.steps]]
-name = "Poni Grove"
-trainers = [
-  { name = "Black Belt Roy", location = "Poni Grove", team = [{ species = "Mienshao", level = 56, nature = 3, moves = ["U-turn", "Wide Guard", "Bounce", "High Jump Kick"] }], sprite = "/trainer-portraits.png#133" },
-  { name = "Ace Trainer Jackson", location = "Poni Grove", team = [{ species = "Huntail", level = 56, ability = "Swift Swim", nature = 12, moves = ["Crunch", "Aqua Tail", "Coil", "Hydro Pump"] }, { species = "Alolan Marowak", level = 56, nature = 12, moves = ["Fling", "Stomping Tantrum", "Endeavor", "Flare Blitz"] }, { species = "Braviary", level = 57, nature = 12, moves = ["Air Slash", "Crush Claw", "Sky Drop", "Whirlwind"] }], sprite = "/trainer-portraits.png#160" },
-]
-
-[[stages.entries.steps]]
-name = "Poni Plains"
-trainers = [
-  { name = "Pokémon Trainer Dexio", location = "Poni Plains", team = [{ species = "Espeon", level = 60, ability = "Synchronize", nature = 12, moves = ["Psychic", "Shadow Ball", "Dazzling Gleam", "Power Swap"] }, { species = "Alolan Raichu", level = 60, ability = "Surge Surfer", nature = 12, moves = ["Psychic", "Thunderbolt", "Light Screen", "Reflect"] }, { species = "Slowking", level = 60, ability = "Own Tempo", nature = 12, moves = ["Psychic", "Power Gem", "Ice Beam", "Flamethrower"] }, { species = "Metagross", level = 60, ability = "Clear Body", nature = 12, moves = ["Meteor Mash", "Zen Headbutt", "Bullet Punch", "Brick Break"] }, { species = "Alakazam", level = 60, ability = "Synchronize", nature = 12, item = "Alakazite", moves = ["Psychic", "Psyshock", "Focus Blast", "Energy Ball"] }], sprite = "/trainer-portraits.png#134" },
-  { name = "Veteran Leon", location = "Poni Plains", team = [{ species = "Skarmory", level = 59, ability = "Sturdy", nature = 3, moves = ["Slash", "Night Slash", "Sky Drop"] }, { species = "Araquanid", level = 59, ability = "Water Bubble", nature = 3, moves = ["Liquidation", "Lunge", "Crunch"] }, { species = "Electivire", level = 59, ability = "Motor Drive", nature = 3, moves = ["Fire Punch", "Thunder Punch", "Brick Break"] }], sprite = "/trainer-portraits.png#171" },
-  { name = "Ace Trainer Angela", location = "Poni Plains", team = [{ species = "Gorebyss", level = 58, ability = "Swift Swim", nature = 12, moves = ["Psychic", "Aqua Tail", "Coil", "Hydro Pump"] }, { species = "Lurantis", level = 59, ability = "Leaf Guard", nature = 12, moves = ["Slash", "Sweet Scent", "Solar Blade", "Sunny Day"] }], sprite = "/trainer-portraits.png#156" },
-  { name = "Hiker Ryan", location = "Poni Plains", team = [{ species = "Aerodactyl", level = 57, nature = 12, moves = ["Crunch", "Take Down", "Sky Drop", "Iron Head"] }], sprite = "/trainer-portraits.png#173" },
-  { name = "Police Officer Sheriff", location = "Poni Plains", team = [{ species = "Stoutland", level = 58, ability = "Intimidate", nature = 12, moves = ["Roar", "Retaliate", "Reversal", "Last Resort"] }], sprite = "/trainer-portraits.png#132" },
-  { name = "Ace Trainer Cole", location = "Poni Plains", team = [{ species = "Druddigon", level = 58, ability = "Rough Skin", nature = 15, moves = ["Dragon Claw", "Night Slash", "Slash"] }, { species = "Dragalge", level = 58, ability = "Poison Point", nature = 15, moves = ["Dragon Pulse", "Hydro Pump", "Sludge Bomb"] }, { species = "Kommo-o", level = 59, ability = "Soundproof", nature = 15, item = "Dragonium Z", moves = ["Dragon Claw", "Close Combat", "Dragon Dance"] }], sprite = "/trainer-portraits.png#160" },
-]
-
-[[stages.entries.steps]]
-name = "Poni Coast"
-trainers = [
-  { name = "Sightseer Steve", location = "Poni Coast", team = [{ species = "Exeggutor", level = 59, ability = "Chlorophyll", nature = 12, moves = ["Psyshock", "Egg Bomb", "Wood Hammer", "Leaf Storm"] }], sprite = "/trainer-portraits.png#115" },
-  { name = "Punk Girl Reika", location = "Poni Coast", team = [{ species = "Alolan Exeggutor", level = 59, ability = "Frisk", nature = 12, moves = ["Psyshock", "Egg Bomb", "Wood Hammer", "Leaf Storm"] }], sprite = "/trainer-portraits.png#141" },
-  { name = "Youth Athlete Anton", location = "Poni Coast", team = [{ species = "Alolan Sandslash", level = 58, ability = "Snow Cloak", nature = 12, moves = ["Slash", "Defense Curl", "Ice Ball", "Metal Claw"] }], sprite = "https://archives.bulbagarden.net/media/upload/d/d1/VSYouth_Athlete_M_SM.png" },
-  { name = "Sightseer Devin", location = "Poni Coast", team = [{ species = "Geodude", level = 59, nature = 12, moves = ["Earthquake", "Explosion", "Double-Edge", "Stone Edge"] }, { species = "Graveler", level = 59, nature = 12, moves = ["Earthquake", "Explosion", "Double-Edge", "Stone Edge"] }, { species = "Golem", level = 59, nature = 12, moves = ["Earthquake", "Explosion", "Double-Edge", "Stone Edge"] }], sprite = "/trainer-portraits.png#115" },
-  { name = "Sightseer Noriko", location = "Poni Coast", team = [{ species = "Ninetales", level = 59, ability = "Flash Fire", nature = 12, moves = ["Flamethrower", "Quick Attack", "Confuse Ray", "Safeguard"] }, { species = "Sandslash", level = 59, ability = "Sand Veil", nature = 12, moves = ["Gyro Ball", "Swords Dance", "Sandstorm", "Earthquake"] }], sprite = "/trainer-portraits.png#116" },
-  { name = "Firefighter Aiden", location = "Poni Coast", team = [{ species = "Octillery", level = 60, nature = 12, moves = ["Ice Beam", "Bullet Seed", "Hydro Pump", "Hyper Beam"] }, { species = "Clawitzer", level = 60, ability = "Mega Launcher", nature = 12, moves = ["Water Pulse", "Smack Down", "Aqua Jet", "Muddy Water"] }], sprite = "/trainer-portraits.png#166" },
-]
-
-[[stages.entries.steps]]
-name = "Poni Gauntlet"
-trainers = [
-  { name = "Scientist Kyle", location = "Poni Gauntlet", team = [{ species = "Ditto", level = 61, ability = "Imposter", nature = 12, moves = ["Transform"] }, { species = "Porygon-Z", level = 61, nature = 12, moves = ["Discharge", "Lock-On", "Tri Attack", "Magic Coat"] }], sprite = "/trainer-portraits.png#120" },
-  { name = "Veteran Sheri", location = "Poni Gauntlet", team = [{ species = "Jellicent", level = 63, ability = "Cursed Body", nature = 20, moves = ["Water Spout", "Shadow Ball", "Surf"] }, { species = "Pyroar", level = 63, ability = "Rivalry", nature = 15, moves = ["Hyper Voice", "Fire Blast"] }, { species = "Froslass", level = 63, ability = "Snow Cloak", nature = 10, moves = ["Shadow Ball", "Blizzard", "Ice Shard"] }], sprite = "/trainer-portraits.png#149" },
-  { name = "Backpacker Yuho", location = "Poni Gauntlet", team = [{ species = "Ambipom", level = 61, nature = 12, moves = ["Double Hit", "Fling", "Nasty Plot", "Last Resort"] }], sprite = "https://archives.bulbagarden.net/media/upload/e/e4/VSBackpacker_F_SM.png" },
-  { name = "Punk Guy Troy", location = "Poni Gauntlet", team = [{ species = "Honchkrow", level = 61, nature = 12, moves = ["Swagger", "Nasty Plot", "Foul Play", "Night Slash"] }], sprite = "/trainer-portraits.png#135" },
-  { name = "Punk Girl Marie", location = "Poni Gauntlet", team = [{ species = "Lycanroc (Midnight)", level = 61, nature = 12, moves = ["Scary Face", "Crunch", "Rock Climb", "Stone Edge"] }], sprite = "/trainer-portraits.png#141" },
-  { name = "Veteran Tsunekazu", location = "Poni Gauntlet", team = [{ species = "Houndoom", level = 63, ability = "Flash Fire", nature = 15, moves = ["Flamethrower", "Dark Pulse", "Shadow Ball", "Sludge Bomb"] }, { species = "Magmortar", level = 63, ability = "Flame Body", nature = 3, moves = ["Thunder Punch", "Fire Punch", "Brick Break"] }, { species = "Volcarona", level = 63, ability = "Flame Body", nature = 15, moves = ["Bug Buzz", "Heat Wave", "Hurricane"] }], sprite = "/trainer-portraits.png#171" },
-  { name = "Veteran Nobuko", location = "Poni Gauntlet", team = [{ species = "Comfey", level = 63, ability = "Flower Veil", nature = 20, moves = ["Floral Healing", "Light Screen", "Sunny Day", "Draining Kiss"] }, { species = "Whimsicott", level = 63, nature = 20, moves = ["Helping Hand", "Sunny Day", "Solar Beam", "Dazzling Gleam"], ability = "Chlorophyll" }, { species = "Lilligant", level = 63, ability = "Chlorophyll", nature = 20, moves = ["Sunny Day", "Helping Hand", "After You", "Solar Beam"] }], sprite = "/trainer-portraits.png#149" },
-  { name = "Black Belt Tracy", location = "Poni Gauntlet", team = [{ species = "Hawlucha", level = 62, nature = 3, moves = ["High Jump Kick", "Sky Attack", "Sky Drop", "Swords Dance"] }, { species = "Machamp", level = 62, nature = 3, moves = ["Bulk Up", "Cross Chop", "Scary Face", "Dynamic Punch"] }], sprite = "/trainer-portraits.png#133" },
-]
 
 [[stages.entries]]
 id = "poni-gauntlet"
