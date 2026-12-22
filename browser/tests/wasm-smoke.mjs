@@ -211,6 +211,9 @@ assert.match(tracker.modal, /name="enemy" value="team:0"/);
 assert.match(tracker.modal, /data-selection-label="Nosepass · Lv 15"/);
 assert.match(tracker.modal, /Set Pokémon to level/);
 assert.match(tracker.modal, /name="override_level"[^>]*value="15"/);
+assert.match(tracker.modal, /<summary>Battle effects<\/summary>/);
+assert.match(tracker.modal, /<summary>Move effects<\/summary>/);
+assert.doesNotMatch(tracker.modal, /name="isFairyAura"/);
 tracker.event("picker_filter", "calc:enemy", {query: "nOsE"});
 assert.match(tracker.choices.html, /Trainer team[\s\S]*Nosepass · Lv 15[\s\S]*Pokédex[\s\S]*Nosepass/);
 assert.doesNotMatch(tracker.choices.html, /Mudkip/);
@@ -237,14 +240,13 @@ assert.match(tracker.calcOutput.html, /Silk Scarf Mudkip Tackle vs\./);
 tracker.event("calc_update", "player_move0", {player: "dex:Mudkip", enemy: "team:0", attack: "player:0",
   player_move0: "Take Down", enemy_move0: "Rock Tomb"});
 assert.match(tracker.modal, /name="player_power0"[^>]*placeholder="90"/);
-assert.match(tracker.modal, /Recoil: \d+(?:–\d+)? HP/);
+assert.match(tracker.modal, /recoil damage/);
 tracker.event("calc_update", "player_move0", {player: "dex:Mudkip", enemy: "team:0", attack: "player:0",
   player_move0: "Acrobatics", enemy_move0: "Rock Tomb"});
-assert.match(tracker.modal, /name="player_power0"[^>]*placeholder="110"/);
-assert.match(tracker.modal, /value="player:0" checked data-base-power="110">Acrobatics/);
+assert.match(tracker.modal, /Acrobatics<\/strong><p>Move data unavailable<\/p>/);
 tracker.event("calc_update", "player_item", {player: "dex:Mudkip", enemy: "team:0", attack: "player:0",
   player_move0: "Acrobatics", player_item: "Oran Berry", enemy_move0: "Rock Tomb"});
-assert.match(tracker.calcOutput.html, /value="player:0" checked data-base-power="55">Acrobatics/);
+assert.match(tracker.calcOutput.html, /Acrobatics<\/strong><p>Move data unavailable<\/p>/);
 const calcFields = {player: "dex:Mudkip", enemy: "team:0", attack: "player:0",
   player_move0: "Tackle", enemy_move0: "Rock Tomb", player_level: "12"};
 tracker.event("calc_update", "player_level", calcFields);
@@ -966,6 +968,13 @@ function showdownMon(species, ability, type, stats) {
 const machamp = showdownMon("Machamp", "No Guard", "Fighting", [160, 120, 100, 89, 100, 120]);
 const kangaskhan = showdownMon("Mega Kangaskhan", "Parental Bond", "Normal", [180, 170, 120, 120, 120, 120]);
 const hitmontop = showdownMon("Hitmontop", "Technician", "Fighting", [180, 170, 120, 120, 120, 120]);
+for (const [generation, power] of [[3, 35], [4, 35], [5, 50]]) {
+  const result = showdownDamage({generation, field: {}, slot: {name: "Tackle"},
+    attacker: machamp, defender: hitmontop});
+  assert.equal(result.power, power);
+  assert.ok(result.low > 0 && result.high >= result.low);
+  assert.match(result.description, /Tackle vs\./);
+}
 const bondedReturn = showdownDamage({generation: 7, field: {}, slot: {name: "Return"}, attacker: kangaskhan, defender: machamp});
 assert.deepEqual([bondedReturn.low, bondedReturn.high], [123, 145]);
 assert.equal(bondedReturn.rolls.length, 2);

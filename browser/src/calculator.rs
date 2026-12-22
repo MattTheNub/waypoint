@@ -34,6 +34,18 @@ const FIELD_CONDITIONS: &[(&str, &str)] = &[
 	("isDarkAura", "Dark Aura"),
 	("isAuraBreak", "Aura Break"),
 ];
+fn field_conditions(generation: u8) -> Vec<(&'static str, &'static str)> {
+	FIELD_CONDITIONS
+		.iter()
+		.copied()
+		.filter(|(key, _)| match *key {
+			"isGravity" => generation >= 4,
+			"isMagicRoom" | "isWonderRoom" => generation >= 5,
+			_ => generation >= 6,
+		})
+		.collect()
+}
+
 const SIDE_CONDITIONS: &[(&str, &str)] = &[
 	("isSR", "Stealth Rock"),
 	("isProtected", "Protect"),
@@ -48,6 +60,18 @@ const SIDE_CONDITIONS: &[(&str, &str)] = &[
 	("isFriendGuard", "Friend Guard"),
 	("isBattery", "Battery"),
 ];
+fn side_conditions(generation: u8) -> Vec<(&'static str, &'static str)> {
+	SIDE_CONDITIONS
+		.iter()
+		.copied()
+		.filter(|(key, _)| match *key {
+			"isSR" | "isTailwind" | "isFlowerGift" | "isPowerTrick" => generation >= 4,
+			"isFriendGuard" => generation >= 5,
+			"isBattery" => generation >= 7,
+			_ => true,
+		})
+		.collect()
+}
 const CONDITIONS: &[(&str, &str)] = &[
 	("none", "Healthy"),
 	("burn", "Burned"),
@@ -130,7 +154,7 @@ impl ShowdownSide {
 		self.flags = read_conditions(SIDE_CONDITIONS, read);
 	}
 
-	fn controls(&self, key: &str) -> String {
+	fn controls(&self, key: &str, generation: u8) -> String {
 		let gender = select_field(&format!("{key}_gender"), "Gender", &self.gender, GENDERS);
 		let switching = select_field(
 			&format!("{key}_switching"),
@@ -143,7 +167,11 @@ impl ShowdownSide {
 			"Ability active",
 			self.ability_on,
 		);
-		let flags = condition_controls(&format!("{key}_"), SIDE_CONDITIONS, &self.flags);
+		let flags = condition_controls(
+			&format!("{key}_"),
+			&side_conditions(generation),
+			&self.flags,
+		);
 		format!(
 			r#"<details class="calc-stats"><summary>Battle effects</summary>
 			<div class="calc-identity">{gender}{switching}
@@ -955,17 +983,6 @@ impl Calculator {
 	) -> Result<DamageReport, String> {
 		let attacker = &self.sides[from];
 		let defender = &self.sides[1 - from];
-		if game.generation != 7 {
-			return calculate_damage(
-				game,
-				&attacker.set,
-				&defender.set,
-				&slot.name,
-				&self.options(from, slot),
-			)
-			.map(DamageReport::Legacy)
-			.map_err(str::to_owned);
-		}
 		let mut field = json!(self.showdown_field);
 		field["gameType"] = json!(if self.doubles { "Doubles" } else { "Singles" });
 		field["weather"] = json!(match self.weather {
@@ -996,7 +1013,15 @@ impl Calculator {
 		match bridge::calculate_showdown(&request) {
 			Some(ShowdownResponse::Damage(damage)) => Ok(DamageReport::Showdown(damage)),
 			Some(ShowdownResponse::Error { error }) => Err(error),
-			None => Err("Showdown damage calculator unavailable".into()),
+			None => calculate_damage(
+				game,
+				&attacker.set,
+				&defender.set,
+				&slot.name,
+				&self.options(from, slot),
+			)
+			.map(DamageReport::Legacy)
+			.map_err(str::to_owned),
 		}
 	}
 
@@ -1046,22 +1071,24 @@ impl Calculator {
 			)
 		})
 		.collect();
-		let field_options = if game.generation == 7 {
-			for (value, label) in [
-				("harsh-sun", "Harsh Sunshine"),
-				("heavy-rain", "Heavy Rain"),
-				("strong-winds", "Strong Winds"),
-			] {
-				weather.push_str(&radio(
-					"weather",
-					value,
-					label,
-					self.extreme_weather == label,
-				));
+		let field_options = if game.generation >= 4 {
+			if game.generation >= 6 {
+				for (value, label) in [
+					("harsh-sun", "Harsh Sunshine"),
+					("heavy-rain", "Heavy Rain"),
+					("strong-winds", "Strong Winds"),
+				] {
+					weather.push_str(&radio(
+						"weather",
+						value,
+						label,
+						self.extreme_weather == label,
+					));
+				}
 			}
 			format!(
 				r#"<details class="calc-stats"><summary>Field effects</summary><div class="calc-screens">{}</div></details>"#,
-				condition_controls("", FIELD_CONDITIONS, &self.showdown_field)
+				condition_controls("", &field_conditions(game.generation), &self.showdown_field)
 			)
 		} else {
 			String::new()
@@ -1150,6 +1177,7 @@ impl Calculator {
 			override_level = self.override_level(),
 			generation = match game.generation {
 				3 => "ADV",
+				4 => "DPP/HGSS",
 				5 if matches!(game.id.as_str(), "black-2" | "white-2") => "B2/W2",
 				5 => "B/W",
 				7 => "US/UM",
@@ -1623,33 +1651,38 @@ fn combatant(
 				String::new()
 			},
 		);
-		if game.generation == 7 {
+		if game.generation >= 3 {
 			let number = index + 1;
+			let types = [
+				("", "Default"),
+				("Normal", "Normal"),
+				("Fire", "Fire"),
+				("Water", "Water"),
+				("Electric", "Electric"),
+				("Grass", "Grass"),
+				("Ice", "Ice"),
+				("Fighting", "Fighting"),
+				("Poison", "Poison"),
+				("Ground", "Ground"),
+				("Flying", "Flying"),
+				("Psychic", "Psychic"),
+				("Bug", "Bug"),
+				("Rock", "Rock"),
+				("Ghost", "Ghost"),
+				("Dragon", "Dragon"),
+				("Dark", "Dark"),
+				("Steel", "Steel"),
+				("Fairy", "Fairy"),
+			];
 			let move_type = select_field(
 				&format!("{key}_move_type{index}"),
 				"Type",
 				slot.move_type.as_deref().unwrap_or(""),
-				&[
-					("", "Default"),
-					("Normal", "Normal"),
-					("Fire", "Fire"),
-					("Water", "Water"),
-					("Electric", "Electric"),
-					("Grass", "Grass"),
-					("Ice", "Ice"),
-					("Fighting", "Fighting"),
-					("Poison", "Poison"),
-					("Ground", "Ground"),
-					("Flying", "Flying"),
-					("Psychic", "Psychic"),
-					("Bug", "Bug"),
-					("Rock", "Rock"),
-					("Ghost", "Ghost"),
-					("Dragon", "Dragon"),
-					("Dark", "Dark"),
-					("Steel", "Steel"),
-					("Fairy", "Fairy"),
-				],
+				&types[..if game.generation >= 6 {
+					types.len()
+				} else {
+					types.len() - 1
+				}],
 			);
 			let category = select_field(
 				&format!("{key}_category{index}"),
@@ -1780,14 +1813,10 @@ fn combatant(
 			} else {
 				&side.showdown.status
 			},
-			if game.generation == 7 {
-				CONDITIONS
-			} else {
-				&CONDITIONS[..2]
-			}
+			CONDITIONS
 		),
-		battle_options = if game.generation == 7 {
-			side.showdown.controls(key)
+		battle_options = if game.generation >= 3 {
+			side.showdown.controls(key, game.generation)
 		} else {
 			String::new()
 		},
