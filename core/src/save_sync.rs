@@ -121,13 +121,24 @@ fn compatible(game: &Game, current: &Pokemon, set: &CalcSet) -> bool {
 			|| set.nickname.eq_ignore_ascii_case(&set.species))
 }
 
+fn replaced_trade_link(run: &Run, save: &SaveSnapshot, id: &str, record: &TrackedPokemon) -> bool {
+	!save.sets.iter().any(|set| set.save_id == id)
+		&& record.entry.as_deref().and_then(|entry| caught(run, entry)).is_some_and(|caught| {
+			!caught.trades.is_empty()
+				&& !record.lineage.is_empty()
+				&& lineage(caught) != record.lineage
+		})
+}
+
 /// Candidates never replace an occupied encounter. An existing compatible catch
 /// can be linked without changing it; ambiguous matches require a choice.
-pub fn save_encounter_options(game: &Game, run: &Run, set: &CalcSet) -> Vec<String> {
+pub fn save_encounter_options(game: &Game, run: &Run, save: &SaveSnapshot, set: &CalcSet) -> Vec<String> {
 	let used: BTreeSet<_> = run
 		.save_import
 		.iter()
-		.flat_map(|import| import.tracked.values())
+		.flat_map(|import| import.tracked.iter())
+		.filter(|(id, record)| !replaced_trade_link(run, save, id, record))
+		.map(|(_, record)| record)
 		.filter_map(|record| record.entry.as_deref())
 		.collect();
 	game.entries()
@@ -141,6 +152,8 @@ pub fn save_encounter_options(game: &Game, run: &Run, set: &CalcSet) -> Vec<Stri
 				Some(_)
 					if caught(run, &entry.id).is_some_and(|c| {
 						compatible(game, c.current(), set)
+							|| (!c.trades.is_empty()
+								&& same_family(game, &c.current().species, &set.species))
 							|| (located(game, &entry.id, set)
 								&& same_family(game, &c.current().species, &set.species))
 					}) =>
@@ -153,8 +166,8 @@ pub fn save_encounter_options(game: &Game, run: &Run, set: &CalcSet) -> Vec<Stri
 		.collect()
 }
 
-fn suggested_entry(game: &Game, run: &Run, set: &CalcSet) -> Option<String> {
-	let options = save_encounter_options(game, run, set);
+fn suggested_entry(game: &Game, run: &Run, save: &SaveSnapshot, set: &CalcSet) -> Option<String> {
+	let options = save_encounter_options(game, run, save, set);
 	let existing: Vec<_> = options
 		.iter()
 		.filter(|id| caught(run, id).is_some())
@@ -165,6 +178,15 @@ fn suggested_entry(game: &Game, run: &Run, set: &CalcSet) -> Option<String> {
 		.collect();
 	if located_existing.len() == 1 {
 		return Some((**located_existing[0]).clone());
+	}
+	let traded_existing: Vec<_> = existing
+		.iter()
+		.filter(|id| caught(run, id).is_some_and(|c| {
+			!c.trades.is_empty() && same_family(game, &c.current().species, &set.species)
+		}))
+		.collect();
+	if traded_existing.len() == 1 {
+		return Some((**traded_existing[0]).clone());
 	}
 	if existing.len() == 1
 		&& caught(run, existing[0]).is_some_and(|c| {
@@ -311,7 +333,7 @@ impl Run {
 					});
 				}
 			} else {
-				let suggested = suggested_entry(game, self, set);
+				let suggested = suggested_entry(game, self, save, set);
 				let existing = suggested
 					.as_ref()
 					.and_then(|id| caught(self, id).map(|c| (id, c.current())));
@@ -450,6 +472,13 @@ impl Run {
 				));
 			}
 			for (identity, old) in &mut import.tracked {
+				if replaced_trade_link(self, &save, identity, old) {
+					old.entry = None;
+					old.expected = None;
+					old.protect_species = false;
+					old.protect_nickname = false;
+					old.lineage.clear();
+				}
 				if let (Some(entry), Some(expected)) = (&old.entry, &old.expected) {
 					if let Some(current) = caught(self, entry).map(|c| c.current()) {
 						old.protect_species |= current.species != expected.species;
@@ -483,7 +512,7 @@ impl Run {
 						let entry = choice.entry.as_ref().ok_or(RunError::Invalid(
 							"Choose an encounter for each selected Pokémon",
 						))?;
-						if !save_encounter_options(game, self, set).contains(entry)
+						if !save_encounter_options(game, self, &save, set).contains(entry)
 							|| !used.insert(entry.clone())
 						{
 							return Err(RunError::Invalid(
@@ -1060,6 +1089,36 @@ mod tests {
 		)
 		.unwrap();
 		assert!(run.calculator_sets(&game).iter().all(|s| !s.fainted));
+	}
+
+	#[test]
+	fn traded_pokemon_can_relink_an_existing_encounter_after_the_original_leaves_the_save() {
+		let (game, mut run, save) = fixture();
+		apply(&mut run, &game, save.clone(), &[("capture:route-pid-ot", Some("route-1"))]);
+		run.apply(&game, Action::Trade {
+			id: "route-1".into(),
+			pokemon: Pokemon { species: "Cottonee".into(), nickname: "Trade name".into() },
+		}).unwrap();
+		let mut traded = CalcSet::new(&game, "Cottonee", 20).unwrap();
+		traded.save_id = "traded-pid-ot".into();
+		traded.nickname = "Save name".into();
+		traded.met_location = "Nacrene City".into();
+		let next = SaveSnapshot { sets: vec![traded.clone()], ..save };
+		assert!(save_encounter_options(&game, &run, &next, &traded).contains(&"route-1".into()));
+		let review = run.review_save(&game, &next).unwrap();
+		assert!(review.proposals.iter().any(|proposal| matches!(
+			&proposal.kind, SaveProposalKind::Capture { suggested: Some(id) }
+				if id == "route-1" && proposal.key == "capture:traded-pid-ot"
+		)));
+		apply(&mut run, &game, next.clone(), &[("capture:traded-pid-ot", Some("route-1"))]);
+		assert_eq!(run.encounters.len(), 1);
+		let caught = caught(&run, "route-1").unwrap();
+		assert_eq!(caught.original.species, "Lillipup");
+		assert_eq!(caught.current().nickname, "Trade name");
+		let tracked = &run.save_import.as_ref().unwrap().tracked;
+		assert!(tracked["route-pid-ot"].entry.is_none());
+		assert_eq!(tracked["traded-pid-ot"].entry.as_deref(), Some("route-1"));
+		assert!(run.review_save(&game, &next).unwrap().proposals.is_empty());
 	}
 
 	#[test]

@@ -1157,10 +1157,22 @@ fn dex_species_detail(snapshot: &Snapshot, game: &Game, name: &str, info: &Speci
 			.collect::<Vec<_>>()
 			.join(" · ")
 	});
+	let pre_evolutions = game
+		.evolutions
+		.iter()
+		.filter(|(_, targets)| targets.iter().any(|target| target == name))
+		.map(|(source, _)| button("dex_species", source, source, "plain"))
+		.collect::<String>();
 	let evolutions = game
 		.evolution_options(name)
 		.iter()
-		.map(|species| button("dex_species", species, species, "plain"))
+		.map(|species| {
+			format!(
+				r#"<span class="dex-evolution">{}<small>{}</small></span>"#,
+				button("dex_species", species, species, "plain"),
+				escape(game.evolution_method(species).unwrap_or("Method unknown"))
+			)
+		})
 		.collect::<String>();
 	let mut level_moves = Vec::new();
 	let mut machine_moves = Vec::new();
@@ -1306,7 +1318,7 @@ fn dex_species_detail(snapshot: &Snapshot, game: &Game, name: &str, info: &Speci
 		}
 	}
 	format!(
-		r#"<section class="dex-profile" id="dex-profile" tabindex="-1"><div class="dex-profile-head">{sprite}<div><h2>{name}</h2><div class="calc-types">{types}</div></div></div>{stats}{abilities}{evolutions}</section>
+		r#"<section class="dex-profile" id="dex-profile" tabindex="-1"><div class="dex-profile-head">{sprite}<div><h2>{name}</h2><div class="calc-types">{types}</div></div></div>{stats}{abilities}{pre_evolutions}{evolutions}</section>
 	{current}<section class="dex-learnsets"><h2>Level-up moves</h2>{level_moves}</section>
 	<details class="dex-learnsets"><summary>Machine moves (TM/HM/TR)</summary>{machine_moves}</details>
 	<details class="dex-learnsets"><summary>Other move sources</summary>{other_moves}</details>"#,
@@ -1323,10 +1335,18 @@ fn dex_species_detail(snapshot: &Snapshot, game: &Game, name: &str, info: &Speci
 		} else {
 			format!(r#"<p>Abilities · {abilities}</p>"#)
 		},
+		pre_evolutions = if pre_evolutions.is_empty() {
+			String::new()
+		} else {
+			format!(
+				r#"<div class="dex-evolutions">Evolves from {pre_evolutions}<small> · {}</small></div>"#,
+				escape(game.evolution_method(name).unwrap_or("Method unknown"))
+			)
+		},
 		evolutions = if evolutions.is_empty() {
 			String::new()
 		} else {
-			format!(r#"<div class="dex-evolutions">Evolves to {evolutions}</div>"#)
+			format!(r#"<div class="dex-evolutions">Evolves to <span class="dex-evolution-list">{evolutions}</span></div>"#)
 		},
 		current = if current.is_empty() {
 			String::new()
@@ -2268,7 +2288,7 @@ pub fn save_review_dialog(
 					.iter()
 					.find(|set| proposal.key == format!("capture:{}", set.save_id))
 					.expect("review set");
-				let options: String = save_encounter_options(game, run, set)
+				let options: String = save_encounter_options(game, run, save, set)
 					.iter()
 					.filter_map(|id| {
 						let entry = game.entry(id)?;

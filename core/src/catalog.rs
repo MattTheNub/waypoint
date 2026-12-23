@@ -24,6 +24,8 @@ pub struct Game {
 	#[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
 	pub evolutions: BTreeMap<String, Vec<String>>,
 	#[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+	pub evolution_methods: BTreeMap<String, String>,
+	#[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
 	pub learnsets: BTreeMap<String, BTreeMap<String, Vec<String>>>,
 }
 
@@ -36,6 +38,13 @@ struct LearnsetData {
 struct EvolutionData {
 	evolutions: BTreeMap<String, Vec<String>>,
 	versions: BTreeMap<String, BTreeMap<String, Vec<String>>>,
+}
+
+#[derive(Deserialize)]
+struct EvolutionMethodData {
+	methods: BTreeMap<String, String>,
+	#[serde(default)]
+	generations: BTreeMap<String, BTreeMap<String, String>>,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -780,7 +789,25 @@ impl Game {
 				self.evolutions.insert(species.clone(), options);
 			}
 		}
+		static METHODS: OnceLock<Result<EvolutionMethodData, toml::de::Error>> = OnceLock::new();
+		let methods = METHODS
+			.get_or_init(|| toml::from_str(include_str!("../../data/evolution-methods.toml")))
+			.as_ref()
+			.map_err(|error| error.to_string())?;
+		let overrides = methods.generations.get(&self.generation.to_string());
+		for target in self.evolutions.values().flatten() {
+			if let Some(method) = overrides
+				.and_then(|methods| methods.get(target))
+				.or_else(|| methods.methods.get(target))
+			{
+				self.evolution_methods.insert(target.clone(), method.clone());
+			}
+		}
 		Ok(())
+	}
+
+	pub fn evolution_method(&self, species: &str) -> Option<&str> {
+		self.evolution_methods.get(species).map(String::as_str)
 	}
 
 	pub fn evolution_options(&self, species: &str) -> &[String] {

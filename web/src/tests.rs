@@ -1180,6 +1180,14 @@ fn evolution_preserves_the_catch_and_can_be_undone_after_reload() {
 #[test]
 fn evolution_choices_use_the_games_species_and_regional_forms() {
 	let games = bundled_games().unwrap();
+	for game in games.values() {
+		for targets in game.evolutions.values() {
+			for target in targets {
+				assert!(game.evolution_method(target).is_some_and(|method| !method.is_empty()),
+					"{}/{target} needs an evolution method", game.id);
+			}
+		}
+	}
 	for (id, from, to) in [
 		("red", "eevee", &["Vaporeon", "Jolteon", "Flareon"][..]),
 		("white", "Oshawott", &["Dewott"]),
