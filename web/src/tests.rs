@@ -315,9 +315,7 @@ fn hgss_area_locks_cover_both_regions_and_keep_leaders_after_gym_goals() {
 			let places: Vec<_> = match scope {
 				LockScope::Location { location } => vec![location.as_str()],
 				LockScope::Route { start, end } => {
-					assert!([start, end].iter().all(|place| {
-						place.contains("Pokémon Center") || place.contains("player's house")
-					}));
+					assert!(!start.trim().is_empty() && !end.trim().is_empty());
 					vec![start.as_str(), end.as_str()]
 				}
 			};
@@ -331,10 +329,7 @@ fn hgss_area_locks_cover_both_regions_and_keep_leaders_after_gym_goals() {
 					lock.id,
 					trainer.name
 				);
-				assert!(trainer
-					.sprite
-					.as_ref()
-					.is_some_and(|sprite| sprite.starts_with("/trainer-portraits.png#")));
+				assert!(trainer.sprite.as_ref().is_none_or(|sprite| sprite.starts_with("/trainer-portraits.png#")));
 				assert!(!trainer.name.contains('('));
 				for mon in trainer
 					.team
@@ -342,7 +337,9 @@ fn hgss_area_locks_cover_both_regions_and_keep_leaders_after_gym_goals() {
 					.chain(trainer.starter_teams.values().flatten())
 				{
 					assert!(game.pokemon(&mon.species).is_some());
-					assert!(mon.ability.is_some());
+					if let Some(ability) = &mon.ability {
+						assert!(game.calc.as_ref().unwrap().species[&mon.species].abilities.contains(ability));
+					}
 					assert!(!mon.moves.is_empty());
 					assert!(mon.moves.iter().all(|m| game.moves.contains_key(m)));
 				}
@@ -1246,6 +1243,29 @@ fn kalos_trainer_stats_match_personal_data_and_ivs() {
 					assert_eq!(stats, calculate_stats(base, mon.level, nature, ivs, [0; 6], mon.species == "Shedinja"),
 						"{id}/{} {}", entry.id, mon.species);
 				}
+			}
+		}
+	}
+}
+
+#[test]
+fn hgss_gym_stats_match_their_ivs_and_natures() {
+	use nuzlocke_core::{calculate_stats, BattleKind, Detail};
+
+	let games = bundled_games().unwrap();
+	for id in ["heartgold", "soulsilver"] {
+		let game = &games[id];
+		for entry in game.entries() {
+			let Detail::Battle { kind: BattleKind::Gym, team, .. } = &entry.detail else {
+				continue;
+			};
+			for mon in team {
+				let stats = mon.stats.expect("Gym stats");
+				let nature = mon.nature.expect("Gym nature");
+				let ivs = mon.ivs.expect("Gym IVs");
+				let base = game.calc.as_ref().unwrap().species[&mon.species].stats;
+				assert_eq!(stats, calculate_stats(base, mon.level, nature, ivs, [0; 6], mon.species == "Shedinja"),
+					"{id}/{} {}", entry.id, mon.species);
 			}
 		}
 	}

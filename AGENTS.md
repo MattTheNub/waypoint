@@ -3,6 +3,8 @@
 - Waypoint is a Rust workspace: `core` owns catalog types, run actions, rules, save parsing, damage calculation, and sync semantics; `browser` is the Rust/WebAssembly client; `web` serves catalogs, runs, static assets, pairing, and the overlay. Keep behavior that both client and server need in `core`.
 - Game data is TOML. Bundled versions are in `data/games/`; learnsets in `data/learnsets/` come from `data/generate_learnsets.py`. Update the generator when changing generated learnset data. Preserve distinct species such as Nidoran♀ and Nidoran♂. Save locations and HGSS calculator data have their own TOML files.
 - The Black/White catalogs are the model for game data structure and detail. Validate every bundled game against the same data relationships.
+- Complete area lock coverage for every supported game. Walk the actual story and optional trainer paths, including applicable postgame paths, and account for every route, cave, Gym, trial, and story gauntlet where the Area Lock rule applies. Do not leave gaps between healing points or use a passing test or a lock count as evidence that coverage is complete. Verify each endpoint is a real healing point, and check trainer order and whether each battle is required or optional against the game.
+- Source trainer teams from the correct game and version. Verify species, levels, moves, items, abilities, natures, IVs, EVs, and final stats against ROM data or reliable game-specific references wherever those fields are available. Cross-check final stats against base stats, level, nature, IVs, and EVs. Resolve conflicting sources before shipping data. Never fill an unknown field with a guessed value, a later generation's value, or a calculator default presented as fact; keep unverified values explicitly unknown and do not call the catalog complete.
 - The browser is Rust, not a JavaScript application. Small JavaScript modules provide browser APIs such as IndexedDB, file handles, service workers, and the WebAssembly bridge.
 - ROM backups, local saves, downloaded audits, and private deployment details are local reference material. Do not commit them or put server addresses, keys, or personal save data in documentation.
 
@@ -31,6 +33,7 @@
 ## Completing changes
 
 - Implement requested features in full by default. If any part would be omitted or left incomplete, account for every gap and get the user's agreement before proceeding with a reduced scope. Documenting gaps does not substitute for completing the feature or getting that agreement.
+- Sign every commit and verify its signature before pushing. Never create or push an unsigned commit.
 
 ## Verification
 
