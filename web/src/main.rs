@@ -185,6 +185,18 @@ fn router(app: App) -> Router {
 		.route("/pokemon-icons-v6.png", get(pokemon_icons))
 		.route("/badges-v2.png", get(badge_icons))
 		.route(
+			"/category-physical.png",
+			get(|| async { png(include_bytes!("../static/category-physical.png")) }),
+		)
+		.route(
+			"/category-special.png",
+			get(|| async { png(include_bytes!("../static/category-special.png")) }),
+		)
+		.route(
+			"/category-status.png",
+			get(|| async { png(include_bytes!("../static/category-status.png")) }),
+		)
+		.route(
 			"/trainer-portraits.png",
 			get(|| async { png(TRAINER_PORTRAITS) }),
 		)
@@ -248,6 +260,9 @@ async fn worker(State(app): State<Shared>) -> impl IntoResponse {
 		include_bytes!("../static/save-files.js").as_slice(),
 		include_bytes!("../static/worker.js").as_slice(),
 		include_bytes!("../static/manifest.webmanifest").as_slice(),
+		include_bytes!("../static/category-physical.png").as_slice(),
+		include_bytes!("../static/category-special.png").as_slice(),
+		include_bytes!("../static/category-status.png").as_slice(),
 		TRAINER_PORTRAITS,
 	] {
 		digest.update(resource);
@@ -520,10 +535,16 @@ fn bundled_games() -> Result<BTreeMap<String, Game>, String> {
 					game.load_calc_overrides(include_str!("../../data/calc/xy-overrides.toml"))?;
 					game.moves.extend(moves);
 					if let Some(calc) = &mut game.calc {
-						let gen6_moves: std::collections::HashSet<&str> = calc.move_names
-							.iter().take(622).map(String::as_str).collect();
-						game.moves.retain(|name, _| gen6_moves.contains(name.as_str()));
-						calc.species.retain(|species, _| game.pokedex.contains_key(species));
+						let gen6_moves: std::collections::HashSet<&str> = calc
+							.move_names
+							.iter()
+							.take(622)
+							.map(String::as_str)
+							.collect();
+						game.moves
+							.retain(|name, _| gen6_moves.contains(name.as_str()));
+						calc.species
+							.retain(|species, _| game.pokedex.contains_key(species));
 					}
 				}
 				_ => {}

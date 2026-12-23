@@ -267,7 +267,7 @@ assert.match(tracker.modal, /name="override_level"[^>]*value="24"/);
 assert.match(tracker.modal, /name="player_level" value="24" disabled>/);
 tracker.event("close");
 const draftGame = structuredClone(game);
-draftGame.pokedex.Marshtomp = {id: 259, types: ["Water", "Ground"]};
+draftGame.pokedex.Marshtomp = {id: 259, types: ["Water", "Ground"], icon: [12, 16, 20, 22]};
 draftGame.calc.species.Marshtomp = {stats: [70, 85, 70, 60, 70, 50], growth: "medium_slow", id: 259, abilities: ["Torrent"]};
 draftGame.evolutions = {Mudkip: ["Marshtomp"]};
 draftGame.stages[0].entries.find(entry => entry.id === "roxanne").warning_before = "No party change";
@@ -322,6 +322,7 @@ deadTracker.event("dex_move", "Rock Tomb");
 assert.match(deadTracker.html, /dex-box-choice is-fainted[^>]*>[\s\S]*Scout/);
 assert.doesNotMatch(deadTracker.html, /dex-box-result[^>]*data-value="Poochyena"/);
 draftTracker.event("dex_species", "Mudkip");
+assert.match(draftTracker.html, /class="button plain dex-evolution-target" data-command="dex_species" data-value="Marshtomp"><span class="pokemon-sprite/);
 assert.match(draftTracker.html, /class="dex-move-row is-above-cap"[^>]*><small>Lv 20<\/small><strong>Take Down/);
 assert.doesNotMatch(draftTracker.html, /<small>Egg<\/small>|<small>Event<\/small>/);
 draftTracker.event("dex_species", "Poochyena");
@@ -441,7 +442,7 @@ assert.match(tracker.html, /<details id="trainer-woods-1">\s*<summary class="tra
 assert.match(tracker.html, /<strong>Poochyena<\/strong><span>Lv 9<\/span><span class="type" data-type="dark">Dark<\/span><span class="item-label">.*\/items\/oran-berry\.png/);
 assert.match(tracker.html, /<strong>Howl<\/strong>/);
 assert.match(tracker.html, /<strong>Sand Attack<\/strong>/);
-assert.match(tracker.html, /<span>Status<\/span><span>Power <b>—/);
+assert.match(tracker.html, /src="\/category-status\.png" alt="Status"[^>]*><\/span><span>Power <b>—/);
 assert.match(tracker.html, /trainer-sprite.+aqua-grunt\.png/);
 assert.match(tracker.html, /class="trainer-portrait"[^>]*><span class="trainer-portrait-fallback">.*?<\/span><\/span><span>\s*<strong>Lyle<\/strong>/);
 tracker.event("mode", "planner");
@@ -454,7 +455,7 @@ assert.match(tracker.html, /class="battle-bag"><dt>Bag items<\/dt><dd>.*\/items\
 assert.ok(tracker.html.indexOf('id="plan-woods"') < tracker.html.indexOf('id="plan-roxanne"'));
 assert.match(tracker.html, /item-sprite.+oran-berry\.png/);
 assert.match(tracker.html, /Rock Tomb/);
-assert.match(tracker.html, /<span>Physical<\/span><span>Power <b>50/);
+assert.match(tracker.html, /src="\/category-physical\.png" alt="Physical"[^>]*><\/span><span>Power <b>50/);
 
 tracker.event("mode", "tracker");
 const currentHtml = tracker.html;

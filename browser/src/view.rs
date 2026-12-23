@@ -1157,20 +1157,36 @@ fn dex_species_detail(snapshot: &Snapshot, game: &Game, name: &str, info: &Speci
 			.collect::<Vec<_>>()
 			.join(" · ")
 	});
+	let evolution_target = |species: &str, method: &str| {
+		let label = format!(
+			"{}<span>{}</span>",
+			pokemon_sprite(game, species),
+			escape(species)
+		);
+		format!(
+			r#"<span class="dex-evolution">{}<small>{}</small></span>"#,
+			button("dex_species", species, &label, "plain dex-evolution-target"),
+			escape(method)
+		)
+	};
 	let pre_evolutions = game
 		.evolutions
 		.iter()
 		.filter(|(_, targets)| targets.iter().any(|target| target == name))
-		.map(|(source, _)| button("dex_species", source, source, "plain"))
+		.map(|(source, _)| {
+			evolution_target(
+				source,
+				game.evolution_method(name).unwrap_or("Method unknown"),
+			)
+		})
 		.collect::<String>();
 	let evolutions = game
 		.evolution_options(name)
 		.iter()
 		.map(|species| {
-			format!(
-				r#"<span class="dex-evolution">{}<small>{}</small></span>"#,
-				button("dex_species", species, species, "plain"),
-				escape(game.evolution_method(species).unwrap_or("Method unknown"))
+			evolution_target(
+				species,
+				game.evolution_method(species).unwrap_or("Method unknown"),
 			)
 		})
 		.collect::<String>();
@@ -1339,14 +1355,15 @@ fn dex_species_detail(snapshot: &Snapshot, game: &Game, name: &str, info: &Speci
 			String::new()
 		} else {
 			format!(
-				r#"<div class="dex-evolutions">Evolves from {pre_evolutions}<small> · {}</small></div>"#,
-				escape(game.evolution_method(name).unwrap_or("Method unknown"))
+				r#"<div class="dex-evolutions"><span>Evolves from</span><span class="dex-evolution-list">{pre_evolutions}</span></div>"#
 			)
 		},
 		evolutions = if evolutions.is_empty() {
 			String::new()
 		} else {
-			format!(r#"<div class="dex-evolutions">Evolves to <span class="dex-evolution-list">{evolutions}</span></div>"#)
+			format!(
+				r#"<div class="dex-evolutions"><span>Evolves to</span><span class="dex-evolution-list">{evolutions}</span></div>"#
+			)
 		},
 		current = if current.is_empty() {
 			String::new()
@@ -1375,11 +1392,7 @@ fn dex_move_row(name: &str, method: &str, game: &Game, above_cap: bool) -> Strin
 	let Some(info) = game.moves.get(name) else {
 		return String::new();
 	};
-	let category = match info.category {
-		MoveCategory::Physical => "Physical",
-		MoveCategory::Special => "Special",
-		MoveCategory::Status => "Status",
-	};
+	let category = move_category_icon(&info.category);
 	let power = info
 		.power
 		.map_or_else(|| "—".into(), |value| value.to_string());
@@ -1877,11 +1890,7 @@ fn moveset(moves: &[String], game: &Game) -> String {
 			);
 			continue;
 		};
-		let category = match info.category {
-			MoveCategory::Physical => "Physical",
-			MoveCategory::Special => "Special",
-			MoveCategory::Status => "Status",
-		};
+		let category = move_category_icon(&info.category);
 		let power = info
 			.power
 			.map_or_else(|| "—".into(), |value| value.to_string());
@@ -1911,6 +1920,20 @@ fn type_text(element: &str) -> String {
 		escape(&element.to_ascii_lowercase()),
 		escape(element)
 	)
+}
+
+fn move_category_icon(category: &MoveCategory) -> &'static str {
+	match category {
+		MoveCategory::Physical => {
+			r#"<img class="move-category-icon" src="/category-physical.png" alt="Physical" width="32" height="14">"#
+		}
+		MoveCategory::Special => {
+			r#"<img class="move-category-icon" src="/category-special.png" alt="Special" width="32" height="14">"#
+		}
+		MoveCategory::Status => {
+			r#"<img class="move-category-icon" src="/category-status.png" alt="Status" width="32" height="14">"#
+		}
+	}
 }
 
 fn pokemon_types(info: Option<&SpeciesInfo>) -> String {

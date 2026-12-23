@@ -3,7 +3,9 @@ const games = "waypoint-games-__BUILD__";
 const sprites = "waypoint-sprites-v1";
 const assets = ["/", "/style.css", "/app.js", "/offline.js", "/devices.js", "/save-files.js", "/app.wasm",
   "/showdown-bridge.mjs", "/showdown-calc.mjs",
-  "/pokemon-icons-v6.png", "/badges-v2.png", "/trainer-portraits.png", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
+  "/pokemon-icons-v6.png", "/badges-v2.png", "/trainer-portraits.png",
+  "/category-physical.png", "/category-special.png", "/category-status.png",
+  "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
 
 self.addEventListener("install", event => event.waitUntil((async () => {
   const cache = await caches.open(shell);

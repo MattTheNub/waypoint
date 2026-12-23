@@ -341,16 +341,6 @@ badge = { name = "Zephyr Badge", icon = [291, 4, 16, 16] }
 name = "Hive Badge"
 
 [[stages.entries]]
-id = "ruins-of-alph-lock"
-type = "area_lock"
-start = "Violet City Pokémon Center"
-end = "Violet City Pokémon Center"
-
-[[stages.entries.steps]]
-name = "Ruins of Alph"
-trainers = [{ name = "Psychic Nathan", location = "Ruins of Alph", required = false, sprite = "/trainer-portraits.png#648", team = [{ species = "Girafarig", level = 26, moves = ["Stomp", "Agility", "Psybeam", "Baton Pass"], ivs = [0, 0, 0, 0, 0, 0], nature = 14, stats = [72, 46, 38, 51, 34, 53], ability = "Inner Focus" }] }]
-
-[[stages.entries]]
 id = "route-32-lock"
 type = "area_lock"
 start = "Violet City Pokémon Center"

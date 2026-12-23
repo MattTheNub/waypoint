@@ -831,10 +831,12 @@ footer.wrap .footer-github:hover { color: var(--text); }
 .dex-profile-head .pokemon-sprite { transform: scale(1.4); margin: 6px; }
 .dex-profile-head h2 { font-size: 1.4rem; }
 .dex-profile p, .dex-evolutions { margin-top: 7px; color: var(--muted); font-size: .84rem; }
-.dex-evolutions .button { margin-left: 5px; }
-.dex-evolution-list { display: inline-flex; flex-wrap: wrap; gap: 5px 12px; vertical-align: top; }
-.dex-evolution { display: inline-flex; flex-direction: column; align-items: flex-start; }
-.dex-evolution small { margin-left: 5px; }
+.dex-evolutions { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+.dex-evolution-list { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; }
+.dex-evolution { display: inline-flex; align-items: center; gap: 6px; }
+.dex-evolutions .button.dex-evolution-target { gap: 2px; padding: 1px 4px; color: var(--text); }
+.dex-evolution-target .pokemon-sprite { width: 32px; }
+.dex-evolution small { white-space: nowrap; }
 .dex-base-stats { display: flex; flex-wrap: wrap; gap: 6px 14px; }
 .dex-base-stats div { display: flex; gap: 5px; font-size: .82rem; }
 .dex-base-stats dt { color: var(--muted); }
@@ -868,6 +870,7 @@ footer.wrap .footer-github:hover { color: var(--text); }
 .dex-move-row > small { font-size: .75rem; }
 .dex-move-row > span:last-child { color: var(--muted); font-size: .76rem; text-align: right; }
 .dex-move-row .type { width: 88px; text-align: center; }
+.move-category-icon { display: inline-block; width: 32px; height: 14px; image-rendering: pixelated; vertical-align: middle; }
 .calc-evolution { display: block; margin-block: 8px; font-size: .8rem; color: var(--muted); }
 .calc-evolution .field { display: block; width: 100%; margin-top: 4px; }
 .calc-data-link { margin-inline-start: 8px; font-size: .76rem; padding: 2px 5px; }
