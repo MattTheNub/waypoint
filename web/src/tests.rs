@@ -1200,6 +1200,24 @@ fn evolution_choices_use_the_games_species_and_regional_forms() {
 }
 
 #[test]
+fn kalos_gym_teams_have_calculator_sets() {
+	use nuzlocke_core::{BattleKind, Detail};
+
+	let games = bundled_games().unwrap();
+	for id in ["x", "y"] {
+		let game = &games[id];
+		for entry in game.entries() {
+			if let Detail::Battle { kind: BattleKind::Gym, team, .. } = &entry.detail {
+				for mon in team {
+					assert!(nuzlocke_core::CalcSet::new(game, &mon.species, mon.level).is_some(),
+						"{id}/{} has no calculator set for {}", entry.id, mon.species);
+				}
+			}
+		}
+	}
+}
+
+#[test]
 fn reopening_a_milestone_restores_its_effect_on_the_run() {
 	use nuzlocke_core::LockStatus;
 

@@ -514,6 +514,15 @@ fn bundled_games() -> Result<BTreeMap<String, Game>, String> {
 				"ultra-sun" | "ultra-moon" => {
 					game.load_calc(include_str!("../../data/calc/usum.toml"))?;
 				}
+				"x" | "y" => {
+					let moves = std::mem::take(&mut game.moves);
+					game.load_calc(include_str!("../../data/calc/usum.toml"))?;
+					game.load_calc_overrides(include_str!("../../data/calc/xy-overrides.toml"))?;
+					game.moves.extend(moves);
+					if let Some(calc) = &mut game.calc {
+						calc.species.retain(|species, _| game.pokedex.contains_key(species));
+					}
+				}
 				_ => {}
 			}
 			let learnsets = match game.id.as_str() {

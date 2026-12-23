@@ -586,6 +586,29 @@ impl Game {
 		self.moves.extend(moves);
 		Ok(())
 	}
+	pub fn load_calc_overrides(&mut self, source: &str) -> Result<(), String> {
+		#[derive(Deserialize)]
+		struct Override {
+			stats: Option<[u8; 6]>,
+			abilities: Option<Vec<String>>,
+		}
+		#[derive(Deserialize)]
+		struct Overrides {
+			species: BTreeMap<String, Override>,
+		}
+		let overrides: Overrides = toml::from_str(source).map_err(|error| error.to_string())?;
+		let calc = self.calc.as_mut().ok_or("Calculator data must be loaded first")?;
+		for (name, update) in overrides.species {
+			let personal = calc.species.get_mut(&name).ok_or_else(|| format!("Unknown calculator species {name}"))?;
+			if let Some(stats) = update.stats {
+				personal.stats = stats;
+			}
+			if let Some(abilities) = update.abilities {
+				personal.abilities = abilities;
+			}
+		}
+		Ok(())
+	}
 	pub fn from_toml(source: &str) -> Result<Self, String> {
 		Self::load(source, None)
 	}

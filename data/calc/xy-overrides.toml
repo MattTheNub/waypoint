@@ -1,0 +1,132 @@
+# X/Y Generation VI personal data corrections relative to the USUM catalog.
+# Source: Pokémon Showdown Pokédex and Generation VI modifiers.
+[species."Arbok"]
+stats = [60, 85, 69, 65, 79, 80]
+
+[species."Ariados"]
+stats = [70, 90, 70, 60, 60, 40]
+
+[species."Beartic"]
+stats = [95, 110, 80, 70, 80, 50]
+abilities = ["Snow Cloak", "Swift Swim"]
+
+[species."Boldore"]
+abilities = ["Sturdy", "Sand Force"]
+
+[species."Chimecho"]
+stats = [65, 50, 70, 95, 80, 65]
+
+[species."Corsola"]
+stats = [55, 55, 85, 65, 85, 35]
+
+[species."Crustle"]
+stats = [70, 95, 125, 65, 75, 45]
+
+[species."Cryogonal"]
+stats = [70, 50, 30, 95, 135, 105]
+
+[species."Cubchoo"]
+abilities = ["Snow Cloak", "Rattled"]
+
+[species."Darmanitan (Zen)"]
+abilities = ["Zen Mode"]
+
+[species."Delcatty"]
+stats = [70, 65, 65, 55, 55, 70]
+
+[species."Dodrio"]
+stats = [60, 110, 70, 60, 60, 100]
+
+[species."Dugtrio"]
+stats = [35, 80, 50, 50, 70, 120]
+
+[species."Electrode"]
+stats = [60, 50, 70, 80, 80, 140]
+
+[species."Entei"]
+abilities = ["Pressure", "Flash Fire"]
+
+[species."Exeggutor"]
+stats = [95, 95, 85, 125, 65, 55]
+
+[species."Farfetch’d"]
+stats = [52, 65, 55, 58, 62, 60]
+
+[species."Gengar"]
+abilities = ["Levitate"]
+
+[species."Gigalith"]
+abilities = ["Sturdy", "Sand Force"]
+
+[species."Gourgeist (Large)"]
+abilities = ["Pickup", "Frisk"]
+
+[species."Gourgeist (Small)"]
+abilities = ["Pickup", "Frisk"]
+
+[species."Illumise"]
+stats = [65, 47, 55, 73, 75, 85]
+
+[species."Lunatone"]
+stats = [70, 55, 65, 95, 85, 70]
+
+[species."Magcargo"]
+stats = [50, 50, 120, 80, 80, 30]
+
+[species."Mantine"]
+stats = [65, 40, 70, 80, 140, 70]
+
+[species."Masquerain"]
+stats = [70, 60, 62, 80, 82, 60]
+
+[species."Noctowl"]
+stats = [100, 50, 50, 76, 96, 70]
+
+[species."Pelipper"]
+stats = [60, 50, 100, 85, 70, 65]
+abilities = ["Keen Eye", "Rain Dish"]
+
+[species."Pumpkaboo (Large)"]
+abilities = ["Pickup", "Frisk"]
+
+[species."Pumpkaboo (Small)"]
+abilities = ["Pickup", "Frisk"]
+
+[species."Qwilfish"]
+stats = [65, 95, 75, 55, 55, 85]
+
+[species."Raikou"]
+abilities = ["Pressure", "Volt Absorb"]
+
+[species."Roggenrola"]
+abilities = ["Sturdy", "Sand Force"]
+
+[species."Solrock"]
+stats = [70, 95, 85, 55, 65, 70]
+
+[species."Suicune"]
+abilities = ["Pressure", "Water Absorb"]
+
+[species."Swellow"]
+stats = [60, 85, 60, 50, 50, 125]
+
+[species."Torkoal"]
+abilities = ["White Smoke", "Shell Armor"]
+
+[species."Vanillish"]
+abilities = ["Ice Body", "Weak Armor"]
+
+[species."Vanillite"]
+abilities = ["Ice Body", "Weak Armor"]
+
+[species."Vanilluxe"]
+abilities = ["Ice Body", "Weak Armor"]
+
+[species."Volbeat"]
+stats = [65, 73, 55, 47, 75, 85]
+
+[species."Wingull"]
+abilities = ["Keen Eye", "Rain Dish"]
+
+[species."Woobat"]
+stats = [55, 45, 43, 55, 43, 72]

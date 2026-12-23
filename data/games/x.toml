@@ -298,6 +298,35 @@ sprite = "/trainer-portraits.png#396"
 team = [{ species = "Froakie", level = 5, ability = "Torrent", moves = ["Pound", "Growl", "Bubble"] }]
 
 [[stages.entries]]
+id = "aquacorde-to-santalune-lock"
+type = "area_lock"
+start = "Aquacorde Town healing shop"
+end = "Santalune City Pokémon Center"
+
+[[stages.entries.steps]]
+name = "Route 2"
+trainers = [
+  { name = "Youngster Austin", location = "Route 2", team = [{ species = "Zigzagoon", level = 5, moves = ["Growl", "Tackle", "Tail Whip"], ivs = [0, 0, 0, 0, 0, 0] }], required = true },
+]
+
+[[stages.entries.steps]]
+name = "Santalune Forest"
+trainers = [
+  { name = "Youngster Joey", location = "Santalune Forest", team = [{ species = "Scatterbug", level = 3, moves = ["Tackle", "String Shot"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Fletchling", level = 3, moves = ["Tackle", "Growl"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Lass Anna", location = "Santalune Forest", team = [{ species = "Pikachu", level = 5, moves = ["Tail Whip", "Thunder Shock", "Growl"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Lass Lise", location = "Santalune Forest", team = [{ species = "Weedle", level = 2, moves = ["Poison Sting", "String Shot"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Bunnelby", level = 4, moves = ["Tackle", "Agility", "Leer"], ivs = [0, 0, 0, 0, 0, 0] }] },
+]
+
+[[stages.entries.steps]]
+name = "Route 3"
+trainers = [
+  { name = "Preschooler Oliver", location = "Route 3", team = [{ species = "Caterpie", level = 2, moves = ["Tackle", "String Shot"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Azurill", level = 4, moves = ["Splash", "Water Gun", "Tail Whip"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Preschooler Ella", location = "Route 3", team = [{ species = "Pichu", level = 5, moves = ["Thunder Shock", "Charm", "Tail Whip"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Schoolgirl Bridget", location = "Route 3", team = [{ species = "Bidoof", level = 6, moves = ["Tackle", "Growl"], ivs = [20, 20, 20, 20, 20, 20] }] },
+  { name = "New Schoolboy Brighton", location = "Route 3", team = [{ species = "Pansage", level = 3, moves = ["Scratch", "Play Nice"], ivs = [20, 20, 20, 20, 20, 20] }, { species = "Pansear", level = 3, moves = ["Scratch", "Play Nice"], ivs = [20, 20, 20, 20, 20, 20] }, { species = "Panpour", level = 3, moves = ["Scratch", "Play Nice"], ivs = [20, 20, 20, 20, 20, 20] }] },
+]
+
+[[stages.entries]]
 id = "route-2"
 type = "encounter"
 name = "Route 2"
@@ -312,18 +341,17 @@ area = "Santalune Forest"
 suggestions = ["Caterpie", "Fletchling", "Panpour", "Pansage", "Pansear", "Scatterbug", "Weedle", "Pikachu", "Kakuna"]
 
 [[stages.entries]]
-id = "viola"
-type = "battle"
-name = "Viola"
+id = "santalune-gym-lock"
+type = "area_lock"
 location = "Santalune Gym"
-kind = "gym"
-specialty = "Bug"
-team = [{ species = "Surskit", level = 10, ability = "Swift Swim", moves = ["Quick Attack", "Bubble", "Water Sport"] }, { species = "Vivillon", level = 12, ability = "Shield Dust", moves = ["Infestation", "Harden", "Tackle"] }]
-sprite = "/trainer-portraits.png#419"
-badge = { name = "Bug Badge", icon = [315, 78, 14, 16] }
 
-[[stages]]
-name = "Cliff Badge"
+[[stages.entries.steps]]
+name = "Santalune Gym"
+trainers = [
+  { name = "Youngster David", location = "Santalune Gym", team = [{ species = "Ledyba", level = 10, moves = ["Tackle", "Supersonic", "Comet Punch"], ivs = [10, 10, 10, 10, 10, 10] }] },
+  { name = "Youngster Zachary", location = "Santalune Gym", team = [{ species = "Spewpa", level = 10, moves = ["Harden", "Tackle"], ivs = [10, 10, 10, 10, 10, 10] }] },
+  { name = "Lass Charlotte", location = "Santalune Gym", team = [{ species = "Kakuna", level = 7, moves = ["Harden", "Poison Sting"], ivs = [10, 10, 10, 10, 10, 10] }, { species = "Combee", level = 9, moves = ["Gust"], ivs = [10, 10, 10, 10, 10, 10] }] },
+]
 
 [[stages.entries]]
 id = "route-3"
@@ -333,11 +361,62 @@ area = "Route 3"
 suggestions = ["Azurill", "Bidoof", "Bunnelby", "Burmy", "Fletchling", "Pidgey", "Dunsparce", "Pikachu", "Masquerain", "Marill", "Magikarp", "Goldeen", "Corphish", "Gyarados", "Seaking", "Crawdaunt"]
 
 [[stages.entries]]
+id = "viola"
+type = "battle"
+name = "Viola"
+location = "Santalune Gym"
+kind = "gym"
+specialty = "Bug"
+team = [{ species = "Surskit", level = 10, ability = "Swift Swim", moves = ["Quick Attack", "Bubble", "Water Sport"], ivs = [22, 22, 22, 22, 22, 22] }, { species = "Vivillon", level = 12, ability = "Shield Dust", moves = ["Infestation", "Harden", "Tackle"], ivs = [22, 22, 22, 22, 22, 22] }]
+sprite = "/trainer-portraits.png#419"
+badge = { name = "Bug Badge", icon = [315, 78, 14, 16] }
+
+[[stages]]
+name = "Cliff Badge"
+
+[[stages.entries]]
+id = "santalune-route-22-lock"
+type = "area_lock"
+start = "Santalune City Pokémon Center"
+end = "Santalune City Pokémon Center"
+
+[[stages.entries.steps]]
+name = "Route 22"
+trainers = [
+  { name = "Rising Star Louise", location = "Route 22", team = [{ species = "Psyduck", level = 6, moves = ["Water Sport", "Scratch", "Tail Whip"], ivs = [8, 8, 8, 8, 8, 8] }, { species = "Litleo", level = 7, moves = ["Tackle", "Leer", "Ember"], ivs = [8, 8, 8, 8, 8, 8] }] },
+  { name = "Lass Elin", location = "Route 22", team = [{ species = "Goldeen", level = 6, moves = ["Peck", "Tail Whip", "Water Sport"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Marill", level = 6, moves = ["Tackle", "Water Gun", "Tail Whip", "Water Sport"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Rising Star Loïc", location = "Route 22", team = [{ species = "Riolu", level = 9, moves = ["Foresight", "Quick Attack", "Endure", "Counter"], ivs = [8, 8, 8, 8, 8, 8] }] },
+  { name = "New Schoolboy Rabbie", location = "Route 22", team = [{ species = "Pidgey", level = 7, moves = ["Gust", "Tackle", "Sand Attack"], ivs = [20, 20, 20, 20, 20, 20] }, { species = "Metapod", level = 5, moves = ["Harden", "Tackle"], ivs = [20, 20, 20, 20, 20, 20] }] },
+  { name = "Schoolgirl Mackenzie", location = "Route 22", team = [{ species = "Bunnelby", level = 8, moves = ["Tackle", "Agility", "Leer", "Quick Attack"], ivs = [20, 20, 20, 20, 20, 20] }] },
+  { name = "Lass Elsa", location = "Route 22", team = [{ species = "Flabébé", level = 8, moves = ["Tackle", "Vine Whip", "Fairy Wind"], ivs = [0, 0, 0, 0, 0, 0] }] },
+]
+
+[[stages.entries]]
 id = "route-22"
 type = "encounter"
 name = "Route 22"
 area = "Route 22"
 suggestions = ["Azurill", "Bidoof", "Bunnelby", "Farfetch’d", "Litleo", "Psyduck", "Dunsparce", "Riolu", "Azumarill", "Magikarp", "Goldeen", "Carvanha", "Gyarados", "Seaking", "Sharpedo", "Bibarel", "Diggersby"]
+
+[[stages.entries]]
+id = "santalune-to-lumiose-lock"
+type = "area_lock"
+start = "Santalune City Pokémon Center"
+end = "Lumiose City Pokémon Center"
+
+[[stages.entries.steps]]
+name = "Route 4"
+trainers = [
+  { name = "Gardener Wheaton", location = "Route 4", team = [{ species = "Corphish", level = 10, moves = ["Bubble", "Vise Grip", "Mud Sport"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Roller Skater Roland", location = "Route 4", team = [{ species = "Pidgey", level = 10, moves = ["Tackle", "Sand Attack", "Gust"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Roller Skater Calida", location = "Route 4", team = [{ species = "Fletchling", level = 10, moves = ["Tackle", "Growl", "Quick Attack", "Peck"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Poké Fan Agnes", location = "Route 4", team = [{ species = "Burmy", level = 7, moves = ["Tackle", "Protect"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Burmy", level = 7, moves = ["Tackle"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Burmy", level = 7, moves = ["Tackle"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Preschooler Mia", location = "Route 4", team = [{ species = "Budew", level = 9, moves = ["Absorb", "Growth", "Water Sport"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Preschooler Adrian", location = "Route 4", team = [{ species = "Magikarp", level = 9, moves = ["Splash"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Poké Fan Gabe", location = "Route 4", team = [{ species = "Pichu", level = 7, moves = ["Thunder Shock", "Charm", "Tail Whip"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Pikachu", level = 9, moves = ["Tail Whip", "Thunder Shock", "Growl", "Play Nice"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Gardener Fabian", location = "Route 4", team = [{ species = "Corphish", level = 10, moves = ["Bubble", "Vise Grip", "Mud Sport"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Gardener Grover", location = "Route 4", team = [{ species = "Corphish", level = 10, moves = ["Bubble", "Vise Grip", "Mud Sport"], ivs = [0, 0, 0, 0, 0, 0] }] },
+]
 
 [[stages.entries]]
 id = "route-4"
@@ -364,6 +443,26 @@ team = [{ species = "Bulbasaur", level = 10, ability = "Overgrow", moves = ["Tac
 sprite = "/trainer-portraits.png#408"
 
 [[stages.entries]]
+id = "lumiose-to-camphrier-lock"
+type = "area_lock"
+start = "Lumiose City Pokémon Center"
+end = "Camphrier Town Pokémon Center"
+
+[[stages.entries.steps]]
+name = "Route 5"
+trainers = [
+  { format = "double", name = "Twins Faith & Joy", location = "Route 5", team = [{ species = "Minun", level = 11, moves = ["Growl", "Thunder Wave", "Quick Attack", "Helping Hand"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Plusle", level = 11, moves = ["Growl", "Thunder Wave", "Quick Attack", "Helping Hand"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Rising Star Hamish", location = "Route 5", team = [{ species = "Kadabra", level = 13, moves = ["Kinesis", "Confusion"], ivs = [8, 8, 8, 8, 8, 8] }] },
+  { name = "Roller Skater Winnie", location = "Route 5", team = [{ species = "Bunnelby", level = 9, moves = ["Tackle", "Agility", "Leer", "Quick Attack"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Skiddo", level = 11, moves = ["Tackle", "Growth", "Vine Whip", "Tail Whip"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Roller Skater Florin", location = "Route 5", team = [{ species = "Doduo", level = 12, moves = ["Peck", "Growl", "Quick Attack", "Rage"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Rising Star Tyson", location = "Route 5", team = [{ species = "Bidoof", level = 12, moves = ["Tackle", "Growl", "Defense Curl"], ivs = [8, 8, 8, 8, 8, 8] }, { species = "Oddish", level = 10, moves = ["Absorb", "Sweet Scent", "Acid"], ivs = [8, 8, 8, 8, 8, 8] }] },
+  { name = "Backpacker Heike", location = "Route 5", team = [{ species = "Sentret", level = 12, moves = ["Scratch", "Foresight", "Defense Curl", "Quick Attack"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Youngster Keita", location = "Route 5", team = [{ species = "Pansage", level = 12, moves = ["Play Nice", "Leer", "Lick", "Vine Whip"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Youngster Anthony", location = "Route 5", team = [{ species = "Carvanha", level = 10, moves = ["Leer", "Bite", "Rage", "Focus Energy"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Pancham", level = 10, moves = ["Tackle", "Leer", "Arm Thrust", "Work Up"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Tierno", location = "Route 5", team = [{ species = "Corphish", level = 12, ability = "Shell Armor", moves = ["Vise Grip", "Swords Dance"] }], required = true, battle = "tierno" },
+]
+
+[[stages.entries]]
 id = "route-5"
 type = "encounter"
 name = "Route 5"
@@ -381,6 +480,27 @@ team = [{ species = "Corphish", level = 12, ability = "Shell Armor", moves = ["V
 sprite = "/trainer-portraits.png#414"
 
 [[stages.entries]]
+id = "camphrier-parfum-lock"
+type = "area_lock"
+start = "Camphrier Town Pokémon Center"
+end = "Camphrier Town Pokémon Center"
+
+[[stages.entries.steps]]
+name = "Route 6"
+trainers = [
+  { name = "Backpacker Jerome", location = "Route 6", team = [{ species = "Fletchling", level = 14, moves = ["Growl", "Quick Attack", "Peck", "Agility"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Tourist Mari", location = "Route 6", team = [{ species = "Illumise", level = 14, moves = ["Play Nice", "Sweet Scent", "Charm", "Moonlight"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Youngster Jacob", location = "Route 6", team = [{ species = "Croagunk", level = 11, moves = ["Astonish", "Mud-Slap", "Poison Sting", "Taunt"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Beedrill", level = 13, moves = ["Fury Attack", "Focus Energy"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Tourist Takemi", location = "Route 6", team = [{ species = "Volbeat", level = 14, moves = ["Tackle", "Double Team", "Confuse Ray", "Moonlight"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Tourist Hiroko", location = "Route 6", team = [{ species = "Pikachu", level = 11, moves = ["Thunder Shock", "Growl", "Play Nice", "Quick Attack"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Psyduck", level = 11, moves = ["Scratch", "Tail Whip", "Water Gun", "Disable"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Pidgey", level = 11, moves = ["Tackle", "Sand Attack", "Gust"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Tourist Eriko", location = "Route 6", team = [{ species = "Zigzagoon", level = 11, moves = ["Tackle", "Tail Whip", "Headbutt", "Baby-Doll Eyes"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Gulpin", level = 11, moves = ["Pound", "Yawn", "Poison Gas"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Ralts", level = 11, moves = ["Growl", "Confusion", "Double Team"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { format = "double", name = "Poké Fan Family Jan & Erin", location = "Route 6", team = [{ species = "Furfrou", level = 14, moves = ["Headbutt", "Growl"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Furfrou", level = 14, moves = ["Headbutt", "Tail Whip"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Beauty Brigitte", location = "Route 6", team = [{ species = "Espurr", level = 12, moves = ["Scratch", "Leer", "Covet", "Confusion"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Butterfree", level = 12, moves = ["Confusion", "Poison Powder", "Stun Spore", "Sleep Powder"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Youngster Tyler", location = "Route 6", team = [{ species = "Venipede", level = 12, moves = ["Rollout", "Poison Sting", "Screech", "Pursuit"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Scraggy", level = 12, moves = ["Low Kick", "Sand Attack", "Feint Attack", "Headbutt"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Backpacker Roderick", location = "Route 6", team = [{ species = "Bunnelby", level = 14, moves = ["Leer", "Quick Attack", "Double Slap", "Mud-Slap"], ivs = [0, 0, 0, 0, 0, 0] }] },
+]
+
+[[stages.entries]]
 id = "route-6"
 type = "encounter"
 name = "Route 6"
@@ -393,6 +513,44 @@ type = "encounter"
 name = "Parfum Palace"
 area = "Parfum Palace"
 suggestions = ["Magikarp", "Goldeen", "Corphish", "Gyarados", "Seaking", "Crawdaunt"]
+
+[[stages.entries]]
+id = "camphrier-to-ambrette-lock"
+type = "area_lock"
+start = "Camphrier Town Pokémon Center"
+end = "Ambrette Town Pokémon Center"
+
+[[stages.entries.steps]]
+name = "Route 7"
+trainers = [
+  { name = "Artist Georgia", location = "Route 7", team = [{ species = "Smeargle", level = 16, moves = ["Ember", "Water Gun", "Vine Whip", "Brick Break"], ivs = [4, 4, 4, 4, 4, 4] }] },
+  { format = "double", name = "Artist Family Mona & Paolo", location = "Route 7", team = [{ species = "Smeargle", level = 16, moves = ["Helping Hand", "Pursuit", "Confusion", "Twister"], ivs = [4, 4, 4, 4, 4, 4] }, { species = "Smeargle", level = 16, moves = ["Helping Hand", "Metal Claw", "Gust", "Clear Smog"], ivs = [4, 4, 4, 4, 4, 4] }] },
+  { name = "Artist Pierre", location = "Route 7", team = [{ species = "Smeargle", level = 16, moves = ["Thunder Shock", "Powder Snow", "Rock Throw", "Rock Smash"], ivs = [4, 4, 4, 4, 4, 4] }] },
+  { format = "double", name = "Trevor & Tierno", location = "Route 7", team = [{ species = "Pikachu", level = 14, ability = "Static", moves = ["Thunder Shock", "Quick Attack"] }, { species = "Flabébé", level = 14, ability = "Flower Veil", moves = ["Vine Whip", "Fairy Wind"] }, { species = "Corphish", level = 16, ability = "Shell Armor", moves = ["Vise Grip", "Swords Dance"] }], required = true, battle = "trevor-tierno" },
+]
+
+[[stages.entries.steps]]
+name = "Connecting Cave"
+trainers = [
+  { name = "Pokémon Breeder Mercy", location = "Connecting Cave", team = [{ species = "Ducklett", level = 12, moves = ["Water Gun", "Water Sport", "Defog", "Wing Attack"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Litleo", level = 12, moves = ["Leer", "Ember", "Work Up", "Headbutt"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Oddish", level = 12, moves = ["Absorb", "Sweet Scent", "Acid"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Pikachu", level = 12, moves = ["Thunder Shock", "Growl", "Play Nice", "Quick Attack"], ivs = [16, 16, 16, 16, 16, 16] }] },
+]
+
+[[stages.entries.steps]]
+name = "Route 8"
+trainers = [
+  { name = "Swimmer ♂ Estaban", location = "Route 8", team = [{ species = "Skrelp", level = 28, moves = ["Camouflage", "Poison Tail", "Water Pulse", "Double Team"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Horsea", level = 28, moves = ["Focus Energy", "Bubble Beam", "Agility", "Twister"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Swimmer ♂ Ramses", location = "Route 8", team = [{ species = "Tentacool", level = 30, moves = ["Bubble Beam", "Wrap", "Acid Spray", "Barrier"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Sky Trainer Colm", location = "Route 8", team = [{ species = "Mantyke", level = 28, moves = ["Water Pulse", "Wing Attack", "Headbutt", "Confuse Ray"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Jumpluff", level = 29, moves = ["Bullet Seed", "Fairy Wind", "Stun Spore", "Infestation"], ivs = [16, 16, 16, 16, 16, 16] }] },
+  { name = "Swimmer ♀ Genevieve", location = "Route 8", team = [{ species = "Wingull", level = 19, moves = ["Water Pulse", "Supersonic", "Wing Attack"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Psyduck", level = 21, moves = ["Water Pulse", "Confusion"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Fisherman Wharton", location = "Route 8", team = [{ species = "Tentacool", level = 19, moves = ["Constrict", "Acid", "Toxic Spikes", "Bubble Beam"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Tentacool", level = 19, moves = ["Constrict", "Acid", "Toxic Spikes", "Bubble Beam"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Tentacool", level = 19, moves = ["Constrict", "Acid", "Toxic Spikes", "Bubble Beam"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Sky Trainer Aveza", location = "Route 8", team = [{ species = "Skiploom", level = 19, moves = ["Fairy Wind", "Stun Spore", "Bullet Seed"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Swoobat", level = 22, moves = ["Heart Stamp", "Assurance", "Air Cutter"], ivs = [16, 16, 16, 16, 16, 16] }] },
+  { name = "Fisherman Shad", location = "Route 8", team = [{ species = "Shellder", level = 20, moves = ["Supersonic", "Icicle Spear", "Protect", "Leer"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Staryu", level = 20, moves = ["Rapid Spin", "Recover", "Camouflage", "Swift"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Swimmer ♀ Marissa", location = "Route 8", team = [{ species = "Masquerain", level = 22, moves = ["Gust", "Quick Attack", "Bubble"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Rising Star Paulette", location = "Route 8", team = [{ species = "Axew", level = 19, moves = ["Assurance", "Dragon Rage", "Dual Chop", "Scary Face"], ivs = [8, 8, 8, 8, 8, 8] }] },
+  { name = "Rising Star Rhys", location = "Route 8", team = [{ species = "Pancham", level = 15, moves = ["Arm Thrust", "Tackle", "Leer"], ivs = [8, 8, 8, 8, 8, 8] }, { species = "Skiddo", level = 16, moves = ["Razor Leaf", "Tackle", "Growth"], ivs = [8, 8, 8, 8, 8, 8] }, { species = "Goldeen", level = 17, moves = ["Water Pulse", "Peck", "Supersonic"], ivs = [8, 8, 8, 8, 8, 8] }] },
+  { name = "Sky Trainer Howe", location = "Route 8", team = [{ species = "Drifloon", level = 15, moves = ["Ominous Wind", "Gust"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Pidgeotto", level = 18, moves = ["Quick Attack", "Gust"], ivs = [16, 16, 16, 16, 16, 16] }] },
+  { name = "Black Belt Cadoc", location = "Route 8", team = [{ species = "Machop", level = 20, moves = ["Karate Chop", "Foresight"], ivs = [28, 28, 28, 28, 28, 28] }] },
+]
 
 [[stages.entries]]
 id = "route-7"
@@ -475,18 +633,50 @@ area = "Cyllage City"
 suggestions = ["Tentacool", "Wailmer", "Luvdisc", "Clauncher", "Horsea", "Relicanth", "Clawitzer", "Seadra", "Dwebble", "Onix", "Magikarp", "Eevee", "Steelix"]
 
 [[stages.entries]]
+id = "cyllage-gym-lock"
+type = "area_lock"
+location = "Cyllage Gym"
+
+[[stages.entries.steps]]
+name = "Cyllage Gym"
+trainers = [
+  { name = "Rising Star Didier", location = "Cyllage Gym", team = [{ species = "Dwebble", level = 21, moves = ["Rock Blast", "Feint Attack"], ivs = [8, 8, 8, 8, 8, 8] }, { species = "Relicanth", level = 23, moves = ["Yawn", "Rock Tomb", "Water Gun"], ivs = [8, 8, 8, 8, 8, 8] }] },
+  { name = "Rising Star Manon", location = "Cyllage Gym", team = [{ species = "Solrock", level = 22, moves = ["Psywave", "Rock Throw", "Fire Spin"], ivs = [8, 8, 8, 8, 8, 8] }, { species = "Lunatone", level = 22, moves = ["Psywave", "Rock Throw", "Hypnosis"], ivs = [8, 8, 8, 8, 8, 8] }] },
+  { name = "Hiker Craig", location = "Cyllage Gym", team = [{ species = "Roggenrola", level = 24, moves = ["Smack Down", "Mud-Slap", "Headbutt"], ivs = [10, 10, 10, 10, 10, 10] }] },
+  { name = "Hiker Bernard", location = "Cyllage Gym", team = [{ species = "Rhyhorn", level = 21, moves = ["Rock Tomb", "Stomp"], ivs = [10, 10, 10, 10, 10, 10] }, { species = "Nosepass", level = 21, moves = ["Thunder Wave", "Rock Throw", "Tackle"], ivs = [10, 10, 10, 10, 10, 10] }, { species = "Onix", level = 21, moves = ["Rock Throw", "Tackle", "Bind"], ivs = [10, 10, 10, 10, 10, 10] }] },
+]
+
+[[stages.entries]]
 id = "grant"
 type = "battle"
 name = "Grant"
 location = "Cyllage Gym"
 kind = "gym"
 specialty = "Rock"
-team = [{ species = "Amaura", level = 25, ability = "Refrigerate", moves = ["Aurora Beam", "Rock Tomb", "Thunder Wave", "Take Down"] }, { species = "Tyrunt", level = 25, ability = "Strong Jaw", moves = ["Rock Tomb", "Bite", "Stomp"] }]
+team = [{ species = "Amaura", level = 25, ability = "Refrigerate", moves = ["Aurora Beam", "Rock Tomb", "Thunder Wave", "Take Down"], ivs = [22, 22, 22, 22, 22, 22] }, { species = "Tyrunt", level = 25, ability = "Strong Jaw", moves = ["Rock Tomb", "Bite", "Stomp"], ivs = [22, 22, 22, 22, 22, 22] }]
 sprite = "/trainer-portraits.png#272"
 badge = { name = "Cliff Badge", icon = [315, 256, 13, 16] }
 
 [[stages]]
 name = "Rumble Badge"
+
+[[stages.entries]]
+id = "cyllage-to-geosenge-lock"
+type = "area_lock"
+start = "Cyllage City Pokémon Center"
+end = "Geosenge Town Pokémon Center"
+
+[[stages.entries.steps]]
+name = "Route 10"
+trainers = [
+  { name = "Psychic Robert", location = "Route 10", team = [{ species = "Solosis", level = 22, moves = ["Snatch", "Hidden Power", "Light Screen", "Charm"], ivs = [10, 10, 10, 10, 10, 10] }] },
+  { name = "Tourist Fumiko", location = "Route 10", team = [{ species = "Skiploom", level = 19, moves = ["Fairy Wind", "Poison Powder", "Stun Spore", "Sleep Powder"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Dunsparce", level = 19, moves = ["Pursuit", "Screech", "Yawn", "Ancient Power"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Azumarill", level = 19, moves = ["Defense Curl", "Rollout", "Bubble Beam", "Helping Hand"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Psychic Sayid", location = "Route 10", team = [{ species = "Meditite", level = 19, moves = ["Confusion", "Detect", "Hidden Power", "Mind Reader"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Kirlia", level = 21, moves = ["Confusion", "Double Team", "Teleport", "Lucky Chant"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Tourist Tomoko", location = "Route 10", team = [{ species = "Drifloon", level = 19, moves = ["Astonish", "Gust", "Focus Energy", "Payback"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Pachirisu", level = 19, moves = ["Charm", "Spark", "Endure", "Nuzzle"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Hippopotas", level = 19, moves = ["Bite", "Yawn", "Take Down", "Dig"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Team Flare Grunt", location = "Route 10", team = [{ species = "Houndour", level = 21, moves = ["Smog", "Roar", "Bite", "Odor Sleuth"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Golbat", level = 23, moves = ["Astonish", "Bite", "Wing Attack", "Confuse Ray"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Team Flare Grunt", location = "Route 10", team = [{ species = "Electrike", level = 23, moves = ["Leer", "Howl", "Quick Attack", "Spark"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Croagunk", level = 21, moves = ["Poison Sting", "Taunt", "Pursuit", "Feint Attack"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Team Flare Grunt", location = "Route 10", team = [{ species = "Gulpin", level = 24, moves = ["Poison Gas", "Sludge", "Amnesia", "Encore"], ivs = [0, 0, 0, 0, 0, 0] }] },
+]
 
 [[stages.entries]]
 id = "route-10"
@@ -504,6 +694,36 @@ kind = "story"
 specialty = "Fighting"
 team = [{ species = "Lucario", level = 25, ability = "Steadfast", moves = ["Swords Dance", "Feint", "Power-Up Punch", "Metal Sound"] }, { species = "Lucario", level = 25, ability = "Steadfast", moves = ["Swords Dance", "Feint", "Power-Up Punch", "Metal Sound"] }]
 sprite = "/trainer-portraits.png#302"
+
+[[stages.entries]]
+id = "geosenge-to-shalour-lock"
+type = "area_lock"
+start = "Geosenge Town Pokémon Center"
+end = "Shalour City Pokémon Center"
+
+[[stages.entries.steps]]
+name = "Route 11"
+trainers = [
+  { name = "Psychic Emanuel", location = "Route 11", team = [{ species = "Solosis", level = 24, moves = ["Hidden Power", "Light Screen", "Charm", "Recover"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Sigilyph", level = 24, moves = ["Whirlwind", "Psybeam", "Air Cutter", "Light Screen"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Battle Girl Gerardine", location = "Route 11", team = [{ species = "Mienfoo", level = 28, moves = ["Force Palm", "Swift", "Double Slap", "Fake Out"], ivs = [28, 28, 28, 28, 28, 28] }] },
+  { format = "double", name = "Brains & Brawn Frank & Sly", location = "Route 11", team = [{ species = "Mr. Mime", level = 26, moves = ["Encore", "Light Screen", "Reflect", "Psybeam"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Machoke", level = 28, moves = ["Low Sweep", "Foresight", "Seismic Toss", "Revenge"], ivs = [20, 20, 20, 20, 20, 20] }] },
+  { name = "Sky Trainer Yvette", location = "Route 11", team = [{ species = "Emolga", level = 23, moves = ["Spark", "Light Screen", "Acrobatics", "Double Team"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Wingull", level = 23, moves = ["Water Pulse", "Air Cutter", "Quick Attack", "Attract"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Staravia", level = 24, moves = ["Aerial Ace", "Quick Attack", "Retaliate", "Facade"], ivs = [16, 16, 16, 16, 16, 16] }] },
+]
+
+[[stages.entries.steps]]
+name = "Reflection Cave"
+trainers = [
+  { name = "Backpacker Lane", location = "Reflection Cave", team = [{ species = "Linoone", level = 26, moves = ["Headbutt", "Sand Attack", "Odor Sleuth", "Mud Sport"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Battle Girl Hedvig", location = "Reflection Cave", team = [{ species = "Throh", level = 25, moves = ["Vital Throw", "Revenge", "Bulldoze"], ivs = [28, 28, 28, 28, 28, 28] }, { species = "Hawlucha", level = 26, moves = ["Aerial Ace", "Karate Chop", "Rock Tomb"], ivs = [28, 28, 28, 28, 28, 28] }] },
+  { name = "Ace Trainer Monique", location = "Reflection Cave", team = [{ species = "Doduo", level = 24, moves = ["Rage", "Fury Attack", "Pursuit", "Uproar"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Granbull", level = 24, moves = ["Charm", "Bite", "Lick", "Headbutt"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Helioptile", level = 25, moves = ["Mud-Slap", "Quick Attack", "Razor Wind", "Parabolic Charge"], ivs = [16, 16, 16, 16, 16, 16] }] },
+  { name = "Hiker Dunstan", location = "Reflection Cave", team = [{ species = "Sandile", level = 22, moves = ["Sand Tomb", "Assurance", "Mud-Slap", "Embargo"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Dwebble", level = 23, moves = ["Feint Attack", "Smack Down", "Rock Polish", "Bug Bite"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Diggersby", level = 24, moves = ["Mud-Slap", "Take Down", "Mud Shot", "Double Kick"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Tourist Monami", location = "Reflection Cave", team = [{ species = "Nidorina", level = 26, moves = ["Double Kick", "Poison Sting", "Fury Swipes", "Bite"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Black Belt Igor", location = "Reflection Cave", team = [{ species = "Sawk", level = 28, moves = ["Retaliate", "Double Kick", "Bulldoze"], ivs = [28, 28, 28, 28, 28, 28] }] },
+  { name = "Psychic Franz", location = "Reflection Cave", team = [{ species = "Chimecho", level = 24, moves = ["Astonish", "Confusion", "Uproar", "Take Down"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Golett", level = 24, moves = ["Rollout", "Shadow Punch", "Iron Defense", "Mega Punch"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Tourist Haruto", location = "Reflection Cave", team = [{ species = "Nidorino", level = 26, moves = ["Double Kick", "Poison Sting", "Fury Attack", "Horn Attack"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { format = "double", name = "Honeymooners Yuu & Ami", location = "Reflection Cave", team = [{ species = "Vespiquen", level = 26, moves = ["Fury Swipes", "Defend Order", "Slash", "Power Gem"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Combee", level = 26, moves = ["Sweet Scent", "Gust", "Bug Bite"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Ace Trainer Emil", location = "Reflection Cave", team = [{ species = "Absol", level = 26, moves = ["Pursuit", "Taunt", "Bite", "Double Team"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Pinsir", level = 25, moves = ["Harden", "Revenge", "Brick Break", "Vital Throw"], ivs = [16, 16, 16, 16, 16, 16] }] },
+]
 
 [[stages.entries]]
 id = "route-11"
@@ -555,13 +775,27 @@ sprite = "/trainer-portraits.png#395"
 team = [{ species = "Meowstic", level = 28, ability = "Keen Eye", moves = ["Fake Out", "Light Screen", "Psybeam", "Disarming Voice"] }, { species = "Absol", level = 28, ability = "Super Luck", moves = ["Bite", "Slash", "Quick Attack"] }, { species = "Braixen", level = 30, ability = "Blaze", moves = ["Psybeam", "Fire Spin"] }]
 
 [[stages.entries]]
+id = "shalour-gym-lock"
+type = "area_lock"
+location = "Shalour Gym"
+
+[[stages.entries.steps]]
+name = "Shalour Gym"
+trainers = [
+  { name = "Roller Skater Shun", location = "Shalour Gym", team = [{ species = "Pancham", level = 27, moves = ["Comet Punch", "Slash", "Circle Throw", "Vital Throw"], ivs = [10, 10, 10, 10, 10, 10] }, { species = "Throh", level = 27, moves = ["Seismic Toss", "Vital Throw", "Revenge", "Storm Throw"], ivs = [10, 10, 10, 10, 10, 10] }, { species = "Machoke", level = 27, moves = ["Low Sweep", "Foresight", "Seismic Toss", "Revenge"], ivs = [10, 10, 10, 10, 10, 10] }], required = true },
+  { name = "Roller Skater Dash", location = "Shalour Gym", team = [{ species = "Heracross", level = 30, moves = ["Chip Away", "Counter", "Brick Break", "Take Down"], ivs = [10, 10, 10, 10, 10, 10] }], required = true },
+  { name = "Roller Skater Rolanda", location = "Shalour Gym", team = [{ species = "Sawk", level = 27, moves = ["Double Kick", "Low Sweep", "Counter", "Karate Chop"], ivs = [10, 10, 10, 10, 10, 10] }, { species = "Hariyama", level = 29, moves = ["Whirlwind", "Knock Off", "Smelling Salts", "Belly Drum"], ivs = [10, 10, 10, 10, 10, 10] }], required = true },
+  { name = "Roller Skater Kate", location = "Shalour Gym", team = [{ species = "Meditite", level = 28, moves = ["Hidden Power", "Mind Reader", "Feint", "Calm Mind"], ivs = [10, 10, 10, 10, 10, 10] }, { species = "Mienfoo", level = 28, moves = ["Fake Out", "Double Slap", "Swift", "Calm Mind"], ivs = [10, 10, 10, 10, 10, 10] }], required = true },
+]
+
+[[stages.entries]]
 id = "korrina-2"
 type = "battle"
 name = "Korrina"
 location = "Shalour Gym"
 kind = "gym"
 specialty = "Fighting"
-team = [{ species = "Mienfoo", level = 29, ability = "Inner Focus", moves = ["Power-Up Punch", "Fake Out", "Double Slap"] }, { species = "Machoke", level = 28, ability = "Guts", moves = ["Power-Up Punch", "Rock Tomb", "Leer"] }, { species = "Hawlucha", level = 32, ability = "Unburden", moves = ["Flying Press", "Hone Claws", "Power-Up Punch"] }]
+team = [{ species = "Mienfoo", level = 29, ability = "Inner Focus", moves = ["Power-Up Punch", "Fake Out", "Double Slap"], ivs = [22, 22, 22, 22, 22, 22] }, { species = "Machoke", level = 28, ability = "Guts", moves = ["Power-Up Punch", "Rock Tomb", "Leer"], ivs = [22, 22, 22, 22, 22, 22] }, { species = "Hawlucha", level = 32, ability = "Unburden", moves = ["Flying Press", "Hone Claws", "Power-Up Punch"], ivs = [22, 22, 22, 22, 22, 22] }]
 sprite = "/trainer-portraits.png#302"
 badge = { name = "Rumble Badge", icon = [198, 269, 16, 12] }
 
@@ -577,6 +811,34 @@ kind = "story"
 specialty = "Fighting"
 team = [{ species = "Lucario", level = 25, ability = "Steadfast", item = "Lucarionite", moves = ["Swords Dance", "Bone Rush", "Power-Up Punch", "Metal Sound"] }]
 sprite = "/trainer-portraits.png#302"
+
+[[stages.entries]]
+id = "shalour-to-coumarine-lock"
+type = "area_lock"
+start = "Shalour City Pokémon Center"
+end = "Coumarine City Pokémon Center"
+
+[[stages.entries.steps]]
+name = "Route 12"
+trainers = [
+  { name = "Swimmer ♂ Alessandro", location = "Route 12", team = [{ species = "Qwilfish", level = 29, moves = ["Toxic Spikes", "Stockpile", "Spit Up", "Revenge"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Binacle", level = 27, moves = ["Slash", "Mud-Slap", "Clamp", "Rock Polish"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Backpacker Joren", location = "Route 12", team = [{ species = "Linoone", level = 28, moves = ["Headbutt", "Sand Attack", "Odor Sleuth", "Mud Sport"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Pokémon Breeder Amala", location = "Route 12", team = [{ species = "Seviper", level = 27, moves = ["Screech", "Venoshock", "Glare", "Poison Fang"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Miltank", level = 29, moves = ["Bide", "Rollout", "Body Slam", "Zen Headbutt"], ivs = [16, 16, 16, 16, 16, 16] }] },
+  { name = "Youngster Aidan", location = "Route 12", team = [{ species = "Yanma", level = 27, moves = ["Sonic Boom", "Detect", "Supersonic", "Uproar"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Whirlipede", level = 27, moves = ["Protect", "Poison Tail", "Iron Defense", "Bug Bite"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Mothim", level = 27, moves = ["Bug Bite", "Hidden Power", "Confusion", "Gust"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Pokémon Breeder Foster", location = "Route 12", team = [{ species = "Zangoose", level = 27, moves = ["Slash", "Embargo", "Crush Claw", "Revenge"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Tauros", level = 29, moves = ["Pursuit", "Rest", "Payback", "Work Up"], ivs = [16, 16, 16, 16, 16, 16] }] },
+  { name = "Fisherman Murray", location = "Route 12", team = [{ species = "Magikarp", level = 24, moves = ["Splash", "Tackle"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Magikarp", level = 24, moves = ["Splash", "Tackle"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Magikarp", level = 24, moves = ["Splash", "Tackle"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Magikarp", level = 24, moves = ["Splash", "Tackle"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Magikarp", level = 24, moves = ["Splash", "Tackle"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Magikarp", level = 24, moves = ["Splash", "Tackle"], ivs = [0, 0, 0, 0, 0, 0] }] },
+]
+
+[[stages.entries.steps]]
+name = "Azure Bay"
+trainers = [
+  { name = "Swimmer ♂ Kieran", location = "Azure Bay", team = [{ species = "Remoraid", level = 27, moves = ["Aurora Beam", "Bubble Beam", "Focus Energy", "Water Pulse"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Skrelp", level = 27, moves = ["Acid", "Camouflage", "Poison Tail", "Water Pulse"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Wailmer", level = 27, moves = ["Astonish", "Water Pulse", "Mist", "Rest"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Swimmer ♀ Romy", location = "Azure Bay", team = [{ species = "Slowpoke", level = 30, moves = ["Confusion", "Disable", "Headbutt", "Water Pulse"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Fisherman Ewan", location = "Azure Bay", team = [{ species = "Clauncher", level = 27, moves = ["Bubble Beam", "Flail", "Vise Grip"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Carvanha", level = 29, moves = ["Aqua Jet", "Crunch", "Ice Fang"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Sky Trainer Indra", location = "Azure Bay", team = [{ species = "Sigilyph", level = 31, moves = ["Psybeam", "Air Cutter", "Charge Beam", "Thunder Wave"], ivs = [16, 16, 16, 16, 16, 16] }] },
+  { name = "Swimmer ♀ Isla", location = "Azure Bay", team = [{ species = "Corsola", level = 28, moves = ["Bubble Beam", "Ancient Power", "Lucky Chant", "Spike Cannon"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Lanturn", level = 28, moves = ["Take Down", "Stockpile", "Swallow", "Spit Up"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Sky Trainer Elata", location = "Azure Bay", team = [{ species = "Fletchinder", level = 28, moves = ["Flame Charge", "Acrobatics", "Steel Wing", "Confide"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Pelipper", level = 29, moves = ["Roost", "Payback", "Water Pulse", "Double Team"], ivs = [16, 16, 16, 16, 16, 16] }] },
+]
 
 [[stages.entries]]
 id = "route-12"
@@ -614,13 +876,27 @@ sprite = "/trainer-portraits.png#395"
 team = [{ species = "Meowstic", level = 31, ability = "Keen Eye", moves = ["Light Screen", "Psybeam", "Disarming Voice", "Fake Out"] }, { species = "Absol", level = 31, ability = "Super Luck", moves = ["Bite", "Slash", "Quick Attack"] }, { species = "Braixen", level = 33, ability = "Blaze", moves = ["Psybeam", "Fire Spin"] }]
 
 [[stages.entries]]
+id = "coumarine-gym-lock"
+type = "area_lock"
+location = "Coumarine Gym"
+
+[[stages.entries.steps]]
+name = "Coumarine Gym"
+trainers = [
+  { name = "Pokémon Ranger Chaise", location = "Coumarine Gym", team = [{ species = "Simisage", level = 32, moves = ["Leer", "Lick", "Fury Swipes", "Seed Bomb"], ivs = [16, 16, 16, 16, 16, 16] }] },
+  { name = "Pokémon Ranger Maurice", location = "Coumarine Gym", team = [{ species = "Ferroseed", level = 29, moves = ["Metal Claw", "Pin Missile", "Gyro Ball", "Iron Defense"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Carnivine", level = 29, moves = ["Vine Whip", "Sweet Scent", "Ingrain", "Feint Attack"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Lombre", level = 29, moves = ["Fake Out", "Fury Swipes", "Water Sport", "Bubble Beam"], ivs = [16, 16, 16, 16, 16, 16] }] },
+  { name = "Pokémon Ranger Brooke", location = "Coumarine Gym", team = [{ species = "Roselia", level = 30, moves = ["Magical Leaf", "Grass Whistle", "Giga Drain", "Toxic Spikes"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Wormadam", level = 30, moves = ["Hidden Power", "Confusion", "Razor Leaf", "Growth"], ivs = [16, 16, 16, 16, 16, 16] }] },
+  { name = "Pokémon Ranger Twiggy", location = "Coumarine Gym", team = [{ species = "Gloom", level = 29, moves = ["Stun Spore", "Sleep Powder", "Mega Drain", "Lucky Chant"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Exeggutor", level = 31, moves = ["Confusion", "Stomp", "Psyshock", "Egg Bomb"], ivs = [16, 16, 16, 16, 16, 16] }] },
+]
+
+[[stages.entries]]
 id = "ramos"
 type = "battle"
 name = "Ramos"
 location = "Coumarine Gym"
 kind = "gym"
 specialty = "Grass"
-team = [{ species = "Jumpluff", level = 30, ability = "Chlorophyll", moves = ["Grass Knot", "Acrobatics", "Leech Seed"] }, { species = "Weepinbell", level = 31, ability = "Chlorophyll", moves = ["Grass Knot", "Acid", "Poison Powder", "Gastro Acid"] }, { species = "Gogoat", level = 34, ability = "Sap Sipper", moves = ["Grass Knot", "Bulldoze", "Take Down"] }]
+team = [{ species = "Jumpluff", level = 30, ability = "Chlorophyll", moves = ["Grass Knot", "Acrobatics", "Leech Seed"], ivs = [22, 22, 22, 22, 22, 22] }, { species = "Weepinbell", level = 31, ability = "Chlorophyll", moves = ["Grass Knot", "Acid", "Poison Powder", "Gastro Acid"], ivs = [22, 22, 22, 22, 22, 22] }, { species = "Gogoat", level = 34, ability = "Sap Sipper", moves = ["Grass Knot", "Bulldoze", "Take Down"], ivs = [22, 22, 22, 22, 22, 22] }]
 sprite = "/trainer-portraits.png#375"
 badge = { name = "Plant Badge", icon = [196, 141, 15, 16] }
 
@@ -715,12 +991,29 @@ name = "Clemont"
 location = "Lumiose Gym"
 kind = "gym"
 specialty = "Electric"
-team = [{ species = "Emolga", level = 35, ability = "Static", moves = ["Volt Switch", "Quick Attack", "Aerial Ace"] }, { species = "Magneton", level = 35, ability = "Sturdy", moves = ["Thunderbolt", "Electric Terrain", "Mirror Shot"] }, { species = "Heliolisk", level = 37, ability = "Dry Skin", moves = ["Thunderbolt", "Quick Attack", "Grass Knot"] }]
+team = [{ species = "Emolga", level = 35, ability = "Static", moves = ["Volt Switch", "Quick Attack", "Aerial Ace"], ivs = [22, 22, 22, 22, 22, 22] }, { species = "Magneton", level = 35, ability = "Sturdy", moves = ["Thunderbolt", "Electric Terrain", "Mirror Shot"], ivs = [22, 22, 22, 22, 22, 22] }, { species = "Heliolisk", level = 37, ability = "Dry Skin", moves = ["Thunderbolt", "Quick Attack", "Grass Knot"], ivs = [22, 22, 22, 22, 22, 22] }]
 sprite = "/trainer-portraits.png#236"
 badge = { name = "Voltage Badge", icon = [219, 139, 16, 16] }
 
 [[stages]]
 name = "Fairy Badge"
+
+[[stages.entries]]
+id = "lumiose-to-laverre-lock"
+type = "area_lock"
+start = "Lumiose City Pokémon Center"
+end = "Laverre City Pokémon Center"
+
+[[stages.entries.steps]]
+name = "Route 14"
+trainers = [
+  { name = "Serena", location = "Route 14", team = [{ species = "Meowstic", level = 35, ability = "Keen Eye", moves = ["Light Screen", "Psychic", "Disarming Voice", "Fake Out"] }, { species = "Absol", level = 35, ability = "Super Luck", moves = ["Bite", "Slash", "Swords Dance", "Quick Attack"] }, { species = "Delphox", level = 37, ability = "Blaze", moves = ["Psybeam", "Mystical Fire"] }], starter_teams = { "Fennekin" = [{ species = "Meowstic", level = 35, ability = "Keen Eye", moves = ["Light Screen", "Psychic", "Disarming Voice", "Fake Out"] }, { species = "Absol", level = 35, ability = "Super Luck", moves = ["Bite", "Slash", "Swords Dance", "Quick Attack"] }, { species = "Greninja", level = 37, ability = "Torrent", moves = ["Quick Attack", "Water Shuriken"] }], "Froakie" = [{ species = "Meowstic", level = 35, ability = "Keen Eye", moves = ["Light Screen", "Psychic", "Disarming Voice", "Fake Out"] }, { species = "Absol", level = 35, ability = "Super Luck", moves = ["Bite", "Slash", "Swords Dance", "Quick Attack"] }, { species = "Chesnaught", level = 37, ability = "Overgrow", moves = ["Bite", "Seed Bomb"] }], "Chespin" = [{ species = "Meowstic", level = 35, ability = "Keen Eye", moves = ["Light Screen", "Psychic", "Disarming Voice", "Fake Out"] }, { species = "Absol", level = 35, ability = "Super Luck", moves = ["Bite", "Slash", "Swords Dance", "Quick Attack"] }, { species = "Delphox", level = 37, ability = "Blaze", moves = ["Psybeam", "Mystical Fire"] }] }, required = true, battle = "serena-3" },
+  { name = "Pokémon Ranger Melina", location = "Route 14", team = [{ species = "Arbok", level = 35, moves = ["Stockpile", "Swallow", "Spit Up", "Acid Spray"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Pyroar", level = 37, moves = ["Take Down", "Fire Fang", "Endeavor", "Echoed Voice"], ivs = [16, 16, 16, 16, 16, 16] }] },
+  { name = "Pokémon Ranger Nash", location = "Route 14", team = [{ species = "Goomy", level = 38, moves = ["Rain Dance", "Flail", "Body Slam", "Muddy Water"], ivs = [16, 16, 16, 16, 16, 16] }] },
+  { name = "Hex Maniac Anina", location = "Route 14", team = [{ species = "Litwick", level = 34, moves = ["Flame Burst", "Imprison", "Hex", "Memento"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Haunter", level = 34, moves = ["Sucker Punch", "Shadow Punch", "Payback", "Shadow Ball"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Pokémon Ranger Reed", location = "Route 14", team = [{ species = "Poliwhirl", level = 35, moves = ["Rain Dance", "Body Slam", "Bubble Beam", "Mud Shot"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Loudred", level = 34, moves = ["Howl", "Bite", "Supersonic", "Stomp"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Fraxure", level = 36, moves = ["False Swipe", "Dragon Claw", "Dragon Dance", "Taunt"], ivs = [16, 16, 16, 16, 16, 16] }] },
+  { name = "Fairy Tale Girl Imogen", location = "Route 14", team = [{ species = "Floette", level = 33, moves = ["Wish", "Magical Leaf", "Grassy Terrain", "Petal Blizzard"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Slurpuff", level = 35, moves = ["Cotton Spore", "Endeavor", "Aromatherapy", "Draining Kiss"], ivs = [0, 0, 0, 0, 0, 0] }] },
+]
 
 [[stages.entries]]
 id = "route-14"
@@ -758,13 +1051,27 @@ area = "Laverre City"
 suggestions = ["Poliwag", "Basculin (Blue Striped)", "Poliwhirl", "Basculin"]
 
 [[stages.entries]]
+id = "laverre-gym-lock"
+type = "area_lock"
+location = "Laverre Gym"
+
+[[stages.entries.steps]]
+name = "Laverre Gym"
+trainers = [
+  { name = "Furisode Girl Linnea", location = "Laverre Gym", team = [{ species = "Aromatisse", level = 40, moves = ["Attract", "Moonblast", "Charm", "Flail"], ivs = [10, 10, 10, 10, 10, 10] }] },
+  { name = "Furisode Girl Blossom", location = "Laverre Gym", team = [{ species = "Klefki", level = 37, moves = ["Foul Play", "Torment", "Mirror Shot", "Imprison"], ivs = [10, 10, 10, 10, 10, 10] }, { species = "Kirlia", level = 37, moves = ["Magical Leaf", "Heal Pulse", "Calm Mind", "Psychic"], ivs = [10, 10, 10, 10, 10, 10] }, { species = "Granbull", level = 37, moves = ["Lick", "Headbutt", "Roar", "Rage"], ivs = [10, 10, 10, 10, 10, 10] }] },
+  { name = "Furisode Girl Kali", location = "Laverre Gym", team = [{ species = "Dedenne", level = 38, moves = ["Volt Switch", "Rest", "Snore", "Charge Beam"], ivs = [10, 10, 10, 10, 10, 10] }, { species = "Azumarill", level = 38, moves = ["Aqua Tail", "Double-Edge", "Aqua Ring", "Rain Dance"], ivs = [10, 10, 10, 10, 10, 10] }] },
+  { name = "Furisode Girl Katherine", location = "Laverre Gym", team = [{ species = "Slurpuff", level = 40, moves = ["Endeavor", "Aromatherapy", "Draining Kiss", "Energy Ball"], ivs = [0, 0, 0, 0, 0, 0] }] },
+]
+
+[[stages.entries]]
 id = "valerie"
 type = "battle"
 name = "Valerie"
 location = "Laverre Gym"
 kind = "gym"
 specialty = "Fairy"
-team = [{ species = "Mawile", level = 38, ability = "Hyper Cutter", moves = ["Feint Attack", "Crunch", "Iron Defense"] }, { species = "Mr. Mime", level = 39, ability = "Soundproof", moves = ["Light Screen", "Reflect", "Psychic", "Dazzling Gleam"] }, { species = "Sylveon", level = 42, ability = "Cute Charm", moves = ["Dazzling Gleam", "Charm", "Quick Attack", "Swift"] }]
+team = [{ species = "Mawile", level = 38, ability = "Hyper Cutter", moves = ["Feint Attack", "Crunch", "Iron Defense"], ivs = [22, 22, 22, 22, 22, 22] }, { species = "Mr. Mime", level = 39, ability = "Soundproof", moves = ["Light Screen", "Reflect", "Psychic", "Dazzling Gleam"], ivs = [22, 22, 22, 22, 22, 22] }, { species = "Sylveon", level = 42, ability = "Cute Charm", moves = ["Dazzling Gleam", "Charm", "Quick Attack", "Swift"], ivs = [22, 22, 22, 22, 22, 22] }]
 sprite = "/trainer-portraits.png#418"
 badge = { name = "Fairy Badge", icon = [222, 269, 16, 7] }
 
@@ -800,6 +1107,36 @@ team = [{ species = "Manectric", level = 41, ability = "Lightning Rod", moves = 
 sprite = "https://archives.bulbagarden.net/media/upload/d/d5/VSCelosia_2.png"
 
 [[stages.entries]]
+id = "laverre-to-dendemille-lock"
+type = "area_lock"
+start = "Laverre City Pokémon Center"
+end = "Dendemille Town Pokémon Center"
+
+[[stages.entries.steps]]
+name = "Route 15"
+trainers = [
+  { name = "Pokémon Ranger Silas", location = "Route 15", team = [{ species = "Quagsire", level = 39, moves = ["Mud Bomb", "Amnesia", "Yawn", "Earthquake"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Beartic", level = 39, moves = ["Swagger", "Slash", "Flail", "Icicle Crash"], ivs = [16, 16, 16, 16, 16, 16] }] },
+  { name = "Hex Maniac Luna", location = "Route 15", team = [{ species = "Chimecho", level = 40, moves = ["Yawn", "Psywave", "Double-Edge", "Heal Bell"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Pokémon Ranger Dean", location = "Route 15", team = [{ species = "Watchog", level = 37, moves = ["After You", "Psych Up", "Hyper Fang", "Mean Look"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Swoobat", level = 38, moves = ["Amnesia", "Calm Mind", "Air Slash", "Future Sight"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Seadra", level = 39, moves = ["Bubble Beam", "Agility", "Twister", "Brine"], ivs = [16, 16, 16, 16, 16, 16] }] },
+  { name = "Pokémon Ranger Keith", location = "Route 15", team = [{ species = "Gabite", level = 41, moves = ["Dual Chop", "Slash", "Dragon Claw", "Dig"], ivs = [16, 16, 16, 16, 16, 16] }] },
+  { name = "Pokémon Ranger Pedro", location = "Route 15", team = [{ species = "Vileplume", level = 41, moves = ["Mega Drain", "Aromatherapy", "Stun Spore", "Poison Powder"], ivs = [16, 16, 16, 16, 16, 16] }] },
+  { format = "double", name = "Mysterious Sisters Rune & Rime", location = "Route 15", team = [{ species = "Drifblim", level = 40, moves = ["Hex", "Swallow", "Spit Up", "Shadow Ball"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Floette", level = 40, moves = ["Magical Leaf", "Grassy Terrain", "Petal Blizzard", "Aromatherapy"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Fairy Tale Girl Mahalyn", location = "Route 15", team = [{ species = "Dedenne", level = 37, moves = ["Volt Switch", "Rest", "Snore", "Charge Beam"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Aromatisse", level = 39, moves = ["Attract", "Moonblast", "Charm", "Flail"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Hex Maniac Carrie", location = "Route 15", team = [{ species = "Litwick", level = 38, moves = ["Imprison", "Hex", "Memento", "Inferno"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Duosion", level = 38, moves = ["Psyshock", "Endeavor", "Future Sight", "Pain Split"], ivs = [0, 0, 0, 0, 0, 0] }] },
+]
+
+[[stages.entries.steps]]
+name = "Lost Hotel"
+trainers = [
+  { name = "Punk Guy Sid", location = "Lost Hotel", team = [{ species = "Scrafty", level = 39, moves = ["Chip Away", "High Jump Kick", "Scary Face", "Crunch"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Pawniard", level = 39, moves = ["Metal Claw", "Slash", "Assurance", "Metal Sound"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Sharpedo", level = 39, moves = ["Assurance", "Crunch", "Slash", "Aqua Jet"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Punk Girl Jeanne", location = "Lost Hotel", team = [{ species = "Seviper", level = 40, moves = ["Venom Drench", "Night Slash", "Gastro Acid", "Haze"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Arbok", level = 40, moves = ["Swallow", "Spit Up", "Acid Spray", "Mud Bomb"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { format = "double", name = "Punk Couple Zoya & Asa", location = "Lost Hotel", team = [{ species = "Pangoro", level = 42, moves = ["Circle Throw", "Vital Throw", "Body Slam", "Crunch"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Garbodor", level = 42, moves = ["Body Slam", "Sludge Bomb", "Clear Smog", "Toxic"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Punk Guy Slater", location = "Lost Hotel", team = [{ species = "Dunsparce", level = 42, moves = ["Drill Run", "Glare", "Screech", "Pursuit"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Punk Guy Jacques", location = "Lost Hotel", team = [{ species = "Skuntank", level = 40, moves = ["Slash", "Toxic", "Acid Spray", "Flamethrower"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Crawdaunt", level = 40, moves = ["Knock Off", "Swift", "Taunt", "Night Slash"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Punk Girl Cecile", location = "Lost Hotel", team = [{ species = "Liepard", level = 40, moves = ["Assist", "Fury Swipes", "Torment", "Sand Attack"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Liepard", level = 40, moves = ["Fake Out", "Pursuit", "Slash", "Growl"], ivs = [0, 0, 0, 0, 0, 0] }] },
+]
+
+[[stages.entries]]
 id = "route-15"
 type = "encounter"
 name = "Route 15"
@@ -812,6 +1149,29 @@ type = "encounter"
 name = "Lost Hotel"
 area = "Lost Hotel"
 suggestions = ["Electrode", "Klefki", "Litwick", "Magneton", "Pawniard", "Rotom", "Trubbish", "Garbodor"]
+
+[[stages.entries]]
+id = "lumiose-route-16-lock"
+type = "area_lock"
+start = "Lumiose City Pokémon Center"
+end = "Dendemille Town Pokémon Center"
+
+[[stages.entries.steps]]
+name = "Route 16"
+trainers = [
+  { name = "Sky Trainer Clara", location = "Route 16", team = [{ species = "Emolga", level = 38, moves = ["Volt Switch", "Nuzzle", "Acrobatics", "U-turn"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Swellow", level = 40, moves = ["Aerial Ace", "Double Team", "Steel Wing", "Return"], ivs = [16, 16, 16, 16, 16, 16] }] },
+  { name = "Roller Skater Jet", location = "Route 16", team = [{ species = "Delcatty", level = 37, moves = ["Fake Out", "Attract", "Sing", "Double Slap"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Swanna", level = 39, moves = ["Aqua Ring", "Air Slash", "Roost", "Rain Dance"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Roller Skater Olle", location = "Route 16", team = [{ species = "Manectric", level = 40, moves = ["Spark", "Odor Sleuth", "Bite", "Thunder Fang"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Sky Trainer Gavin", location = "Route 16", team = [{ species = "Chimecho", level = 37, moves = ["Yawn", "Psywave", "Safeguard", "Echoed Voice"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Vibrava", level = 37, moves = ["Rock Slide", "Supersonic", "U-turn", "Facade"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Talonflame", level = 39, moves = ["Flame Charge", "Aerial Ace", "Swords Dance", "Me First"], ivs = [16, 16, 16, 16, 16, 16] }] },
+  { name = "Pokémon Ranger Lee", location = "Route 16", team = [{ species = "Crawdaunt", level = 39, moves = ["Knock Off", "Swift", "Taunt", "Night Slash"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Sandslash", level = 39, moves = ["Slash", "Dig", "Gyro Ball", "Swords Dance"], ivs = [16, 16, 16, 16, 16, 16] }] },
+  { name = "Hex Maniac Osanna", location = "Route 16", team = [{ species = "Pumpkaboo", level = 40 }] },
+  { name = "Pokémon Ranger Bjorn", location = "Route 16", team = [{ species = "Sliggoo", level = 41, moves = ["Rain Dance", "Flail", "Body Slam", "Muddy Water"], ivs = [16, 16, 16, 16, 16, 16] }] },
+  { format = "double", name = "Mysterious Sisters Achlys & Eos", location = "Route 16", team = [{ species = "Alakazam", level = 40, moves = ["Reflect", "Telekinesis", "Recover", "Psycho Cut"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Gardevoir", level = 40, moves = ["Magical Leaf", "Heal Pulse", "Calm Mind", "Psychic"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Fairy Tale Girl Alice", location = "Route 16", team = [{ species = "Klefki", level = 37, moves = ["Foul Play", "Torment", "Mirror Shot", "Imprison"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Mawile", level = 39, moves = ["Vise Grip", "Feint Attack", "Baton Pass", "Crunch"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Fisherman Wade", location = "Route 16", team = [{ species = "Poliwhirl", level = 37, moves = ["Body Slam", "Bubble Beam", "Mud Shot", "Belly Drum"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Poliwhirl", level = 39, moves = ["Body Slam", "Bubble Beam", "Mud Shot", "Belly Drum"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Fisherman Seward", location = "Route 16", team = [{ species = "Whiscash", level = 40, moves = ["Magnitude", "Rest", "Snore", "Aqua Tail"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Fisherman Finn", location = "Route 16", team = [{ species = "Basculin", level = 38 }, { species = "Basculin", level = 38 }] },
+]
 
 [[stages.entries]]
 id = "route-16"
@@ -865,6 +1225,18 @@ team = [{ species = "Houndoom", level = 48, ability = "Flash Fire", moves = ["Fi
 sprite = "/trainer-portraits.png#324"
 
 [[stages.entries]]
+id = "dendemille-to-anistar-lock"
+type = "area_lock"
+start = "Dendemille Town Pokémon Center"
+end = "Anistar City Pokémon Center"
+
+[[stages.entries.steps]]
+name = "Route 17"
+trainers = [
+  { name = "Sky Trainer Anila", location = "Route 17", team = [{ species = "Rotom", level = 42, moves = ["Discharge", "Dark Pulse", "Shadow Ball", "Confuse Ray"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Butterfree", level = 44, moves = ["Confide", "Bug Buzz", "Energy Ball", "Psychic"], ivs = [16, 16, 16, 16, 16, 16] }] },
+]
+
+[[stages.entries]]
 id = "route-17"
 type = "encounter"
 name = "Route 17"
@@ -893,13 +1265,28 @@ sprite = "/trainer-portraits.png#395"
 team = [{ species = "Meowstic", level = 44, ability = "Keen Eye", moves = ["Shadow Ball", "Psychic", "Disarming Voice", "Fake Out"] }, { species = "Absol", level = 44, ability = "Super Luck", moves = ["Night Slash", "Slash", "Swords Dance", "Quick Attack"] }, { species = "Jolteon", level = 44, ability = "Volt Absorb", moves = ["Discharge", "Quick Attack", "Double Kick"] }, { species = "Delphox", level = 46, ability = "Blaze", moves = ["Psychic", "Flamethrower"] }]
 
 [[stages.entries]]
+id = "anistar-gym-lock"
+type = "area_lock"
+location = "Anistar Gym"
+
+[[stages.entries.steps]]
+name = "Anistar Gym"
+trainers = [
+  { name = "Psychic Paschal", location = "Anistar Gym", team = [{ species = "Exeggutor", level = 46, moves = ["Stomp", "Psyshock", "Egg Bomb", "Wood Hammer"], ivs = [10, 10, 10, 10, 10, 10] }] },
+  { name = "Psychic Harry", location = "Anistar Gym", team = [{ species = "Medicham", level = 46, moves = ["Force Palm", "High Jump Kick", "Psych Up", "Acupressure"], ivs = [10, 10, 10, 10, 10, 10] }] },
+  { name = "Psychic Arthur", location = "Anistar Gym", team = [{ species = "Reuniclus", level = 46, moves = ["Pain Split", "Psychic", "Dizzy Punch", "Skill Swap"], ivs = [10, 10, 10, 10, 10, 10] }] },
+  { name = "Hex Maniac Arachna", location = "Anistar Gym", team = [{ species = "Jynx", level = 46, moves = ["Fake Tears", "Wake-Up Slap", "Avalanche", "Body Slam"], ivs = [10, 10, 10, 10, 10, 10] }] },
+  { name = "Hex Maniac Melanie", location = "Anistar Gym", team = [{ species = "Gardevoir", level = 46, moves = ["Heal Pulse", "Calm Mind", "Psychic", "Imprison"], ivs = [10, 10, 10, 10, 10, 10] }] },
+]
+
+[[stages.entries]]
 id = "olympia"
 type = "battle"
 name = "Olympia"
 location = "Anistar Gym"
 kind = "gym"
 specialty = "Psychic"
-team = [{ species = "Sigilyph", level = 44, ability = "Magic Guard", moves = ["Air Slash", "Psychic", "Light Screen", "Reflect"] }, { species = "Slowking", level = 45, ability = "Oblivious", moves = ["Psychic", "Calm Mind", "Power Gem", "Yawn"] }, { species = "Meowstic", level = 48, ability = "Infiltrator", moves = ["Psychic", "Calm Mind", "Fake Out", "Shadow Ball"] }]
+team = [{ species = "Sigilyph", level = 44, ability = "Magic Guard", moves = ["Air Slash", "Psychic", "Light Screen", "Reflect"], ivs = [22, 22, 22, 22, 22, 22] }, { species = "Slowking", level = 45, ability = "Oblivious", moves = ["Psychic", "Calm Mind", "Power Gem", "Yawn"], ivs = [22, 22, 22, 22, 22, 22] }, { species = "Meowstic", level = 48, ability = "Infiltrator", moves = ["Psychic", "Calm Mind", "Fake Out", "Shadow Ball"], ivs = [16, 16, 16, 16, 16, 16] }]
 sprite = "/trainer-portraits.png#360"
 badge = { name = "Psychic Badge", icon = [196, 117, 15, 16] }
 
@@ -1039,6 +1426,23 @@ team = [{ species = "Mienshao", level = 49, ability = "Inner Focus", moves = ["S
 sprite = "/trainer-portraits.png#323"
 
 [[stages.entries]]
+id = "anistar-to-couriway-lock"
+type = "area_lock"
+start = "Anistar City Pokémon Center"
+end = "Couriway Town Pokémon Center"
+
+[[stages.entries.steps]]
+name = "Route 18"
+trainers = [
+  { name = "Youngster Jayden", location = "Route 18", team = [{ species = "Scolipede", level = 48, moves = ["Agility", "Steamroller", "Toxic", "Venom Drench"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Pinsir", level = 48, moves = ["Thrash", "Swords Dance", "Superpower", "Guillotine"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Battle Girl Justine", location = "Route 18", team = [{ species = "Mienshao", level = 52, moves = ["Aura Sphere", "Grass Knot", "Fake Out", "Bounce"], ivs = [28, 28, 28, 28, 28, 28] }] },
+  { name = "Hiker Orestes", location = "Route 18", team = [{ species = "Stunfisk", level = 50, moves = ["Bounce", "Muddy Water", "Thunderbolt", "Revenge"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Sky Trainer Jeremy", location = "Route 18", team = [{ species = "Ninjask", level = 46, moves = ["Baton Pass", "Protect", "X-Scissor", "Slash"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Drifblim", level = 47, moves = ["Shadow Ball", "Amnesia", "Thunderbolt", "Baton Pass"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Flygon", level = 50, moves = ["Dragon Claw", "Stone Edge", "Power-Up Punch", "Steel Wing"], ivs = [16, 16, 16, 16, 16, 16] }] },
+  { name = "Black Belt Yanis", location = "Route 18", team = [{ species = "Sawk", level = 49, moves = ["Low Sweep", "Rock Slide", "Poison Jab", "Earthquake"], ivs = [28, 28, 28, 28, 28, 28] }, { species = "Pangoro", level = 50, moves = ["Power-Up Punch"], ivs = [28, 28, 28, 28, 28, 28] }] },
+  { name = "Lass Sara", location = "Route 18", team = [{ species = "Granbull", level = 48, moves = ["Headbutt", "Roar", "Rage", "Play Rough"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Dedenne", level = 48, moves = ["Charge Beam", "Entrainment", "Play Rough", "Thunder"], ivs = [0, 0, 0, 0, 0, 0] }] },
+]
+
+[[stages.entries]]
 id = "route-18"
 type = "encounter"
 name = "Route 18"
@@ -1061,6 +1465,66 @@ kind = "story"
 specialty = ""
 team = [{ species = "Venusaur", level = 50, ability = "Overgrow", moves = ["Petal Dance", "Worry Seed", "Synthesis", "Petal Blizzard"] }, { species = "Charizard", level = 50, ability = "Blaze", moves = ["Flame Burst", "Flamethrower", "Wing Attack", "Slash"] }, { species = "Blastoise", level = 50, ability = "Torrent", moves = ["Water Pulse", "Aqua Tail", "Iron Defense", "Skull Bash"] }]
 sprite = "/trainer-portraits.png#408"
+
+[[stages.entries]]
+id = "couriway-to-snowbelle-lock"
+type = "area_lock"
+start = "Couriway Town Pokémon Center"
+end = "Snowbelle City Pokémon Center"
+
+[[stages.entries.steps]]
+name = "Route 19"
+trainers = [
+  { name = "Shauna", location = "Route 19", team = [{ species = "Delcatty", level = 49, ability = "Cute Charm", moves = ["Charm", "Play Rough", "Feint Attack", "Return"] }, { species = "Goodra", level = 49, ability = "Sap Sipper", moves = ["Dragon Pulse", "Sludge Wave", "Body Slam", "Earthquake"] }, { species = "Greninja", level = 51, ability = "Torrent", moves = ["Water Shuriken", "Extrasensory", "Double Team"] }], starter_teams = { "Fennekin" = [{ species = "Delcatty", level = 49, ability = "Cute Charm", moves = ["Charm", "Play Rough", "Feint Attack", "Return"] }, { species = "Goodra", level = 49, ability = "Sap Sipper", moves = ["Dragon Pulse", "Sludge Wave", "Body Slam", "Earthquake"] }, { species = "Chesnaught", level = 51, ability = "Overgrow", moves = ["Spiky Shield", "Seed Bomb", "Brick Break"] }], "Froakie" = [{ species = "Delcatty", level = 49, ability = "Cute Charm", moves = ["Charm", "Play Rough", "Feint Attack", "Return"] }, { species = "Goodra", level = 49, ability = "Sap Sipper", moves = ["Dragon Pulse", "Sludge Wave", "Body Slam", "Earthquake"] }, { species = "Delphox", level = 51, ability = "Blaze", moves = ["Mystical Fire", "Psychic", "Calm Mind"] }], "Chespin" = [{ species = "Delcatty", level = 49, ability = "Cute Charm", moves = ["Charm", "Play Rough", "Feint Attack", "Return"] }, { species = "Goodra", level = 49, ability = "Sap Sipper", moves = ["Dragon Pulse", "Sludge Wave", "Body Slam", "Earthquake"] }, { species = "Greninja", level = 51, ability = "Torrent", moves = ["Water Shuriken", "Extrasensory", "Double Team"] }] }, required = true, battle = "shauna-2" },
+  { name = "Tierno", location = "Route 19", team = [{ species = "Talonflame", level = 48, ability = "Flame Body", moves = ["Swords Dance", "Quick Attack", "Acrobatics"] }, { species = "Roserade", level = 49, ability = "Poison Point", moves = ["Petal Dance"] }, { species = "Crawdaunt", level = 52, ability = "Shell Armor", moves = ["Swords Dance", "Crabhammer", "Night Slash"] }], required = true, battle = "tierno-2" },
+  { name = "Trevor", location = "Route 19", team = [{ species = "Raichu", level = 49, ability = "Static", moves = ["Thunderbolt", "Nuzzle", "Quick Attack", "Slam"] }, { species = "Aerodactyl", level = 49, ability = "Rock Head", moves = ["Crunch", "Ancient Power", "Sky Drop", "Supersonic"] }, { species = "Florges", level = 51, ability = "Flower Veil", moves = ["Moonblast", "Misty Terrain", "Energy Ball", "Confide"] }], required = true, battle = "trevor" },
+  { name = "Hex Maniac Josette", location = "Route 19", team = [{ species = "Pumpkaboo", level = 50 }, { species = "Pumpkaboo", level = 50 }] },
+  { name = "Sky Trainer Sera", location = "Route 19", team = [{ species = "Noctowl", level = 50, moves = ["Extrasensory", "Air Slash", "Hypnosis", "Reflect"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Aerodactyl", level = 52, moves = ["Stone Edge", "Ice Fang", "Thunder Fang", "Fire Fang"], ivs = [16, 16, 16, 16, 16, 16] }] },
+  { name = "Fairy Tale Girl Lovelyn", location = "Route 19", team = [{ species = "Mr. Mime", level = 49, moves = ["Trick", "Psychic", "Role Play", "Baton Pass"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Aromatisse", level = 49, moves = ["Flail", "Misty Terrain", "Skill Swap", "Psychic"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Azumarill", level = 49, moves = ["Aqua Ring", "Rain Dance", "Superpower", "Hydro Pump"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { format = "double", name = "Rangers Ivy & Orrick", location = "Route 19", team = [{ species = "Tauros", level = 53, moves = ["Zen Headbutt", "Take Down", "Swagger", "Thrash"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Miltank", level = 53, moves = ["Captivate", "Gyro Ball", "Heal Bell", "Wake-Up Slap"], ivs = [16, 16, 16, 16, 16, 16] }] },
+  { name = "Swimmer ♀ Coral", location = "Route 19", team = [{ species = "Stunfisk", level = 52, moves = ["Bounce", "Muddy Water", "Thunderbolt", "Revenge"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Pokémon Ranger Clementine", location = "Route 19", team = [{ species = "Alomomola", level = 54, moves = ["Brine", "Safeguard", "Helping Hand", "Wide Guard"], ivs = [16, 16, 16, 16, 16, 16] }] },
+  { name = "Pokémon Ranger Ambre", location = "Route 19", team = [{ species = "Emolga", level = 51, moves = ["Encore", "Volt Switch", "Agility", "Discharge"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Grumpig", level = 51, moves = ["Snore", "Power Gem", "Psyshock", "Payback"], ivs = [16, 16, 16, 16, 16, 16] }] },
+  { name = "Pokémon Ranger Shinobu", location = "Route 19", team = [{ species = "Zangoose", level = 51, moves = ["X-Scissor", "Taunt", "Swords Dance", "Close Combat"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Beartic", level = 51, moves = ["Flail", "Icicle Crash", "Rest", "Blizzard"], ivs = [16, 16, 16, 16, 16, 16] }] },
+]
+
+[[stages.entries.steps]]
+name = "Route 20"
+trainers = [
+  { format = "double", name = "Twins Nana & Nina", location = "Route 20", team = [{ species = "Slurpuff", level = 53, moves = ["Energy Ball", "Cotton Guard", "Wish", "Play Rough"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Aromatisse", level = 53, moves = ["Misty Terrain", "Skill Swap", "Psychic", "Disarming Voice"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Poké Fan Roisin", location = "Route 20", team = [{ species = "Snubbull", level = 51, moves = ["Rage", "Play Rough", "Payback", "Crunch"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Granbull", level = 53, moves = ["Roar", "Rage", "Play Rough", "Payback"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Fairy Tale Girl Wynne", location = "Route 20", team = [{ species = "Klefki", level = 52, moves = ["Recycle", "Play Rough", "Magic Room", "Heal Block"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Azumarill", level = 52, moves = ["Rain Dance", "Superpower", "Hydro Pump", "Play Rough"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Poké Fan Corey", location = "Route 20", team = [{ species = "Dedenne", level = 54, moves = ["Entrainment", "Play Rough", "Thunder", "Discharge"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Hex Maniac Desdemona", location = "Route 20", team = [{ species = "Trevenant", level = 54, moves = ["Forest’s Curse", "Destiny Bond", "Phantom Force", "Wood Hammer"], ivs = [10, 10, 10, 10, 10, 10] }] },
+]
+
+[[stages.entries]]
+id = "couriway-terminus-cave-lock"
+type = "area_lock"
+start = "Couriway Town Pokémon Center"
+end = "Couriway Town Pokémon Center"
+
+[[stages.entries.steps]]
+name = "Terminus Cave"
+trainers = [
+  { name = "Worker Narek", location = "Terminus Cave", team = [{ species = "Graveler", level = 46, moves = ["Smack Down", "Self-Destruct", "Bulldoze", "Stealth Rock"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Graveler", level = 47, moves = ["Self-Destruct", "Bulldoze", "Stealth Rock", "Earthquake"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Golem", level = 48, moves = ["Self-Destruct", "Bulldoze", "Stealth Rock", "Earthquake"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Hiker Aaron", location = "Terminus Cave", team = [{ species = "Rhydon", level = 50, moves = ["Chip Away", "Take Down", "Hammer Arm", "Drill Run"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Hiker Bergin", location = "Terminus Cave", team = [{ species = "Boldore", level = 48, moves = ["Rock Slide", "Stealth Rock", "Sandstorm", "Stone Edge"], ivs = [0, 0, 0, 0, 0, 0] }, { species = "Steelix", level = 48, moves = ["Crunch", "Iron Tail", "Dig", "Stone Edge"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Worker Dimitri", location = "Terminus Cave", team = [{ species = "Octillery", level = 50, moves = ["Wring Out", "Signal Beam", "Ice Beam", "Bullet Seed"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Worker Yusif", location = "Terminus Cave", team = [{ species = "Probopass", level = 50, moves = ["Earth Power", "Stone Edge", "Lock-On", "Zap Cannon"], ivs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Battle Girl Andrea", location = "Terminus Cave", team = [{ species = "Throh", level = 49, moves = ["Body Slam", "Bulldoze", "Storm Throw", "Rock Slide"], ivs = [28, 28, 28, 28, 28, 28] }, { species = "Conkeldurr", level = 50, moves = ["Stone Edge", "Hammer Arm", "Poison Jab", "Retaliate"], ivs = [28, 28, 28, 28, 28, 28] }] },
+  { name = "Black Belt Gunnar", location = "Terminus Cave", team = [{ species = "Toxicroak", level = 49, moves = ["Sludge Bomb", "Focus Blast", "Shadow Ball", "Dark Pulse"], ivs = [28, 28, 28, 28, 28, 28] }, { species = "Sawk", level = 50, moves = ["Retaliate", "Close Combat", "Counter", "Poison Jab"], ivs = [28, 28, 28, 28, 28, 28] }] },
+  { name = "Battle Girl Hailey", location = "Terminus Cave", team = [{ species = "Medicham", level = 48, moves = ["Force Palm", "Zen Headbutt"], ivs = [28, 28, 28, 28, 28, 28] }, { species = "Hawlucha", level = 51, moves = ["Steel Wing", "U-turn", "Flying Press", "Retaliate"], ivs = [28, 28, 28, 28, 28, 28] }] },
+  { name = "Black Belt Ricardo", location = "Terminus Cave", team = [{ species = "Hariyama", level = 52, moves = ["Fake Out", "Earthquake", "Smack Down", "Force Palm"], ivs = [28, 28, 28, 28, 28, 28] }] },
+  { format = "double", name = "Rangers Fern & Lee", location = "Terminus Cave", team = [{ species = "Nidoking", level = 51, moves = ["Poison Sting", "Chip Away", "Thrash", "Earth Power"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Nidoqueen", level = 51, moves = ["Poison Sting", "Chip Away", "Body Slam", "Earth Power"], ivs = [16, 16, 16, 16, 16, 16] }] },
+]
+
+[[stages.entries]]
+id = "terminus-cave"
+type = "encounter"
+name = "Terminus Cave"
+area = "Terminus Cave"
+suggestions = ["Durant", "Graveler", "Lairon", "Sandslash", "Shuckle", "Geodude", "Aron", "Ariados", "Noibat", "Zygarde"]
 
 [[stages.entries]]
 id = "route-19"
@@ -1125,18 +1589,45 @@ area = "Pokémon Village"
 suggestions = ["Lombre", "Poliwhirl", "Poliwag", "Basculin (Blue Striped)", "Basculin", "Foongus", "Amoonguss", "Ditto", "Gothorita", "Jigglypuff", "Noctowl", "Zoroark", "Banette", "Garbodor"]
 
 [[stages.entries]]
+id = "snowbelle-gym-lock"
+type = "area_lock"
+location = "Snowbelle Gym"
+
+[[stages.entries.steps]]
+name = "Snowbelle Gym"
+trainers = [
+  { name = "Ace Trainer Imelda", location = "Snowbelle Gym", team = [{ species = "Sneasel", level = 54, moves = ["Slash", "Snatch", "Punishment", "Ice Shard"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Cloyster", level = 55, moves = ["Aurora Beam", "Spike Cannon", "Spikes", "Icicle Crash"], ivs = [16, 16, 16, 16, 16, 16] }] },
+  { name = "Ace Trainer Viktor", location = "Snowbelle Gym", team = [{ species = "Delibird", level = 54, moves = ["Present"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Mamoswine", level = 55, moves = ["Mist", "Thrash", "Earthquake", "Blizzard"], ivs = [16, 16, 16, 16, 16, 16] }] },
+  { name = "Ace Trainer Shannon", location = "Snowbelle Gym", team = [{ species = "Cryogonal", level = 52, moves = ["Slash", "Confuse Ray", "Recover", "Freeze-Dry"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Piloswine", level = 53, moves = ["Mist", "Thrash", "Earthquake", "Blizzard"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Jynx", level = 54, moves = ["Wake-Up Slap", "Avalanche", "Body Slam", "Wring Out"], ivs = [16, 16, 16, 16, 16, 16] }] },
+  { name = "Ace Trainer Theo", location = "Snowbelle Gym", team = [{ species = "Beartic", level = 54, moves = ["Icicle Crash", "Rest", "Blizzard", "Hail"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Vanilluxe", level = 55, moves = ["Acid Armor", "Ice Beam", "Hail", "Mirror Coat"], ivs = [16, 16, 16, 16, 16, 16] }] },
+]
+
+[[stages.entries]]
 id = "wulfric"
 type = "battle"
 name = "Wulfric"
 location = "Snowbelle Gym"
 kind = "gym"
 specialty = "Ice"
-team = [{ species = "Abomasnow", level = 56, ability = "Snow Warning", moves = ["Ice Beam", "Ice Shard", "Energy Ball"] }, { species = "Cryogonal", level = 55, ability = "Levitate", moves = ["Ice Beam", "Hail", "Confuse Ray", "Flash Cannon"] }, { species = "Avalugg", level = 59, ability = "Ice Body", moves = ["Avalanche", "Crunch", "Curse", "Gyro Ball"] }]
+team = [{ species = "Abomasnow", level = 56, ability = "Snow Warning", moves = ["Ice Beam", "Ice Shard", "Energy Ball"], ivs = [22, 22, 22, 22, 22, 22] }, { species = "Cryogonal", level = 55, ability = "Levitate", moves = ["Ice Beam", "Hail", "Confuse Ray", "Flash Cannon"], ivs = [22, 22, 22, 22, 22, 22] }, { species = "Avalugg", level = 59, ability = "Ice Body", moves = ["Avalanche", "Crunch", "Curse", "Gyro Ball"], ivs = [22, 22, 22, 22, 22, 22] }]
 sprite = "/trainer-portraits.png#434"
 badge = { name = "Iceberg Badge", icon = [315, 54, 14, 16] }
 
 [[stages]]
 name = "Pokémon League"
+
+[[stages.entries]]
+id = "santalune-route-22-waterfall-lock"
+type = "area_lock"
+start = "Santalune City Pokémon Center"
+end = "Santalune City Pokémon Center"
+
+[[stages.entries.steps]]
+name = "Route 22"
+trainers = [
+  { name = "Ace Trainer Adelbert", location = "Route 22", team = [{ species = "Lucario", level = 31, moves = ["Power-Up Punch", "Swords Dance", "Metal Sound", "Bone Rush"], ivs = [16, 16, 16, 16, 16, 16] }] },
+  { name = "Ace Trainer Hilde", location = "Route 22", team = [{ species = "Sharpedo", level = 29, moves = ["Screech", "Swagger", "Assurance", "Crunch"], ivs = [16, 16, 16, 16, 16, 16] }, { species = "Gardevoir", level = 30, moves = ["Teleport", "Wish", "Magical Leaf", "Heal Pulse"], ivs = [16, 16, 16, 16, 16, 16] }] },
+]
 
 [[stages.entries]]
 id = "snowbelle-city-pokemon-league-lock"
@@ -1269,13 +1760,6 @@ sprite = "/trainer-portraits.png#242"
 
 [[stages]]
 name = "Postgame"
-
-[[stages.entries]]
-id = "terminus-cave"
-type = "encounter"
-name = "Terminus Cave"
-area = "Terminus Cave"
-suggestions = ["Durant", "Graveler", "Lairon", "Sandslash", "Shuckle", "Geodude", "Aron", "Ariados", "Noibat", "Zygarde"]
 
 [[stages.entries]]
 id = "sea-spirit-s-den"
