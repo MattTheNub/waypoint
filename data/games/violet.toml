@@ -540,15 +540,6 @@ kind = "story"
 specialty = ""
 team = [{ species = "Klawf", level = 16, ability = "Anger Shell", moves = ["Vise Grip", "Rock Smash", "Block", "Rock Tomb"] }]
 
-[[stages.entries]]
-id = "brassius-lock"
-type = "area_lock"
-location = "Artazon Gym"
-
-[[stages.entries.steps]]
-name = "Artazon Gym"
-trainers = [
-]
 
 [[stages.entries]]
 id = "brassius"
@@ -620,7 +611,21 @@ team = [{ species = "Bombirdier", level = 20, ability = "Rocky Payload", moves =
 id = "segin-squad-base-lock"
 type = "area_lock"
 location = "Segin Squad's Base"
-steps = []
+
+[[stages.entries.steps]]
+name = "Segin Squad's Base"
+trainers = [
+  { name = "Team Star Grunt", location = "Segin Squad's Base", required = true, team = [{ species = "Murkrow", level = 19 }] },
+]
+
+[[stages.entries.steps]]
+name = "Segin Squad's Base (Star Barrage)"
+
+[[stages.entries.steps]]
+name = "Segin Squad's Base"
+trainers = [
+  { name = "Giacomo", location = "Segin Squad's Base", required = true, team = [{ species = "Pawniard", level = 21, ability = "Defiant", moves = ["Metal Claw", "Fury Cutter", "Aerial Ace", "Snarl"] }, { species = "Revavroom", level = 20, ability = "Intimidate", moves = ["Wicked Torque", "Swift", "Spin Out"] }], battle = "giacomo" },
+]
 
 [[stages.entries]]
 id = "giacomo"
@@ -710,7 +715,21 @@ name = "Water Badge"
 id = "schedar-squad-base-lock"
 type = "area_lock"
 location = "Schedar Squad's Base"
-steps = []
+
+[[stages.entries.steps]]
+name = "Schedar Squad's Base"
+trainers = [
+  { name = "Team Star Grunt", location = "Schedar Squad's Base", required = true, team = [{ species = "Houndour", level = 25 }] },
+]
+
+[[stages.entries.steps]]
+name = "Schedar Squad's Base (Star Barrage)"
+
+[[stages.entries.steps]]
+name = "Schedar Squad's Base"
+trainers = [
+  { name = "Mela", location = "Schedar Squad's Base", required = true, team = [{ species = "Torkoal", level = 27, ability = "Drought", moves = ["Flame Wheel", "Clear Smog"] }, { species = "Revavroom", level = 26, ability = "Speed Boost", moves = ["Blazing Torque", "Spin Out", "Overheat", "Screech"] }], battle = "mela" },
+]
 
 [[stages.entries]]
 id = "mela"
@@ -873,7 +892,21 @@ suggestions = ["Paldean Wooper", "Pichu", "Raichu", "Venonat", "Venomoth", "Psyd
 id = "navi-squad-base-lock"
 type = "area_lock"
 location = "Navi Squad's Base"
-steps = []
+
+[[stages.entries.steps]]
+name = "Navi Squad's Base"
+trainers = [
+  { name = "Pokémon Trainer Youssef", location = "Navi Squad's Base", required = true, team = [{ species = "Gulpin", level = 30, moves = ["Toxic", "Stockpile", "Spit Up", "Swallow"] }, { species = "Shroodle", level = 31, moves = ["Flatter", "Slash", "U-turn", "Poison Jab"] }] },
+]
+
+[[stages.entries.steps]]
+name = "Navi Squad's Base (Star Barrage)"
+
+[[stages.entries.steps]]
+name = "Navi Squad's Base"
+trainers = [
+  { name = "Atticus", location = "Navi Squad's Base", required = true, team = [{ species = "Skuntank", level = 32, ability = "Stench", moves = ["Sucker Punch", "Toxic", "Venoshock"] }, { species = "Muk", level = 32, ability = "Stench", moves = ["Sludge Wave", "Mud-Slap"] }, { species = "Revavroom", level = 33, ability = "Overcoat", moves = ["Iron Head", "Sludge", "Assurance", "Bulldoze"] }, { species = "Revavroom", level = 32, ability = "Toxic Debris", moves = ["Noxious Torque", "Spin Out", "Smog", "Flame Charge"] }], battle = "atticus" },
+]
 
 [[stages.entries]]
 id = "atticus"
@@ -1083,15 +1116,6 @@ badge = { name = "Psychic Badge", icon = [91, 148, 17, 14] }
 [[stages]]
 name = "Ice Badge"
 
-[[stages.entries]]
-id = "grusha-lock"
-type = "area_lock"
-location = "Glaseado Gym"
-
-[[stages.entries.steps]]
-name = "Glaseado Gym"
-trainers = [
-]
 
 [[stages.entries]]
 id = "grusha"
@@ -1133,7 +1157,21 @@ trainers = [
 id = "ruchbah-squad-base-lock"
 type = "area_lock"
 location = "Ruchbah Squad's Base"
-steps = []
+
+[[stages.entries.steps]]
+name = "Ruchbah Squad's Base"
+trainers = [
+  { name = "Pokémon Trainer Harrington", location = "Ruchbah Squad's Base", required = true, team = [{ species = "Morgrem", level = 48, moves = ["Torment", "Dark Pulse", "Nasty Plot", "Play Rough"] }, { species = "Hattrem", level = 49, moves = ["Heal Pulse", "Dazzling Gleam", "Calm Mind", "Psychic"] }] },
+]
+
+[[stages.entries.steps]]
+name = "Ruchbah Squad's Base (Star Barrage)"
+
+[[stages.entries.steps]]
+name = "Ruchbah Squad's Base"
+trainers = [
+  { name = "Ortega", location = "Ruchbah Squad's Base", required = true, team = [{ species = "Azumarill", level = 50, ability = "Huge Power", moves = ["Aqua Tail", "Play Rough", "Bounce", "Charm"] }, { species = "Wigglytuff", level = 50, ability = "Cute Charm", moves = ["Body Slam", "Play Rough", "Gyro Ball", "Charm"] }, { species = "Dachsbun", level = 51, ability = "Well-Baked Body", moves = ["Crunch", "Play Rough", "Baby-Doll Eyes", "Mud-Slap"] }, { species = "Revavroom", level = 50, ability = "Misty Surge", moves = ["Magical Torque", "Spin Out", "Steel Roller", "Confuse Ray"] }], battle = "ortega" },
+]
 
 [[stages.entries]]
 id = "ortega"
@@ -1238,7 +1276,21 @@ trainers = [
 id = "caph-squad-base-lock"
 type = "area_lock"
 location = "Caph Squad's Base"
-steps = []
+
+[[stages.entries.steps]]
+name = "Caph Squad's Base"
+trainers = [
+  { name = "Team Star Carmen", location = "Caph Squad's Base", required = true, team = [{ species = "Croagunk", level = 54, moves = ["Poison Jab", "Sludge Bomb", "Nasty Plot", "Toxic"] }, { species = "Primeape", level = 55, moves = ["Close Combat", "Screech", "Stomping Tantrum", "Outrage"] }] },
+]
+
+[[stages.entries.steps]]
+name = "Caph Squad's Base (Star Barrage)"
+
+[[stages.entries.steps]]
+name = "Caph Squad's Base"
+trainers = [
+  { name = "Eri", location = "Caph Squad's Base", required = true, team = [{ species = "Toxicroak", level = 55, ability = "Anticipation", moves = ["Poison Jab", "Brick Break", "Sucker Punch"] }, { species = "Passimian", level = 55, ability = "Receiver", moves = ["Close Combat", "Rock Tomb", "Seed Bomb"] }, { species = "Lucario", level = 55, ability = "Steadfast", moves = ["Dragon Pulse", "Aura Sphere", "Dark Pulse"] }, { species = "Annihilape", level = 56, ability = "Vital Spirit", moves = ["Rage Fist", "Close Combat", "Ice Punch", "Fire Punch"] }, { species = "Revavroom", level = 56, ability = "Stamina", moves = ["Combat Torque", "Spin Out", "High Horsepower", "Shift Gear"] }], battle = "eri" },
+]
 
 [[stages.entries]]
 id = "eri"

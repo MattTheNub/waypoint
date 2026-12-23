@@ -913,13 +913,70 @@ sprite = "/trainer-portraits.png#279"
 team = [{ species = "Dubwool", level = 48, ability = "Steadfast", moves = ["Cotton Guard", "Reversal", "Body Slam", "Zen Headbutt"] }, { species = "Corviknight", level = 48, ability = "Unnerve", moves = ["Steel Wing", "Drill Peck", "Scary Face", "Swagger"] }, { species = "Pincurchin", level = 47, ability = "Lightning Rod", moves = ["Thunderbolt", "Poison Jab", "Curse"] }, { species = "Snorlax", level = 47, ability = "Thick Fat", moves = ["Heavy Slam", "High Horsepower", "Hammer Arm"] }, { species = "Inteleon", level = 49, ability = "Torrent", moves = ["Snipe Shot", "Mud Shot", "Icy Wind", "Dark Pulse"] }]
 
 [[stages.entries]]
+id = "eric-wyndon-1"
+type = "battle"
+name = "Macro Cosmos Eric"
+location = "Wyndon (northeastern wall)"
+kind = "story"
+specialty = ""
+team = [{ species = "Galarian Meowth", level = 47 }, { species = "Durant", level = 47 }]
+
+[[stages.entries]]
+id = "eric-wyndon-2"
+type = "battle"
+name = "Macro Cosmos Eric"
+location = "Wyndon (west of statue)"
+kind = "story"
+specialty = ""
+team = [{ species = "Mawile", level = 47 }, { species = "Excadrill", level = 47 }]
+
+[[stages.entries]]
+id = "eric-wyndon-3"
+type = "battle"
+name = "Macro Cosmos Eric"
+location = "Wyndon (phone booth)"
+kind = "story"
+specialty = ""
+team = [{ species = "Ferroseed", level = 47 }, { species = "Steelix", level = 47 }]
+
+[[stages.entries]]
 id = "wyndon-rose-tower-lock"
 type = "area_lock"
 start = "Wyndon Pokémon Center"
 end = "Wyndon Pokémon Center"
 
 [[stages.entries.steps]]
-name = "Rose Tower"
+name = "Rose Tower 1F"
+trainers = [
+  { name = "Macro Cosmos Elijah", location = "Rose Tower 1F", required = true, team = [{ species = "Durant", level = 48 }] },
+]
+
+[[stages.entries.steps]]
+name = "Rose Tower Elevator"
+trainers = [
+  { name = "Macro Cosmos Jane & Mateo", location = "Rose Tower Elevator", required = true, format = "double", team = [{ species = "Cufant", level = 48 }, { species = "Bronzong", level = 48 }] },
+]
+forced_heal = "Forced heal"
+
+[[stages.entries.steps]]
+name = "Rose Tower Elevator"
+trainers = [
+  { name = "Macro Cosmos Kevin & Carla", location = "Rose Tower Elevator", required = true, format = "double", warning_before = "No party change", team = [{ species = "Klang", level = 48 }, { species = "Mawile", level = 48 }] },
+]
+forced_heal = "Forced heal"
+
+[[stages.entries.steps]]
+name = "Rose Tower Elevator"
+trainers = [
+  { name = "Macro Cosmos Adalyn & Justin", location = "Rose Tower Elevator", required = true, format = "double", warning_before = "No party change", team = [{ species = "Steelix", level = 49 }, { species = "Galarian Stunfisk", level = 49 }] },
+]
+forced_heal = "Forced heal"
+
+[[stages.entries.steps]]
+name = "Rose Tower Top Floor"
+trainers = [
+  { name = "Oleana", location = "Rose Tower Top Floor", required = true, battle = "oleana", team = [{ species = "Froslass", level = 50, moves = ["Hex", "Icy Wind", "Will-O-Wisp", "Double Team"] }, { species = "Tsareena", level = 50, moves = ["Trop Kick", "Stomp", "Attract", "Acrobatics"] }, { species = "Salazzle", level = 50, moves = ["Venoshock", "Incinerate", "Poison Gas", "Dragon Pulse"] }, { species = "Milotic", level = 51, moves = ["Surf", "Safeguard", "Aqua Ring", "Recover"] }, { species = "Garbodor", level = 52, moves = ["Gunk Shot", "Stomping Tantrum", "Rock Blast", "Toxic Spikes"] }] },
+]
 
 [[stages.entries]]
 id = "oleana"
@@ -979,6 +1036,22 @@ end = "Hammerlocke Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Energy Plant"
+trainers = [
+  { name = "Rose", location = "Energy Plant", required = true, battle = "rose", team = [{ species = "Escavalier", level = 55, moves = ["Drill Run", "Iron Head", "Megahorn", "Swords Dance"] }, { species = "Ferrothorn", level = 55, moves = ["Gyro Ball", "Power Whip", "Body Press", "Curse"] }, { species = "Perrserker", level = 55, moves = ["Iron Head", "Screech", "Shadow Claw", "Throat Chop"] }, { species = "Klinklang", level = 56, moves = ["Gear Grind", "Shift Gear", "Wild Charge", "Assurance"] }, { species = "Copperajah", level = 57, moves = ["Heavy Slam", "Iron Head", "High Horsepower", "Zen Headbutt"] }] },
+]
+
+[[stages.entries.steps]]
+name = "Energy Plant Tower Summit"
+forced_heal = "Forced heal"
+forced_wild = [
+  { name = "Eternatus", team = [{ species = "Eternatus", level = 60, moves = ["Cross Poison", "Dragon Pulse", "Flamethrower", "Dynamax Cannon"] }] },
+]
+
+[[stages.entries.steps]]
+name = "Energy Plant Tower Summit"
+forced_wild = [
+  { name = "Eternamax Eternatus", warning_before = "No party change", team = [{ species = "Eternatus", level = 60, moves = ["Cross Poison", "Dragon Pulse", "Flamethrower", "Dynamax Cannon"] }] },
+]
 
 [[stages.entries]]
 id = "rose"
@@ -2097,6 +2170,8 @@ suggestions = ["Regieleki", "Regidrago"]
 "Zygarde (Complete)" = { id = 718, types = ["Dragon", "Ground"], icon = [467, 997, 32, 30] }
 
 [moves]
+"Cross Poison" = { type = "Poison", category = "physical", power = 70, accuracy = 100, pp = 20 }
+"Dynamax Cannon" = { type = "Dragon", category = "special", power = 100, accuracy = 100, pp = 5 }
 "Absorb" = { type = "Grass", category = "special", power = 20, accuracy = 100, pp = 25 }
 "Accelerock" = { type = "Rock", category = "physical", power = 40, accuracy = 100, pp = 20 }
 "Acid" = { type = "Poison", category = "special", power = 40, accuracy = 100, pp = 30 }

@@ -2,7 +2,7 @@
 
 - Waypoint is a Rust workspace: `core` owns catalog types, run actions, rules, save parsing, damage calculation, and sync semantics; `browser` is the Rust/WebAssembly client; `web` serves catalogs, runs, static assets, pairing, and the overlay. Keep behavior that both client and server need in `core`.
 - Game data is TOML. Bundled versions are in `data/games/`; learnsets in `data/learnsets/` come from `data/generate_learnsets.py`. Update the generator when changing generated learnset data. Preserve distinct species such as Nidoran♀ and Nidoran♂. Save locations and HGSS calculator data have their own TOML files.
-- The Black/White catalogs are the model; other game datasets are drafts pending review.
+- The Black/White catalogs are the model for game data structure and detail. Validate every bundled game against the same data relationships.
 - The browser is Rust, not a JavaScript application. Small JavaScript modules provide browser APIs such as IndexedDB, file handles, service workers, and the WebAssembly bridge.
 - ROM backups, local saves, downloaded audits, and private deployment details are local reference material. Do not commit them or put server addresses, keys, or personal save data in documentation.
 

@@ -1,4 +1,5 @@
 # Encounter, species and trainer data: https://github.com/Scotts-Thoughts/pokemon-data
+# Area-lock trainer tables: https://playpokeiq.com/pokedex/trainers/yellow
 id = "yellow"
 name = "Pokémon Yellow"
 region = "Kanto"
@@ -182,6 +183,20 @@ end = "Cerulean City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Mt. Moon"
+trainers = [
+  { name = "Youngster", location = "Mt. Moon 1F", team = [{ species = "Rattata", level = 10, moves = ["Tackle", "Tail Whip", "Quick Attack"] }, { species = "Rattata", level = 10, moves = ["Tackle", "Tail Whip", "Quick Attack"] }, { species = "Zubat", level = 10, moves = ["Leech Life", "Supersonic"] }] },
+  { name = "Bug Catcher", location = "Mt. Moon 1F", team = [{ species = "Weedle", level = 11, moves = ["Poison Sting", "String Shot"] }, { species = "Kakuna", level = 11, moves = ["Harden"] }] },
+  { name = "Bug Catcher", location = "Mt. Moon 1F", team = [{ species = "Caterpie", level = 10, moves = ["Tackle", "String Shot"] }, { species = "Metapod", level = 10, moves = ["Harden"] }, { species = "Caterpie", level = 10, moves = ["Tackle", "String Shot"] }] },
+  { name = "Lass", location = "Mt. Moon 1F", team = [{ species = "Oddish", level = 11, moves = ["Absorb"] }, { species = "Bellsprout", level = 11, moves = ["Vine Whip", "Growth"] }] },
+  { name = "Lass", location = "Mt. Moon 1F", team = [{ species = "Clefairy", level = 14, moves = ["Pound", "Growl", "Sing"] }] },
+  { name = "Super Nerd", location = "Mt. Moon 1F", team = [{ species = "Magnemite", level = 11, moves = ["Tackle"] }, { species = "Voltorb", level = 11, moves = ["Tackle", "Screech"] }] },
+  { name = "Hiker", location = "Mt. Moon 1F", team = [{ species = "Geodude", level = 10, moves = ["Tackle"] }, { species = "Geodude", level = 10, moves = ["Tackle"] }, { species = "Onix", level = 10, moves = ["Tackle", "Screech"] }] },
+  { name = "Rocket", location = "Mt. Moon B2F", team = [{ species = "Rattata", level = 13, moves = ["Tackle", "Tail Whip", "Quick Attack"] }, { species = "Zubat", level = 13, moves = ["Leech Life", "Supersonic"] }] },
+  { name = "Rocket", location = "Mt. Moon B2F", team = [{ species = "Sandshrew", level = 11, moves = ["Scratch", "Sand Attack"] }, { species = "Rattata", level = 11, moves = ["Tackle", "Tail Whip", "Quick Attack"] }, { species = "Zubat", level = 11, moves = ["Leech Life", "Supersonic"] }] },
+  { name = "Rocket", location = "Mt. Moon B2F", team = [{ species = "Zubat", level = 12, moves = ["Leech Life", "Supersonic"] }, { species = "Ekans", level = 12, moves = ["Wrap", "Leer", "Poison Sting"] }] },
+  { name = "Super Nerd", location = "Mt. Moon B2F", team = [{ species = "Grimer", level = 12, moves = ["Pound", "Disable"] }, { species = "Voltorb", level = 12, moves = ["Tackle", "Screech"] }, { species = "Koffing", level = 12, moves = ["Tackle", "Smog"] }], required = true },
+  { name = "Jessie & James", location = "Mt. Moon B2F", team = [{ species = "Ekans", level = 14, moves = ["Wrap", "Leer", "Poison Sting"] }, { species = "Meowth", level = 14, moves = ["Scratch", "Growl", "Bite"] }, { species = "Koffing", level = 14, moves = ["Tackle", "Smog"] }], required = true, battle = "jessie-james" },
+]
 
 [[stages.entries]]
 id = "mt-moon"
@@ -230,9 +245,30 @@ end = "Cerulean City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 24"
+trainers = [
+  { name = "Blue", location = "Route 24", team = [{ species = "Spearow", level = 18, moves = ["Peck", "Growl", "Leer", "Fury Attack"] }, { species = "Sandshrew", level = 15, moves = ["Scratch", "Sand Attack"] }, { species = "Rattata", level = 15, moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"] }, { species = "Eevee", level = 17, moves = ["Tackle", "Tail Whip", "Sand Attack", "Growl"] }], required = true, battle = "blue-2" },
+  { name = "Youngster", location = "Route 24", team = [{ species = "Rattata", level = 14, moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"] }, { species = "Ekans", level = 14, moves = ["Wrap", "Leer", "Poison Sting"] }, { species = "Zubat", level = 14, moves = ["Leech Life", "Supersonic"] }], required = true },
+  { name = "Bug Catcher", location = "Route 24", team = [{ species = "Caterpie", level = 14, moves = ["Tackle", "String Shot"] }, { species = "Weedle", level = 14, moves = ["Poison Sting", "String Shot"] }], required = true },
+  { name = "Lass", location = "Route 24", team = [{ species = "Pidgey", level = 16, moves = ["Gust", "Sand Attack", "Quick Attack"] }, { species = "Nidoran♀", level = 16, moves = ["Growl", "Tackle", "Scratch", "Double Kick"] }], required = true },
+  { name = "Lass", location = "Route 24", team = [{ species = "Pidgey", level = 14, moves = ["Gust", "Sand Attack", "Quick Attack"] }, { species = "Nidoran♀", level = 14, moves = ["Growl", "Tackle", "Scratch", "Double Kick"] }], required = true },
+  { name = "Jr. Trainer♂", location = "Route 24", team = [{ species = "Rattata", level = 14, moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"] }, { species = "Ekans", level = 14, moves = ["Wrap", "Leer", "Poison Sting"] }], required = true },
+  { name = "Jr. Trainer♂", location = "Route 24", team = [{ species = "Mankey", level = 18, moves = ["Scratch", "Leer", "Low Kick", "Karate Chop"] }] },
+  { name = "Rocket", location = "Route 24", team = [{ species = "Ekans", level = 15, moves = ["Wrap", "Leer", "Poison Sting"] }, { species = "Zubat", level = 15, moves = ["Leech Life", "Supersonic", "Bite"] }], required = true },
+]
 
 [[stages.entries.steps]]
 name = "Route 25"
+trainers = [
+  { name = "Youngster", location = "Route 25", team = [{ species = "Rattata", level = 15, moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"] }, { species = "Spearow", level = 15, moves = ["Peck", "Growl", "Leer", "Fury Attack"] }] },
+  { name = "Youngster", location = "Route 25", team = [{ species = "Slowpoke", level = 17, moves = ["Confusion"] }] },
+  { name = "Youngster", location = "Route 25", team = [{ species = "Ekans", level = 14, moves = ["Wrap", "Leer", "Poison Sting"] }, { species = "Sandshrew", level = 14, moves = ["Scratch", "Sand Attack"] }] },
+  { name = "Lass", location = "Route 25", team = [{ species = "Nidoran♂", level = 15, moves = ["Leer", "Tackle", "Horn Attack", "Double Kick"] }, { species = "Nidoran♀", level = 15, moves = ["Growl", "Tackle", "Scratch", "Double Kick"] }] },
+  { name = "Lass", location = "Route 25", team = [{ species = "Oddish", level = 13, moves = ["Absorb"] }, { species = "Pidgey", level = 13, moves = ["Gust", "Sand Attack", "Quick Attack"] }, { species = "Oddish", level = 13, moves = ["Absorb"] }] },
+  { name = "Jr. Trainer♂", location = "Route 25", team = [{ species = "Rattata", level = 14, moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"] }, { species = "Ekans", level = 14, moves = ["Wrap", "Leer", "Poison Sting"] }] },
+  { name = "Hiker", location = "Route 25", team = [{ species = "Machop", level = 15, moves = ["Karate Chop"] }, { species = "Geodude", level = 15, moves = ["Tackle", "Defense Curl"] }] },
+  { name = "Hiker", location = "Route 25", team = [{ species = "Geodude", level = 13, moves = ["Tackle", "Defense Curl"] }, { species = "Geodude", level = 13, moves = ["Tackle", "Defense Curl"] }, { species = "Machop", level = 13, moves = ["Karate Chop"] }, { species = "Geodude", level = 13, moves = ["Tackle", "Defense Curl"] }] },
+  { name = "Hiker", location = "Route 25", team = [{ species = "Onix", level = 17, moves = ["Tackle", "Screech", "Bind"] }] },
+]
 
 [[stages.entries]]
 id = "route-24"
@@ -287,6 +323,25 @@ end = "Vermilion City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "S.S. Anne"
+trainers = [
+  { name = "Youngster", location = "S.S. Anne 1F Rooms", team = [{ species = "Nidoran♂", level = 21, moves = ["Tackle", "Horn Attack", "Double Kick", "Poison Sting"] }] },
+  { name = "Lass", location = "S.S. Anne 1F Rooms", team = [{ species = "Pidgey", level = 18, moves = ["Gust", "Sand Attack", "Quick Attack"] }, { species = "Nidoran♀", level = 18, moves = ["Tackle", "Scratch", "Double Kick", "Poison Sting"] }] },
+  { name = "Gentleman", location = "S.S. Anne 1F Rooms", team = [{ species = "Growlithe", level = 18, moves = ["Bite", "Roar", "Ember"] }, { species = "Growlithe", level = 18, moves = ["Bite", "Roar", "Ember"] }] },
+  { name = "Gentleman", location = "S.S. Anne 1F Rooms", team = [{ species = "Nidoran♂", level = 19, moves = ["Tackle", "Horn Attack", "Double Kick", "Poison Sting"] }, { species = "Nidoran♀", level = 19, moves = ["Tackle", "Scratch", "Double Kick", "Poison Sting"] }] },
+  { name = "Lass", location = "S.S. Anne 2F Rooms", team = [{ species = "Jigglypuff", level = 20, moves = ["Sing", "Pound", "Disable", "Defense Curl"] }] },
+  { name = "Fisherman", location = "S.S. Anne 2F Rooms", team = [{ species = "Goldeen", level = 17, moves = ["Peck", "Tail Whip"] }, { species = "Tentacool", level = 17, moves = ["Acid", "Supersonic", "Wrap"] }, { species = "Goldeen", level = 17, moves = ["Peck", "Tail Whip"] }] },
+  { name = "Gentleman", location = "S.S. Anne 2F Rooms", team = [{ species = "Voltorb", level = 22, moves = ["Tackle", "Screech", "Sonic Boom", "Self-Destruct"] }, { species = "Magnemite", level = 22, moves = ["Tackle", "Sonic Boom"] }] },
+  { name = "Gentleman", location = "S.S. Anne 2F Rooms", team = [{ species = "Growlithe", level = 17, moves = ["Bite", "Roar"] }, { species = "Ponyta", level = 17, moves = ["Ember"] }] },
+  { name = "Sailor", location = "S.S. Anne B1F Rooms", team = [{ species = "Shellder", level = 21, moves = ["Tackle", "Withdraw", "Supersonic"] }] },
+  { name = "Sailor", location = "S.S. Anne B1F Rooms", team = [{ species = "Horsea", level = 17, moves = ["Bubble"] }, { species = "Shellder", level = 17, moves = ["Tackle", "Withdraw"] }, { species = "Tentacool", level = 17, moves = ["Acid", "Supersonic", "Wrap"] }] },
+  { name = "Sailor", location = "S.S. Anne B1F Rooms", team = [{ species = "Tentacool", level = 18, moves = ["Acid", "Supersonic", "Wrap", "Poison Sting"] }, { species = "Staryu", level = 18, moves = ["Tackle", "Water Gun"] }] },
+  { name = "Sailor", location = "S.S. Anne B1F Rooms", team = [{ species = "Horsea", level = 17, moves = ["Bubble"] }, { species = "Horsea", level = 17, moves = ["Bubble"] }, { species = "Horsea", level = 17, moves = ["Bubble"] }] },
+  { name = "Sailor", location = "S.S. Anne B1F Rooms", team = [{ species = "Machop", level = 20, moves = ["Karate Chop", "Low Kick"] }] },
+  { name = "Fisherman", location = "S.S. Anne B1F Rooms", team = [{ species = "Tentacool", level = 17, moves = ["Acid", "Supersonic", "Wrap"] }, { species = "Staryu", level = 17, moves = ["Tackle", "Water Gun"] }, { species = "Shellder", level = 17, moves = ["Tackle", "Withdraw"] }] },
+  { name = "Sailor", location = "S.S. Anne Bow", team = [{ species = "Machop", level = 18, moves = ["Karate Chop"] }, { species = "Shellder", level = 18, moves = ["Tackle", "Withdraw", "Supersonic"] }] },
+  { name = "Sailor", location = "S.S. Anne Bow", team = [{ species = "Machop", level = 17, moves = ["Karate Chop"] }, { species = "Tentacool", level = 17, moves = ["Acid", "Supersonic", "Wrap"] }] },
+  { name = "Blue", location = "S.S. Anne 2F", team = [{ species = "Spearow", level = 19, moves = ["Peck", "Growl", "Leer", "Fury Attack"] }, { species = "Rattata", level = 16, moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"] }, { species = "Sandshrew", level = 18, moves = ["Scratch", "Sand Attack", "Slash"] }, { species = "Eevee", level = 20, moves = ["Tackle", "Tail Whip", "Sand Attack", "Growl"] }], required = true, battle = "blue-3" },
+]
 
 [[stages.entries]]
 id = "blue-3"
@@ -404,11 +459,24 @@ end = "Celadon City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Rocket Hideout"
+trainers = [
+  { name = "Rocket", location = "Rocket Hideout B1F", team = [{ species = "Drowzee", level = 21, moves = ["Pound", "Hypnosis", "Disable", "Confusion"] }, { species = "Machop", level = 21, moves = ["Karate Chop", "Low Kick"] }] },
+  { name = "Rocket", location = "Rocket Hideout B1F", team = [{ species = "Raticate", level = 21, moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"] }, { species = "Raticate", level = 21, moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"] }] },
+  { name = "Rocket", location = "Rocket Hideout B1F", team = [{ species = "Grimer", level = 20, moves = ["Pound", "Disable"] }, { species = "Koffing", level = 20, moves = ["Tackle", "Smog"] }, { species = "Koffing", level = 20, moves = ["Tackle", "Smog"] }] },
+  { name = "Rocket", location = "Rocket Hideout B1F", team = [{ species = "Rattata", level = 19, moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"] }, { species = "Raticate", level = 19, moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"] }, { species = "Raticate", level = 19, moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"] }, { species = "Rattata", level = 19, moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"] }] },
+  { name = "Rocket", location = "Rocket Hideout B1F", team = [{ species = "Grimer", level = 22, moves = ["Pound", "Disable"] }, { species = "Koffing", level = 22, moves = ["Tackle", "Smog"] }] },
+  { name = "Rocket", location = "Rocket Hideout B2F", team = [{ species = "Zubat", level = 17, moves = ["Leech Life", "Supersonic", "Bite"] }, { species = "Koffing", level = 17, moves = ["Tackle", "Smog"] }, { species = "Grimer", level = 17, moves = ["Pound", "Disable"] }, { species = "Zubat", level = 17, moves = ["Leech Life", "Supersonic", "Bite"] }, { species = "Raticate", level = 17, moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"] }] },
+  { name = "Rocket", location = "Rocket Hideout B3F", team = [{ species = "Rattata", level = 20, moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"] }, { species = "Raticate", level = 20, moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"] }, { species = "Drowzee", level = 20, moves = ["Pound", "Hypnosis", "Disable", "Confusion"] }] },
+  { name = "Rocket", location = "Rocket Hideout B3F", team = [{ species = "Machop", level = 21, moves = ["Karate Chop", "Low Kick"] }, { species = "Machop", level = 21, moves = ["Karate Chop", "Low Kick"] }] },
+  { name = "Rocket", location = "Rocket Hideout B4F", team = [{ species = "Koffing", level = 21, moves = ["Tackle", "Smog"] }, { species = "Zubat", level = 21, moves = ["Leech Life", "Supersonic", "Bite", "Confuse Ray"] }], required = true },
+  { name = "Jessie & James", location = "Rocket Hideout B4F", team = [{ species = "Koffing", level = 25, moves = ["Tackle", "Smog"] }, { species = "Meowth", level = 25, moves = ["Growl", "Bite", "Pay Day", "Screech"] }, { species = "Ekans", level = 25, moves = ["Leer", "Poison Sting", "Bite", "Glare"] }], required = true, battle = "jessie-james-2" },
+  { name = "Giovanni", location = "Rocket Hideout B4F", team = [{ species = "Onix", level = 25, moves = ["Screech", "Bind", "Rock Throw", "Rage"] }, { species = "Rhyhorn", level = 24, moves = ["Horn Attack"] }, { species = "Persian", level = 29, moves = ["Growl", "Bite", "Screech", "Pay Day"] }], required = true, battle = "giovanni" },
+]
 
 [[stages.entries]]
 id = "jessie-james-2"
 type = "battle"
-name = "Jessie &james"
+name = "Jessie & James"
 location = "Rocket Hideout"
 kind = "story"
 specialty = ""
@@ -432,12 +500,56 @@ start = "Lavender Town Pokémon Center"
 end = "Lavender Town Pokémon Center"
 
 [[stages.entries.steps]]
-name = "Pokémon Tower"
+name = "Pokémon Tower 2F"
+trainers = [
+  { name = "Blue", location = "Pokémon Tower 2F", team = [{ species = "Fearow", level = 25, moves = ["Growl", "Leer", "Fury Attack", "Mirror Move"] }, { species = "Shellder", level = 23, moves = ["Tackle", "Withdraw", "Supersonic", "Clamp"] }, { species = "Vulpix", level = 22, moves = ["Ember", "Tail Whip", "Quick Attack", "Roar"] }, { species = "Sandshrew", level = 20, moves = ["Scratch", "Sand Attack", "Slash"] }, { species = "Eevee", level = 25, moves = ["Tail Whip", "Sand Attack", "Growl", "Quick Attack"] }], required = true, battle = "blue-4" },
+]
+
+[[stages.entries.steps]]
+name = "Pokémon Tower 3F"
+trainers = [
+  { name = "Channeler", location = "Pokémon Tower 3F", team = [{ species = "Gastly", level = 23, moves = ["Lick", "Confuse Ray", "Night Shade"] }] },
+  { name = "Channeler", location = "Pokémon Tower 3F", team = [{ species = "Gastly", level = 24, moves = ["Lick", "Confuse Ray", "Night Shade"] }] },
+  { name = "Channeler", location = "Pokémon Tower 3F", team = [{ species = "Gastly", level = 22, moves = ["Lick", "Confuse Ray", "Night Shade"] }] },
+]
+
+[[stages.entries.steps]]
+name = "Pokémon Tower 4F"
+trainers = [
+  { name = "Channeler", location = "Pokémon Tower 4F", team = [{ species = "Gastly", level = 24, moves = ["Lick", "Confuse Ray", "Night Shade"] }] },
+  { name = "Channeler", location = "Pokémon Tower 4F", team = [{ species = "Gastly", level = 23, moves = ["Lick", "Confuse Ray", "Night Shade"] }, { species = "Gastly", level = 23, moves = ["Lick", "Confuse Ray", "Night Shade"] }] },
+  { name = "Channeler", location = "Pokémon Tower 4F", team = [{ species = "Gastly", level = 22, moves = ["Lick", "Confuse Ray", "Night Shade"] }] },
+]
+
+[[stages.entries.steps]]
+name = "Pokémon Tower 5F"
+trainers = [
+  { name = "Channeler", location = "Pokémon Tower 5F", team = [{ species = "Haunter", level = 23, moves = ["Lick", "Confuse Ray", "Night Shade"] }] },
+  { name = "Channeler", location = "Pokémon Tower 5F", team = [{ species = "Gastly", level = 22, moves = ["Lick", "Confuse Ray", "Night Shade"] }] },
+  { name = "Channeler", location = "Pokémon Tower 5F", team = [{ species = "Gastly", level = 24, moves = ["Lick", "Confuse Ray", "Night Shade"] }] },
+  { name = "Channeler", location = "Pokémon Tower 5F", team = [{ species = "Haunter", level = 22, moves = ["Lick", "Confuse Ray", "Night Shade"] }] },
+]
+
+[[stages.entries.steps]]
+name = "Pokémon Tower 6F"
+trainers = [
+  { name = "Channeler", location = "Pokémon Tower 6F", team = [{ species = "Gastly", level = 22, moves = ["Lick", "Confuse Ray", "Night Shade"] }, { species = "Gastly", level = 22, moves = ["Lick", "Confuse Ray", "Night Shade"] }, { species = "Gastly", level = 22, moves = ["Lick", "Confuse Ray", "Night Shade"] }] },
+  { name = "Channeler", location = "Pokémon Tower 6F", team = [{ species = "Gastly", level = 24, moves = ["Lick", "Confuse Ray", "Night Shade"] }] },
+  { name = "Channeler", location = "Pokémon Tower 6F", team = [{ species = "Gastly", level = 24, moves = ["Lick", "Confuse Ray", "Night Shade"] }] },
+]
+forced_wild = [{ name = "Marowak ghost", team = [{ species = "Marowak", level = 30, moves = ["Bone Club", "Leer", "Growl", "Focus Energy"] }] }]
+
+[[stages.entries.steps]]
+name = "Pokémon Tower 7F"
+trainers = [
+  { name = "Jessie & James", location = "Pokémon Tower 7F", team = [{ species = "Meowth", level = 27, moves = ["Growl", "Bite", "Pay Day", "Screech"] }, { species = "Arbok", level = 27, moves = ["Leer", "Poison Sting", "Bite", "Glare"] }, { species = "Weezing", level = 27, moves = ["Tackle", "Smog", "Sludge"] }], required = true, battle = "jessie-james-3" },
+]
+
 
 [[stages.entries]]
 id = "jessie-james-3"
 type = "battle"
-name = "Jessie &james"
+name = "Jessie & James"
 location = "Pokémon Tower"
 kind = "story"
 specialty = ""
@@ -469,6 +581,40 @@ end = "Saffron City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Silph Co."
+trainers = [
+  { name = "Scientist", location = "Silph Co. 2F", team = [{ species = "Grimer", level = 26, moves = ["Pound", "Disable"] }, { species = "Weezing", level = 26, moves = ["Tackle", "Smog", "Sludge"] }, { species = "Koffing", level = 26, moves = ["Tackle", "Smog"] }, { species = "Weezing", level = 26, moves = ["Tackle", "Smog", "Sludge"] }] },
+  { name = "Scientist", location = "Silph Co. 2F", team = [{ species = "Magnemite", level = 28, moves = ["Tackle", "Sonic Boom", "Thunder Shock"] }, { species = "Voltorb", level = 28, moves = ["Tackle", "Screech", "Sonic Boom", "Self-Destruct"] }, { species = "Magneton", level = 28, moves = ["Tackle", "Sonic Boom", "Thunder Shock"] }] },
+  { name = "Rocket", location = "Silph Co. 2F", team = [{ species = "Cubone", level = 29, moves = ["Bone Club", "Tail Whip", "Headbutt", "Leer"] }, { species = "Zubat", level = 29, moves = ["Supersonic", "Bite", "Confuse Ray", "Wing Attack"] }] },
+  { name = "Rocket", location = "Silph Co. 2F", team = [{ species = "Golbat", level = 25, moves = ["Screech", "Bite", "Supersonic", "Confuse Ray"] }, { species = "Zubat", level = 25, moves = ["Leech Life", "Supersonic", "Bite", "Confuse Ray"] }, { species = "Zubat", level = 25, moves = ["Leech Life", "Supersonic", "Bite", "Confuse Ray"] }, { species = "Raticate", level = 25, moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"] }, { species = "Zubat", level = 25, moves = ["Leech Life", "Supersonic", "Bite", "Confuse Ray"] }] },
+  { name = "Scientist", location = "Silph Co. 3F", team = [{ species = "Electrode", level = 29, moves = ["Screech", "Sonic Boom", "Self-Destruct", "Light Screen"] }, { species = "Weezing", level = 29, moves = ["Tackle", "Smog", "Sludge"] }] },
+  { name = "Rocket", location = "Silph Co. 3F", team = [{ species = "Raticate", level = 28, moves = ["Tail Whip", "Quick Attack", "Hyper Fang", "Focus Energy"] }, { species = "Hypno", level = 28, moves = ["Hypnosis", "Disable", "Confusion", "Headbutt"] }, { species = "Raticate", level = 28, moves = ["Tail Whip", "Quick Attack", "Hyper Fang", "Focus Energy"] }] },
+  { name = "Scientist", location = "Silph Co. 4F", team = [{ species = "Electrode", level = 33, moves = ["Screech", "Sonic Boom", "Self-Destruct", "Light Screen"] }] },
+  { name = "Rocket", location = "Silph Co. 4F", team = [{ species = "Machop", level = 29, moves = ["Karate Chop", "Low Kick", "Leer"] }, { species = "Drowzee", level = 29, moves = ["Disable", "Confusion", "Headbutt", "Poison Gas"] }] },
+  { name = "Rocket", location = "Silph Co. 4F", team = [{ species = "Ekans", level = 28, moves = ["Leer", "Poison Sting", "Bite", "Glare"] }, { species = "Zubat", level = 28, moves = ["Supersonic", "Bite", "Confuse Ray", "Wing Attack"] }, { species = "Cubone", level = 28, moves = ["Bone Club", "Tail Whip", "Headbutt", "Leer"] }] },
+  { name = "Juggler", location = "Silph Co. 5F", team = [{ species = "Kadabra", level = 29, moves = ["Kinesis", "Confusion", "Disable", "Psybeam"] }, { species = "Mr. Mime", level = 29, moves = ["Confusion", "Barrier", "Light Screen"] }] },
+  { name = "Scientist", location = "Silph Co. 5F", team = [{ species = "Magneton", level = 26, moves = ["Tackle", "Sonic Boom", "Thunder Shock"] }, { species = "Koffing", level = 26, moves = ["Tackle", "Smog"] }, { species = "Weezing", level = 26, moves = ["Tackle", "Smog", "Sludge"] }, { species = "Magnemite", level = 26, moves = ["Tackle", "Sonic Boom", "Thunder Shock"] }] },
+  { name = "Rocket", location = "Silph Co. 5F", team = [{ species = "Arbok", level = 33, moves = ["Leer", "Poison Sting", "Bite", "Glare"] }] },
+  { name = "Rocket", location = "Silph Co. 5F", team = [{ species = "Hypno", level = 33, moves = ["Disable", "Confusion", "Headbutt", "Poison Gas"] }] },
+  { name = "Scientist", location = "Silph Co. 6F", team = [{ species = "Voltorb", level = 25, moves = ["Tackle", "Screech", "Sonic Boom", "Self-Destruct"] }, { species = "Koffing", level = 25, moves = ["Tackle", "Smog"] }, { species = "Magneton", level = 25, moves = ["Tackle", "Sonic Boom", "Thunder Shock"] }, { species = "Magnemite", level = 25, moves = ["Tackle", "Sonic Boom", "Thunder Shock"] }, { species = "Koffing", level = 25, moves = ["Tackle", "Smog"] }] },
+  { name = "Rocket", location = "Silph Co. 6F", team = [{ species = "Machop", level = 29, moves = ["Karate Chop", "Low Kick", "Leer"] }, { species = "Machoke", level = 29, moves = ["Karate Chop", "Low Kick", "Leer"] }] },
+  { name = "Rocket", location = "Silph Co. 6F", team = [{ species = "Zubat", level = 28, moves = ["Supersonic", "Bite", "Confuse Ray", "Wing Attack"] }, { species = "Zubat", level = 28, moves = ["Supersonic", "Bite", "Confuse Ray", "Wing Attack"] }, { species = "Golbat", level = 28, moves = ["Screech", "Bite", "Supersonic", "Confuse Ray"] }] },
+  { name = "Scientist", location = "Silph Co. 7F", team = [{ species = "Electrode", level = 29, moves = ["Screech", "Sonic Boom", "Self-Destruct", "Light Screen"] }, { species = "Muk", level = 29, moves = ["Pound", "Disable", "Poison Gas"] }] },
+  { name = "Rocket", location = "Silph Co. 7F", team = [{ species = "Raticate", level = 26, moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"] }, { species = "Arbok", level = 26, moves = ["Wrap", "Leer", "Poison Sting", "Bite"] }, { species = "Koffing", level = 26, moves = ["Tackle", "Smog"] }, { species = "Golbat", level = 26, moves = ["Screech", "Bite", "Supersonic", "Confuse Ray"] }] },
+  { name = "Rocket", location = "Silph Co. 7F", team = [{ species = "Cubone", level = 29, moves = ["Bone Club", "Tail Whip", "Headbutt", "Leer"] }, { species = "Cubone", level = 29, moves = ["Bone Club", "Tail Whip", "Headbutt", "Leer"] }] },
+  { name = "Rocket", location = "Silph Co. 7F", team = [{ species = "Sandshrew", level = 29, moves = ["Scratch", "Sand Attack", "Slash", "Poison Sting"] }, { species = "Sandslash", level = 29, moves = ["Scratch", "Sand Attack", "Slash", "Poison Sting"] }] },
+  { name = "Blue", location = "Silph Co. 7F", team = [{ species = "Sandslash", level = 38, moves = ["Sand Attack", "Slash", "Poison Sting", "Swift"] }, { species = "Ninetales", level = 35, moves = ["Ember", "Tail Whip", "Quick Attack", "Roar"] }, { species = "Cloyster", level = 37, moves = ["Withdraw", "Supersonic", "Clamp", "Aurora Beam"] }, { species = "Kadabra", level = 35, moves = ["Confusion", "Disable", "Psybeam", "Recover"] }, { species = "Jolteon", level = 40, moves = ["Thunder Shock", "Sand Attack", "Double Kick", "Pin Missile"] }], required = true, battle = "blue-5" },
+  { name = "Scientist", location = "Silph Co. 8F", team = [{ species = "Grimer", level = 29, moves = ["Pound", "Disable"] }, { species = "Electrode", level = 29, moves = ["Screech", "Sonic Boom", "Self-Destruct", "Light Screen"] }] },
+  { name = "Rocket", location = "Silph Co. 8F", team = [{ species = "Raticate", level = 26, moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"] }, { species = "Zubat", level = 26, moves = ["Leech Life", "Supersonic", "Bite", "Confuse Ray"] }, { species = "Golbat", level = 26, moves = ["Screech", "Bite", "Supersonic", "Confuse Ray"] }, { species = "Rattata", level = 26, moves = ["Tail Whip", "Quick Attack", "Hyper Fang", "Focus Energy"] }] },
+  { name = "Rocket", location = "Silph Co. 8F", team = [{ species = "Weezing", level = 28, moves = ["Tackle", "Smog", "Sludge"] }, { species = "Golbat", level = 28, moves = ["Screech", "Bite", "Supersonic", "Confuse Ray"] }, { species = "Koffing", level = 28, moves = ["Tackle", "Smog"] }] },
+  { name = "Scientist", location = "Silph Co. 9F", team = [{ species = "Voltorb", level = 28, moves = ["Tackle", "Screech", "Sonic Boom", "Self-Destruct"] }, { species = "Koffing", level = 28, moves = ["Tackle", "Smog"] }, { species = "Magneton", level = 28, moves = ["Tackle", "Sonic Boom", "Thunder Shock"] }] },
+  { name = "Rocket", location = "Silph Co. 9F", team = [{ species = "Drowzee", level = 28, moves = ["Hypnosis", "Disable", "Confusion", "Headbutt"] }, { species = "Grimer", level = 28, moves = ["Pound", "Disable"] }, { species = "Machop", level = 28, moves = ["Karate Chop", "Low Kick", "Leer"] }] },
+  { name = "Rocket", location = "Silph Co. 9F", team = [{ species = "Golbat", level = 28, moves = ["Screech", "Bite", "Supersonic", "Confuse Ray"] }, { species = "Drowzee", level = 28, moves = ["Hypnosis", "Disable", "Confusion", "Headbutt"] }, { species = "Hypno", level = 28, moves = ["Hypnosis", "Disable", "Confusion", "Headbutt"] }] },
+  { name = "Scientist", location = "Silph Co. 10F", team = [{ species = "Magnemite", level = 29, moves = ["Tackle", "Sonic Boom", "Thunder Shock", "Supersonic"] }, { species = "Koffing", level = 29, moves = ["Tackle", "Smog"] }] },
+  { name = "Rocket", location = "Silph Co. 10F", team = [{ species = "Machoke", level = 33, moves = ["Karate Chop", "Low Kick", "Leer"] }] },
+  { name = "Rocket", location = "Silph Co. 11F", team = [{ species = "Rattata", level = 25, moves = ["Tail Whip", "Quick Attack", "Hyper Fang", "Focus Energy"] }, { species = "Rattata", level = 25, moves = ["Tail Whip", "Quick Attack", "Hyper Fang", "Focus Energy"] }, { species = "Zubat", level = 25, moves = ["Leech Life", "Supersonic", "Bite", "Confuse Ray"] }, { species = "Rattata", level = 25, moves = ["Tail Whip", "Quick Attack", "Hyper Fang", "Focus Energy"] }, { species = "Ekans", level = 25, moves = ["Leer", "Poison Sting", "Bite", "Glare"] }] },
+  { name = "Jessie & James", location = "Silph Co. 11F", team = [{ species = "Weezing", level = 31, moves = ["Tackle", "Smog", "Sludge"] }, { species = "Arbok", level = 31, moves = ["Leer", "Poison Sting", "Bite", "Glare"] }, { species = "Meowth", level = 31, moves = ["Growl", "Bite", "Pay Day", "Screech"] }], required = true, battle = "jessie-james-4" },
+  { name = "Giovanni", location = "Silph Co. 11F", team = [{ species = "Nidorino", level = 37, moves = ["Double Kick", "Poison Sting", "Focus Energy", "Fury Attack"] }, { species = "Persian", level = 35, moves = ["Growl", "Bite", "Screech", "Pay Day"] }, { species = "Rhyhorn", level = 37, moves = ["Horn Attack", "Stomp", "Tail Whip"] }, { species = "Nidoqueen", level = 41, moves = ["Scratch", "Tail Whip", "Body Slam", "Double Kick"] }], required = true, battle = "giovanni-2" },
+]
 
 [[stages.entries]]
 id = "blue-5"
@@ -483,7 +629,7 @@ sprite = "/trainer-portraits.png#207"
 [[stages.entries]]
 id = "jessie-james-4"
 type = "battle"
-name = "Jessie &james"
+name = "Jessie & James"
 location = "Silph Co."
 kind = "story"
 specialty = ""
@@ -627,6 +773,14 @@ end = "Cinnabar Island Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Pokémon Mansion"
+trainers = [
+  { name = "Scientist", location = "Pokémon Mansion 1F", team = [{ species = "Electrode", level = 29, moves = ["Screech", "Sonic Boom", "Self-Destruct", "Light Screen"] }, { species = "Weezing", level = 29, moves = ["Tackle", "Smog", "Sludge"] }] },
+  { name = "Burglar", location = "Pokémon Mansion 2F", team = [{ species = "Charmander", level = 34, moves = ["Ember", "Leer", "Rage", "Slash"] }, { species = "Charmeleon", level = 34, moves = ["Ember", "Leer", "Rage", "Slash"] }] },
+  { name = "Burglar", location = "Pokémon Mansion 3F", team = [{ species = "Ninetales", level = 38, moves = ["Ember", "Tail Whip", "Quick Attack", "Roar"] }] },
+  { name = "Scientist", location = "Pokémon Mansion 3F", team = [{ species = "Magnemite", level = 33, moves = ["Tackle", "Sonic Boom", "Thunder Shock", "Supersonic"] }, { species = "Magneton", level = 33, moves = ["Tackle", "Sonic Boom", "Thunder Shock", "Supersonic"] }, { species = "Voltorb", level = 33, moves = ["Screech", "Sonic Boom", "Self-Destruct", "Light Screen"] }] },
+  { name = "Burglar", location = "Pokémon Mansion B1F", team = [{ species = "Growlithe", level = 34, moves = ["Roar", "Ember", "Leer", "Take Down"] }, { species = "Ponyta", level = 34, moves = ["Ember", "Tail Whip", "Stomp"] }] },
+  { name = "Scientist", location = "Pokémon Mansion B1F", team = [{ species = "Magnemite", level = 34, moves = ["Tackle", "Sonic Boom", "Thunder Shock", "Supersonic"] }, { species = "Electrode", level = 34, moves = ["Screech", "Sonic Boom", "Self-Destruct", "Light Screen"] }] },
+]
 
 [[stages.entries]]
 id = "pokemon-mansion"
@@ -678,12 +832,31 @@ end = "Indigo Plateau Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 22"
+trainers = [
+  { name = "Blue", location = "Route 22", team = [{ species = "Sandslash", level = 47, moves = ["Swift", "Fury Swipes", "Slash", "Poison Sting"] }, { species = "Exeggcute", level = 45, moves = ["Leech Seed", "Stun Spore", "Solar Beam", "Poison Powder"] }, { species = "Ninetales", level = 45, moves = ["Ember", "Tail Whip", "Quick Attack", "Roar"] }, { species = "Cloyster", level = 47, moves = ["Withdraw", "Clamp", "Supersonic", "Aurora Beam"] }, { species = "Kadabra", level = 50, moves = ["Psychic", "Psybeam", "Reflect", "Recover"] }, { species = "Jolteon", level = 40, moves = ["Thunder Shock", "Thunder", "Agility", "Pin Missile"] }], required = true, battle = "blue-6" },
+]
 
 [[stages.entries.steps]]
 name = "Route 23"
+trainers = [
+
+]
 
 [[stages.entries.steps]]
 name = "Victory Road"
+trainers = [
+  { name = "Cooltrainer♂", location = "Victory Road 1F", team = [{ species = "Ivysaur", level = 42, moves = ["Vine Whip", "Poison Powder", "Razor Leaf", "Growth"] }, { species = "Wartortle", level = 42, moves = ["Water Gun", "Bite", "Withdraw", "Skull Bash"] }, { species = "Charmeleon", level = 42, moves = ["Leer", "Rage", "Slash", "Flamethrower"] }, { species = "Charizard", level = 42, moves = ["Ember", "Leer", "Rage", "Slash"] }] },
+  { name = "Cooltrainer♀", location = "Victory Road 1F", team = [{ species = "Persian", level = 44, moves = ["Bite", "Screech", "Pay Day", "Fury Swipes"] }, { species = "Ninetales", level = 44, moves = ["Ember", "Tail Whip", "Quick Attack", "Roar"] }] },
+  { name = "PokéManiac", location = "Victory Road 2F", team = [{ species = "Charmeleon", level = 40, moves = ["Ember", "Leer", "Rage", "Slash"] }, { species = "Lapras", level = 40, moves = ["Mist", "Body Slam", "Confuse Ray", "Ice Beam"] }, { species = "Lickitung", level = 40, moves = ["Disable", "Defense Curl", "Slam", "Screech"] }] },
+  { name = "Juggler", location = "Victory Road 2F", team = [{ species = "Drowzee", level = 41, moves = ["Headbutt", "Poison Gas", "Psychic", "Meditate"] }, { species = "Hypno", level = 41, moves = ["Confusion", "Headbutt", "Poison Gas", "Psychic"] }, { species = "Kadabra", level = 41, moves = ["Disable", "Psybeam", "Recover", "Psychic"] }, { species = "Kadabra", level = 41, moves = ["Disable", "Psybeam", "Recover", "Psychic"] }] },
+  { name = "Juggler", location = "Victory Road 2F", team = [{ species = "Mr. Mime", level = 48, moves = ["Light Screen", "Double Slap", "Meditate", "Substitute"] }] },
+  { name = "Tamer", location = "Victory Road 2F", team = [{ species = "Persian", level = 44, moves = ["Bite", "Screech", "Pay Day", "Fury Swipes"] }, { species = "Golduck", level = 44, moves = ["Scratch", "Tail Whip", "Disable", "Confusion"] }] },
+  { name = "Blackbelt", location = "Victory Road 2F", team = [{ species = "Machoke", level = 43, moves = ["Karate Chop", "Low Kick", "Leer", "Focus Energy"] }, { species = "Machop", level = 43, moves = ["Low Kick", "Leer", "Focus Energy", "Seismic Toss"] }, { species = "Machoke", level = 43, moves = ["Karate Chop", "Low Kick", "Leer", "Focus Energy"] }] },
+  { name = "Cooltrainer♂", location = "Victory Road 3F", team = [{ species = "Exeggutor", level = 43, moves = ["Barrage", "Hypnosis", "Stomp"] }, { species = "Cloyster", level = 43, moves = ["Withdraw", "Supersonic", "Clamp", "Aurora Beam"] }, { species = "Arcanine", level = 43, moves = ["Roar", "Ember", "Leer", "Take Down"] }] },
+  { name = "Cooltrainer♂", location = "Victory Road 3F", team = [{ species = "Kingler", level = 43, moves = ["Vise Grip", "Guillotine", "Stomp", "Crabhammer"] }, { species = "Tentacruel", level = 43, moves = ["Water Gun", "Constrict", "Barrier", "Screech"] }, { species = "Blastoise", level = 43, moves = ["Water Gun", "Bite", "Withdraw", "Skull Bash"] }] },
+  { name = "Cooltrainer♀", location = "Victory Road 3F", team = [{ species = "Bellsprout", level = 43, moves = ["Stun Spore", "Acid", "Razor Leaf", "Slam"] }, { species = "Weepinbell", level = 43, moves = ["Sleep Powder", "Stun Spore", "Acid", "Razor Leaf"] }, { species = "Victreebel", level = 43, moves = ["Razor Leaf", "Wrap", "Poison Powder", "Sleep Powder"] }] },
+  { name = "Cooltrainer♀", location = "Victory Road 3F", team = [{ species = "Parasect", level = 43, moves = ["Stun Spore", "Leech Life", "Spore", "Slash"] }, { species = "Dewgong", level = 43, moves = ["Headbutt", "Growl", "Aurora Beam"] }, { species = "Chansey", level = 43, moves = ["Double Slap", "Sing", "Growl", "Minimize"] }] },
+]
 
 [[stages.entries]]
 id = "route-23"
@@ -1053,3 +1226,11 @@ suggestions = ["Golbat", "Graveler", "Gloom", "Sandslash", "Weepinbell", "Parase
 "Wing Attack" = { type = "Flying", category = "physical", power = 35, accuracy = 100, pp = 35 }
 "Withdraw" = { type = "Water", category = "status", pp = 40 }
 "Wrap" = { type = "Normal", category = "physical", power = 15, accuracy = 85, pp = 20 }
+"Bone Club" = { type = "Ground", category = "physical", power = 65, accuracy = 85, pp = 20 }
+"Crabhammer" = { type = "Water", category = "special", power = 90, accuracy = 85, pp = 10 }
+"Guillotine" = { type = "Normal", category = "physical", accuracy = 30, pp = 5 }
+"Meditate" = { type = "Psychic", category = "status", pp = 40 }
+"Mist" = { type = "Ice", category = "status", pp = 30 }
+"Skull Bash" = { type = "Normal", category = "physical", power = 100, accuracy = 100, pp = 15 }
+"Spore" = { type = "Grass", category = "status", accuracy = 100, pp = 15 }
+"Vise Grip" = { type = "Normal", category = "physical", power = 55, accuracy = 100, pp = 30 }

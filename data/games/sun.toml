@@ -341,9 +341,20 @@ end = "Hau’oli City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 1"
+trainers = [
+  { name = "Youngster Kevin", location = "Route 1", team = [{ species = "Grubbin", level = 6, moves = [] }] },
+  { name = "Lass Madison", location = "Route 1", team = [{ species = "Wingull", level = 6, moves = [] }] },
+]
 
 [[stages.entries.steps]]
 name = "Trainers’ School"
+trainers = [
+  { name = "Youth Athlete Hiromi", location = "Trainers’ School", required = true, team = [{ species = "Pikipek", level = 8, moves = [] }] },
+  { name = "Preschooler Mia", location = "Trainers’ School", required = true, team = [{ species = "Bonsly", level = 7, moves = [] }] },
+  { name = "Youngster Joey", location = "Trainers’ School", required = true, team = [{ species = "Metapod", level = 7, moves = [] }] },
+  { name = "Rising Star Joseph", location = "Trainers’ School", required = true, team = [{ species = "Alolan Grimer", level = 8, moves = [] }] },
+  { name = "Teacher Emily", location = "Trainers’ School", required = true, team = [{ species = "Magnemite", level = 8, moves = [] }, { species = "Alolan Meowth", level = 9, moves = [] }] },
+]
 
 [[stages.entries]]
 id = "trainer-s-school"
@@ -617,6 +628,10 @@ location = "Brooklet Hill"
 name = "Brooklet Hill"
 trainers = [
 ]
+forced_wild = [
+  { name = "Wishiwashi", team = [{ species = "Wishiwashi", level = 17 }] },
+  { name = "Wishiwashi", team = [{ species = "Wishiwashi", level = 18 }] },
+]
 
 [[stages.entries]]
 id = "totem-lana-s-trial"
@@ -739,9 +754,21 @@ end = "Konikoni City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Diglett's Tunnel"
+trainers = [
+  { name = "Worker Frank", location = "Diglett's Tunnel", team = [{ species = "Alolan Diglett", level = 22, moves = [] }] },
+  { name = "Worker Jeff", location = "Diglett's Tunnel", team = [{ species = "Roggenrola", level = 21, moves = [] }, { species = "Mudbray", level = 22, moves = [] }] },
+  { name = "Worker Vaclav", location = "Diglett's Tunnel", team = [{ species = "Machop", level = 22, moves = [] }] },
+  { name = "Team Skull Grunt 1", location = "Diglett's Tunnel", required = true, team = [{ species = "Fomantis", level = 22, moves = [] }] },
+  { name = "Team Skull Grunt 2", location = "Diglett's Tunnel", required = true, team = [{ species = "Salandit", level = 22, moves = [] }] },
+  { name = "Black Belt Greg", location = "Diglett's Tunnel", team = [{ species = "Hariyama", level = 23, moves = [] }] },
+]
 
 [[stages.entries.steps]]
 name = "Route 9"
+trainers = [
+  { name = "Police Officer Haruki", location = "Route 9", team = [{ species = "Growlithe", level = 24, moves = [] }] },
+  { name = "Fisherman Mike", location = "Route 9", team = [{ species = "Chinchou", level = 23, moves = [] }] },
+]
 
 [[stages.entries]]
 id = "digletts-tunnel"
@@ -1038,6 +1065,25 @@ end = "Po Town Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 17"
+trainers = [
+  { name = "Team Skull Grunt 1", location = "Route 17", team = [{ species = "Golbat", level = 34, moves = [] }] },
+  { name = "Team Skull Grunt 2", location = "Route 17", team = [{ species = "Mareanie", level = 33, moves = [] }, { species = "Fomantis", level = 34, moves = [] }] },
+  { name = "Team Skull Grunt 3", location = "Route 17", team = [{ species = "Salandit", level = 33, moves = [] }] },
+  { name = "Team Skull Grunt 4", location = "Route 17", team = [{ species = "Alolan Rattata", level = 33, moves = [] }, { species = "Alolan Raticate", level = 34, moves = [] }] },
+  { name = "Team Skull Grunt 5", location = "Route 17", team = [{ species = "Drowzee", level = 34, moves = [] }] },
+  { name = "Team Skull Grunt 6", location = "Route 17", team = [{ species = "Haunter", level = 34, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "Po Town"
+trainers = [
+  { name = "Team Skull Grunt 1", location = "Po Town", team = [{ species = "Spinarak", level = 34, moves = [] }] },
+  { name = "Team Skull Grunt 2", location = "Po Town", team = [{ species = "Alolan Grimer", level = 34, moves = [] }] },
+  { name = "Team Skull Grunt 3", location = "Po Town", team = [{ species = "Alolan Raticate", level = 35, moves = [] }] },
+  { name = "Team Skull Grunt 4", location = "Po Town", team = [{ species = "Golbat", level = 35, moves = [] }] },
+  { name = "Team Skull Grunt 5", location = "Po Town", team = [{ species = "Fomantis", level = 34, moves = [] }, { species = "Salandit", level = 34, moves = [] }] },
+  { name = "Team Skull Grunt 6", location = "Po Town", team = [{ species = "Wimpod", level = 35, moves = [] }] },
+]
 
 [[stages.entries]]
 id = "route-17"
@@ -1054,6 +1100,15 @@ end = "Po Town Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Shady House"
+trainers = [
+  { name = "Team Skull Grunt 1", location = "Shady House 1F", team = [{ species = "Zubat", level = 34, moves = [] }, { species = "Gastly", level = 34, moves = [] }, { species = "Salandit", level = 35, moves = [] }] },
+  { name = "Team Skull Grunt 2", location = "Shady House 1F", team = [{ species = "Mareanie", level = 35, moves = [] }] },
+  { name = "Team Skull Grunt 3", location = "Shady House 1F (north room)", team = [{ species = "Haunter", level = 35, moves = [] }] },
+  { name = "Team Skull Grunt 4", location = "Shady House 2F", team = [{ species = "Wimpod", level = 34, moves = [] }, { species = "Drowzee", level = 35, moves = [] }] },
+  { name = "Team Skull Grunt 5", location = "Shady House 2F (southwest room)", team = [{ species = "Fomantis", level = 35, moves = [] }] },
+  { name = "Team Skull Grunt 7", location = "Shady House 2F (west room)", team = [{ species = "Alolan Rattata", level = 35, moves = [] }] },
+  { name = "Team Skull Boss Guzma", location = "Shady House Shady House", required = true, team = [{ species = "Golisopod", level = 37, moves = ["Swords Dance", "Razor Shell", "First Impression"] }, { species = "Ariados", level = 36, moves = ["Fell Stinger", "Sucker Punch", "Shadow Sneak", "Infestation"] }] },
+]
 
 [[stages.entries]]
 id = "guzma-2"
@@ -1103,6 +1158,28 @@ end = "Seafolk Village Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Aether Paradise"
+trainers = [
+  { name = "Aether Branch Chief Faba", location = "Aether Paradise 1F: Entrance", required = true, team = [{ species = "Hypno", level = 39, moves = ["Psychic", "Hypnosis", "Disable", "Nightmare"] }] },
+  { name = "Aether Foundation Employee 1", location = "Aether Paradise 1F: Entrance", team = [{ species = "Mudsdale", level = 37, moves = [] }] },
+  { name = "Aether Foundation Employee 2", location = "Aether Paradise 1F: Entrance", team = [{ species = "Pelipper", level = 37, moves = [] }] },
+  { name = "Aether Foundation Employee 3", location = "Aether Paradise 1F: Entrance", team = [{ species = "Magmar", level = 38, moves = [] }] },
+  { name = "Aether Foundation Employee 4", location = "Aether Paradise 1F: Entrance", team = [{ species = "Electabuzz", level = 38, moves = [] }] },
+  { name = "Aether Foundation Employee 5", location = "Aether Paradise 1F: Entrance", team = [{ species = "Ledian", level = 38, moves = ["Light Screen", "Reflect", "Bug Buzz", "Air Slash"] }] },
+  { name = "Aether Foundation Employee 6", location = "Aether Paradise B1F: Docks", team = [{ species = "Alolan Dugtrio", level = 37, moves = [] }, { species = "Sliggoo", level = 37, moves = [] }] },
+  { name = "Aether Foundation Employee 7", location = "Aether Paradise B1F: Docks", team = [{ species = "Herdier", level = 36, moves = [] }, { species = "Lumineon", level = 37, moves = [] }] },
+  { name = "Aether Foundation Employee 8", location = "Aether Paradise B1F: Docks", team = [{ species = "Shelgon", level = 37, moves = [] }, { species = "Trumbeak", level = 36, moves = [] }] },
+  { name = "Aether Foundation Employee 9", location = "Aether Paradise B1F: Docks", team = [{ species = "Parasect", level = 36, moves = [] }, { species = "Drifblim", level = 36, moves = [] }, { species = "Vibrava", level = 37, moves = [] }] },
+  { name = "Aether Foundation Employee 10", location = "Aether Paradise B1F: Docks", team = [{ species = "Primeape", level = 37, moves = [] }] },
+  { name = "Team Skull Grunt 1", location = "Aether Paradise Exterior", team = [{ species = "Golbat", level = 37, moves = [] }] },
+  { name = "Team Skull Grunt 2", location = "Aether Paradise Exterior", team = [{ species = "Alolan Raticate", level = 37, moves = [] }] },
+  { name = "Team Skull Boss Guzma", location = "Aether Paradise Exterior", required = true, team = [{ species = "Golisopod", level = 41, moves = ["Swords Dance", "Razor Shell", "First Impression"] }, { species = "Ariados", level = 40, moves = ["Fell Stinger", "Sucker Punch", "Shadow Sneak"] }, { species = "Masquerain", level = 40, moves = ["Air Slash", "Bug Buzz"] }, { species = "Pinsir", level = 40, moves = ["Double Hit", "Brick Break", "X-Scissor"] }] },
+  { name = "Aether Foundation Employee 11", location = "Aether Paradise Hallway", team = [{ species = "Alolan Muk", level = 37, moves = [] }] },
+  { name = "Aether Foundation Employee 12", location = "Aether Paradise Hallway", team = [{ species = "Magneton", level = 37, moves = [] }] },
+  { name = "Aether Foundation Employee 13", location = "Aether Paradise Hallway", team = [{ species = "Porygon2", level = 37, moves = [] }] },
+  { name = "Aether President Lusamine", location = "Aether Paradise Lusamine's Mansion: Trophy Room", required = true, team = [{ species = "Clefable", level = 41, moves = ["Moonblast", "Cosmic Power", "Metronome"] }, { species = "Lilligant", level = 41, moves = ["Petal Dance", "Teeter Dance", "Stun Spore"] }, { species = "Mismagius", level = 41, moves = ["Shadow Ball", "Mystical Fire", "Power Gem"] }, { species = "Milotic", level = 41, moves = ["Hydro Pump", "Safeguard", "Flail"] }, { species = "Bewear", level = 41, moves = ["Baby-Doll Eyes", "Hammer Arm", "Take Down"] }] },
+  { name = "Aether Foundation Employee 14", location = "Aether Paradise Secret Lab B", team = [{ species = "Machoke", level = 37, moves = [] }] },
+  { name = "Aether Foundation Employee 15", location = "Aether Paradise Secret Lab B", team = [{ species = "Vanillish", level = 37, moves = [] }] },
+]
 
 [[stages.entries]]
 id = "faba"
@@ -1204,12 +1281,38 @@ end = "Seafolk Village Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Poni Wilds"
+trainers = [
+  { name = "Ace Trainer Lindsey", location = "Poni Wilds", team = [{ species = "Garbodor", level = 44, moves = [] }, { species = "Toxapex", level = 45, moves = [] }] },
+  { name = "Ace Trainer Kekoa", location = "Poni Wilds", team = [{ species = "Skarmory", level = 44, moves = [] }, { species = "Sharpedo", level = 45, moves = [] }] },
+  { name = "Dancer Cara", location = "Poni Wilds", team = [{ species = "Oricorio", level = 43, moves = [] }] },
+  { name = "Cook Fil", location = "Poni Wilds", team = [{ species = "Parasect", level = 43, moves = [] }, { species = "Ribombee", level = 43, moves = [] }] },
+  { name = "Dancer Julia", location = "Poni Wilds", team = [{ species = "Oricorio", level = 43, moves = [] }, { species = "Oricorio", level = 43, moves = [] }, { species = "Oricorio", level = 43, moves = [] }, { species = "Oricorio", level = 43, moves = [] }] },
+]
 
 [[stages.entries.steps]]
 name = "Ancient Poni Path"
+trainers = [
+  { name = "Collector Raymond", location = "Ancient Poni Path", team = [{ species = "Turtonator", level = 43, moves = [] }, { species = "Drampa", level = 43, moves = [] }] },
+]
 
 [[stages.entries.steps]]
 name = "Vast Poni Canyon"
+trainers = [
+  { name = "Punk Girl Anna", location = "Vast Poni Canyon Canyon after third cave", team = [{ species = "Alolan Persian", level = 44, moves = [] }, { species = "Honchkrow", level = 44, moves = [] }] },
+  { name = "Punk Guy Adam", location = "Vast Poni Canyon Canyon after third cave", team = [{ species = "Pangoro", level = 44, moves = [] }] },
+  { name = "Black Belt Earl", location = "Vast Poni Canyon Canyon after third cave", team = [{ species = "Poliwrath", level = 46, moves = [] }] },
+  { name = "Ace Trainer Hiroshi", location = "Vast Poni Canyon Canyon after third cave", team = [{ species = "Absol", level = 46, moves = [] }, { species = "Lapras", level = 47, moves = [] }] },
+  { name = "Veteran Heather", location = "Vast Poni Canyon Canyon after third cave", team = [{ species = "Stoutland", level = 47, moves = [] }, { species = "Klefki", level = 47, moves = [] }, { species = "Tsareena", level = 47, moves = [] }] },
+  { name = "Veteran Eric", location = "Vast Poni Canyon Canyon after third cave", team = [{ species = "Granbull", level = 47, moves = [] }, { species = "Cloyster", level = 47, moves = [] }, { species = "Golem", level = 47, moves = [] }, { species = "Gengar", level = 47, moves = [] }] },
+  { name = "Veteran Harry", location = "Vast Poni Canyon First cave", team = [{ species = "Torkoal", level = 46, moves = [] }, { species = "Arcanine", level = 46, moves = [] }] },
+  { name = "Backpacker Perdy", location = "Vast Poni Canyon First cave", team = [{ species = "Whimsicott", level = 44, moves = [] }] },
+  { name = "Ace Duo Kent and Aimee", location = "Vast Poni Canyon First cave", format = "double", team = [{ species = "Sandslash", level = 46, moves = [] }, { species = "Ninetales", level = 46, moves = [] }] },
+  { name = "Hiker Zachary", location = "Vast Poni Canyon Second cave", team = [{ species = "Archeops", level = 44, moves = [] }, { species = "Rampardos", level = 44, moves = [] }] },
+  { name = "Veteran Lynn", location = "Vast Poni Canyon Second cave", team = [{ species = "Starmie", level = 46, moves = [] }, { species = "Shiinotic", level = 46, moves = [] }, { species = "Talonflame", level = 46, moves = [] }] },
+  { name = "Ace Trainer Junko", location = "Vast Poni Canyon Second cave", team = [{ species = "Lilligant", level = 45, moves = [] }, { species = "Weavile", level = 46, moves = [] }] },
+  { name = "Scientist Ikaika", location = "Vast Poni Canyon Third cave", team = [{ species = "Alolan Muk", level = 43, moves = [] }, { species = "Magnezone", level = 44, moves = [] }] },
+  { name = "Black Belt Terry", location = "Vast Poni Canyon Third cave (bottom level)", team = [{ species = "Machamp", level = 46, moves = [] }] },
+]
 
 [[stages.entries]]
 id = "vast-poni-canyon"
@@ -1268,6 +1371,9 @@ end = "Pokémon League Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Mount Lanakila"
+trainers = [
+  { name = "Pokémon Trainer Gladion", location = "Mount Lanakila", required = true, team = [{ species = "Crobat", level = 52, moves = ["Acrobatics", "Cross Poison"] }, { species = "Weavile", level = 52, moves = ["Ice Shard", "Night Slash", "Metal Claw"] }, { species = "Lucario", level = 52, moves = ["Aura Sphere", "Metal Claw", "Quick Attack"] }, { species = "Silvally", level = 53, moves = ["Crunch", "Crush Claw", "X-Scissor", "Multi-Attack"] }] },
+]
 
 [[stages.entries]]
 id = "mount-lanakila"

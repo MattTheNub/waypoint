@@ -325,10 +325,25 @@ start = "Floaroma Town Pokémon Center"
 end = "Floaroma Town Pokémon Center"
 
 [[stages.entries.steps]]
+name = "Valley Windworks"
+trainers = [
+  { name = "Galactic Grunt 1", location = "Valley Windworks", required = true, team = [{ species = "Glameow", level = 11, moves = [] }] },
+]
+
+[[stages.entries.steps]]
 name = "Floaroma Meadow"
+trainers = [
+  { name = "Galactic Grunt 1", location = "Floaroma Meadow", required = true, team = [{ species = "Wurmple", level = 9, moves = [] }, { species = "Silcoon", level = 9, moves = [] }] },
+  { name = "Galactic Grunt 2", location = "Floaroma Meadow", required = true, team = [{ species = "Zubat", level = 11, moves = [] }] },
+]
 
 [[stages.entries.steps]]
 name = "Valley Windworks"
+trainers = [
+  { name = "Galactic Grunt 1", location = "Valley Windworks", team = [{ species = "Cascoon", level = 11, moves = [] }] },
+  { name = "Galactic Grunt 2", location = "Valley Windworks", team = [{ species = "Wurmple", level = 10, moves = [] }, { species = "Glameow", level = 10, moves = [] }] },
+  { name = "Mars", location = "Valley Windworks", required = true, battle = "mars", team = [{ species = "Zubat", level = 14, moves = ["Absorb", "Supersonic", "Astonish", "U-turn"] }, { species = "Purugly", level = 16, moves = ["Fake Out", "Scratch", "Growl", "Thief"] }] },
+]
 
 [[stages.entries]]
 id = "floaroma-meadow"
@@ -417,7 +432,31 @@ start = "Eterna City Pokémon Center"
 end = "Eterna City Pokémon Center"
 
 [[stages.entries.steps]]
-name = "Team Galactic Eterna Building"
+name = "Team Galactic Eterna Building 1F"
+trainers = [
+  { name = "Galactic Grunt 1", location = "Team Galactic Eterna Building 1F", required = true, team = [{ species = "Wurmple", level = 13, moves = [] }, { species = "Cascoon", level = 13, moves = [] }] },
+  { name = "Galactic Grunt 2", location = "Team Galactic Eterna Building 1F", required = true, team = [{ species = "Zubat", level = 14, moves = [] }, { species = "Glameow", level = 14, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "Team Galactic Eterna Building 2F"
+trainers = [
+  { name = "Galactic Grunt 1", location = "Team Galactic Eterna Building 2F", team = [{ species = "Wurmple", level = 13, moves = [] }, { species = "Zubat", level = 13, moves = [] }] },
+  { name = "Galactic Grunt 2", location = "Team Galactic Eterna Building 2F", team = [{ species = "Silcoon", level = 15, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "Team Galactic Eterna Building 3F"
+trainers = [
+  { name = "Galactic Grunt 1", location = "Team Galactic Eterna Building 3F", required = true, team = [{ species = "Wurmple", level = 12, moves = [] }, { species = "Silcoon", level = 12, moves = [] }, { species = "Zubat", level = 12, moves = [] }] },
+  { name = "Scientist Travon", location = "Team Galactic Eterna Building 3F", required = true, team = [{ species = "Kadabra", level = 15, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "Team Galactic Eterna Building 4F"
+trainers = [
+  { name = "Jupiter", location = "Team Galactic Eterna Building 4F", required = true, battle = "jupiter", team = [{ species = "Zubat", level = 18, moves = ["Absorb", "Supersonic", "Mean Look", "Poison Fang"] }, { species = "Skuntank", level = 20, moves = ["Flamethrower", "Poison Gas", "Acid Spray", "Snarl"] }] },
+]
 
 [[stages.entries]]
 id = "jupiter"
@@ -875,7 +914,36 @@ start = "Canalave City Pokémon Center"
 end = "Canalave City Pokémon Center"
 
 [[stages.entries.steps]]
-name = "Iron Island"
+name = "Iron Island B1F"
+optional = true
+trainers = [
+  { name = "Camper Lawrence", location = "Iron Island B1F", team = [{ species = "Luxio", level = 31, moves = [] }, { species = "Stunky", level = 31, moves = [] }] },
+  { name = "Picnicker Summer", location = "Iron Island B1F", team = [{ species = "Staravia", level = 31, moves = [] }, { species = "Cherrim", level = 31, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "Iron Island B2F"
+optional = true
+trainers = [
+  { name = "Worker Willy", location = "Iron Island B2F", team = [{ species = "Onix", level = 31, moves = [] }, { species = "Graveler", level = 31, moves = [] }] },
+  { name = "Worker Braden", location = "Iron Island B2F", team = [{ species = "Graveler", level = 33, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "Iron Island B2F"
+optional = true
+trainers = [
+  { name = "Hiker Damon", location = "Iron Island B2F", team = [{ species = "Zubat", level = 28, moves = [] }, { species = "Onix", level = 31, moves = [] }, { species = "Golbat", level = 31, moves = [] }] },
+  { name = "Hiker Maurice", location = "Iron Island B2F", team = [{ species = "Graveler", level = 30, moves = [] }, { species = "Machoke", level = 32, moves = [] }] },
+  { name = "Black Belt Kendal", location = "Iron Island B2F", team = [{ species = "Croagunk", level = 35, moves = [] }] },
+  { name = "Battle Girl Tyler", location = "Iron Island B2F", team = [{ species = "Medicham", level = 34, moves = [] }] },
+  { name = "Worker Brendon", location = "Iron Island B2F", team = [{ species = "Onix", level = 29, moves = [] }, { species = "Steelix", level = 33, moves = [] }] },
+  { name = "Worker Quentin", location = "Iron Island B2F", team = [{ species = "Geodude", level = 27, moves = [] }, { species = "Graveler", level = 31, moves = [] }, { species = "Onix", level = 31, moves = [] }] },
+  { name = "Ace Trainer Jonah", location = "Iron Island B2F", team = [{ species = "Ponyta", level = 31, moves = [] }, { species = "Haunter", level = 31, moves = [] }, { species = "Floatzel", level = 34, moves = [] }] },
+  { name = "Ace Trainer Brenda", location = "Iron Island B2F", team = [{ species = "Pelipper", level = 33, moves = [] }, { species = "Sudowoodo", level = 33, moves = [] }] },
+  { name = "Galactic Grunt 1", location = "Iron Island B2F", required = true, team = [{ species = "Zubat", level = 31, moves = [] }, { species = "Zubat", level = 31, moves = [] }, { species = "Golbat", level = 34, moves = [] }] },
+  { name = "Galactic Grunt 2", location = "Iron Island B2F", required = true, team = [{ species = "Glameow", level = 32, moves = [] }, { species = "Croagunk", level = 32, moves = [] }, { species = "Stunky", level = 32, moves = [] }] },
+]
 
 [[stages.entries]]
 id = "iron-island"
@@ -919,6 +987,17 @@ name = "Valor Lakefront"
 
 [[stages.entries.steps]]
 name = "Lake Valor"
+trainers = [
+  { name = "Galactic Grunt 1", location = "Lake Valor", team = [{ species = "Glameow", level = 33, moves = [] }, { species = "Croagunk", level = 33, moves = [] }] },
+  { name = "Galactic Grunt 2", location = "Lake Valor", team = [{ species = "Golbat", level = 32, moves = [] }, { species = "Croagunk", level = 36, moves = [] }] },
+  { name = "Galactic Grunt 3", location = "Lake Valor", team = [{ species = "Croagunk", level = 34, moves = [] }, { species = "Dustox", level = 31, moves = [] }, { species = "Beautifly", level = 31, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "Valor Cavern"
+trainers = [
+  { name = "Saturn", location = "Valor Cavern", required = true, battle = "saturn", team = [{ species = "Kadabra", level = 35, moves = ["Rain Dance", "Psychic", "Kinesis", "Reflect"] }, { species = "Bronzor", level = 35, moves = ["Payback", "Confuse Ray", "Gyro Ball", "Extrasensory"] }, { species = "Toxicroak", level = 37, moves = ["Revenge", "Toxic", "Thief", "Mud-Slap"] }] },
+]
 
 [[stages.entries]]
 id = "saturn"
@@ -941,6 +1020,13 @@ name = "Route 201"
 
 [[stages.entries.steps]]
 name = "Lake Verity"
+trainers = [
+  { name = "Galactic Grunt 1", location = "Lake Verity", required = true, team = [{ species = "Glameow", level = 33, moves = [] }, { species = "Stunky", level = 32, moves = [] }, { species = "Glameow", level = 32, moves = [] }] },
+  { name = "Galactic Grunt 2", location = "Lake Verity", required = true, team = [{ species = "Silcoon", level = 32, moves = [] }, { species = "Golbat", level = 32, moves = [] }, { species = "Glameow", level = 32, moves = [] }] },
+  { name = "Galactic Grunt 3", location = "Lake Verity", team = [{ species = "Stunky", level = 32, moves = [] }, { species = "Glameow", level = 32, moves = [] }] },
+  { name = "Galactic Grunt 4", location = "Lake Verity", team = [{ species = "Beautifly", level = 31, moves = [] }, { species = "Glameow", level = 33, moves = [] }] },
+  { name = "Mars", location = "Lake Verity", required = true, battle = "mars-2", team = [{ species = "Golbat", level = 37, moves = ["Bite", "U-turn", "Poison Fang", "Astonish"] }, { species = "Bronzor", level = 37, moves = ["Iron Defense", "Confuse Ray", "Payback", "Gyro Ball"] }, { species = "Purugly", level = 39, moves = ["Slash", "Growl", "Aerial Ace", "U-turn"] }] },
+]
 
 [[stages.entries]]
 id = "mars-2"
@@ -1009,9 +1095,47 @@ end = "Veilstone City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Galactic Warehouse"
+trainers = [
+  { name = "Galactic Grunt 1", location = "Galactic Warehouse", team = [{ species = "Golbat", level = 37, moves = [] }] },
+  { name = "Galactic Grunt 2", location = "Galactic Warehouse", required = true, team = [{ species = "Dustox", level = 35, moves = [] }, { species = "Bronzor", level = 35, moves = [] }] },
+]
 
 [[stages.entries.steps]]
-name = "Galactic HQ"
+name = "Galactic HQ 1F"
+trainers = [
+  { name = "Scientist Fredrick", location = "Galactic HQ 1F", team = [{ species = "Kadabra", level = 35, moves = [] }, { species = "Kadabra", level = 35, moves = [] }] },
+  { name = "Galactic Grunt 1", location = "Galactic HQ 1F", team = [{ species = "Glameow", level = 37, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "Galactic HQ 2F"
+trainers = [
+  { name = "Galactic Grunt 1", location = "Galactic HQ 2F", team = [{ species = "Wurmple", level = 32, moves = [] }, { species = "Cascoon", level = 34, moves = [] }, { species = "Dustox", level = 36, moves = [] }] },
+  { name = "Galactic Grunt 2", location = "Galactic HQ 2F", team = [{ species = "Golbat", level = 36, moves = [] }, { species = "Golbat", level = 36, moves = [] }] },
+  { name = "Galactic Grunt 3", location = "Galactic HQ 2F", required = true, team = [{ species = "Golbat", level = 36, moves = [] }, { species = "Silcoon", level = 34, moves = [] }] },
+  { name = "Scientist Darrius", location = "Galactic HQ 2F", team = [{ species = "Kadabra", level = 37, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "Galactic HQ 3F"
+trainers = [
+  { name = "Galactic Grunt 1", location = "Galactic HQ 3F", team = [{ species = "Stunky", level = 37, moves = [] }] },
+  { name = "Galactic Grunt 2", location = "Galactic HQ 3F", team = [{ species = "Bronzor", level = 36, moves = [] }, { species = "Stunky", level = 36, moves = [] }] },
+  { name = "Galactic Grunt 3", location = "Galactic HQ 3F", required = true, team = [{ species = "Croagunk", level = 35, moves = [] }, { species = "Stunky", level = 35, moves = [] }, { species = "Glameow", level = 35, moves = [] }] },
+  { name = "Galactic Grunt 4", location = "Galactic HQ 3F", required = true, team = [{ species = "Stunky", level = 36, moves = [] }, { species = "Croagunk", level = 36, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "Galactic HQ 4F"
+trainers = [
+  { name = "Cyrus", location = "Galactic HQ 4F", required = true, battle = "cyrus", team = [{ species = "Murkrow", level = 40, moves = ["Taunt", "Night Shade", "Wing Attack", "Assurance"] }, { species = "Golbat", level = 40, moves = ["Bite", "Screech", "Poison Fang", "Air Cutter"] }, { species = "Sneasel", level = 43, moves = ["Hone Claws", "Beat Up", "Icy Wind", "Metal Claw"] }] },
+]
+
+[[stages.entries.steps]]
+name = "Galactic HQ Laboratory"
+trainers = [
+  { name = "Saturn", location = "Galactic HQ Laboratory", required = true, battle = "saturn-2", team = [{ species = "Kadabra", level = 38, moves = ["Reflect", "Psychic", "Rain Dance", "Kinesis"] }, { species = "Bronzor", level = 38, moves = ["Payback", "Confuse Ray", "Extrasensory", "Gyro Ball"] }, { species = "Toxicroak", level = 40, moves = ["Brick Break", "Thief", "Toxic", "Mud-Slap"] }] },
+]
 
 [[stages.entries]]
 id = "cyrus"
@@ -1044,9 +1168,39 @@ name = "Route 207"
 
 [[stages.entries.steps]]
 name = "Mt. Coronet"
+trainers = [
+  { name = "Galactic Grunt 1", location = "Mt. Coronet 3F", team = [{ species = "Beautifly", level = 40, moves = [] }] },
+  { name = "Galactic Grunt 2", location = "Mt. Coronet 3F", team = [{ species = "Bronzor", level = 39, moves = [] }] },
+  { name = "Galactic Grunt 3", location = "Mt. Coronet 4F", team = [{ species = "Dustox", level = 35, moves = [] }, { species = "Golbat", level = 38, moves = [] }, { species = "Dustox", level = 35, moves = [] }] },
+  { name = "Galactic Grunt 4", location = "Mt. Coronet 4F", team = [{ species = "Stunky", level = 38, moves = [] }, { species = "Golbat", level = 38, moves = [] }] },
+  { name = "Galactic Grunt 5", location = "Mt. Coronet 5F", required = true, team = [{ species = "Bronzor", level = 38, moves = [] }, { species = "Glameow", level = 38, moves = [] }] },
+  { name = "Galactic Grunt 6", location = "Mt. Coronet 5F", required = true, team = [{ species = "Bronzor", level = 37, moves = [] }, { species = "Golbat", level = 37, moves = [] }] },
+  { name = "Galactic Grunt 7", location = "Mt. Coronet 6F", required = true, team = [{ species = "Golbat", level = 37, moves = [] }, { species = "Glameow", level = 37, moves = [] }, { species = "Bronzor", level = 37, moves = [] }] },
+  { name = "Galactic Grunt 8", location = "Mt. Coronet Tunnel room", team = [{ species = "Golbat", level = 40, moves = [] }] },
+  { name = "Galactic Grunt 9", location = "Mt. Coronet Tunnel room", team = [{ species = "Wurmple", level = 34, moves = [] }, { species = "Silcoon", level = 36, moves = [] }, { species = "Beautifly", level = 38, moves = [] }] },
+  { name = "Galactic Grunt 10", location = "Mt. Coronet Tunnel room", team = [{ species = "Croagunk", level = 35, moves = [] }, { species = "Stunky", level = 38, moves = [] }, { species = "Croagunk", level = 38, moves = [] }] },
+]
 
 [[stages.entries.steps]]
 name = "Spear Pillar"
+trainers = [
+  { name = "Galactic Grunt 1", location = "Spear Pillar", required = true, team = [{ species = "Dustox", level = 38, moves = [] }, { species = "Croagunk", level = 38, moves = [] }] },
+  { name = "Galactic Grunt 2", location = "Spear Pillar", required = true, team = [{ species = "Stunky", level = 38, moves = [] }, { species = "Glameow", level = 38, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "Spear Pillar"
+forced_heal = "Forced heal"
+trainers = [
+  { name = "Mars", location = "Spear Pillar", required = true, team = [{ species = "Bronzor", level = 41, moves = ["Gyro Ball", "Payback", "Confuse Ray", "Reflect"] }, { species = "Golbat", level = 41, moves = ["Poison Fang", "Bite", "Haze", "U-turn"] }, { species = "Purugly", level = 45, moves = ["Dig", "Body Slam", "Aerial Ace", "U-turn"] }] },
+  { name = "Jupiter", location = "Spear Pillar", required = true, battle = "mars-jupiter", team = [{ species = "Bronzor", level = 41, moves = ["Payback", "Extrasensory", "Light Screen", "Confuse Ray"] }, { species = "Golbat", level = 41, moves = ["Air Cutter", "Haze", "Giga Drain", "Sludge Bomb"] }, { species = "Skuntank", level = 46, moves = ["Belch", "Flamethrower", "Snarl", "Poison Gas"] }] },
+]
+
+[[stages.entries.steps]]
+name = "Spear Pillar"
+trainers = [
+  { name = "Cyrus", location = "Spear Pillar", required = true, battle = "cyrus-2", team = [{ species = "Honchkrow", level = 45, moves = ["Air Cutter", "Night Slash", "Steel Wing", "Defog"] }, { species = "Crobat", level = 46, moves = ["Cross Poison", "Tailwind", "Air Cutter", "U-turn"] }, { species = "Gyarados", level = 45, moves = ["Ice Fang", "Waterfall", "Crunch", "Earthquake"] }, { species = "Weavile", level = 48, moves = ["Metal Claw", "Fling", "Dig", "Aerial Ace"] }] },
+]
 
 [[stages.entries]]
 id = "mars-jupiter"
@@ -1105,6 +1259,24 @@ end = "Pokémon League (south Pokémon Center)"
 
 [[stages.entries.steps]]
 name = "Route 223"
+trainers = [
+  { name = "Swimmer Miranda", location = "Route 223", team = [{ species = "Lumineon", level = 43, moves = [] }] },
+  { name = "Swimmer Aubree", location = "Route 223", team = [{ species = "Azurill", level = 41, moves = [] }, { species = "Azumarill", level = 41, moves = [] }] },
+  { name = "Swimmer Oscar", location = "Route 223", team = [{ species = "Mantyke", level = 38, moves = [] }, { species = "Remoraid", level = 40, moves = [] }, { species = "Mantine", level = 42, moves = [] }] },
+  { name = "Swimmer Colton", location = "Route 223", team = [{ species = "Wingull", level = 37, moves = [] }, { species = "Quagsire", level = 42, moves = [] }, { species = "Pelipper", level = 41, moves = [] }] },
+  { name = "Swimmer Paige", location = "Route 223", team = [{ species = "Marill", level = 39, moves = [] }, { species = "Wingull", level = 40, moves = [] }, { species = "Golduck", level = 41, moves = [] }] },
+  { name = "Swimmer Ricardo", location = "Route 223", team = [{ species = "Tentacruel", level = 43, moves = [] }] },
+  { name = "Swimmer Crystal", location = "Route 223", team = [{ species = "Wingull", level = 41, moves = [] }, { species = "Seaking", level = 41, moves = [] }] },
+  { name = "Swimmer Wesley", location = "Route 223", team = [{ species = "Buizel", level = 41, moves = [] }, { species = "Tentacruel", level = 41, moves = [] }] },
+  { name = "Sailor Zachariah", location = "Route 223", team = [{ species = "Pelipper", level = 38, moves = [] }, { species = "Machoke", level = 38, moves = [] }, { species = "Gastrodon", level = 44, moves = [] }] },
+  { name = "Swimmer Gabrielle", location = "Route 223", team = [{ species = "Golduck", level = 43, moves = [] }] },
+  { name = "Swimmer Cassandra", location = "Route 223", team = [{ species = "Finneon", level = 41, moves = [] }, { species = "Pelipper", level = 41, moves = [] }] },
+  { name = "Swimmer Francisco", location = "Route 223", team = [{ species = "Tentacool", level = 40, moves = [] }, { species = "Golduck", level = 42, moves = [] }] },
+  { name = "Swimmer Troy", location = "Route 223", team = [{ species = "Gyarados", level = 43, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "Pokémon League"
 
 [[stages.entries]]
 id = "route-223"
@@ -1121,6 +1293,22 @@ end = "Pokémon League (north Pokémon Center)"
 
 [[stages.entries.steps]]
 name = "Victory Road"
+trainers = [
+  { name = "Psychic Bryce", location = "Victory Road Victory Road", team = [{ species = "Haunter", level = 43, moves = [] }, { species = "Alakazam", level = 46, moves = [] }, { species = "Gengar", level = 46, moves = [] }] },
+  { name = "Bird Keeper Hana", location = "Victory Road Victory Road", team = [{ species = "Noctowl", level = 46, moves = [] }, { species = "Staraptor", level = 48, moves = [] }] },
+  { name = "Ace Trainer Mariah", location = "Victory Road Victory Road", team = [{ species = "Golduck", level = 46, moves = [] }, { species = "Blissey", level = 48, moves = [] }] },
+  { name = "Ace Trainer Omar", location = "Victory Road Victory Road", team = [{ species = "Rapidash", level = 45, moves = [] }, { species = "Carnivine", level = 45, moves = [] }, { species = "Rampardos", level = 48, moves = [] }] },
+  { name = "Ace Trainer Sydney", location = "Victory Road Victory Road", team = [{ species = "Clefable", level = 46, moves = [] }, { species = "Torterra", level = 48, moves = [] }] },
+  { name = "Veteran Clayton", location = "Victory Road Victory Road", team = [{ species = "Staraptor", level = 47, moves = [] }, { species = "Hippowdon", level = 47, moves = [] }] },
+  { name = "Double Team Al and Kay", location = "Victory Road Victory Road", format = "double", team = [{ species = "Staraptor", level = 47, moves = [] }, { species = "Whiscash", level = 47, moves = [] }] },
+  { name = "Black Belt Miles", location = "Victory Road Victory Road", team = [{ species = "Machamp", level = 49, moves = [] }] },
+  { name = "Psychic Valencia", location = "Victory Road Victory Road", team = [{ species = "Chingling", level = 44, moves = [] }, { species = "Chimecho", level = 48, moves = [] }] },
+  { name = "Double Team Jo and Pat", location = "Victory Road Victory Road", format = "double", team = [{ species = "Gyarados", level = 47, moves = [] }, { species = "Medicham", level = 47, moves = [] }] },
+  { name = "Ace Trainer Henry", location = "Victory Road Victory Road", team = [{ species = "Honchkrow", level = 49, moves = [] }] },
+  { name = "Dragon Tamer Andre", location = "Victory Road Victory Road", team = [{ species = "Gabite", level = 49, moves = [] }] },
+  { name = "Veteran Edgar", location = "Victory Road Victory Road", team = [{ species = "Tentacruel", level = 45, moves = [] }, { species = "Golem", level = 45, moves = [] }, { species = "Empoleon", level = 48, moves = [] }] },
+  { name = "Dragon Tamer Clinton", location = "Victory Road Victory Road", team = [{ species = "Gible", level = 46, moves = [] }, { species = "Gyarados", level = 49, moves = [] }, { species = "Gible", level = 46, moves = [] }] },
+]
 
 [[stages.entries]]
 id = "victory-road"
@@ -1701,6 +1889,9 @@ sprite = "https://archives.bulbagarden.net/media/upload/b/b7/VSCynthia_BDSP.png"
 "Zubat" = { id = 41, types = ["Poison", "Flying"], icon = [184, 319, 21, 20] }
 
 [moves]
+"Flare Blitz" = { type = "Fire", category = "physical", power = 120, accuracy = 100, pp = 15 }
+"Superpower" = { type = "Fighting", category = "physical", power = 120, accuracy = 100, pp = 5 }
+"Destiny Bond" = { type = "Ghost", category = "status", pp = 5 }
 "Absorb" = { type = "Grass", category = "special", power = 20, accuracy = 100, pp = 25 }
 "Acid Armor" = { type = "Poison", category = "status", pp = 20 }
 "Acid Spray" = { type = "Poison", category = "special", power = 40, accuracy = 100, pp = 20 }

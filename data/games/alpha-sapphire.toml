@@ -469,21 +469,6 @@ area = "Rusturf Tunnel"
 suggestions = ["Whismur", "Geodude"]
 
 [[stages.entries]]
-id = "as-briney-dewford"
-type = "area_lock"
-start = "Rustboro City Pokémon Center"
-end = "Dewford Town Pokémon Center"
-
-[[stages.entries.steps]]
-name = "Route 104"
-
-[[stages.entries.steps]]
-name = "Route 105"
-
-[[stages.entries.steps]]
-name = "Route 106"
-
-[[stages.entries]]
 id = "route-105"
 type = "encounter"
 name = "Route 105"
@@ -1760,24 +1745,6 @@ type = "encounter"
 name = "Route 134"
 area = "Route 134"
 suggestions = ["Tentacool", "Wingull", "Pelipper", "Magikarp", "Wailmer", "Horsea", "Seadra", "Alomomola", "Finneon", "Frillish"]
-
-[[stages.entries]]
-id = "as-ever-grande"
-type = "area_lock"
-start = "Sootopolis City Pokémon Center"
-end = "Ever Grande City Pokémon Center"
-
-[[stages.entries.steps]]
-name = "Route 126"
-
-[[stages.entries.steps]]
-name = "Route 127"
-
-[[stages.entries.steps]]
-name = "Route 128"
-
-[[stages.entries.steps]]
-name = "Ever Grande City"
 
 [[stages.entries]]
 id = "ever-grande-city"

@@ -183,7 +183,29 @@ start = "Route 4 Pokémon Center"
 end = "Cerulean City Pokémon Center"
 
 [[stages.entries.steps]]
-name = "Mt. Moon"
+name = "Mt. Moon 1F"
+trainers = [
+  { name = "Bug Catcher Kent", location = "Mt. Moon 1F", team = [{ species = "Butterfree", level = 7, moves = [] }] },
+  { name = "Lass Evelyn", location = "Mt. Moon 1F", team = [{ species = "Bellsprout", level = 8, moves = [] }] },
+  { name = "Super Nerd Jovan", location = "Mt. Moon 1F", team = [{ species = "Grimer", level = 10, moves = [] }] },
+  { name = "Youngster Robby", location = "Mt. Moon 1F", team = [{ species = "Mankey", level = 8, moves = [] }] },
+  { name = "Lass Miriam", location = "Mt. Moon 1F", team = [{ species = "Clefairy", level = 8, moves = [] }] },
+  { name = "Youngster Josh", location = "Mt. Moon 1F", team = [{ species = "Sandshrew", level = 8, moves = [] }] },
+  { name = "Hiker Marcos", location = "Mt. Moon 1F", team = [{ species = "Geodude", level = 10, moves = [] }, { species = "Geodude", level = 10, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "Mt. Moon B1F"
+
+[[stages.entries.steps]]
+name = "Mt. Moon B2F"
+trainers = [
+  { name = "Team Rocket Grunt 1", location = "Mt. Moon B2F", team = [{ species = "Rattata", level = 9, moves = [] }] },
+  { name = "Team Rocket Grunt 2", location = "Mt. Moon B2F", team = [{ species = "Drowzee", level = 9, moves = [] }] },
+  { name = "Team Rocket Grunt 3", location = "Mt. Moon B2F", team = [{ species = "Zubat", level = 9, moves = [] }] },
+  { name = "Super Nerd Miguel", location = "Mt. Moon B2F", required = true, team = [{ species = "Voltorb", level = 10, moves = [] }, { species = "Magnemite", level = 10, moves = [] }] },
+  { name = "Jessie & James", location = "Mt. Moon B2F", format = "double", required = true, team = [{ species = "Ekans", level = 12, moves = ["Wrap", "Acid"] }, { species = "Koffing", level = 12, moves = ["Poison Gas", "Tackle"] }] },
+]
 
 [[stages.entries]]
 id = "mt-moon"
@@ -224,9 +246,30 @@ end = "Cerulean City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 24"
+trainers = [
+  { name = "Camper Shane", location = "Route 24", team = [{ species = "Spearow", level = 11, moves = [] }] },
+  { name = "Bug Catcher Cale", location = "Route 24", required = true, team = [{ species = "Venonat", level = 9, moves = [] }] },
+  { name = "Lass Ali", location = "Route 24", required = true, team = [{ species = "Psyduck", level = 10, moves = [] }] },
+  { name = "Youngster Timmy", location = "Route 24", required = true, team = [{ species = "Sandshrew", level = 10, moves = [] }] },
+  { name = "Lass Reli", location = "Route 24", required = true, team = [{ species = "Meowth", level = 10, moves = [] }] },
+  { name = "Camper Kevin", location = "Route 24", required = true, team = [{ species = "Growlithe", level = 11, moves = [] }] },
+  { name = "Team Rocket Grunt 1", location = "Route 24", required = true, team = [{ species = "Zubat", level = 11, moves = [] }, { species = "Koffing", level = 11, moves = [] }] },
+]
 
 [[stages.entries.steps]]
 name = "Route 25"
+trainers = [
+  { name = "Hiker Franklin", location = "Route 25", team = [{ species = "Onix", level = 14, moves = [] }] },
+  { name = "Youngster Chad", location = "Route 25", team = [{ species = "Diglett", level = 12, moves = [] }] },
+  { name = "Bird Keeper Joey", location = "Route 25", team = [{ species = "Pidgeotto", level = 15, moves = [] }] },
+  { name = "Youngster Dan", location = "Route 25", team = [{ species = "Ekans", level = 12, moves = [] }, { species = "Rattata", level = 12, moves = [] }] },
+  { name = "Hiker Nob", location = "Route 25", team = [{ species = "Geodude", level = 14, moves = [] }, { species = "Machop", level = 14, moves = [] }] },
+  { name = "Picnicker Kelsey", location = "Route 25", team = [{ species = "Goldeen", level = 13, moves = [] }] },
+  { name = "Camper Dustin", location = "Route 25", team = [{ species = "Squirtle", level = 13, moves = [] }] },
+  { name = "Lass Haley", location = "Route 25", team = [{ species = "Oddish", level = 12, moves = [] }, { species = "Pidgey", level = 12, moves = [] }] },
+  { name = "Fisherman Wayne", location = "Route 25", team = [{ species = "Magikarp", level = 14, moves = [] }, { species = "Krabby", level = 14, moves = [] }] },
+  { name = "Coach Trainer Amala", location = "Route 25", team = [{ species = "Machop", level = 16, moves = [] }] },
+]
 
 [[stages.entries]]
 id = "route-24"
@@ -284,7 +327,37 @@ start = "Vermilion City Pokémon Center"
 end = "Vermilion City Pokémon Center"
 
 [[stages.entries.steps]]
-name = "S.S. Anne"
+name = "S.S. Anne 1F"
+trainers = [
+  { name = "Gentleman Arthur", location = "S.S. Anne 1F", team = [{ species = "Growlithe", level = 18, moves = [] }] },
+  { name = "Beauty Nickie", location = "S.S. Anne 1F", team = [{ species = "Pidgey", level = 17, moves = [] }, { species = "Pikachu", level = 17, moves = [] }] },
+  { name = "Youngster Tyler", location = "S.S. Anne 1F", team = [{ species = "Mankey", level = 16, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "S.S. Anne B1F"
+trainers = [
+  { name = "Sailor Leonard", location = "S.S. Anne B1F", team = [{ species = "Slowpoke", level = 18, moves = [] }] },
+  { name = "Engineer Dylan", location = "S.S. Anne B1F", team = [{ species = "Magnemite", level = 18, moves = [] }, { species = "Magnemite", level = 18, moves = [] }] },
+  { name = "Sailor Huey", location = "S.S. Anne B1F", team = [{ species = "Psyduck", level = 18, moves = [] }, { species = "Poliwag", level = 18, moves = [] }] },
+  { name = "Fisherman Barny", location = "S.S. Anne B1F", team = [{ species = "Goldeen", level = 18, moves = [] }, { species = "Horsea", level = 18, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "S.S. Anne Deck"
+trainers = [
+  { name = "Sailor Trevor", location = "S.S. Anne Deck", team = [{ species = "Seel", level = 18, moves = [] }, { species = "Machop", level = 18, moves = [] }] },
+  { name = "Sailor Edmond", location = "S.S. Anne Deck", team = [{ species = "Poliwag", level = 18, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "S.S. Anne 2F"
+trainers = [
+  { name = "Fisherman Dale", location = "S.S. Anne 2F", team = [{ species = "Magikarp", level = 18, moves = [] }] },
+  { name = "Gentleman Brooks", location = "S.S. Anne 2F", team = [{ species = "Ponyta", level = 18, moves = [] }] },
+  { name = "Gentleman Lamar", location = "S.S. Anne 2F", team = [{ species = "Sandshrew", level = 18, moves = [] }] },
+  { name = "Pokémon Trainer Trace", location = "S.S. Anne 2F", required = true, battle = "trace-4", team = [{ species = "Pidgeotto", level = 20, moves = ["Quick Attack", "Sand Attack", "Wing Attack"] }, { species = "Oddish", level = 20, moves = ["Razor Leaf", "Acid", "Sleep Powder"] }, { species = "Eevee", level = 21, moves = ["Double Kick", "Quick Attack", "Bite"] }] },
+]
 
 [[stages.entries]]
 id = "s-s-anne"
@@ -418,7 +491,35 @@ start = "Celadon City Pokémon Center"
 end = "Celadon City Pokémon Center"
 
 [[stages.entries.steps]]
-name = "Rocket Hideout"
+name = "Rocket Hideout B1F"
+trainers = [
+  { name = "Team Rocket Grunt 1", location = "Rocket Hideout B1F", team = [{ species = "Golbat", level = 29, moves = [] }] },
+  { name = "Team Rocket Grunt 2", location = "Rocket Hideout B1F", team = [{ species = "Koffing", level = 29, moves = [] }, { species = "Rattata", level = 29, moves = [] }, { species = "Rattata", level = 29, moves = [] }] },
+  { name = "Team Rocket Grunt 3", location = "Rocket Hideout B1F", team = [{ species = "Voltorb", level = 29, moves = [] }] },
+  { name = "Team Rocket Grunt 4", location = "Rocket Hideout B1F", team = [{ species = "Ekans", level = 29, moves = [] }, { species = "Arbok", level = 29, moves = [] }] },
+  { name = "Team Rocket Grunt 5", location = "Rocket Hideout B1F", team = [{ species = "Zubat", level = 29, moves = [] }, { species = "Gastly", level = 29, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "Rocket Hideout B2F"
+trainers = [
+  { name = "Team Rocket Grunt 1", location = "Rocket Hideout B2F", team = [{ species = "Hypno", level = 29, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "Rocket Hideout B3F"
+trainers = [
+  { name = "Team Rocket Grunt 1", location = "Rocket Hideout B3F", team = [{ species = "Rattata", level = 29, moves = [] }, { species = "Voltorb", level = 29, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "Rocket Hideout B4F"
+trainers = [
+  { name = "Team Rocket Grunt 1", location = "Rocket Hideout B4F", team = [{ species = "Grimer", level = 29, moves = [] }] },
+  { name = "Jessie & James", location = "Rocket Hideout B4F", format = "double", required = true, team = [{ species = "Arbok", level = 32, moves = ["Poison Jab", "Glare", "Crunch"] }, { species = "Weezing", level = 32, moves = ["Toxic", "Sludge"] }] },
+  { name = "Team Rocket Admin Archer", location = "Rocket Hideout B4F", required = true, team = [{ species = "Weezing", level = 33, moves = ["Sludge Bomb", "Flamethrower", "Dark Pulse"] }, { species = "Golbat", level = 33, moves = ["Air Slash", "Crunch"] }] },
+  { name = "Team Rocket Boss Giovanni", location = "Rocket Hideout B4F", required = true, team = [{ species = "Persian", level = 35, moves = ["Slash", "Feint", "Fake Out"] }, { species = "Rhyhorn", level = 35, moves = ["Drill Run", "Take Down", "Megahorn", "Rock Throw"] }] },
+]
 
 [[stages.entries]]
 id = "rocket-hideout"
@@ -434,7 +535,49 @@ start = "Lavender Town Pokémon Center"
 end = "Lavender Town Pokémon Center"
 
 [[stages.entries.steps]]
-name = "Pokémon Tower"
+name = "Pokémon Tower 2F"
+trainers = [
+  { name = "Coach Trainer Holly", location = "Pokémon Tower 2F", team = [{ species = "Geodude", level = 28, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "Pokémon Tower 3F"
+trainers = [
+  { name = "Channeler Hope", location = "Pokémon Tower 3F", team = [{ species = "Gastly", level = 25, moves = [] }] },
+  { name = "Channeler Patricia", location = "Pokémon Tower 3F", team = [{ species = "Gastly", level = 25, moves = [] }, { species = "Gastly", level = 25, moves = [] }] },
+  { name = "Channeler Carly", location = "Pokémon Tower 3F", team = [{ species = "Gastly", level = 25, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "Pokémon Tower 4F"
+trainers = [
+  { name = "Channeler Laurel", location = "Pokémon Tower 4F", team = [{ species = "Haunter", level = 25, moves = [] }] },
+  { name = "Channeler Jody", location = "Pokémon Tower 4F", team = [{ species = "Gastly", level = 25, moves = [] }, { species = "Haunter", level = 25, moves = [] }] },
+  { name = "Channeler Paula", location = "Pokémon Tower 4F", team = [{ species = "Gastly", level = 25, moves = [] }, { species = "Gastly", level = 25, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "Pokémon Tower 5F"
+trainers = [
+  { name = "Channeler Ruth", location = "Pokémon Tower 5F", team = [{ species = "Haunter", level = 25, moves = [] }] },
+  { name = "Channeler Tammy", location = "Pokémon Tower 5F", team = [{ species = "Haunter", level = 25, moves = [] }, { species = "Gastly", level = 25, moves = [] }, { species = "Gastly", level = 25, moves = [] }] },
+  { name = "Channeler Karina", location = "Pokémon Tower 5F", team = [{ species = "Haunter", level = 25, moves = [] }, { species = "Gastly", level = 25, moves = [] }] },
+  { name = "Channeler Janae", location = "Pokémon Tower 5F", team = [{ species = "Gastly", level = 25, moves = [] }, { species = "Gastly", level = 25, moves = [] }, { species = "Gastly", level = 25, moves = [] }, { species = "Gastly", level = 25, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "Pokémon Tower 6F"
+trainers = [
+  { name = "Channeler Emilia", location = "Pokémon Tower 6F", team = [{ species = "Haunter", level = 32, moves = [] }, { species = "Haunter", level = 32, moves = [] }, { species = "Haunter", level = 32, moves = [] }] },
+  { name = "Channeler Angelica", location = "Pokémon Tower 6F", team = [{ species = "Gastly", level = 25, moves = [] }, { species = "Haunter", level = 25, moves = [] }, { species = "Gastly", level = 25, moves = [] }] },
+  { name = "Channeler Jennifer", location = "Pokémon Tower 6F", team = [{ species = "Haunter", level = 25, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "Pokémon Tower 7F"
+trainers = [
+  { name = "Jessie & James", location = "Pokémon Tower 7F", format = "double", required = true, team = [{ species = "Arbok", level = 34, moves = ["Poison Jab", "Glare", "Crunch"] }, { species = "Weezing", level = 34, moves = ["Dark Pulse", "Sludge Bomb"] }] },
+]
 
 [[stages.entries]]
 id = "route-16"
@@ -520,7 +663,92 @@ start = "Saffron City Pokémon Center"
 end = "Saffron City Pokémon Center"
 
 [[stages.entries.steps]]
-name = "Silph Co."
+name = "Silph Co. 1F"
+trainers = [
+  { name = "Pokémon Trainer Blue", location = "Silph Co. 1F", required = true, team = [{ species = "Exeggutor", level = 38, moves = ["Power Whip", "Psychic", "Light Screen"] }, { species = "Charizard", level = 40, moves = ["Heat Wave", "Air Slash", "Slash"] }] },
+]
+
+[[stages.entries.steps]]
+name = "Silph Co. 2F"
+trainers = [
+  { name = "Team Rocket Grunt 1", location = "Silph Co. 2F", team = [{ species = "Raticate", level = 33, moves = [] }] },
+  { name = "Team Rocket Grunt 2", location = "Silph Co. 2F", team = [{ species = "Koffing", level = 33, moves = [] }, { species = "Koffing", level = 33, moves = [] }, { species = "Koffing", level = 33, moves = [] }] },
+  { name = "Scientist Jerry", location = "Silph Co. 2F", team = [{ species = "Electabuzz", level = 35, moves = [] }] },
+  { name = "Scientist Connor", location = "Silph Co. 2F", team = [{ species = "Weezing", level = 35, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "Silph Co. 3F"
+trainers = [
+  { name = "Scientist Jose", location = "Silph Co. 3F", team = [{ species = "Grimer", level = 35, moves = [] }, { species = "Magmar", level = 35, moves = [] }] },
+  { name = "Team Rocket Grunt 1", location = "Silph Co. 3F", team = [{ species = "Haunter", level = 33, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "Silph Co. 4F"
+trainers = [
+  { name = "Team Rocket Grunt 1", location = "Silph Co. 4F", team = [{ species = "Koffing", level = 33, moves = [] }, { species = "Electrode", level = 33, moves = [] }] },
+  { name = "Team Rocket Grunt 2", location = "Silph Co. 4F", team = [{ species = "Rattata", level = 33, moves = [] }, { species = "Grimer", level = 33, moves = [] }] },
+  { name = "Scientist Rodney", location = "Silph Co. 4F", team = [{ species = "Voltorb", level = 35, moves = [] }, { species = "Voltorb", level = 35, moves = [] }, { species = "Electrode", level = 35, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "Silph Co. 5F"
+trainers = [
+  { name = "Juggler Dalton", location = "Silph Co. 5F", team = [{ species = "Hypno", level = 34, moves = [] }, { species = "Haunter", level = 34, moves = [] }, { species = "Kadabra", level = 34, moves = [] }] },
+  { name = "Scientist Beau", location = "Silph Co. 5F", team = [{ species = "Muk", level = 35, moves = [] }] },
+  { name = "Team Rocket Grunt 1", location = "Silph Co. 5F", team = [{ species = "Ekans", level = 33, moves = [] }, { species = "Hypno", level = 33, moves = [] }] },
+  { name = "Team Rocket Grunt 2", location = "Silph Co. 5F", team = [{ species = "Zubat", level = 33, moves = [] }, { species = "Arbok", level = 33, moves = [] }] },
+  { name = "Team Rocket Admin Archer", location = "Silph Co. 5F", required = true, team = [{ species = "Electrode", level = 37, moves = ["Self-Destruct", "Thunderbolt", "Swift"] }, { species = "Golbat", level = 37, moves = ["Air Slash", "Crunch"] }, { species = "Weezing", level = 37, moves = ["Sludge Bomb", "Flamethrower", "Dark Pulse", "Protect"] }] },
+  { name = "Team Rocket Grunt 3", location = "Silph Co. 5F", team = [{ species = "Muk", level = 34, moves = ["Toxic", "Screech", "Minimize", "Protect"] }, { species = "Raticate", level = 34, moves = ["Sucker Punch", "Quick Attack"] }] },
+]
+
+[[stages.entries.steps]]
+name = "Silph Co. 6F"
+trainers = [
+  { name = "Team Rocket Grunt 1", location = "Silph Co. 6F", team = [{ species = "Meowth", level = 33, moves = [] }, { species = "Raticate", level = 33, moves = [] }] },
+  { name = "Scientist Taylor", location = "Silph Co. 6F", team = [{ species = "Magnemite", level = 35, moves = [] }, { species = "Magnemite", level = 35, moves = [] }, { species = "Magmar", level = 35, moves = [] }] },
+  { name = "Team Rocket Grunt 2", location = "Silph Co. 6F", team = [{ species = "Raticate", level = 33, moves = [] }, { species = "Golbat", level = 33, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "Silph Co. 7F"
+trainers = [
+  { name = "Team Rocket Grunt 1", location = "Silph Co. 7F", team = [{ species = "Zubat", level = 33, moves = [] }, { species = "Golbat", level = 33, moves = [] }] },
+  { name = "Team Rocket Grunt 2", location = "Silph Co. 7F", team = [{ species = "Voltorb", level = 33, moves = [] }, { species = "Voltorb", level = 33, moves = [] }, { species = "Voltorb", level = 33, moves = [] }] },
+  { name = "Scientist Joshua", location = "Silph Co. 7F", team = [{ species = "Koffing", level = 35, moves = [] }, { species = "Magneton", level = 35, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "Silph Co. 8F"
+trainers = [
+  { name = "Team Rocket Grunt 1", location = "Silph Co. 8F", team = [{ species = "Grimer", level = 33, moves = [] }, { species = "Koffing", level = 33, moves = [] }] },
+  { name = "Team Rocket Grunt 2", location = "Silph Co. 8F", team = [{ species = "Gastly", level = 33, moves = [] }, { species = "Persian", level = 33, moves = [] }] },
+  { name = "Scientist Parker", location = "Silph Co. 8F", team = [{ species = "Electrode", level = 35, moves = [] }, { species = "Porygon", level = 35, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "Silph Co. 9F"
+trainers = [
+  { name = "Team Rocket Grunt 1", location = "Silph Co. 9F", team = [{ species = "Persian", level = 33, moves = [] }] },
+  { name = "Scientist Ed", location = "Silph Co. 9F", team = [{ species = "Weezing", level = 35, moves = [] }, { species = "Electabuzz", level = 35, moves = [] }, { species = "Electrode", level = 35, moves = [] }] },
+  { name = "Team Rocket Grunt 2", location = "Silph Co. 9F", team = [{ species = "Koffing", level = 33, moves = [] }, { species = "Haunter", level = 33, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "Silph Co. 10F"
+trainers = [
+  { name = "Team Rocket Grunt 1", location = "Silph Co. 10F", team = [{ species = "Voltorb", level = 33, moves = [] }, { species = "Raticate", level = 33, moves = [] }] },
+  { name = "Scientist Travis", location = "Silph Co. 10F", team = [{ species = "Grimer", level = 35, moves = [] }, { species = "Muk", level = 35, moves = [] }] },
+]
+
+[[stages.entries.steps]]
+name = "Silph Co. 11F"
+trainers = [
+  { name = "Team Rocket Grunt 1", location = "Silph Co. 11F", team = [{ species = "Drowzee", level = 33, moves = [] }, { species = "Zubat", level = 33, moves = [] }, { species = "Golbat", level = 33, moves = [] }] },
+  { name = "Jessie & James", location = "Silph Co. 11F", format = "double", required = true, team = [{ species = "Arbok", level = 36, moves = ["Poison Jab", "Glare", "Crunch", "Rock Slide"] }, { species = "Weezing", level = 36, moves = ["Sludge Bomb", "Dark Pulse", "Flamethrower", "Thunderbolt"] }] },
+  { name = "Team Rocket Boss Giovanni", location = "Silph Co. 11F", required = true, team = [{ species = "Persian", level = 39, moves = ["Slash", "Feint", "Fake Out", "Play Rough"] }, { species = "Rhyhorn", level = 39, moves = ["Drill Run", "Take Down", "Megahorn", "Rock Throw"] }, { species = "Nidoqueen", level = 39, moves = ["Crunch", "Body Slam"] }] },
+]
 
 [[stages.entries]]
 id = "silph-co"
@@ -593,6 +821,16 @@ end = "Cinnabar Island Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Pokémon Mansion"
+trainers = [
+  { name = "Burglar Arnie", location = "Pokémon Mansion", team = [{ species = "Rapidash", level = 44, moves = [] }] },
+  { name = "Coach Trainer Rita", location = "Pokémon Mansion", team = [{ species = "Graveler", level = 46, moves = [] }, { species = "Dugtrio", level = 46, moves = [] }, { species = "Poliwrath", level = 47, moves = [] }] },
+  { name = "Burglar Simon", location = "Pokémon Mansion", team = [{ species = "Magmar", level = 44, moves = [] }, { species = "Muk", level = 44, moves = [] }] },
+  { name = "Scientist Braydon", location = "Pokémon Mansion", team = [{ species = "Weezing", level = 45, moves = [] }, { species = "Magneton", level = 45, moves = [] }, { species = "Magmar", level = 45, moves = [] }] },
+  { name = "Ace Trainer Louis", location = "Pokémon Mansion", team = [{ species = "Kingler", level = 45, moves = [] }, { species = "Primeape", level = 46, moves = [] }] },
+  { name = "Scientist Ted", location = "Pokémon Mansion", team = [{ species = "Electrode", level = 45, moves = [] }, { species = "Muk", level = 45, moves = [] }] },
+  { name = "Burglar Lewis", location = "Pokémon Mansion", team = [{ species = "Koffing", level = 44, moves = [] }, { species = "Koffing", level = 44, moves = [] }, { species = "Koffing", level = 44, moves = [] }, { species = "Weezing", level = 44, moves = [] }] },
+  { name = "Scientist Ivan", location = "Pokémon Mansion", team = [{ species = "Electabuzz", level = 45, moves = [] }] },
+]
 
 [[stages.entries]]
 id = "pokemon-mansion"
@@ -637,12 +875,30 @@ end = "Indigo Plateau Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 22"
+trainers = [
+  { name = "Pokémon Trainer Trace", location = "Route 22", required = true, team = [{ species = "Pidgeot", level = 50, moves = ["Quick Attack", "Air Slash", "Sand Attack", "Roost"] }, { species = "Vileplume", level = 50, moves = ["Petal Dance", "Toxic", "Acid"] }, { species = "Marowak", level = 50, moves = ["Focus Energy", "Bonemerang", "Thrash", "Swords Dance"] }, { species = "Jolteon", level = 51, moves = ["Thunder", "Quick Attack", "Pin Missile", "Double Kick"] }] },
+]
 
 [[stages.entries.steps]]
 name = "Route 23"
 
 [[stages.entries.steps]]
 name = "Victory Road"
+trainers = [
+  { name = "Coach Trainer Alemana", location = "Victory Road", team = [{ species = "Ditto", level = 49, moves = [] }] },
+  { name = "Ace Trainer Naomi", location = "Victory Road", team = [{ species = "Kangaskhan", level = 47, moves = [] }, { species = "Venusaur", level = 48, moves = [] }] },
+  { name = "Ace Trainer Rolando", location = "Victory Road", team = [{ species = "Rapidash", level = 47, moves = [] }, { species = "Starmie", level = 47, moves = [] }, { species = "Victreebel", level = 48, moves = [] }] },
+  { name = "Juggler Nelson", location = "Victory Road", team = [{ species = "Hypno", level = 46, moves = [] }, { species = "Slowbro", level = 46, moves = [] }] },
+  { name = "Black Belt Daisuke", location = "Victory Road", team = [{ species = "Hitmonlee", level = 47, moves = [] }, { species = "Poliwrath", level = 47, moves = [] }] },
+  { name = "Tamer Vincent", location = "Victory Road", team = [{ species = "Primeape", level = 47, moves = [] }, { species = "Tauros", level = 47, moves = [] }] },
+  { name = "Juggler Gregory", location = "Victory Road", team = [{ species = "Mr. Mime", level = 46, moves = [] }, { species = "Alakazam", level = 46, moves = [] }] },
+  { name = "Ace Trainer George", location = "Victory Road", team = [{ species = "Scyther", level = 48, moves = [] }, { species = "Marowak", level = 47, moves = [] }] },
+  { name = "Ace Trainer Alexa", location = "Victory Road", team = [{ species = "Dragonair", level = 47, moves = [] }, { species = "Wigglytuff", level = 47, moves = [] }, { species = "Hitmonchan", level = 48, moves = [] }] },
+  { name = "Ace Trainer Colby", location = "Victory Road", team = [{ species = "Electrode", level = 47, moves = [] }, { species = "Kingler", level = 47, moves = [] }, { species = "Pidgeot", level = 47, moves = [] }, { species = "Rhydon", level = 48, moves = [] }] },
+  { name = "Ace Trainer Caroline", location = "Victory Road", team = [{ species = "Jynx", level = 47, moves = [] }, { species = "Golbat", level = 47, moves = [] }, { species = "Arcanine", level = 48, moves = [] }] },
+  { name = "Poké Maniac Dawson", location = "Victory Road", team = [{ species = "Lickitung", level = 46, moves = [] }, { species = "Onix", level = 46, moves = [] }, { species = "Blastoise", level = 46, moves = [] }] },
+  { name = "Coach Trainer Ryan", location = "Victory Road", team = [{ species = "Primeape", level = 48, moves = [] }, { species = "Gyarados", level = 48, moves = [] }, { species = "Arcanine", level = 48, moves = [] }, { species = "Tauros", level = 49, moves = [] }] },
+]
 
 [[stages.entries]]
 id = "route-23"
@@ -912,6 +1168,7 @@ suggestions = ["Golbat", "Golduck", "Graveler", "Zubat", "Geodude", "Lickitung",
 "Zubat" = { id = 41, types = ["Poison", "Flying"], icon = [184, 319, 21, 20] }
 
 [moves]
+"Petal Dance" = { type = "Grass", category = "special", power = 70, accuracy = 100, pp = 20 }
 "Absorb" = { type = "Grass", category = "special", power = 20, accuracy = 100, pp = 25 }
 "Acid" = { type = "Poison", category = "special", power = 40, accuracy = 100, pp = 30 }
 "Agility" = { type = "Psychic", category = "status", pp = 30 }

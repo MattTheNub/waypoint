@@ -1,4 +1,5 @@
 # Encounter, species and trainer data: https://github.com/Scotts-Thoughts/pokemon-data
+# Area-lock trainer tables: https://playpokeiq.com/pokedex/trainers/gold-silver
 # Johto Gym paths: https://www.speedrun.com/pkmncrystal/guides/r04m2
 # Slowpoke Well trainer placement and story sequence: https://bulbapedia.bulbagarden.net/wiki/Slowpoke_Well
 id = "silver"
@@ -209,6 +210,15 @@ end = "Violet City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Sprout Tower"
+trainers = [
+  { name = "Sage Chow", location = "Sprout Tower 1F", team = [{ species = "Bellsprout", level = 3, moves = ["Vine Whip"] }, { species = "Bellsprout", level = 3, moves = ["Vine Whip"] }, { species = "Bellsprout", level = 3, moves = ["Vine Whip"] }] },
+  { name = "Sage Nico", location = "Sprout Tower 2F", team = [{ species = "Bellsprout", level = 3, moves = ["Vine Whip"] }, { species = "Bellsprout", level = 3, moves = ["Vine Whip"] }, { species = "Bellsprout", level = 3, moves = ["Vine Whip"] }] },
+  { name = "Sage Edmond", location = "Sprout Tower 2F", team = [{ species = "Bellsprout", level = 3, moves = ["Vine Whip"] }, { species = "Bellsprout", level = 3, moves = ["Vine Whip"] }, { species = "Bellsprout", level = 3, moves = ["Vine Whip"] }] },
+  { name = "Sage Jin", location = "Sprout Tower 3F", team = [{ species = "Bellsprout", level = 6, moves = ["Vine Whip", "Growth"] }] },
+  { name = "Sage Troy", location = "Sprout Tower 3F", team = [{ species = "Bellsprout", level = 7, moves = ["Vine Whip", "Growth"] }, { species = "Hoothoot", level = 7, moves = ["Tackle", "Growl", "Foresight"] }] },
+  { name = "Sage Neal", location = "Sprout Tower 3F", team = [{ species = "Bellsprout", level = 6, moves = ["Vine Whip", "Growth"] }] },
+  { name = "Elder Li", location = "Sprout Tower 3F", team = [{ species = "Bellsprout", level = 7, moves = ["Vine Whip", "Growth"] }, { species = "Bellsprout", level = 7, moves = ["Vine Whip", "Growth"] }, { species = "Hoothoot", level = 10, moves = ["Tackle", "Growl", "Foresight"] }], required = true },
+]
 
 [[stages.entries]]
 id = "sprout-tower"
@@ -642,6 +652,21 @@ end = "Mahogany Town Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Team Rocket HQ"
+trainers = [
+  { name = "Rocket Grunt", location = "Team Rocket HQ B1F", team = [{ species = "Drowzee", level = 17, moves = ["Pound", "Hypnosis", "Disable"] }, { species = "Zubat", level = 19, moves = ["Leech Life", "Supersonic", "Bite", "Confuse Ray"] }] },
+  { name = "Rocket Grunt", location = "Team Rocket HQ B1F", team = [{ species = "Zubat", level = 16, moves = ["Leech Life", "Supersonic", "Bite"] }, { species = "Grimer", level = 17, moves = ["Pound", "Harden", "Disable", "Sludge"] }, { species = "Rattata", level = 18, moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"] }] },
+  { name = "Rocket Grunt", location = "Team Rocket HQ B1F", team = [{ species = "Rattata", level = 16, moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"] }, { species = "Rattata", level = 16, moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"] }, { species = "Rattata", level = 16, moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"] }, { species = "Rattata", level = 16, moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"] }] },
+  { name = "Scientist Jed", location = "Team Rocket HQ B1F", team = [{ species = "Magnemite", level = 20, moves = ["Tackle", "Thunder Shock", "Supersonic", "Sonic Boom"] }, { species = "Magnemite", level = 20, moves = ["Tackle", "Thunder Shock", "Supersonic", "Sonic Boom"] }, { species = "Magnemite", level = 20, moves = ["Tackle", "Thunder Shock", "Supersonic", "Sonic Boom"] }] },
+  { name = "Rocket Grunt", location = "Team Rocket HQ B2F", team = [{ species = "Golbat", level = 18, moves = ["Screech", "Leech Life", "Supersonic", "Bite"] }] },
+  { name = "Rocket Grunt", location = "Team Rocket HQ B2F", team = [{ species = "Venonat", level = 18, moves = ["Disable", "Foresight", "Supersonic", "Confusion"] }, { species = "Venonat", level = 18, moves = ["Disable", "Foresight", "Supersonic", "Confusion"] }] },
+  { name = "Rocket Grunt", location = "Team Rocket HQ B2F", team = [{ species = "Rattata", level = 17, moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"] }, { species = "Zubat", level = 17, moves = ["Leech Life", "Supersonic", "Bite"] }, { species = "Rattata", level = 17, moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"] }] },
+  { name = "Rocket Grunt", location = "Team Rocket HQ B3F", team = [{ species = "Ekans", level = 18, moves = ["Wrap", "Leer", "Poison Sting", "Bite"] }, { species = "Gloom", level = 18, moves = ["Absorb", "Sweet Scent", "Stun Spore", "Sleep Powder"] }] },
+  { name = "Rocket Grunt", location = "Team Rocket HQ B3F", team = [{ species = "Raticate", level = 19, moves = ["Tackle", "Tail Whip", "Quick Attack", "Hyper Fang"] }] },
+  { name = "Scientist Ross", location = "Team Rocket HQ B3F", team = [{ species = "Koffing", level = 22, moves = ["Tackle", "Smog", "Self-Destruct", "Sludge"] }, { species = "Koffing", level = 22, moves = ["Tackle", "Smog", "Self-Destruct", "Sludge"] }] },
+  { name = "Scientist Mitch", location = "Team Rocket HQ B3F", team = [{ species = "Ditto", level = 24, moves = ["Transform"] }] },
+  { name = "Executive Petrel", location = "Team Rocket HQ B3F", team = [{ species = "Zubat", level = 22, moves = ["Leech Life", "Supersonic", "Bite", "Confuse Ray"] }, { species = "Raticate", level = 24, moves = ["Tail Whip", "Quick Attack", "Hyper Fang", "Scary Face"] }, { species = "Koffing", level = 22, moves = ["Tackle", "Smog", "Self-Destruct", "Sludge"] }], required = true, battle = "executive-petrel" },
+  { name = "Executive Ariana", location = "Team Rocket HQ B2F", team = [{ species = "Arbok", level = 23, moves = ["Wrap", "Leer", "Poison Sting", "Bite"] }, { species = "Gloom", level = 23, moves = ["Absorb", "Sweet Scent", "Sleep Powder", "Acid"] }, { species = "Murkrow", level = 25, moves = ["Peck", "Pursuit", "Haze"] }], required = true, battle = "executive-ariana-grunt" },
+]
 
 [[stages.entries]]
 id = "executive-petrel"
@@ -656,8 +681,7 @@ sprite = "/trainer-portraits.png#365"
 [[stages.entries]]
 id = "executive-ariana-grunt"
 type = "battle"
-format = "multi"
-name = "Executive Ariana & Grunt"
+name = "Executive Ariana"
 location = "Rocket Hideout"
 kind = "story"
 specialty = ""
@@ -687,12 +711,44 @@ end = "Goldenrod City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Goldenrod Radio Tower"
+trainers = [
+  { name = "Rocket Grunt", location = "Goldenrod Radio Tower 1F", team = [{ species = "Raticate", level = 24, moves = ["Tail Whip", "Quick Attack", "Hyper Fang", "Scary Face"] }, { species = "Raticate", level = 24, moves = ["Tail Whip", "Quick Attack", "Hyper Fang", "Scary Face"] }] },
+  { name = "Rocket Grunt", location = "Goldenrod Radio Tower 2F", team = [{ species = "Grimer", level = 23, moves = ["Harden", "Disable", "Sludge", "Minimize"] }, { species = "Grimer", level = 23, moves = ["Harden", "Disable", "Sludge", "Minimize"] }, { species = "Muk", level = 25, moves = ["Poison Gas", "Pound", "Harden"] }] },
+  { name = "Rocket Grunt", location = "Goldenrod Radio Tower 2F", team = [{ species = "Rattata", level = 21, moves = ["Tail Whip", "Quick Attack", "Hyper Fang", "Focus Energy"] }, { species = "Rattata", level = 21, moves = ["Tail Whip", "Quick Attack", "Hyper Fang", "Focus Energy"] }, { species = "Rattata", level = 23, moves = ["Tail Whip", "Quick Attack", "Hyper Fang", "Focus Energy"] }, { species = "Rattata", level = 23, moves = ["Tail Whip", "Quick Attack", "Hyper Fang", "Focus Energy"] }, { species = "Rattata", level = 23, moves = ["Tail Whip", "Quick Attack", "Hyper Fang", "Focus Energy"] }] },
+  { name = "Rocket Grunt", location = "Goldenrod Radio Tower 2F", team = [{ species = "Zubat", level = 26, moves = ["Leech Life", "Supersonic", "Bite", "Confuse Ray"] }, { species = "Zubat", level = 26, moves = ["Leech Life", "Supersonic", "Bite", "Confuse Ray"] }] },
+  { name = "Rocket Grunt", location = "Goldenrod Radio Tower 2F", team = [{ species = "Arbok", level = 26, moves = ["Leer", "Poison Sting", "Bite", "Glare"] }] },
+  { name = "Scientist Marc", location = "Goldenrod Radio Tower 3F", team = [{ species = "Magnemite", level = 27, moves = ["Supersonic", "Sonic Boom", "Thunder Wave", "Lock-On"] }, { species = "Magnemite", level = 27, moves = ["Supersonic", "Sonic Boom", "Thunder Wave", "Lock-On"] }, { species = "Magnemite", level = 27, moves = ["Supersonic", "Sonic Boom", "Thunder Wave", "Lock-On"] }] },
+  { name = "Rocket Grunt", location = "Goldenrod Radio Tower 3F", team = [{ species = "Koffing", level = 23, moves = ["Tackle", "Smog", "Self-Destruct", "Sludge"] }, { species = "Grimer", level = 23, moves = ["Harden", "Disable", "Sludge", "Minimize"] }, { species = "Zubat", level = 23, moves = ["Leech Life", "Supersonic", "Bite", "Confuse Ray"] }, { species = "Rattata", level = 23, moves = ["Tail Whip", "Quick Attack", "Hyper Fang", "Focus Energy"] }] },
+  { name = "Rocket Grunt", location = "Goldenrod Radio Tower 3F", team = [{ species = "Weezing", level = 26, moves = ["Smog", "Self-Destruct", "Sludge", "Smokescreen"] }] },
+  { name = "Rocket Grunt", location = "Goldenrod Radio Tower 3F", team = [{ species = "Raticate", level = 24, moves = ["Tail Whip", "Quick Attack", "Hyper Fang", "Scary Face"] }, { species = "Koffing", level = 26, moves = ["Smog", "Self-Destruct", "Sludge", "Smokescreen"] }] },
+  { name = "Scientist Rich", location = "Goldenrod Radio Tower 4F", team = [{ species = "Porygon", level = 30, moves = ["Conversion", "Conversion 2", "Recover", "Tri Attack"] }] },
+  { name = "Rocket Grunt", location = "Goldenrod Radio Tower 4F", team = [{ species = "Zubat", level = 22, moves = ["Leech Life", "Supersonic", "Bite", "Confuse Ray"] }, { species = "Golbat", level = 24, moves = ["Leech Life", "Supersonic", "Bite", "Confuse Ray"] }, { species = "Grimer", level = 22, moves = ["Pound", "Harden", "Disable", "Sludge"] }] },
+  { name = "Rocket Grunt", location = "Goldenrod Radio Tower 4F", team = [{ species = "Ekans", level = 21, moves = ["Wrap", "Leer", "Poison Sting", "Bite"] }, { species = "Oddish", level = 23, moves = ["Poison Powder", "Stun Spore", "Sleep Powder", "Acid"] }, { species = "Ekans", level = 21, moves = ["Wrap", "Leer", "Poison Sting", "Bite"] }, { species = "Gloom", level = 24, moves = ["Poison Powder", "Stun Spore", "Sleep Powder", "Acid"] }] },
+  { name = "Executive Petrel", location = "Goldenrod Radio Tower 5F", team = [{ species = "Koffing", level = 30, moves = ["Tackle", "Self-Destruct", "Sludge", "Smokescreen"] }, { species = "Koffing", level = 30, moves = ["Tackle", "Self-Destruct", "Sludge", "Smokescreen"] }, { species = "Koffing", level = 30, moves = ["Tackle", "Self-Destruct", "Sludge", "Smokescreen"] }, { species = "Weezing", level = 32, moves = ["Tackle", "Explosion", "Sludge", "Smokescreen"] }, { species = "Koffing", level = 30, moves = ["Tackle", "Self-Destruct", "Sludge", "Smokescreen"] }, { species = "Koffing", level = 30, moves = ["Tackle", "Smog", "Sludge", "Smokescreen"] }], required = true, battle = "executive-petrel-2" },
+]
 
 [[stages.entries.steps]]
 name = "Goldenrod Underground"
+trainers = [
+  { name = "Silver", location = "Goldenrod Underground", team = [{ species = "Golbat", level = 30, moves = ["Leech Life", "Bite", "Confuse Ray", "Wing Attack"] }, { species = "Magnemite", level = 28, moves = ["Tackle", "Thunder Shock", "Sonic Boom", "Thunder Wave"] }, { species = "Haunter", level = 30, moves = ["Lick", "Mean Look", "Curse", "Shadow Ball"] }, { species = "Sneasel", level = 32, moves = ["Leer", "Quick Attack", "Screech", "Feint Attack"] }, { species = "Quilava", level = 32, moves = ["Smokescreen", "Ember", "Quick Attack", "Flame Wheel"] }], required = true, battle = "silver-4", starter_teams = { "Cyndaquil" = [{ species = "Golbat", level = 30, moves = ["Leech Life", "Bite", "Confuse Ray", "Wing Attack"] }, { species = "Magnemite", level = 28, moves = ["Tackle", "Thunder Shock", "Sonic Boom", "Thunder Wave"] }, { species = "Haunter", level = 30, moves = ["Lick", "Mean Look", "Curse", "Shadow Ball"] }, { species = "Sneasel", level = 32, moves = ["Leer", "Quick Attack", "Screech", "Feint Attack"] }, { species = "Feraligatr", level = 32, moves = ["Rage", "Water Gun", "Bite", "Scary Face"] }], "Totodile" = [{ species = "Golbat", level = 30, moves = ["Wing Attack", "Confuse Ray", "Bite", "Leech Life"] }, { species = "Magnemite", level = 28, moves = ["Thunder Wave", "Thunder Shock", "Tackle", "Sonic Boom"] }, { species = "Haunter", level = 30, moves = ["Shadow Ball", "Lick", "Curse", "Mean Look"] }, { species = "Sneasel", level = 32, moves = ["Feint Attack", "Quick Attack", "Leer", "Screech"] }, { species = "Meganium", level = 34, moves = ["Reflect", "Poison Powder", "Razor Leaf", "Body Slam"] }], "Chikorita" = [{ species = "Golbat", level = 30, moves = ["Leech Life", "Bite", "Confuse Ray", "Wing Attack"] }, { species = "Magnemite", level = 28, moves = ["Tackle", "Thunder Shock", "Sonic Boom", "Thunder Wave"] }, { species = "Haunter", level = 30, moves = ["Lick", "Mean Look", "Curse", "Shadow Ball"] }, { species = "Sneasel", level = 32, moves = ["Leer", "Quick Attack", "Screech", "Feint Attack"] }, { species = "Quilava", level = 32, moves = ["Smokescreen", "Ember", "Quick Attack", "Flame Wheel"] }] } },
+  { name = "Rocket Grunt", location = "Goldenrod Underground Switch Room Entrances", team = [{ species = "Muk", level = 23, moves = ["Poison Gas", "Pound", "Harden"] }, { species = "Koffing", level = 23, moves = ["Tackle", "Smog", "Self-Destruct", "Sludge"] }, { species = "Rattata", level = 25, moves = ["Tail Whip", "Quick Attack", "Hyper Fang", "Focus Energy"] }] },
+  { name = "Rocket Grunt", location = "Goldenrod Underground Switch Room Entrances", team = [{ species = "Rattata", level = 27, moves = ["Quick Attack", "Hyper Fang", "Focus Energy", "Pursuit"] }] },
+  { name = "Rocket Grunt", location = "Goldenrod Underground Switch Room Entrances", team = [{ species = "Koffing", level = 24, moves = ["Tackle", "Smog", "Self-Destruct", "Sludge"] }, { species = "Muk", level = 24, moves = ["Poison Gas", "Pound", "Harden"] }] },
+  { name = "Burglar Duncan", location = "Goldenrod Underground Switch Room Entrances", team = [{ species = "Koffing", level = 23, moves = ["Tackle", "Smog", "Self-Destruct", "Sludge"] }, { species = "Magmar", level = 25, moves = ["Leer", "Smog", "Fire Punch", "Smokescreen"] }, { species = "Koffing", level = 23, moves = ["Tackle", "Smog", "Self-Destruct", "Sludge"] }] },
+  { name = "Burglar Eddie", location = "Goldenrod Underground Switch Room Entrances", team = [{ species = "Growlithe", level = 26, moves = ["Roar", "Ember", "Leer", "Take Down"] }, { species = "Koffing", level = 24, moves = ["Tackle", "Smog", "Sludge", "Smokescreen"] }] },
+  { name = "Rocket Grunt", location = "Goldenrod Underground Switch Room Entrances", team = [{ species = "Gloom", level = 25, moves = ["Poison Powder", "Stun Spore", "Sleep Powder", "Acid"] }, { species = "Gloom", level = 25, moves = ["Poison Powder", "Stun Spore", "Sleep Powder", "Acid"] }] },
+  { name = "Rocket Grunt", location = "Goldenrod Underground Warehouse", team = [{ species = "Raticate", level = 24, moves = ["Tail Whip", "Quick Attack", "Hyper Fang", "Scary Face"] }, { species = "Golbat", level = 24, moves = ["Leech Life", "Supersonic", "Bite", "Confuse Ray"] }] },
+  { name = "Rocket Grunt", location = "Goldenrod Underground Warehouse", team = [{ species = "Grimer", level = 26, moves = ["Harden", "Disable", "Sludge", "Minimize"] }, { species = "Weezing", level = 23, moves = ["Tackle", "Smog", "Self-Destruct", "Sludge"] }] },
+  { name = "Rocket Grunt", location = "Goldenrod Underground Warehouse", team = [{ species = "Koffing", level = 25, moves = ["Smog", "Self-Destruct", "Sludge", "Smokescreen"] }, { species = "Koffing", level = 25, moves = ["Smog", "Self-Destruct", "Sludge", "Smokescreen"] }] },
+]
 
 [[stages.entries.steps]]
 name = "Goldenrod Radio Tower"
+trainers = [
+  { name = "Executive Proton", location = "Goldenrod Radio Tower 4F", team = [{ species = "Golbat", level = 36, moves = ["Wing Attack", "Confuse Ray", "Leech Life", "Bite"] }], required = true, battle = "executive-proton" },
+  { name = "Executive Ariana", location = "Goldenrod Radio Tower 5F", team = [{ species = "Arbok", level = 32, moves = ["Glare", "Wrap", "Poison Sting", "Bite"] }, { species = "Gloom", level = 32, moves = ["Sweet Scent", "Absorb", "Acid", "Sleep Powder"] }, { species = "Murkrow", level = 32, moves = ["Peck", "Haze", "Pursuit", "Night Shade"] }], required = true, battle = "executive-ariana" },
+  { name = "Executive Archer", location = "Goldenrod Radio Tower 5F", team = [{ species = "Houndour", level = 33, moves = ["Ember", "Roar", "Bite", "Feint Attack"] }, { species = "Koffing", level = 33, moves = ["Tackle", "Sludge", "Smokescreen", "Haze"] }, { species = "Houndoom", level = 35, moves = ["Ember", "Smog", "Bite", "Feint Attack"] }], required = true, battle = "executive-archer" },
+]
 
 [[stages.entries]]
 id = "executive-petrel-2"
@@ -835,15 +891,43 @@ end = "Indigo Plateau Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Route 27"
+trainers = [
+
+]
 
 [[stages.entries.steps]]
 name = "Tohjo Falls"
+trainers = [
+
+]
+
+[[stages.entries.steps]]
+name = "Route 27"
+trainers = [
+  { name = "Bird Keeper Jose", location = "Route 27", team = [{ species = "Farfetch’d", level = 37, moves = ["Fury Attack", "Swords Dance", "Agility", "Slash"] }] },
+  { name = "Cooltrainer Blake", location = "Route 27", team = [{ species = "Magneton", level = 33, moves = ["Thunderbolt", "Supersonic", "Swift", "Screech"] }, { species = "Quagsire", level = 31, moves = ["Water Gun", "Slam", "Amnesia", "Earthquake"] }, { species = "Exeggcute", level = 31, moves = ["Leech Seed", "Confusion", "Sleep Powder", "Solar Beam"] }] },
+  { name = "Cooltrainer Brian", location = "Route 27", team = [{ species = "Sandslash", level = 35, moves = ["Sand Attack", "Poison Sting", "Slash", "Swift"] }] },
+  { name = "Cooltrainer Reena", location = "Route 27", team = [{ species = "Starmie", level = 31, moves = ["Tackle", "Rapid Spin", "Recover", "Bubble Beam"] }, { species = "Nidoqueen", level = 33, moves = ["Scratch", "Double Kick", "Tail Whip", "Body Slam"] }, { species = "Starmie", level = 31, moves = ["Tackle", "Rapid Spin", "Recover", "Bubble Beam"] }] },
+  { name = "Cooltrainer Megan", location = "Route 27", team = [{ species = "Bulbasaur", level = 32, moves = ["Growl", "Leech Seed", "Poison Powder", "Razor Leaf"] }, { species = "Ivysaur", level = 32, moves = ["Growl", "Leech Seed", "Poison Powder", "Razor Leaf"] }, { species = "Venusaur", level = 32, moves = ["Body Slam", "Sleep Powder", "Razor Leaf", "Sweet Scent"] }] },
+  { name = "Psychic Gilbert", location = "Route 27", team = [{ species = "Starmie", level = 30, moves = ["Tackle", "Rapid Spin", "Recover", "Bubble Beam"] }, { species = "Exeggcute", level = 30, moves = ["Reflect", "Leech Seed", "Confusion", "Stun Spore"] }, { species = "Girafarig", level = 34, moves = ["Confusion", "Stomp", "Agility", "Baton Pass"] }] },
+]
 
 [[stages.entries.steps]]
 name = "Route 26"
+trainers = [
+  { name = "Cooltrainer Gaven", location = "Route 26", team = [{ species = "Victreebel", level = 34, moves = ["Wrap", "Toxic", "Acid", "Razor Leaf"] }, { species = "Kingler", level = 34, moves = ["Bubble Beam", "Stomp", "Guillotine", "Protect"] }, { species = "Flareon", level = 34, moves = ["Sand Attack", "Quick Attack", "Bite", "Fire Spin"] }] },
+  { name = "Cooltrainer Jake", location = "Route 26", team = [{ species = "Parasect", level = 33, moves = ["Leech Life", "Spore", "Slash", "Swords Dance"] }, { species = "Golduck", level = 35, moves = ["Confusion", "Screech", "Psych Up", "Fury Swipes"] }] },
+  { name = "Cooltrainer Joyce", location = "Route 26", team = [{ species = "Pikachu", level = 36, moves = ["Quick Attack", "Double Team", "Thunderbolt", "Thunder"] }, { species = "Blastoise", level = 32, moves = ["Bite", "Curse", "Surf", "Rain Dance"] }] },
+  { name = "Cooltrainer Beth", location = "Route 26", team = [{ species = "Rapidash", level = 36, moves = ["Stomp", "Fire Spin", "Fury Attack", "Agility"] }] },
+  { name = "Fisher Scott", location = "Route 26", team = [{ species = "Qwilfish", level = 30, moves = ["Harden", "Minimize", "Water Gun", "Pin Missile"] }, { species = "Qwilfish", level = 30, moves = ["Harden", "Minimize", "Water Gun", "Pin Missile"] }, { species = "Seaking", level = 34, moves = ["Supersonic", "Horn Attack", "Flail", "Fury Attack"] }] },
+  { name = "Psychic Richard", location = "Route 26", team = [{ species = "Espeon", level = 36, moves = ["Confusion", "Quick Attack", "Swift", "Psybeam"] }] },
+]
 
 [[stages.entries.steps]]
 name = "Victory Road"
+trainers = [
+  { name = "Silver", location = "Victory Road", team = [{ species = "Sneasel", level = 34, moves = ["Quick Attack", "Screech", "Feint Attack", "Fury Cutter"] }, { species = "Golbat", level = 36, moves = ["Leech Life", "Bite", "Confuse Ray", "Wing Attack"] }, { species = "Magneton", level = 35, moves = ["Thunder Shock", "Sonic Boom", "Thunder Wave", "Swift"] }, { species = "Haunter", level = 35, moves = ["Mean Look", "Curse", "Shadow Ball", "Confuse Ray"] }, { species = "Kadabra", level = 35, moves = ["Disable", "Psybeam", "Recover", "Future Sight"] }, { species = "Typhlosion", level = 38, moves = ["Smokescreen", "Ember", "Quick Attack", "Flame Wheel"] }], required = true, battle = "silver-5", starter_teams = { "Cyndaquil" = [{ species = "Sneasel", level = 34, moves = ["Feint Attack", "Quick Attack", "Screech", "Fury Cutter"] }, { species = "Golbat", level = 36, moves = ["Wing Attack", "Confuse Ray", "Bite", "Leech Life"] }, { species = "Magneton", level = 35, moves = ["Thunder Wave", "Thunder Shock", "Sonic Boom", "Swift"] }, { species = "Haunter", level = 35, moves = ["Shadow Ball", "Confuse Ray", "Mean Look", "Curse"] }, { species = "Kadabra", level = 35, moves = ["Recover", "Disable", "Psybeam", "Future Sight"] }, { species = "Feraligatr", level = 38, moves = ["Water Gun", "Rage", "Scary Face", "Slash"] }], "Totodile" = [{ species = "Sneasel", level = 34, moves = ["Quick Attack", "Screech", "Feint Attack", "Fury Cutter"] }, { species = "Golbat", level = 36, moves = ["Leech Life", "Bite", "Confuse Ray", "Wing Attack"] }, { species = "Magneton", level = 35, moves = ["Thunder Shock", "Sonic Boom", "Thunder Wave", "Swift"] }, { species = "Haunter", level = 35, moves = ["Mean Look", "Curse", "Shadow Ball", "Confuse Ray"] }, { species = "Kadabra", level = 35, moves = ["Disable", "Psybeam", "Recover", "Future Sight"] }, { species = "Meganium", level = 38, moves = ["Reflect", "Razor Leaf", "Poison Powder", "Body Slam"] }], "Chikorita" = [{ species = "Sneasel", level = 34, moves = ["Quick Attack", "Screech", "Feint Attack", "Fury Cutter"] }, { species = "Golbat", level = 36, moves = ["Leech Life", "Bite", "Confuse Ray", "Wing Attack"] }, { species = "Magneton", level = 35, moves = ["Thunder Shock", "Sonic Boom", "Thunder Wave", "Swift"] }, { species = "Haunter", level = 35, moves = ["Mean Look", "Curse", "Shadow Ball", "Confuse Ray"] }, { species = "Kadabra", level = 35, moves = ["Disable", "Psybeam", "Recover", "Future Sight"] }, { species = "Typhlosion", level = 38, moves = ["Smokescreen", "Ember", "Quick Attack", "Flame Wheel"] }] } },
+]
 
 [[stages.entries]]
 id = "route-27"
@@ -1808,3 +1892,11 @@ sprite = "/trainer-portraits.png#376"
 "Withdraw" = { type = "Water", category = "status", pp = 40 }
 "Wrap" = { type = "Normal", category = "physical", power = 15, accuracy = 85, pp = 20 }
 "Zap Cannon" = { type = "Electric", category = "special", power = 100, accuracy = 50, pp = 5 }
+"Conversion" = { type = "Normal", category = "status", pp = 30 }
+"Conversion 2" = { type = "Normal", category = "status", pp = 30 }
+"Guillotine" = { type = "Normal", category = "physical", accuracy = 30, pp = 5 }
+"Pin Missile" = { type = "Bug", category = "physical", power = 14, accuracy = 85, pp = 20 }
+"Swords Dance" = { type = "Normal", category = "status", pp = 30 }
+"Take Down" = { type = "Normal", category = "physical", power = 90, accuracy = 85, pp = 20 }
+"Transform" = { type = "Normal", category = "status", pp = 10 }
+"Tri Attack" = { type = "Normal", category = "physical", power = 80, accuracy = 100, pp = 10 }

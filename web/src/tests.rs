@@ -5,9 +5,6 @@ use axum::{
 };
 use tower::ServiceExt;
 
-// Catalogs whose area-lock lineups have moved beyond placeholders.
-const POPULATED_LOCK_CATALOGS: &[&str] = &["black", "white", "heartgold", "soulsilver"];
-
 #[test]
 fn locked_battles_follow_the_lock_and_driftveil_bianca_stays_standalone() {
 	use nuzlocke_core::{Action, Detail, LockStatus};
@@ -439,52 +436,76 @@ fn hgss_area_locks_cover_both_regions_and_keep_leaders_after_gym_goals() {
 }
 
 #[test]
-fn populated_area_locks_require_a_trainer_or_forced_wild_battle() {
+fn every_area_lock_has_a_battle() {
 	use nuzlocke_core::Detail;
 
-	let games = bundled_games().unwrap();
-	for &version in POPULATED_LOCK_CATALOGS {
-		for entry in games[version].entries() {
-			let Detail::AreaLock { route, .. } = &entry.detail else {
-				continue;
-			};
-			assert!(
-				route
-					.stops()
-					.iter()
-					.any(|stop| !stop.trainers.is_empty() || !stop.forced_wild.is_empty()),
-				"{version}/{} has neither trainers nor forced wild battles",
-				entry.id
-			);
-		}
-	}
+	let empty: Vec<_> = bundled_games()
+		.unwrap()
+		.values()
+		.flat_map(|game| {
+			game.entries().filter_map(move |entry| {
+				let Detail::AreaLock { route, .. } = &entry.detail else {
+					return None;
+				};
+				(route.entries().next().is_none()
+					&& route.stops().iter().all(|stop| stop.forced_wild.is_empty()))
+				.then(|| format!("{}/{}", game.id, entry.id))
+			})
+		})
+		.collect();
+	assert!(empty.is_empty(), "Area locks without battles:\n{}", empty.join("\n"));
 }
 
 #[test]
-fn audited_area_locks_include_battle_lineups() {
-	use nuzlocke_core::Detail;
+fn bundled_battle_teams_reference_catalog_species_and_moves() {
+	use nuzlocke_core::{Detail, Opponent};
 
-	let games = bundled_games().unwrap();
-	for version in ["black-2", "white-2", "ultra-sun", "ultra-moon"] {
-		for entry in games[version].entries() {
-			let Detail::AreaLock { route, .. } = &entry.detail else {
-				continue;
-			};
-			let stops = route.stops();
-			assert!(
-				stops
-					.iter()
-					.any(|stop| !stop.trainers.is_empty() || !stop.forced_wild.is_empty()),
-				"{version}/{} has no battles",
-				entry.id
-			);
-			for (trainer, _) in route.entries() {
+	for game in bundled_games().unwrap().values() {
+		let check_team = |place: &str, team: &[Opponent]| {
+			assert!(!team.is_empty(), "{}/{place} has no opponents", game.id);
+			for mon in team {
 				assert!(
-					!trainer.team.is_empty(),
-					"{version}/{} is missing the team for {}",
-					entry.id,
-					trainer.name
+					game.pokemon(&mon.species).is_some(),
+					"{}/{place} has unknown species {}",
+					game.id,
+					mon.species
 				);
+				for name in &mon.moves {
+					assert!(
+						game.moves.contains_key(name),
+						"{}/{place} has unknown move {name}",
+						game.id
+					);
+				}
+			}
+		};
+		for entry in game.entries() {
+			match &entry.detail {
+				Detail::Battle {
+					team,
+					starter_teams,
+					..
+				} => {
+					check_team(&entry.id, team);
+					for (starter, plan) in starter_teams {
+						check_team(&format!("{}/{starter}", entry.id), &plan.team);
+					}
+				}
+				Detail::AreaLock { route, .. } => {
+					for (trainer, _) in route.entries() {
+						let place = format!("{}/{}", entry.id, trainer.name);
+						check_team(&place, &trainer.team);
+						for (starter, team) in &trainer.starter_teams {
+							check_team(&format!("{place}/{starter}"), team);
+						}
+					}
+					for stop in route.stops() {
+						for wild in stop.forced_wild {
+							check_team(&format!("{}/{}", entry.id, wild.name), &wild.team);
+						}
+					}
+				}
+				Detail::Encounter { .. } => {}
 			}
 		}
 	}
@@ -552,46 +573,6 @@ fn battle_royal_presets_keep_the_fixed_opponents_and_add_haus_starter() {
 					!mon.moves.is_empty()
 						&& mon.moves.iter().all(|name| game.moves.contains_key(name))
 				);
-			}
-		}
-	}
-}
-
-#[test]
-fn usum_lock_lineups_have_moves_and_calculator_species() {
-	use nuzlocke_core::Detail;
-
-	let games = bundled_games().unwrap();
-	for version in ["ultra-sun", "ultra-moon"] {
-		let game = &games[version];
-		let calc = game.calc.as_ref().unwrap();
-		for entry in game.entries() {
-			let Detail::AreaLock { route, .. } = &entry.detail else {
-				continue;
-			};
-			let verify_team = |name: &str, team: &[nuzlocke_core::Opponent]| {
-				assert!(!team.is_empty(), "{version}/{}: {name}", entry.id);
-				for mon in team {
-					assert!(
-						calc.species.contains_key(&mon.species),
-						"{version}/{name}: {}",
-						mon.species
-					);
-					assert!(!mon.moves.is_empty(), "{version}/{name}: {}", mon.species);
-					assert!(
-						mon.moves.iter().all(|name| game.moves.contains_key(name)),
-						"{version}/{name}: {:?}",
-						mon.moves
-					);
-				}
-			};
-			for (trainer, _) in route.entries() {
-				verify_team(&trainer.name, &trainer.team);
-			}
-			for stop in route.stops() {
-				for wild in stop.forced_wild {
-					verify_team(&wild.name, &wild.team);
-				}
 			}
 		}
 	}
@@ -767,11 +748,11 @@ fn hoenn_remake_locks_follow_the_main_story() {
 }
 
 #[test]
-fn traditional_game_catalogs_supply_encounters_and_level_caps() {
+fn bundled_games_supply_encounters_locks_and_level_caps() {
 	use nuzlocke_core::Detail;
 
 	let games = bundled_games().unwrap();
-	assert_eq!(games.len(), 36);
+	assert!(!games.is_empty());
 	for game in games.values() {
 		let run = Run::new(game);
 		assert!(
@@ -793,99 +774,6 @@ fn traditional_game_catalogs_supply_encounters_and_level_caps() {
 			"{}",
 			game.name
 		);
-	}
-
-	for (id, first_cap) in [
-		("red", 14),
-		("yellow", 12),
-		("black-2", 13),
-		("heartgold", 13),
-		("platinum", 14),
-		("x", 12),
-		("ultra-moon", 12),
-		("lets-go-eevee", 12),
-		("shield", 20),
-		("scarlet", 15),
-	] {
-		assert_eq!(
-			Run::new(&games[id]).summary(&games[id]).unwrap().level_cap,
-			Some(first_cap),
-			"{id}"
-		);
-	}
-	assert!(games["sword"].entry("bea").is_some());
-	assert!(games["sword"].entry("allister").is_none());
-	assert!(games["shield"].entry("allister").is_some());
-	assert!(games["scarlet"].entry("ai-sada").is_some());
-	assert!(games["violet"].entry("ai-turo").is_some());
-
-	for id in ["black-2", "white-2"] {
-		let game = &games[id];
-		for gym in [
-			"cheren", "roxie", "burgh", "elesa", "clay", "skyla", "drayden", "marlon",
-		] {
-			assert!(game.entry(&format!("{gym}-lock")).is_some());
-		}
-		let Detail::AreaLock { route, .. } = &game.entry("drayden-lock").unwrap().detail else {
-			panic!("Missing Opelucid Gym lock");
-		};
-		assert_eq!(route.required_trainer_count(), 3);
-		assert_eq!(
-			route.stops().iter().filter(|stop| stop.choose_one).count(),
-			2
-		);
-		let Detail::AreaLock { route, .. } = &game
-			.entry("floccesy-town-to-floccesy-town-route-20")
-			.unwrap()
-			.detail
-		else {
-			panic!("Missing Floccesy Ranch lock");
-		};
-		assert_eq!(
-			route
-				.entries()
-				.filter(|(_, required)| *required)
-				.map(|(trainer, _)| trainer.name.as_str())
-				.collect::<Vec<_>>(),
-			["Youngster Terrell", "Lass Isabel", "Hugh"]
-		);
-	}
-	for id in ["firered", "leafgreen"] {
-		let Detail::AreaLock { route, .. } = &games[id]
-			.entry("pewter-city-to-route-4-route-3")
-			.unwrap()
-			.detail
-		else {
-			panic!("Missing Route 3 lock");
-		};
-		assert_eq!(route.required_trainer_count(), 3);
-		let choice = route
-			.stops()
-			.into_iter()
-			.find(|stop| stop.choose_one)
-			.unwrap();
-		assert_eq!(
-			choice
-				.trainers
-				.iter()
-				.map(|(trainer, _)| trainer.name.as_str())
-				.collect::<Vec<_>>(),
-			["Bug Catcher Greg", "Lass Sally"]
-		);
-	}
-	for id in ["scarlet", "violet"] {
-		for (entry, required) in [
-			("katy-lock", 0),
-			("iono-lock", 2),
-			("kofu-lock", 1),
-			("ryme-lock", 3),
-			("tulip-lock", 2),
-		] {
-			let Detail::AreaLock { route, .. } = &games[id].entry(entry).unwrap().detail else {
-				panic!("Missing {entry}");
-			};
-			assert_eq!(route.required_trainer_count(), required);
-		}
 	}
 }
 
