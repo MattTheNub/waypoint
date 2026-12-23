@@ -1218,6 +1218,40 @@ fn kalos_gym_teams_have_calculator_sets() {
 }
 
 #[test]
+fn kalos_trainer_stats_match_personal_data_and_ivs() {
+	use nuzlocke_core::{calculate_stats, Detail, TrainerRoute};
+
+	let games = bundled_games().unwrap();
+	for id in ["x", "y"] {
+		let game = &games[id];
+		for entry in game.entries() {
+			let mut teams = Vec::new();
+			match &entry.detail {
+				Detail::Battle { team, .. } => teams.push(team.as_slice()),
+				Detail::AreaLock { route: TrainerRoute::Steps { steps }, .. } => {
+					for step in steps {
+						for trainer in &step.trainers {
+							teams.push(trainer.team.as_slice());
+						}
+					}
+				}
+				_ => {}
+			}
+			for team in teams {
+				for mon in team {
+					let (Some(stats), Some(nature), Some(ivs)) = (mon.stats, mon.nature, mon.ivs) else {
+						continue;
+					};
+					let base = game.calc.as_ref().unwrap().species[&mon.species].stats;
+					assert_eq!(stats, calculate_stats(base, mon.level, nature, ivs, [0; 6], mon.species == "Shedinja"),
+						"{id}/{} {}", entry.id, mon.species);
+				}
+			}
+		}
+	}
+}
+
+#[test]
 fn reopening_a_milestone_restores_its_effect_on_the_run() {
 	use nuzlocke_core::LockStatus;
 

@@ -520,6 +520,9 @@ fn bundled_games() -> Result<BTreeMap<String, Game>, String> {
 					game.load_calc_overrides(include_str!("../../data/calc/xy-overrides.toml"))?;
 					game.moves.extend(moves);
 					if let Some(calc) = &mut game.calc {
+						let gen6_moves: std::collections::HashSet<&str> = calc.move_names
+							.iter().take(622).map(String::as_str).collect();
+						game.moves.retain(|name, _| gen6_moves.contains(name.as_str()));
 						calc.species.retain(|species, _| game.pokedex.contains_key(species));
 					}
 				}
