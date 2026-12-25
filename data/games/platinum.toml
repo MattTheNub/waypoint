@@ -579,6 +579,7 @@ location = "Eterna Gym"
 kind = "gym"
 specialty = "Grass"
 team = [{ species = "Turtwig", level = 20, ability = "Overgrow", moves = ["Razor Leaf", "Grass Knot", "Sunny Day", "Reflect"], stats = [53, 33, 31, 24, 28, 18], nature = 24, ivs = [6, 6, 6, 6, 6, 6] }, { species = "Cherrim", level = 20, ability = "Flower Gift", moves = ["Grass Knot", "Leech Seed", "Magical Leaf", "Safeguard"], stats = [59, 30, 37, 41, 33, 40], nature = 9, ivs = [6, 6, 6, 6, 6, 6] }, { species = "Roserade", level = 22, ability = "Natural Cure", item = "Sitrus Berry", moves = ["Magical Leaf", "Grass Knot", "Stun Spore", "Poison Sting"], stats = [59, 37, 30, 61, 46, 49], nature = 14, ivs = [6, 6, 6, 6, 6, 6] }]
+bag_items = [{ name = "Super Potion", count = 2 }]
 sprite = "/trainer-portraits.png#260"
 badge = { name = "Forest Badge", icon = [267, 172, 16, 16] }
 
@@ -1445,6 +1446,7 @@ location = "Snowpoint Gym"
 kind = "gym"
 specialty = "Ice"
 team = [{ species = "Sneasel", level = 40, ability = "Inner Focus", moves = ["Aerial Ace", "Feint Attack", "Ice Shard", "Slash"], stats = [106, 93, 61, 45, 77, 109], nature = 6, ivs = [30, 30, 30, 30, 30, 30] }, { species = "Piloswine", level = 40, ability = "Oblivious", moves = ["Earthquake", "Stone Edge", "Avalanche", "Hail"], stats = [142, 97, 72, 71, 65, 57], nature = 16, ivs = [30, 30, 30, 30, 30, 30] }, { species = "Abomasnow", level = 42, ability = "Snow Warning", moves = ["Wood Hammer", "Focus Blast", "Avalanche", "Water Pulse"], stats = [140, 94, 88, 94, 89, 61], nature = 7, ivs = [30, 30, 30, 30, 30, 30] }, { species = "Froslass", level = 44, ability = "Snow Cloak", item = "Sitrus Berry", moves = ["Double Team", "Blizzard", "Shadow Ball", "Psychic"], stats = [128, 96, 71, 88, 79, 115], nature = 1, ivs = [30, 30, 30, 30, 30, 30] }]
+bag_items = [{ name = "Hyper Potion", count = 1 }, { name = "Full Restore", count = 1 }]
 sprite = "/trainer-portraits.png#230"
 badge = { name = "Icicle Badge", icon = [40, 148, 18, 14] }
 
