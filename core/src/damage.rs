@@ -87,6 +87,8 @@ pub struct CalcSet {
 	#[serde(default)]
 	pub met_location: String,
 	#[serde(default)]
+	pub hatched: bool,
+	#[serde(default)]
 	pub fainted: bool,
 	pub species: String,
 	pub nickname: String,
@@ -123,6 +125,7 @@ impl CalcSet {
 		Some(Self {
 			save_id: String::new(),
 			met_location: String::new(),
+			hatched: false,
 			fainted: false,
 			species: species.into(),
 			nickname: String::new(),

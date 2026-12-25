@@ -2333,9 +2333,10 @@ pub fn save_review_dialog(
 				(
 					suggested.is_some(),
 					format!(
-						r#"<small>Lv {} · {}</small><select class="field select" name="entry:{key}" aria-label="Encounter for {}"><option value="">Choose encounter…</option>{options}</select>"#,
+						r#"<small>Lv {} · {}{}</small><select class="field select" name="entry:{key}" aria-label="Encounter for {}"><option value="">Choose encounter…</option>{options}</select>"#,
 						set.level,
 						escape(&set.met_location),
+						if set.hatched { " · Hatched" } else { "" },
 						escape(&proposal.label)
 					),
 				)

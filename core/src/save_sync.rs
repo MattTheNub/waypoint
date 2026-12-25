@@ -148,6 +148,11 @@ pub fn save_encounter_options(game: &Game, run: &Run, save: &SaveSnapshot, set: 
 				return None;
 			}
 			match run.encounters.get(&entry.id) {
+				None if set.hatched
+					&& matches!(entry.detail, Detail::Encounter { starter: true, .. }) =>
+				{
+					None
+				}
 				None => Some(entry.id.clone()),
 				Some(_)
 					if caught(run, &entry.id).is_some_and(|c| {
@@ -200,12 +205,12 @@ fn suggested_entry(game: &Game, run: &Run, save: &SaveSnapshot, set: &CalcSet) -
 		let Some(entry) = game.entry(id) else { return false; };
 		let Detail::Encounter { area, starter, suggestions, .. } = &entry.detail else { return false; };
 		if *starter {
-			return species_key(area) == species_key(&set.met_location)
+			return !set.hatched && species_key(area) == species_key(&set.met_location)
 				&& suggestions.iter().any(|s| same_family(game, s, &set.species));
 		}
 		species_key(area) == species_key(&set.met_location)
-			&& !game.entries().any(|e| matches!(&e.detail, Detail::Encounter { starter: true, area: a, suggestions, .. }
-				if species_key(a) == species_key(&set.met_location) && suggestions.iter().any(|s| same_family(game, s, &set.species))))
+			&& (set.hatched || !game.entries().any(|e| matches!(&e.detail, Detail::Encounter { starter: true, area: a, suggestions, .. }
+				if species_key(a) == species_key(&set.met_location) && suggestions.iter().any(|s| same_family(game, s, &set.species)))))
 	}).collect();
 	(candidates.len() == 1).then(|| candidates[0].clone())
 }
@@ -531,6 +536,8 @@ impl Run {
 									pokemon: pokemon(set),
 									method: if starter {
 										Method::Starter
+									} else if set.hatched {
+										Method::Hatched
 									} else {
 										Method::Wild
 									},
@@ -760,6 +767,27 @@ mod tests {
 			},
 		)
 		.unwrap();
+	}
+
+	#[test]
+	fn hatched_save_capture_uses_hatch_location_and_method() {
+		let (game, mut run, mut save) = fixture();
+		save.sets[1].hatched = true;
+		let set = &save.sets[1];
+		assert_eq!(
+			suggested_entry(&game, &run, &save, set).as_deref(),
+			Some("route-1")
+		);
+		assert!(!save_encounter_options(&game, &run, &save, set)
+			.iter()
+			.any(|id| id == "starter"));
+		apply(
+			&mut run,
+			&game,
+			save,
+			&[("capture:route-pid-ot", Some("route-1"))],
+		);
+		assert_eq!(caught(&run, "route-1").unwrap().method, Method::Hatched);
 	}
 
 	#[test]

@@ -773,7 +773,7 @@ evolutionTracker.reply("/api/runs/1", {id: 1, run: evolutionRun, summary}, {
 assert.match(evolutionTracker.html, /Fern \(Wurmple\)/);
 
 
-function emeraldBattery(species = 258, nickname = "MOSS", badgeBits = 1) {
+function emeraldBattery(species = 258, nickname = "MOSS", badgeBits = 1, metLevel = 5) {
   const save = new Uint8Array(0x20000);
   const mon = new Uint8Array(100), view = new DataView(mon.buffer);
   view.setUint32(4, 0x3497, true);
@@ -783,6 +783,7 @@ function emeraldBattery(species = 258, nickname = "MOSS", badgeBits = 1) {
   const payload = new Uint8Array(48), pv = new DataView(payload.buffer);
   pv.setUint16(0, species, true); pv.setUint32(4, 2035, true);
   payload[37] = 16;
+  pv.setUint16(38, metLevel, true);
   let sum = 0;
   for (let i = 0; i < 48; i += 2) sum = (sum + pv.getUint16(i, true)) & 0xffff;
   view.setUint16(28, sum, true);
@@ -817,6 +818,11 @@ saveTracker.reply("/api/runs/1", {id: 1, run: saveRun, summary});
 saveTracker.reply("/api/games/emerald", saveGame);
 saveTracker.event("save_review_open");
 assert.match(saveTracker.modal, /Choose save/);
+saveTracker.importSave(emeraldBattery(258, "MOSS", 1, 0));
+assert.match(saveTracker.modal, /Route 101 · Hatched/);
+assert.match(saveTracker.modal, /<option value="route-101" selected>/);
+assert.doesNotMatch(saveTracker.modal, /New catch · Starter/);
+saveTracker.event("close");
 saveTracker.importSave(emeraldBattery());
 assert.match(saveTracker.modal, /Review save changes/);
 assert.match(saveTracker.modal, /MOSS \(Mudkip\)/);

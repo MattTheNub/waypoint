@@ -407,6 +407,8 @@ fn gen3_mon(
 	let mut set = CalcSet::new(game, species, level).ok_or(SaveError::InvalidRecord)?;
 	set.save_id = format!("{pid:08x}-{:08x}", read32(record, 4));
 	set.met_location = met_location("emerald", u16::from(misc[1]));
+	// Gen III records a met level of zero for hatched Pokémon.
+	set.hatched = read16(&misc, 2) & 0x7f == 0;
 	set.nickname = gba_name(&record[8..18], record[18] == 1);
 	set.nature = (pid % 25) as u8;
 	set.ivs = ivs(packed);
@@ -534,6 +536,8 @@ fn gen4_mon(
 	let extended = read16(&attacks, 0x1e);
 	let original = read16(&origin, 0x18);
 	set.met_location = met_location("hgss", if extended != 0 { extended } else { original });
+	// HGSS retains both the extended and Diamond/Pearl egg receipt locations.
+	set.hatched = read16(&attacks, 0x1c) != 0 || read16(&origin, 0x16) != 0;
 	set.nickname = gen4_name(&nickname[..22]);
 	set.nature = (pid % 25) as u8;
 	set.ivs = ivs(packed);
@@ -651,6 +655,7 @@ fn gen5_mon(
 	let mut set = CalcSet::new(game, species, level).ok_or(SaveError::InvalidRecord)?;
 	set.save_id = format!("{pid:08x}-{:08x}", read32(&growth, 4));
 	set.met_location = met_location("unova", read16(&origin, 0x18));
+	set.hatched = read16(&origin, 0x16) != 0;
 	set.nickname = ds_name(&nickname[..22]);
 	set.nature = attacks[0x19];
 	set.ivs = ivs(packed);
@@ -740,6 +745,7 @@ mod tests {
 		let mut attacks = [0u8; 32];
 		write16(&mut attacks, 0, 33); // Tackle
 		write32(&mut attacks, 0x10, 31);
+		write16(&mut attacks, 0x1c, 2000); // Egg receipt location
 		write16(&mut attacks, 0x1e, 126); // New Bark Town
 		let mut nickname = [0u8; 32];
 		for (index, ch) in "SEED".bytes().enumerate() {
@@ -772,6 +778,7 @@ mod tests {
 		assert!(save.sets.iter().any(|set| set.species == "Bulbasaur"
 			&& set.nickname == "SEED"
 			&& set.met_location == "New Bark Town"
+			&& set.hatched
 			&& set.current_hp == 20
 			&& set.moves == ["Tackle"]));
 		assert!(matches!(
@@ -862,6 +869,7 @@ mod tests {
 		let first = &sets[0];
 		assert_eq!(first.save_id, "00000001-00003497");
 		assert_eq!(first.met_location, "Route 101");
+		assert!(first.hatched);
 		assert_eq!(first.species, "Treecko");
 		assert_eq!(first.nickname, "MOSS");
 		assert_eq!(first.moves, ["Absorb"]);
@@ -900,6 +908,7 @@ mod tests {
 		}
 		// Selector 21 stores the blocks as D, B, C, A.
 		let mut origin = [0u8; 32];
+		write16(&mut origin, 0x16, 60002); // Egg receipt location
 		write16(&mut origin, 0x18, 4);
 		let mut shuffled = [origin, attacks, nickname, growth].concat();
 		let checksum = checksum_words(&shuffled);
@@ -944,6 +953,7 @@ mod tests {
 		assert_eq!(imported.badges, 5);
 		assert_eq!(first.save_id, "0002a000-00000000");
 		assert_eq!(first.met_location, "Nuvema Town");
+		assert!(first.hatched);
 		assert_eq!(first.nickname, "RIVER");
 		assert_eq!(first.ability, "Torrent");
 		assert_eq!(first.item, "Sitrus Berry");
