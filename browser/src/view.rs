@@ -576,13 +576,13 @@ fn timeline(
 				String::new()
 			};
 			let fields = encounter_form(entry, *starter, suggestions, game, run, recorded);
-			let table = encounter_table(area, game);
+			let table = encounter_table(area, game, run);
 			let (heading, panel) = if table.is_empty() {
 				(name, String::new())
 			} else {
 				let panel_id = format!("encounter-table-{}", escape(id));
 				(
-					format!(r#"<button class="encounter-area-button" type="button" popovertarget="{panel_id}">{name}</button>"#),
+					format!(r#"<button class="encounter-area-button" type="button" popovertarget="{panel_id}" aria-label="View encounters in {name}" title="View encounters">{name}<span class="encounter-area-button-icon">{}</span></button>"#, control_icon("search")),
 					format!(r#"<div class="encounter-table-popover" id="{panel_id}" popover><header><strong>{name}</strong><button type="button" popovertarget="{panel_id}" popovertargetaction="hide" aria-label="Close encounters">×</button></header>{table}</div>"#),
 				)
 			};
@@ -697,12 +697,12 @@ fn timeline(
 	}
 }
 
-fn encounter_table(area: &str, game: &Game) -> String {
+fn encounter_table(area: &str, game: &Game, run: &Run) -> String {
 	let mut html = String::new();
+	let mut shown = BTreeSet::new();
+	let duplicates = run.duplicate_species(game, "");
 	for (location, methods) in game.encounter_tables_for_area(area) {
-		if location != area {
-			let _ = write!(html, "<h4>{}</h4>", escape(location));
-		}
+		let mut location_html = String::new();
 		let mut ordered_methods = methods.iter().collect::<Vec<_>>();
 		ordered_methods.sort_by_key(|(method, _)| match method.as_str() {
 			"Walk" => 0,
@@ -737,9 +737,23 @@ fn encounter_table(area: &str, game: &Game) -> String {
 				}
 			}
 			if species.is_empty() { continue; }
+			let kind = match method.as_str() {
+				"Walk" => "grass",
+				"Honey Tree" => "tree",
+				"Surf" => "water",
+				"Old Rod" | "Good Rod" | "Super Rod" => "fishing",
+				"Starter" | "Gift" | "Gift Egg" => "gift",
+				"Static" => "static",
+				"NPC Trade" => "trade",
+				_ if method.starts_with("Fossil") => "fossil",
+				_ => "other",
+			};
 			let method = if method == "Walk" { "Grass" } else { method };
-			let _ = write!(html, "<section><h5>{}</h5><ul>", escape(method));
+			let _ = write!(location_html, "<section class=\"encounter-method method-{kind}\"><h5>{}</h5><ul>", escape(method));
 			for ((name, trade_for), (min, max, times, unrestricted)) in species {
+				let duplicate = game.pokemon_id(name).is_some_and(|id| duplicates.contains(&id));
+				let duplicate_class = if duplicate { " class=\"is-duplicate\"" } else { "" };
+				let duplicate_label = if duplicate { "<small class=\"encounter-table-duplicate\">Duplicate</small>" } else { "" };
 				let levels = match (min, max) {
 					(Some(a), Some(b)) if a == b => format!("Lv {a}"),
 					(Some(a), Some(b)) => format!("Lv {a}–{b}"),
@@ -750,10 +764,16 @@ fn encounter_table(area: &str, game: &Game) -> String {
 				} else if !unrestricted && !times.is_empty() {
 					times.into_iter().map(escape).collect::<Vec<_>>().join(", ")
 				} else { String::new() };
-				let _ = write!(html, "<li>{}<span>{}</span><small>{}</small><small>{}</small></li>",
+				let _ = write!(location_html, "<li{duplicate_class}>{}<span>{}{duplicate_label}</span><small>{}</small><small>{}</small></li>",
 					pokemon_sprite(game, name), escape(name), levels, details);
 			}
-			html.push_str("</ul></section>");
+			location_html.push_str("</ul></section>");
+		}
+		if !location_html.is_empty() && shown.insert(location_html.clone()) {
+			if location != area && (!html.is_empty() || location.contains(" (")) {
+				let _ = write!(html, "<h4>{}</h4>", escape(location));
+			}
+			html.push_str(&location_html);
 		}
 	}
 	html
