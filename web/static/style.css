@@ -164,6 +164,21 @@ small, .empty, footer.wrap, .page-intro p { color: var(--muted); }
   font-size: .9rem;
 }
 .entry-info, .entry-detail { min-width: 0; overflow-wrap: anywhere; }
+.encounter-area-button { appearance: none; border: 0; padding: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.encounter-area-button:hover { text-decoration-color: currentColor; }
+.encounter-table-popover { width: min(760px, calc(100vw - 24px)); max-height: min(75vh, 760px); overflow: auto; margin: auto; padding: 18px 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--input); color: var(--text); box-shadow: 0 20px 60px #0009; }
+.encounter-table-popover::backdrop { background: #0009; }
+.encounter-table-popover header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.encounter-table-popover header button { border: 0; background: none; color: var(--muted); font: inherit; font-size: 1.4rem; cursor: pointer; }
+.encounter-table-popover h4 { margin: 18px 0 8px; color: var(--muted); font-size: .85rem; }
+.encounter-table-popover section { margin: 0 0 14px; }
+.encounter-table-popover h5 { margin: 0 0 6px; font-size: .85rem; color: var(--muted); font-weight: 500; }
+.encounter-table-popover ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 3px 12px; margin: 0; padding: 0; list-style: none; }
+.encounter-table-popover li { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.encounter-table-popover li .pokemon-sprite { width: 40px; height: 30px; }
+.encounter-table-popover li .local-sprite { transform: scale(.75); }
+.encounter-table-popover li span { min-width: 0; overflow-wrap: anywhere; }
+.encounter-table-popover li small { display: inline; margin-left: auto; color: var(--muted); white-space: nowrap; font-size: .72rem; }
 .entry small { display: block; font-size: .8125rem; line-height: 1.35; }
 .entry-actions { justify-content: flex-end; gap: 2px; }
 .entry .button, .entry .select, .entry .field { min-height: 33px; }

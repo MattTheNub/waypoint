@@ -576,9 +576,19 @@ fn timeline(
 				String::new()
 			};
 			let fields = encounter_form(entry, *starter, suggestions, game, run, recorded);
+			let table = encounter_table(area, game);
+			let (heading, panel) = if table.is_empty() {
+				(name, String::new())
+			} else {
+				let panel_id = format!("encounter-table-{}", escape(id));
+				(
+					format!(r#"<button class="encounter-area-button" type="button" popovertarget="{panel_id}">{name}</button>"#),
+					format!(r#"<div class="encounter-table-popover" id="{panel_id}" popover><header><strong>{name}</strong><button type="button" popovertarget="{panel_id}" popovertargetaction="hide" aria-label="Close encounters">×</button></header>{table}</div>"#),
+				)
+			};
 			Some(format!(
 				r#"<li class="entry encounter editable">
-			  <div class="entry-info">{name}{subtitle}</div>{fields}</li>"#
+			  <div class="entry-info">{heading}{subtitle}</div>{fields}{panel}</li>"#
 			))
 		}
 		Detail::Battle {
@@ -685,6 +695,68 @@ fn timeline(
 			))
 		}
 	}
+}
+
+fn encounter_table(area: &str, game: &Game) -> String {
+	let mut html = String::new();
+	for (location, methods) in game.encounter_tables_for_area(area) {
+		if location != area {
+			let _ = write!(html, "<h4>{}</h4>", escape(location));
+		}
+		let mut ordered_methods = methods.iter().collect::<Vec<_>>();
+		ordered_methods.sort_by_key(|(method, _)| match method.as_str() {
+			"Walk" => 0,
+			"Honey Tree" => 1,
+			"Surf" => 2,
+			"Old Rod" => 3,
+			"Good Rod" => 4,
+			"Starter" => 5,
+			"Static" => 5,
+			"Gift" | "Gift Egg" => 6,
+			"Fossil (Trainer ID odd)" | "Fossil (Trainer ID even)" => 7,
+			"NPC Trade" => 8,
+			_ => 9,
+		});
+		for (method, slots) in ordered_methods {
+			let mut species = std::collections::BTreeMap::<(&str, Option<&str>), (Option<u8>, Option<u8>, BTreeSet<&str>, bool)>::new();
+			for slot in slots {
+				if slot.version.as_deref().is_some_and(|version| version != game.name && version != game.id) {
+					continue;
+				}
+				let item = species.entry((&slot.pokemon, slot.trade_for.as_deref())).or_insert((None, None, BTreeSet::new(), false));
+				if let Some(level) = slot.min_level {
+					item.0 = Some(item.0.map_or(level, |old| old.min(level)));
+				}
+				if let Some(level) = slot.max_level {
+					item.1 = Some(item.1.map_or(level, |old| old.max(level)));
+				}
+				if slot.time.is_empty() {
+					item.3 = true;
+				} else {
+					item.2.extend(slot.time.iter().map(String::as_str));
+				}
+			}
+			if species.is_empty() { continue; }
+			let method = if method == "Walk" { "Grass" } else { method };
+			let _ = write!(html, "<section><h5>{}</h5><ul>", escape(method));
+			for ((name, trade_for), (min, max, times, unrestricted)) in species {
+				let levels = match (min, max) {
+					(Some(a), Some(b)) if a == b => format!("Lv {a}"),
+					(Some(a), Some(b)) => format!("Lv {a}–{b}"),
+					_ => String::new(),
+				};
+				let details = if let Some(requested) = trade_for {
+					format!("Trade {}", escape(requested))
+				} else if !unrestricted && !times.is_empty() {
+					times.into_iter().map(escape).collect::<Vec<_>>().join(", ")
+				} else { String::new() };
+				let _ = write!(html, "<li>{}<span>{}</span><small>{}</small><small>{}</small></li>",
+					pokemon_sprite(game, name), escape(name), levels, details);
+			}
+			html.push_str("</ul></section>");
+		}
+	}
+	html
 }
 
 struct EncounterFields<'a> {

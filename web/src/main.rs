@@ -552,6 +552,19 @@ fn bundled_games() -> Result<BTreeMap<String, Game>, String> {
 				}
 				_ => {}
 			}
+			let move_data = match game.generation {
+				1 => include_str!("../../data/moves/gen1.toml"),
+				2 => include_str!("../../data/moves/gen2.toml"),
+				3 => include_str!("../../data/moves/gen3.toml"),
+				4 => include_str!("../../data/moves/gen4.toml"),
+				5 => include_str!("../../data/moves/gen5.toml"),
+				6 => include_str!("../../data/moves/gen6.toml"),
+				7 => include_str!("../../data/moves/gen7.toml"),
+				8 => include_str!("../../data/moves/gen8.toml"),
+				9 => include_str!("../../data/moves/gen9.toml"),
+				_ => return Err(format!("Missing move data for {}", game.id)),
+			};
+			game.load_moves(move_data)?;
 			let learnsets = match game.id.as_str() {
 				"red" | "blue" | "yellow" => include_str!("../../data/learnsets/gen1.toml"),
 				"gold" | "silver" | "crystal" => include_str!("../../data/learnsets/gen2.toml"),
@@ -578,6 +591,9 @@ fn bundled_games() -> Result<BTreeMap<String, Game>, String> {
 				_ => return Err(format!("Missing learnset source for {}", game.id)),
 			};
 			game.load_learnsets(learnsets)?;
+			if game.id == "platinum" {
+				game.load_encounter_tables(include_str!("../../data/encounters/platinum.json"))?;
+			}
 			Ok((game.id.clone(), game))
 		})
 		.collect()

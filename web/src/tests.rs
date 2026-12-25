@@ -133,6 +133,33 @@ fn bundled_learnsets_reference_catalog_moves_and_the_game_generation() {
 }
 
 #[test]
+fn encounter_tables_cover_their_tracker_areas_and_suggestions() {
+	use nuzlocke_core::Detail;
+	use std::collections::BTreeSet;
+
+	for game in bundled_games().unwrap().into_values().filter(|game| !game.encounter_tables.is_empty()) {
+		for entry in game.entries() {
+			let Detail::Encounter { area, suggestions, .. } = &entry.detail else { continue };
+			let species: BTreeSet<_> = game.encounter_tables_for_area(area)
+				.flat_map(|(_, methods)| methods.values())
+				.flat_map(|slots| slots.iter())
+				.map(|slot| slot.pokemon.as_str())
+				.collect();
+			assert!(!species.is_empty(), "{}: {} has no encounter table", game.id, area);
+			assert!(suggestions.iter().all(|suggestion| species.contains(suggestion.as_str())), "{}: {} suggestions are absent from the encounter table", game.id, area);
+		}
+		for methods in game.encounter_tables.values() {
+			for slot in methods.values().flatten() {
+				assert!(game.pokemon(&slot.pokemon).is_some(), "{}: unknown encounter {}", game.id, slot.pokemon);
+				assert!(slot.min_level.zip(slot.max_level).is_none_or(|(low, high)| low <= high));
+				assert!(slot.chance.is_none_or(|chance| chance <= 100));
+				assert!(slot.trade_for.as_ref().is_none_or(|species| game.pokemon(species).is_some()));
+			}
+		}
+	}
+}
+
+#[test]
 fn gendered_species_keep_their_own_learnsets() {
 	for game in bundled_games().unwrap().into_values() {
 		for species in ["Nidoran♀", "Nidoran♂"] {

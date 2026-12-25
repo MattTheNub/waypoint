@@ -27,6 +27,27 @@ pub struct Game {
 	pub evolution_methods: BTreeMap<String, String>,
 	#[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
 	pub learnsets: BTreeMap<String, BTreeMap<String, Vec<String>>>,
+	#[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+	pub encounter_tables: BTreeMap<String, BTreeMap<String, Vec<EncounterSlot>>>,
+}
+
+#[derive(Debug, Serialize, Deserialize)]
+pub struct EncounterSlot {
+	pub pokemon: String,
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	pub min_level: Option<u8>,
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	pub max_level: Option<u8>,
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	pub chance: Option<u8>,
+	#[serde(default, skip_serializing_if = "Vec::is_empty")]
+	pub time: Vec<String>,
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	pub version: Option<String>,
+	#[serde(default, skip_serializing_if = "Vec::is_empty")]
+	pub season: Vec<String>,
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	pub trade_for: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -784,12 +805,45 @@ impl Game {
 
 	pub fn load_learnsets(&mut self, source: &str) -> Result<(), String> {
 		let mut data: LearnsetData = toml::from_str(source).map_err(|error| error.to_string())?;
+		if let Some(name) = data.learnsets.values().flat_map(|moves| moves.keys())
+			.find(|name| !self.moves.contains_key(*name)) {
+			return Err(format!("Missing move data for {name}"));
+		}
 		data.learnsets.retain(|species, moves| {
-			moves.retain(|name, methods| self.moves.contains_key(name) && !methods.is_empty());
+			moves.retain(|_, methods| !methods.is_empty());
 			self.pokedex.contains_key(species) && !moves.is_empty()
 		});
 		self.learnsets = data.learnsets;
 		Ok(())
+	}
+
+	pub fn load_moves(&mut self, source: &str) -> Result<(), String> {
+		#[derive(Deserialize)]
+		struct MoveData { moves: BTreeMap<String, MoveInfo> }
+		let data: MoveData = toml::from_str(source).map_err(|error| error.to_string())?;
+		self.moves.extend(data.moves);
+		Ok(())
+	}
+
+	pub fn load_encounter_tables(&mut self, source: &str) -> Result<(), String> {
+		self.encounter_tables = serde_json::from_str(source).map_err(|error| error.to_string())?;
+		Ok(())
+	}
+
+	pub fn encounter_tables_for_area<'a>(
+		&'a self,
+		area: &str,
+	) -> impl Iterator<Item = (&'a String, &'a BTreeMap<String, Vec<EncounterSlot>>)> + 'a {
+		let source = match area {
+			"The Old Chateau" => "Old Chateau",
+			"The Lost Tower" => "Lost Tower",
+			"Ruin Maniac's Cave" => "Ruin Maniac Cave",
+			"Ruin Maniac's Tunnel" => "Maniac Tunnel",
+			_ => area,
+		};
+		let prefix = format!("{source} (");
+		let source = source.to_owned();
+		self.encounter_tables.iter().filter(move |(location, _)| location.as_str() == source || location.starts_with(&prefix))
 	}
 
 	pub fn learn_methods(&self, species: &str, move_name: &str) -> Option<&[String]> {

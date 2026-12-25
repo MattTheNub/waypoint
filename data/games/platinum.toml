@@ -201,14 +201,14 @@ id = "twinleaf-town"
 type = "encounter"
 name = "Twinleaf Town"
 area = "Twinleaf Town"
-suggestions = ["Psyduck", "Golduck", "Magikarp", "Goldeen", "Gyarados", "Seaking"]
+suggestions = ["Psyduck", "Golduck", "Magikarp", "Goldeen"]
 
 [[stages.entries]]
 id = "route-201"
 type = "encounter"
 name = "Route 201"
 area = "Route 201"
-suggestions = ["Bidoof", "Starly", "Kricketot", "Growlithe", "Nidoran♀", "Nidoran♂", "Doduo", "Chimchar", "Piplup", "Turtwig"]
+suggestions = ["Bidoof", "Starly", "Kricketot"]
 
 [[stages.entries]]
 id = "pt-route-201-initial-rival"
@@ -248,7 +248,7 @@ id = "lake-verity"
 type = "encounter"
 name = "Lake Verity"
 area = "Lake Verity"
-suggestions = ["Bidoof", "Starly", "Solrock", "Lunatone", "Wobbuffet", "Psyduck", "Golduck", "Magikarp", "Goldeen", "Seaking", "Gyarados"]
+suggestions = ["Bidoof", "Starly", "Psyduck", "Golduck", "Magikarp", "Goldeen", "Seaking"]
 
 [[stages.entries]]
 id = "pt-route-202-jubilife"
@@ -269,7 +269,7 @@ id = "route-202"
 type = "encounter"
 name = "Route 202"
 area = "Route 202"
-suggestions = ["Bidoof", "Shinx", "Starly", "Kricketot", "Growlithe", "Sentret", "Zigzagoon", "Psyduck", "Golduck", "Goldeen", "Seaking", "Magikarp", "Gyarados"]
+suggestions = ["Bidoof", "Shinx", "Starly", "Kricketot"]
 
 [[stages.entries]]
 id = "pt-route-203-oreburgh"
@@ -300,7 +300,7 @@ id = "route-203"
 type = "encounter"
 name = "Route 203"
 area = "Route 203"
-suggestions = ["Shinx", "Starly", "Abra", "Bidoof", "Kricketot", "Zubat", "Pineco", "Seedot", "Lotad", "Cubone", "Psyduck", "Golduck", "Magikarp", "Goldeen", "Gyarados", "Seaking"]
+suggestions = ["Shinx", "Starly", "Abra", "Bidoof", "Kricketot", "Zubat", "Psyduck", "Golduck", "Magikarp", "Goldeen"]
 
 [[stages.entries]]
 id = "barry-2"
@@ -328,14 +328,14 @@ id = "oreburgh-gate"
 type = "encounter"
 name = "Oreburgh Gate"
 area = "Oreburgh Gate"
-suggestions = ["Zubat", "Psyduck", "Geodude", "Golbat", "Golduck", "Magikarp", "Barboach", "Gyarados", "Whiscash"]
+suggestions = ["Zubat", "Psyduck", "Geodude", "Golbat", "Golduck", "Magikarp", "Barboach"]
 
 [[stages.entries]]
 id = "oreburgh-city"
 type = "encounter"
 name = "Oreburgh City"
 area = "Oreburgh City"
-suggestions = ["Abra", "Omanyte", "Kabuto", "Aerodactyl", "Lileep", "Anorith", "Cranidos", "Shieldon"]
+suggestions = ["Abra", "Cranidos", "Shieldon"]
 
 [[stages.entries]]
 id = "pt-oreburgh-mine"
@@ -389,7 +389,7 @@ id = "route-207"
 type = "encounter"
 name = "Route 207"
 area = "Route 207"
-suggestions = ["Geodude", "Machop", "Kricketot", "Ponyta", "Zubat", "Stantler", "Phanpy", "Munchlax", "Aipom", "Heracross", "Wurmple", "Burmy", "Combee", "Cherubi"]
+suggestions = ["Geodude", "Machop", "Kricketot", "Ponyta", "Zubat", "Wurmple", "Combee", "Aipom", "Burmy", "Cherubi", "Heracross", "Munchlax"]
 
 [[stages.entries]]
 id = "pt-jubilife-galactic"
@@ -432,14 +432,14 @@ id = "route-204"
 type = "encounter"
 name = "Route 204"
 area = "Route 204"
-suggestions = ["Caterpie", "Weedle", "Zubat", "Psyduck", "Golduck", "Goldeen", "Seaking", "Magikarp", "Gyarados", "Sunkern", "Pineco", "Wurmple", "Lotad", "Seedot", "Budew", "Starly", "Bidoof", "Kricketot", "Shinx"]
+suggestions = ["Bidoof", "Starly", "Budew", "Kricketot", "Shinx", "Wurmple", "Zubat", "Psyduck", "Golduck", "Magikarp", "Goldeen"]
 
 [[stages.entries]]
 id = "ravaged-path"
 type = "encounter"
 name = "Ravaged Path"
 area = "Ravaged Path"
-suggestions = ["Psyduck", "Zubat", "Golbat", "Golduck", "Magikarp", "Barboach", "Gyarados", "Whiscash"]
+suggestions = ["Psyduck", "Zubat", "Golbat", "Golduck", "Magikarp", "Barboach"]
 
 [[stages.entries]]
 id = "pt-floaroma-meadow-grunts"
@@ -459,14 +459,14 @@ id = "floaroma-meadow"
 type = "encounter"
 name = "Floaroma Meadow"
 area = "Floaroma Meadow"
-suggestions = ["Aipom", "Heracross", "Wurmple", "Burmy", "Combee", "Cherubi", "Munchlax"]
+suggestions = ["Wurmple", "Combee", "Aipom", "Burmy", "Cherubi", "Heracross", "Munchlax"]
 
 [[stages.entries]]
 id = "valley-windworks"
 type = "encounter"
 name = "Valley Windworks"
 area = "Valley Windworks"
-suggestions = ["Shellos", "Shinx", "Buizel", "Pachirisu", "Mareep", "Electrike", "Tentacool", "Gastrodon", "Tentacruel", "Magikarp", "Finneon", "Gyarados", "Lumineon", "Shellder", "Drifloon", "Aipom", "Heracross", "Wurmple", "Burmy", "Combee", "Cherubi", "Munchlax"]
+suggestions = ["Shellos", "Shinx", "Buizel", "Pachirisu", "Tentacool", "Gastrodon", "Tentacruel", "Magikarp", "Finneon", "Drifloon", "Wurmple", "Combee", "Aipom", "Burmy", "Cherubi", "Heracross", "Munchlax"]
 
 [[stages.entries]]
 id = "floaroma-town-valley-windworks-lock"
@@ -535,28 +535,28 @@ id = "route-205"
 type = "encounter"
 name = "Route 205"
 area = "Route 205"
-suggestions = ["Psyduck", "Golduck", "Tentacool", "Tentacruel", "Slowpoke", "Shellder", "Magikarp", "Gyarados", "Munchlax", "Hoothoot", "Hoppip", "Aipom", "Heracross", "Wurmple", "Silcoon", "Beautifly", "Cascoon", "Dustox", "Lotad", "Budew", "Barboach", "Whiscash", "Bidoof", "Kricketot", "Burmy", "Combee", "Pachirisu", "Buizel", "Cherubi", "Shellos", "Gastrodon", "Finneon", "Lumineon"]
+suggestions = ["Budew", "Bidoof", "Cascoon", "Hoothoot", "Kricketot", "Silcoon", "Wurmple", "Beautifly", "Dustox", "Psyduck", "Golduck", "Magikarp", "Barboach", "Shellos", "Buizel", "Pachirisu", "Tentacool", "Gastrodon", "Tentacruel", "Finneon", "Combee", "Aipom", "Burmy", "Cherubi", "Heracross", "Munchlax"]
 
 [[stages.entries]]
 id = "eterna-forest"
 type = "encounter"
 name = "Eterna Forest"
 area = "Eterna Forest"
-suggestions = ["Budew", "Buneary", "Bidoof", "Hoothoot", "Kricketot", "Wurmple", "Cascoon", "Silcoon", "Gastly", "Beautifly", "Dustox", "Pineco", "Caterpie", "Metapod", "Kakuna", "Weedle", "Seedot", "Nincada", "Slakoth", "Aipom", "Heracross", "Burmy", "Combee", "Cherubi", "Munchlax"]
+suggestions = ["Budew", "Buneary", "Bidoof", "Hoothoot", "Kricketot", "Wurmple", "Cascoon", "Silcoon", "Gastly", "Beautifly", "Dustox", "Combee", "Aipom", "Burmy", "Cherubi", "Heracross", "Munchlax"]
 
 [[stages.entries]]
 id = "the-old-chateau"
 type = "encounter"
 name = "The Old Chateau"
 area = "The Old Chateau"
-suggestions = ["Gastly", "Gengar", "Rotom"]
+suggestions = ["Gastly", "Rotom"]
 
 [[stages.entries]]
 id = "eterna-city"
 type = "encounter"
 name = "Eterna City"
 area = "Eterna City"
-suggestions = ["Psyduck", "Golduck", "Magikarp", "Barboach", "Gyarados", "Whiscash", "Togepi", "Chatot"]
+suggestions = ["Psyduck", "Golduck", "Magikarp", "Barboach", "Chatot", "Togepi"]
 
 [[stages.entries]]
 id = "gardenia-lock"
@@ -662,12 +662,14 @@ trainers = [
 [[stages.entries.steps]]
 name = "Mt. Coronet"
 
+# The speedrun route dodges Jonathan but still battles Robert; Robert blocks the west-to-east path.
+# https://www.speedrun.com/pkmnplatext/guides/kb8pk
 [[stages.entries.steps]]
 name = "Route 208"
 trainers = [
+  { name = "Hiker Robert", location = "Route 208", required = true, team = [{ species = "Nosepass", level = 22, ability = "Sturdy", moves = ["Tackle", "Harden", "Rock Throw", "Block"], stats = [45, 24, 64, 24, 48, 16], nature = 22, ivs = [0, 0, 0, 0, 0, 0] }], sprite = "/trainer-portraits.png#602" },
   { name = "Black Belt Kyle", location = "Route 208", team = [{ species = "Machop", level = 23, ability = "Guts", moves = ["Karate Chop", "Foresight", "Seismic Toss", "Revenge"], stats = [65, 42, 28, 18, 21, 23], nature = 13, ivs = [3, 3, 3, 3, 3, 3] }], sprite = "/trainer-portraits.png#551" },
   { name = "Hiker Jonathan", location = "Route 208", team = [{ species = "Onix", level = 22, ability = "Rock Head", moves = ["Rock Throw", "Rage", "Rock Tomb", "Sandstorm"], stats = [47, 26, 75, 16, 24, 35], nature = 3, ivs = [0, 0, 0, 0, 0, 0] }], sprite = "/trainer-portraits.png#602" },
-  { name = "Hiker Robert", location = "Route 208", team = [{ species = "Nosepass", level = 22, ability = "Sturdy", moves = ["Tackle", "Harden", "Rock Throw", "Block"], stats = [45, 24, 64, 24, 48, 16], nature = 22, ivs = [0, 0, 0, 0, 0, 0] }], sprite = "/trainer-portraits.png#602" },
   { name = "Aroma Lady Hannah", location = "Route 208", team = [{ species = "Roselia", level = 18, ability = "Natural Cure", moves = ["Poison Sting", "Stun Spore", "Mega Drain", "Leech Seed"], stats = [46, 26, 18, 45, 33, 28], nature = 16, ivs = [0, 0, 0, 0, 0, 0] }, { species = "Combee", level = 22, ability = "Honey Gather", moves = ["Sweet Scent", "Gust", "Bug Bite"], stats = [45, 19, 23, 18, 20, 35], nature = 4, ivs = [0, 0, 0, 0, 0, 0] }], sprite = "/trainer-portraits.png#596" },
   { name = "Artist William", location = "Route 208", team = [{ species = "Mime Jr.", level = 20, ability = "Soundproof", moves = ["Meditate", "Encore", "Double Slap", "Mimic"], stats = [38, 15, 20, 36, 41, 29], nature = 16, ivs = [0, 0, 0, 0, 0, 0] }, { species = "Bonsly", level = 20, ability = "Sturdy", moves = ["Flail", "Low Kick", "Rock Throw", "Mimic"], stats = [50, 40, 43, 9, 20, 9], nature = 4, ivs = [0, 0, 0, 0, 0, 0] }], sprite = "/trainer-portraits.png#552" },
 ]
@@ -677,28 +679,28 @@ id = "route-206"
 type = "encounter"
 name = "Route 206"
 area = "Route 206"
-suggestions = ["Geodude", "Ponyta", "Gligar", "Kricketune", "Machop", "Zubat", "Baltoy", "Larvitar", "Aipom", "Heracross", "Wurmple", "Burmy", "Combee", "Cherubi", "Munchlax"]
+suggestions = ["Geodude", "Ponyta", "Gligar", "Kricketune", "Machop", "Zubat", "Wurmple", "Combee", "Aipom", "Burmy", "Cherubi", "Heracross", "Munchlax"]
 
 [[stages.entries]]
 id = "wayward-cave"
 type = "encounter"
 name = "Wayward Cave"
 area = "Wayward Cave"
-suggestions = ["Bronzor", "Geodude", "Onix", "Zubat", "Sandshrew", "Gible"]
+suggestions = ["Bronzor", "Geodude", "Onix", "Zubat", "Gible"]
 
 [[stages.entries]]
 id = "mt-coronet"
 type = "encounter"
 name = "Mt. Coronet"
 area = "Mt. Coronet"
-suggestions = ["Bronzong", "Graveler", "Clefairy", "Golbat", "Machoke", "Medicham", "Chingling", "Nosepass", "Solrock", "Lunatone", "Chimecho", "Bronzor", "Meditite", "Zubat", "Magikarp", "Barboach", "Gyarados", "Whiscash", "Cleffa", "Machop", "Geodude", "Dratini", "Dragonair", "Noctowl", "Loudred", "Feebas", "Absol", "Regice", "Snover", "Abomasnow"]
+suggestions = ["Bronzor", "Geodude", "Cleffa", "Machop", "Meditite", "Zubat", "Chingling", "Nosepass", "Graveler", "Clefairy", "Golbat", "Machoke", "Magikarp", "Barboach", "Medicham", "Bronzong", "Chimecho", "Feebas", "Abomasnow", "Snover", "Noctowl", "Absol"]
 
 [[stages.entries]]
 id = "route-208"
 type = "encounter"
 name = "Route 208"
 area = "Route 208"
-suggestions = ["Bidoof", "Budew", "Bibarel", "Ralts", "Roselia", "Zubat", "Zangoose", "Seviper", "Smeargle", "Dunsparce", "Psyduck", "Golduck", "Magikarp", "Goldeen", "Gyarados", "Seaking", "Aipom", "Heracross", "Wurmple", "Burmy", "Combee", "Cherubi", "Munchlax"]
+suggestions = ["Bidoof", "Budew", "Bibarel", "Ralts", "Roselia", "Zubat", "Psyduck", "Golduck", "Magikarp", "Goldeen", "Wurmple", "Combee", "Aipom", "Burmy", "Cherubi", "Heracross", "Munchlax"]
 
 [[stages.entries]]
 id = "hearthome-city"
@@ -775,7 +777,7 @@ id = "route-209"
 type = "encounter"
 name = "Route 209"
 area = "Route 209"
-suggestions = ["Bibarel", "Roselia", "Duskull", "Ralts", "Staravia", "Zubat", "Chansey", "Vulpix", "Kirlia", "Snubbull", "Psyduck", "Golduck", "Magikarp", "Goldeen", "Gyarados", "Seaking", "Spiritomb", "Aipom", "Heracross", "Wurmple", "Burmy", "Combee", "Cherubi", "Munchlax"]
+suggestions = ["Bibarel", "Roselia", "Duskull", "Ralts", "Staravia", "Zubat", "Chansey", "Psyduck", "Golduck", "Magikarp", "Goldeen", "Spiritomb", "Wurmple", "Combee", "Aipom", "Burmy", "Cherubi", "Heracross", "Munchlax"]
 
 [[stages.entries]]
 id = "barry-3"
@@ -803,7 +805,7 @@ id = "the-lost-tower"
 type = "encounter"
 name = "The Lost Tower"
 area = "The Lost Tower"
-suggestions = ["Zubat", "Gastly", "Duskull"]
+suggestions = ["Gastly", "Zubat", "Duskull", "Golbat"]
 
 [[stages.entries]]
 id = "solaceon-ruins"
@@ -850,14 +852,14 @@ id = "route-210"
 type = "encounter"
 name = "Route 210"
 area = "Route 210"
-suggestions = ["Psyduck", "Golduck", "Machop", "Machoke", "Geodude", "Ponyta", "Chansey", "Scyther", "Tauros", "Magikarp", "Gyarados", "Munchlax", "Hoothoot", "Noctowl", "Aipom", "Pineco", "Heracross", "Miltank", "Wurmple", "Seedot", "Nuzleaf", "Meditite", "Roselia", "Swablu", "Zangoose", "Seviper", "Barboach", "Whiscash", "Bagon", "Staravia", "Bibarel", "Burmy", "Combee", "Cherubi"]
+suggestions = ["Swablu", "Bibarel", "Hoothoot", "Machop", "Meditite", "Noctowl", "Scyther", "Machoke", "Psyduck", "Golduck", "Magikarp", "Barboach", "Whiscash", "Geodude", "Staravia", "Ponyta", "Roselia", "Chansey", "Wurmple", "Combee", "Aipom", "Burmy", "Cherubi", "Heracross", "Munchlax"]
 
 [[stages.entries]]
 id = "route-215"
 type = "encounter"
 name = "Route 215"
 area = "Route 215"
-suggestions = ["Marill", "Staravia", "Abra", "Lickitung", "Scyther", "Kadabra", "Drowzee", "Aipom", "Heracross", "Wurmple", "Burmy", "Combee", "Cherubi", "Munchlax"]
+suggestions = ["Marill", "Staravia", "Abra", "Lickitung", "Scyther", "Kadabra", "Wurmple", "Combee", "Aipom", "Burmy", "Cherubi", "Heracross", "Munchlax"]
 
 [[stages.entries]]
 id = "veilstone-city"
@@ -947,14 +949,14 @@ id = "route-214"
 type = "encounter"
 name = "Route 214"
 area = "Route 214"
-suggestions = ["Geodude", "Graveler", "Houndour", "Rhyhorn", "Zubat", "Vulpix", "Poochyena", "Spoink", "Psyduck", "Golduck", "Magikarp", "Goldeen", "Gyarados", "Seaking", "Aipom", "Heracross", "Wurmple", "Burmy", "Combee", "Cherubi", "Munchlax"]
+suggestions = ["Geodude", "Graveler", "Houndour", "Rhyhorn", "Zubat", "Psyduck", "Golduck", "Magikarp", "Goldeen", "Wurmple", "Combee", "Aipom", "Burmy", "Cherubi", "Heracross", "Munchlax"]
 
 [[stages.entries]]
 id = "ruin-maniac-s-cave"
 type = "encounter"
 name = "Ruin Maniac's Cave"
 area = "Ruin Maniac's Cave"
-suggestions = []
+suggestions = ["Geodude", "Hippopotas"]
 
 [[stages.entries]]
 id = "ruin-maniac-s-tunnel"
@@ -968,21 +970,21 @@ id = "valor-lakefront"
 type = "encounter"
 name = "Valor Lakefront"
 area = "Valor Lakefront"
-suggestions = ["Bibarel", "Girafarig", "Staravia", "Houndour", "Kricketune", "Nidorina", "Nidorino"]
+suggestions = ["Bibarel", "Girafarig", "Staravia", "Houndour", "Kricketune"]
 
 [[stages.entries]]
 id = "pastoria-city"
 type = "encounter"
 name = "Pastoria City"
 area = "Pastoria City"
-suggestions = ["Tentacool", "Shellos", "Tentacruel", "Wingull", "Gastrodon", "Magikarp", "Remoraid", "Gyarados", "Octillery"]
+suggestions = ["Tentacool", "Shellos", "Tentacruel", "Wingull", "Gastrodon", "Magikarp", "Remoraid"]
 
 [[stages.entries]]
 id = "great-marsh"
 type = "encounter"
 name = "Great Marsh"
 area = "Great Marsh"
-suggestions = ["Wooper", "Bibarel", "Noctowl", "Quagsire", "Tropius", "Tangela", "Yanma", "Arbok", "Magikarp", "Barboach", "Carvanha", "Gyarados", "Whiscash", "Hoothoot", "Paras", "Exeggcute", "Kangaskhan", "Shroomish", "Roselia", "Gulpin", "Kecleon", "Staravia", "Skorupi", "Drapion", "Croagunk", "Toxicroak", "Carnivine"]
+suggestions = ["Wooper", "Bibarel", "Noctowl", "Quagsire", "Tropius", "Tangela", "Yanma", "Magikarp", "Barboach", "Roselia", "Staravia", "Skorupi", "Croagunk", "Carnivine", "Hoothoot"]
 
 [[stages.entries]]
 id = "barry-4"
@@ -1059,14 +1061,14 @@ id = "route-212"
 type = "encounter"
 name = "Route 212"
 area = "Route 212"
-suggestions = ["Ekans", "Psyduck", "Golduck", "Tentacool", "Tentacruel", "Grimer", "Goldeen", "Seaking", "Magikarp", "Gyarados", "Munchlax", "Marill", "Aipom", "Quagsire", "Heracross", "Remoraid", "Octillery", "Smeargle", "Wurmple", "Lotad", "Lombre", "Kirlia", "Roselia", "Staravia", "Burmy", "Combee", "Buizel", "Cherubi", "Shellos", "Gastrodon", "Croagunk"]
+suggestions = ["Marill", "Roselia", "Kirlia", "Ralts", "Staravia", "Psyduck", "Golduck", "Magikarp", "Goldeen", "Quagsire", "Shellos", "Buizel", "Croagunk", "Tentacool", "Gastrodon", "Tentacruel", "Remoraid", "Wurmple", "Combee", "Aipom", "Burmy", "Cherubi", "Heracross", "Munchlax"]
 
 [[stages.entries]]
 id = "route-213"
 type = "encounter"
 name = "Route 213"
 area = "Route 213"
-suggestions = ["Buizel", "Shellos", "Chatot", "Wingull", "Swellow", "Tentacool", "Tentacruel", "Gastrodon", "Magikarp", "Remoraid", "Gyarados", "Octillery", "Aipom", "Heracross", "Wurmple", "Burmy", "Combee", "Cherubi", "Munchlax"]
+suggestions = ["Buizel", "Shellos", "Chatot", "Wingull", "Tentacool", "Tentacruel", "Gastrodon", "Magikarp", "Remoraid", "Wurmple", "Combee", "Aipom", "Burmy", "Cherubi", "Heracross", "Munchlax"]
 
 [[stages.entries]]
 id = "pt-route-210-celestic"
@@ -1104,7 +1106,7 @@ id = "celestic-town"
 type = "encounter"
 name = "Celestic Town"
 area = "Celestic Town"
-suggestions = ["Psyduck", "Golduck", "Magikarp", "Goldeen", "Corphish", "Gyarados", "Crawdaunt", "Seaking"]
+suggestions = ["Psyduck", "Golduck", "Magikarp", "Goldeen"]
 
 [[stages.entries]]
 id = "cyrus"
@@ -1122,28 +1124,28 @@ id = "fuego-ironworks"
 type = "encounter"
 name = "Fuego Ironworks"
 area = "Fuego Ironworks"
-suggestions = ["Magmar", "Magnemite", "Floatzel", "Gastrodon", "Aron", "Tentacool", "Shellos", "Tentacruel", "Magikarp", "Finneon", "Gyarados", "Lumineon", "Shellder", "Aipom", "Heracross", "Wurmple", "Burmy", "Combee", "Cherubi", "Munchlax"]
+suggestions = ["Magmar", "Magnemite", "Floatzel", "Gastrodon", "Tentacool", "Shellos", "Tentacruel", "Magikarp", "Finneon", "Wurmple", "Combee", "Aipom", "Burmy", "Cherubi", "Heracross", "Munchlax"]
 
 [[stages.entries]]
 id = "routes-219"
 type = "encounter"
-name = "Routes 219"
-area = "Routes 219"
-suggestions = ["Tentacool", "Tentacruel", "Magikarp", "Gyarados", "Wingull", "Pelipper", "Finneon", "Lumineon"]
+name = "Route 219"
+area = "Route 219"
+suggestions = ["Tentacool", "Wingull", "Tentacruel", "Pelipper", "Magikarp", "Finneon", "Lumineon"]
 
 [[stages.entries]]
 id = "route-220"
 type = "encounter"
 name = "Route 220"
 area = "Route 220"
-suggestions = ["Tentacool", "Wingull", "Tentacruel", "Pelipper", "Magikarp", "Finneon", "Lumineon", "Gyarados", "Chinchou"]
+suggestions = ["Tentacool", "Wingull", "Tentacruel", "Pelipper", "Magikarp", "Finneon", "Lumineon"]
 
 [[stages.entries]]
 id = "route-221"
 type = "encounter"
 name = "Route 221"
 area = "Route 221"
-suggestions = ["Floatzel", "Girafarig", "Roselia", "Sudowoodo", "Nidorina", "Nidorino", "Farfetch’d", "Tentacool", "Wingull", "Tentacruel", "Pelipper", "Magikarp", "Finneon", "Lumineon", "Gyarados", "Aipom", "Heracross", "Wurmple", "Burmy", "Combee", "Cherubi", "Munchlax"]
+suggestions = ["Floatzel", "Girafarig", "Roselia", "Sudowoodo", "Tentacool", "Wingull", "Tentacruel", "Pelipper", "Magikarp", "Finneon", "Lumineon", "Wurmple", "Combee", "Aipom", "Burmy", "Cherubi", "Heracross", "Munchlax"]
 
 [[stages.entries]]
 id = "pt-canalave-bridge"
@@ -1165,14 +1167,14 @@ id = "route-218"
 type = "encounter"
 name = "Route 218"
 area = "Route 218"
-suggestions = ["Gastrodon", "Floatzel", "Chatot", "Mr. Mime", "Voltorb", "Tentacool", "Shellos", "Tentacruel", "Magikarp", "Finneon", "Gyarados", "Lumineon", "Aipom", "Heracross", "Wurmple", "Burmy", "Combee", "Cherubi", "Munchlax"]
+suggestions = ["Gastrodon", "Floatzel", "Chatot", "Mr. Mime", "Tentacool", "Shellos", "Tentacruel", "Magikarp", "Finneon", "Wurmple", "Combee", "Aipom", "Burmy", "Cherubi", "Heracross", "Munchlax"]
 
 [[stages.entries]]
 id = "canalave-city"
 type = "encounter"
 name = "Canalave City"
 area = "Canalave City"
-suggestions = ["Tentacool", "Shellos", "Tentacruel", "Gastrodon", "Magikarp", "Finneon", "Gyarados", "Lumineon", "Staryu"]
+suggestions = ["Tentacool", "Shellos", "Tentacruel", "Gastrodon", "Magikarp", "Finneon"]
 
 [[stages.entries]]
 id = "barry-5"
@@ -1240,7 +1242,7 @@ id = "iron-island"
 type = "encounter"
 name = "Iron Island"
 area = "Iron Island"
-suggestions = ["Wingull", "Tentacool", "Pelipper", "Tentacruel", "Magikarp", "Finneon", "Gyarados", "Lumineon", "Qwilfish", "Geodude", "Graveler", "Golbat", "Zubat", "Onix", "Steelix", "Mawile", "Sableye", "Registeel", "Riolu"]
+suggestions = ["Wingull", "Tentacool", "Pelipper", "Tentacruel", "Magikarp", "Finneon", "Geodude", "Graveler", "Golbat", "Zubat", "Onix", "Steelix", "Riolu"]
 
 [[stages.entries]]
 id = "byron-lock"
@@ -1392,35 +1394,42 @@ id = "route-211"
 type = "encounter"
 name = "Route 211"
 area = "Route 211"
-suggestions = ["Zubat", "Machop", "Machoke", "Graveler", "Tyrogue", "Munchlax", "Noctowl", "Aipom", "Heracross", "Wurmple", "Meditite", "Chingling", "Bidoof", "Burmy", "Combee", "Cherubi", "Bronzor"]
+suggestions = ["Graveler", "Meditite", "Bronzor", "Chingling", "Machoke", "Noctowl", "Zubat", "Bidoof", "Hoothoot", "Machop", "Wurmple", "Combee", "Aipom", "Burmy", "Cherubi", "Heracross", "Munchlax"]
 
 [[stages.entries]]
 id = "route-216"
 type = "encounter"
 name = "Route 216"
 area = "Route 216"
-suggestions = ["Sneasel", "Snover", "Meditite", "Snorunt", "Zubat", "Graveler", "Ursaring"]
+suggestions = ["Sneasel", "Snover", "Meditite", "Snorunt", "Zubat", "Graveler"]
 
 [[stages.entries]]
 id = "route-217"
 type = "encounter"
 name = "Route 217"
 area = "Route 217"
-suggestions = ["Snorunt", "Snover", "Swinub", "Sneasel", "Ursaring", "Piloswine", "Delibird"]
+suggestions = ["Snorunt", "Snover", "Swinub", "Sneasel"]
 
 [[stages.entries]]
 id = "acuity-lakefront"
 type = "encounter"
 name = "Acuity Lakefront"
 area = "Acuity Lakefront"
-suggestions = ["Swinub", "Snover", "Sneasel", "Snorunt", "Ursaring"]
+suggestions = ["Swinub", "Snover", "Sneasel", "Snorunt"]
 
 [[stages.entries]]
 id = "lake-acuity"
 type = "encounter"
 name = "Lake Acuity"
 area = "Lake Acuity"
-suggestions = ["Bibarel", "Snover", "Golduck", "Sneasel", "Snorunt", "Psyduck", "Teddiursa", "Solrock", "Lunatone", "Magikarp", "Goldeen", "Seaking", "Gyarados", "Uxie"]
+suggestions = ["Bibarel", "Snover", "Golduck", "Sneasel", "Snorunt", "Psyduck", "Magikarp", "Goldeen", "Seaking", "Uxie"]
+
+[[stages.entries]]
+id = "snowpoint-city"
+type = "encounter"
+name = "Snowpoint City"
+area = "Snowpoint City"
+suggestions = ["Haunter"]
 
 [[stages.entries]]
 id = "candice-lock"
@@ -1634,6 +1643,13 @@ bag_items = [{ name = "Full Restore", count = 2 }]
 sprite = "/trainer-portraits.png#241"
 
 [[stages.entries]]
+id = "lake-valor"
+type = "encounter"
+name = "Lake Valor"
+area = "Lake Valor"
+suggestions = ["Bibarel", "Staravia", "Golduck", "Psyduck", "Magikarp", "Goldeen", "Seaking", "Azelf"]
+
+[[stages.entries]]
 id = "pt-route-222-sunyshore"
 type = "area_lock"
 start = "Pastoria City Pokémon Center"
@@ -1661,14 +1677,14 @@ id = "route-222"
 type = "encounter"
 name = "Route 222"
 area = "Route 222"
-suggestions = ["Electabuzz", "Floatzel", "Chatot", "Magnemite", "Wingull", "Luxio", "Magneton", "Pelipper", "Flaaffy", "Skitty", "Tentacool", "Tentacruel", "Magikarp", "Remoraid", "Gyarados", "Octillery", "Aipom", "Heracross", "Wurmple", "Burmy", "Combee", "Cherubi", "Munchlax"]
+suggestions = ["Electabuzz", "Floatzel", "Chatot", "Magnemite", "Wingull", "Luxio", "Magneton", "Pelipper", "Tentacool", "Tentacruel", "Magikarp", "Remoraid", "Wurmple", "Combee", "Aipom", "Burmy", "Cherubi", "Heracross", "Munchlax"]
 
 [[stages.entries]]
 id = "sunyshore-city"
 type = "encounter"
 name = "Sunyshore City"
 area = "Sunyshore City"
-suggestions = ["Tentacool", "Wingull", "Tentacruel", "Pelipper", "Magikarp", "Remoraid", "Gyarados", "Octillery", "Staryu"]
+suggestions = ["Tentacool", "Wingull", "Tentacruel", "Pelipper", "Magikarp", "Remoraid"]
 
 [[stages.entries]]
 id = "volkner-lock"
@@ -1745,7 +1761,7 @@ id = "route-223"
 type = "encounter"
 name = "Route 223"
 area = "Route 223"
-suggestions = ["Tentacruel", "Pelipper", "Mantyke", "Magikarp", "Remoraid", "Octillery", "Gyarados", "Wailmer", "Wailord"]
+suggestions = ["Tentacruel", "Pelipper", "Mantyke", "Magikarp", "Remoraid", "Octillery"]
 
 [[stages.entries]]
 id = "sinnoh-victory-road-lock"
@@ -1797,14 +1813,14 @@ id = "victory-road"
 type = "encounter"
 name = "Victory Road"
 area = "Victory Road"
-suggestions = ["Graveler", "Rhyhorn", "Golbat", "Onix", "Rhydon", "Gabite", "Steelix", "Magneton", "Azumarill", "Floatzel", "Magikarp", "Gyarados", "Dewgong", "Lapras"]
+suggestions = ["Floatzel", "Graveler", "Golbat", "Onix", "Gabite", "Steelix", "Azumarill", "Dewgong", "Lapras", "Magikarp", "Rhyhorn", "Rhydon", "Magneton"]
 
 [[stages.entries]]
 id = "pokemon-league"
 type = "encounter"
 name = "Pokémon League"
 area = "Pokémon League"
-suggestions = ["Wingull", "Pelipper", "Tentacruel", "Magikarp", "Remoraid", "Gyarados", "Octillery", "Luvdisc"]
+suggestions = ["Wingull", "Pelipper", "Tentacruel", "Magikarp", "Remoraid"]
 
 [[stages.entries]]
 id = "barry-6"

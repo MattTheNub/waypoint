@@ -1,8 +1,8 @@
 """Regenerate the compact, game-specific learnset catalogs from Pokémon Showdown.
 
 Source: https://github.com/smogon/pokemon-showdown/tree/117316117a3180aaf8c5819c896fc8c5d83ad625/data
-Pokémon Showdown is MIT licensed. The generated files retain only moves present in
-Waypoint's game catalogs and the learning sources for that game's generation.
+Pokémon Showdown is MIT licensed. The generated files retain the moves and
+learning sources for each game's generation.
 """
 
 from __future__ import annotations
@@ -16,6 +16,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 REVISION = "117316117a3180aaf8c5819c896fc8c5d83ad625"
 BASE = f"https://raw.githubusercontent.com/smogon/pokemon-showdown/{REVISION}/data"
+SCOTT_REVISION = "96107bb60fc031b699602483ce67fe201443af1d"
+SCOTT_MOVES = f"https://raw.githubusercontent.com/Scotts-Thoughts/pokemon-data/{SCOTT_REVISION}/moves/moves.js"
 VARIANTS = {
     "red": "gen1", "blue": "gen1", "yellow": "gen1",
     "gold": "gen2", "silver": "gen2", "crystal": "gen2",
@@ -34,6 +36,10 @@ VARIANTS = {
 }
 SPECIES = re.compile(r"^\t([a-z0-9]+): \{$")
 MOVE = re.compile(r"^\t\t\t([a-z0-9]+): \[(.*?)\],?$")
+MOVE_ENTRY = re.compile(r'^\t"?([a-z0-9]+)"?: \{$')
+MOVE_FIELD = re.compile(r'^\t\t([a-zA-Z]+): (.*?),$')
+LAST_MOVE = {1: 165, 2: 251, 3: 354, 4: 467, 5: 559,
+             6: 621, 7: 742, 8: 826, 9: 920}
 
 
 def key(name: str) -> str:
@@ -47,6 +53,12 @@ def key(name: str) -> str:
 def read_source(path: str) -> str:
     with urllib.request.urlopen(f"{BASE}/{path}") as response:
         return response.read().decode()
+
+
+def read_scott_moves() -> dict[str, dict]:
+    with urllib.request.urlopen(SCOTT_MOVES) as response:
+        source = response.read().decode()
+    return json.loads(source.removeprefix("export const moves = ").removesuffix(";"))
 
 
 def parse(source: str) -> dict[str, tuple[bool, dict[str, list[str]]]]:
@@ -76,6 +88,51 @@ def parse(source: str) -> dict[str, tuple[bool, dict[str, list[str]]]]:
     return result
 
 
+def parse_moves(source: str) -> dict[str, dict[str, str]]:
+    result: dict[str, dict[str, str]] = {}
+    move_id = None
+    for line in source.splitlines():
+        if match := MOVE_ENTRY.match(line):
+            move_id = match[1]
+            result[move_id] = {}
+        elif move_id is not None and (match := MOVE_FIELD.match(line)):
+            result[move_id][match[1]] = match[2]
+    return result
+
+
+def move_catalog(generation: int, base: dict[str, dict[str, str]],
+                 mods: dict[int, dict[str, dict[str, str]]],
+                 scott: dict[str, dict]) -> tuple[dict[str, str], list[str]]:
+    moves = {name: dict(fields) for name, fields in base.items()}
+    for gen in range(8, generation - 1, -1):
+        for move_id, fields in mods[gen].items():
+            moves[move_id] = {**moves.get(move_id, {}), **fields}
+    names: dict[str, str] = {}
+    lines = ["# Move list from Pokémon Showdown; game-specific values from Scotts-Thoughts/pokemon-data.",
+             "# Regenerate with data/generate_learnsets.py.", "[moves]"]
+    verified = {key(name): data for name, data in scott[str(generation)].items()}
+    for move_id, fields in sorted(moves.items(), key=lambda pair: pair[1].get("name", "")):
+        if move_id.startswith("hiddenpower") and move_id != "hiddenpower":
+            continue
+        if not fields.get("num", "").isdigit() or not 1 <= int(fields["num"]) <= LAST_MOVE[generation]:
+            continue
+        if fields.get("isNonstandard") in {'"CAP"', '"Custom"', '"Future"'}:
+            continue
+        name = json.loads(fields["name"])
+        names[move_id] = name
+        if key(name) not in verified:
+            raise ValueError(f"Missing game-specific move data: generation {generation} {name}")
+        source = verified[key(name)]
+        details = [f'type = {json.dumps(source["type"])}',
+                   f'category = {json.dumps(source["category"].lower())}']
+        for field in ("power", "accuracy", "pp"):
+            value = source[field]
+            if value is not None and (field != "power" or value > 0):
+                details.append(f"{field} = {value}")
+        lines.append(f'{json.dumps(name, ensure_ascii=False)} = {{ {", ".join(details)} }}')
+    return names, lines
+
+
 def main() -> None:
     games = {path.stem: tomllib.loads(path.read_text()) for path in (ROOT / "games").glob("*.toml")}
     base = parse(read_source("learnsets.ts"))
@@ -84,13 +141,21 @@ def main() -> None:
         variants[variant] = parse(read_source(f"mods/{variant}/learnsets.ts"))
     # Showdown keeps the Gen 1 move sources in its Gen 2 learnset table.
     variants["gen1"] = variants["gen2"]
+    move_base = parse_moves(read_source("moves.ts"))
+    move_mods = {gen: parse_moves(read_source(f"mods/gen{gen}/moves.ts")) for gen in range(1, 9)}
+    scott = read_scott_moves()
+    move_catalogs = {gen: move_catalog(gen, move_base, move_mods, scott) for gen in LAST_MOVE}
     output = ROOT / "learnsets"
     output.mkdir(exist_ok=True)
+    move_output = ROOT / "moves"
+    move_output.mkdir(exist_ok=True)
+    for generation, (_, lines) in move_catalogs.items():
+        (move_output / f"gen{generation}.toml").write_text("\n".join(lines) + "\n")
     for variant in sorted(set(VARIANTS.values())):
         relevant = [game for name, game in games.items() if VARIANTS[name] == variant]
         generation = relevant[0]["generation"]
         species = {key(name): name for game in relevant for name in game.get("pokedex", {})}
-        moves = {key(name): name for game in relevant for name in game.get("moves", {})}
+        moves = move_catalogs[generation][0]
         lines = ["# Generated from Pokémon Showdown learnsets. Regenerate with data/generate_learnsets.py.", "[learnsets]"]
         for species_id, name in sorted(species.items(), key=lambda pair: pair[1]):
             source = dict(base.get(species_id, (False, {}))[1])

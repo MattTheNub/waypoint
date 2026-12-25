@@ -1,0 +1,254 @@
+# Move list from Pokémon Showdown; game-specific values from Scotts-Thoughts/pokemon-data.
+# Regenerate with data/generate_learnsets.py.
+[moves]
+"Absorb" = { type = "Grass", category = "special", power = 20, accuracy = 100, pp = 20 }
+"Acid Armor" = { type = "Poison", category = "status", pp = 40 }
+"Acid" = { type = "Poison", category = "physical", power = 40, accuracy = 100, pp = 30 }
+"Aeroblast" = { type = "Flying", category = "physical", power = 100, accuracy = 95, pp = 5 }
+"Agility" = { type = "Psychic", category = "status", pp = 30 }
+"Amnesia" = { type = "Psychic", category = "status", pp = 20 }
+"Ancient Power" = { type = "Rock", category = "physical", power = 60, accuracy = 100, pp = 5 }
+"Attract" = { type = "Normal", category = "status", accuracy = 100, pp = 15 }
+"Aurora Beam" = { type = "Ice", category = "special", power = 65, accuracy = 100, pp = 20 }
+"Barrage" = { type = "Normal", category = "physical", power = 15, accuracy = 85, pp = 20 }
+"Barrier" = { type = "Psychic", category = "status", pp = 30 }
+"Baton Pass" = { type = "Normal", category = "status", pp = 40 }
+"Beat Up" = { type = "Dark", category = "special", power = 10, accuracy = 100, pp = 10 }
+"Belly Drum" = { type = "Normal", category = "status", pp = 10 }
+"Bide" = { type = "Normal", category = "physical", accuracy = 100, pp = 10 }
+"Bind" = { type = "Normal", category = "physical", power = 15, accuracy = 75, pp = 20 }
+"Bite" = { type = "Dark", category = "special", power = 60, accuracy = 100, pp = 25 }
+"Blizzard" = { type = "Ice", category = "special", power = 120, accuracy = 70, pp = 5 }
+"Body Slam" = { type = "Normal", category = "physical", power = 85, accuracy = 100, pp = 15 }
+"Bone Club" = { type = "Ground", category = "physical", power = 65, accuracy = 85, pp = 20 }
+"Bone Rush" = { type = "Ground", category = "physical", power = 25, accuracy = 80, pp = 10 }
+"Bonemerang" = { type = "Ground", category = "physical", power = 50, accuracy = 90, pp = 10 }
+"Bubble Beam" = { type = "Water", category = "special", power = 65, accuracy = 100, pp = 20 }
+"Bubble" = { type = "Water", category = "special", power = 20, accuracy = 100, pp = 30 }
+"Charm" = { type = "Normal", category = "status", accuracy = 100, pp = 20 }
+"Clamp" = { type = "Water", category = "special", power = 35, accuracy = 75, pp = 10 }
+"Comet Punch" = { type = "Normal", category = "physical", power = 18, accuracy = 85, pp = 15 }
+"Confuse Ray" = { type = "Ghost", category = "status", accuracy = 100, pp = 10 }
+"Confusion" = { type = "Psychic", category = "special", power = 50, accuracy = 100, pp = 25 }
+"Constrict" = { type = "Normal", category = "physical", power = 10, accuracy = 100, pp = 35 }
+"Conversion 2" = { type = "Normal", category = "status", pp = 30 }
+"Conversion" = { type = "Normal", category = "status", pp = 30 }
+"Cotton Spore" = { type = "Grass", category = "status", accuracy = 85, pp = 40 }
+"Counter" = { type = "Fighting", category = "physical", accuracy = 100, pp = 20 }
+"Crabhammer" = { type = "Water", category = "special", power = 90, accuracy = 85, pp = 10 }
+"Cross Chop" = { type = "Fighting", category = "physical", power = 100, accuracy = 80, pp = 5 }
+"Crunch" = { type = "Dark", category = "special", power = 80, accuracy = 100, pp = 15 }
+"Curse" = { type = "Unknown", category = "status", pp = 10 }
+"Cut" = { type = "Normal", category = "physical", power = 50, accuracy = 95, pp = 30 }
+"Defense Curl" = { type = "Normal", category = "status", pp = 40 }
+"Destiny Bond" = { type = "Ghost", category = "status", pp = 5 }
+"Detect" = { type = "Fighting", category = "status", pp = 5 }
+"Dig" = { type = "Ground", category = "physical", power = 60, accuracy = 100, pp = 10 }
+"Disable" = { type = "Normal", category = "status", accuracy = 55, pp = 20 }
+"Dizzy Punch" = { type = "Normal", category = "physical", power = 70, accuracy = 100, pp = 10 }
+"Double Kick" = { type = "Fighting", category = "physical", power = 30, accuracy = 100, pp = 30 }
+"Double Slap" = { type = "Normal", category = "physical", power = 15, accuracy = 85, pp = 10 }
+"Double Team" = { type = "Normal", category = "status", pp = 15 }
+"Double-Edge" = { type = "Normal", category = "physical", power = 120, accuracy = 100, pp = 15 }
+"Dragon Breath" = { type = "Dragon", category = "special", power = 60, accuracy = 100, pp = 20 }
+"Dragon Rage" = { type = "Dragon", category = "special", accuracy = 100, pp = 10 }
+"Dream Eater" = { type = "Psychic", category = "special", power = 100, accuracy = 100, pp = 15 }
+"Drill Peck" = { type = "Flying", category = "physical", power = 80, accuracy = 100, pp = 20 }
+"Dynamic Punch" = { type = "Fighting", category = "physical", power = 100, accuracy = 50, pp = 5 }
+"Earthquake" = { type = "Ground", category = "physical", power = 100, accuracy = 100, pp = 10 }
+"Egg Bomb" = { type = "Normal", category = "physical", power = 100, accuracy = 75, pp = 10 }
+"Ember" = { type = "Fire", category = "special", power = 40, accuracy = 100, pp = 25 }
+"Encore" = { type = "Normal", category = "status", accuracy = 100, pp = 5 }
+"Endure" = { type = "Normal", category = "status", pp = 10 }
+"Explosion" = { type = "Normal", category = "physical", power = 250, accuracy = 100, pp = 5 }
+"Extreme Speed" = { type = "Normal", category = "physical", power = 80, accuracy = 100, pp = 5 }
+"False Swipe" = { type = "Normal", category = "physical", power = 40, accuracy = 100, pp = 40 }
+"Feint Attack" = { type = "Dark", category = "special", power = 60, pp = 20 }
+"Fire Blast" = { type = "Fire", category = "special", power = 120, accuracy = 85, pp = 5 }
+"Fire Punch" = { type = "Fire", category = "special", power = 75, accuracy = 100, pp = 15 }
+"Fire Spin" = { type = "Fire", category = "special", power = 15, accuracy = 70, pp = 15 }
+"Fissure" = { type = "Ground", category = "physical", accuracy = 30, pp = 5 }
+"Flail" = { type = "Normal", category = "physical", accuracy = 100, pp = 15 }
+"Flame Wheel" = { type = "Fire", category = "special", power = 60, accuracy = 100, pp = 25 }
+"Flamethrower" = { type = "Fire", category = "special", power = 95, accuracy = 100, pp = 15 }
+"Flash" = { type = "Normal", category = "status", accuracy = 70, pp = 20 }
+"Fly" = { type = "Flying", category = "physical", power = 70, accuracy = 95, pp = 15 }
+"Focus Energy" = { type = "Normal", category = "status", pp = 30 }
+"Foresight" = { type = "Normal", category = "status", accuracy = 100, pp = 40 }
+"Frustration" = { type = "Normal", category = "physical", accuracy = 100, pp = 20 }
+"Fury Attack" = { type = "Normal", category = "physical", power = 15, accuracy = 85, pp = 20 }
+"Fury Cutter" = { type = "Bug", category = "physical", power = 10, accuracy = 95, pp = 20 }
+"Fury Swipes" = { type = "Normal", category = "physical", power = 18, accuracy = 80, pp = 15 }
+"Future Sight" = { type = "Psychic", category = "special", power = 80, accuracy = 90, pp = 15 }
+"Giga Drain" = { type = "Grass", category = "special", power = 60, accuracy = 100, pp = 5 }
+"Glare" = { type = "Normal", category = "status", accuracy = 75, pp = 30 }
+"Growl" = { type = "Normal", category = "status", accuracy = 100, pp = 40 }
+"Growth" = { type = "Normal", category = "status", pp = 40 }
+"Guillotine" = { type = "Normal", category = "physical", accuracy = 30, pp = 5 }
+"Gust" = { type = "Flying", category = "physical", power = 40, accuracy = 100, pp = 35 }
+"Harden" = { type = "Normal", category = "status", pp = 30 }
+"Haze" = { type = "Ice", category = "status", pp = 30 }
+"Headbutt" = { type = "Normal", category = "physical", power = 70, accuracy = 100, pp = 15 }
+"Heal Bell" = { type = "Normal", category = "status", pp = 5 }
+"Hidden Power" = { type = "Normal", category = "physical", accuracy = 100, pp = 15 }
+"High Jump Kick" = { type = "Fighting", category = "physical", power = 85, accuracy = 90, pp = 20 }
+"Horn Attack" = { type = "Normal", category = "physical", power = 65, accuracy = 100, pp = 25 }
+"Horn Drill" = { type = "Normal", category = "physical", accuracy = 30, pp = 5 }
+"Hydro Pump" = { type = "Water", category = "special", power = 120, accuracy = 80, pp = 5 }
+"Hyper Beam" = { type = "Normal", category = "physical", power = 150, accuracy = 90, pp = 5 }
+"Hyper Fang" = { type = "Normal", category = "physical", power = 80, accuracy = 90, pp = 15 }
+"Hypnosis" = { type = "Psychic", category = "status", accuracy = 60, pp = 20 }
+"Ice Beam" = { type = "Ice", category = "special", power = 95, accuracy = 100, pp = 10 }
+"Ice Punch" = { type = "Ice", category = "special", power = 75, accuracy = 100, pp = 15 }
+"Icy Wind" = { type = "Ice", category = "special", power = 55, accuracy = 95, pp = 15 }
+"Iron Tail" = { type = "Steel", category = "physical", power = 100, accuracy = 75, pp = 15 }
+"Jump Kick" = { type = "Fighting", category = "physical", power = 70, accuracy = 95, pp = 25 }
+"Karate Chop" = { type = "Fighting", category = "physical", power = 50, accuracy = 100, pp = 25 }
+"Kinesis" = { type = "Psychic", category = "status", accuracy = 80, pp = 15 }
+"Leech Life" = { type = "Bug", category = "physical", power = 20, accuracy = 100, pp = 15 }
+"Leech Seed" = { type = "Grass", category = "status", accuracy = 90, pp = 10 }
+"Leer" = { type = "Normal", category = "status", accuracy = 100, pp = 30 }
+"Lick" = { type = "Ghost", category = "physical", power = 20, accuracy = 100, pp = 30 }
+"Light Screen" = { type = "Psychic", category = "status", pp = 30 }
+"Lock-On" = { type = "Normal", category = "status", accuracy = 100, pp = 5 }
+"Lovely Kiss" = { type = "Normal", category = "status", accuracy = 75, pp = 10 }
+"Low Kick" = { type = "Fighting", category = "physical", power = 50, accuracy = 90, pp = 20 }
+"Mach Punch" = { type = "Fighting", category = "physical", power = 40, accuracy = 100, pp = 30 }
+"Magnitude" = { type = "Ground", category = "physical", accuracy = 100, pp = 30 }
+"Mean Look" = { type = "Normal", category = "status", pp = 5 }
+"Meditate" = { type = "Psychic", category = "status", pp = 40 }
+"Mega Drain" = { type = "Grass", category = "special", power = 40, accuracy = 100, pp = 10 }
+"Mega Kick" = { type = "Normal", category = "physical", power = 120, accuracy = 75, pp = 5 }
+"Mega Punch" = { type = "Normal", category = "physical", power = 80, accuracy = 85, pp = 20 }
+"Megahorn" = { type = "Bug", category = "physical", power = 120, accuracy = 85, pp = 10 }
+"Metal Claw" = { type = "Steel", category = "physical", power = 50, accuracy = 95, pp = 35 }
+"Metronome" = { type = "Normal", category = "status", pp = 10 }
+"Milk Drink" = { type = "Normal", category = "status", pp = 10 }
+"Mimic" = { type = "Normal", category = "status", accuracy = 100, pp = 10 }
+"Mind Reader" = { type = "Normal", category = "status", accuracy = 100, pp = 5 }
+"Minimize" = { type = "Normal", category = "status", pp = 20 }
+"Mirror Coat" = { type = "Psychic", category = "special", accuracy = 100, pp = 20 }
+"Mirror Move" = { type = "Flying", category = "status", pp = 20 }
+"Mist" = { type = "Ice", category = "status", pp = 30 }
+"Moonlight" = { type = "Normal", category = "status", pp = 5 }
+"Morning Sun" = { type = "Normal", category = "status", pp = 5 }
+"Mud-Slap" = { type = "Ground", category = "physical", power = 20, accuracy = 100, pp = 10 }
+"Night Shade" = { type = "Ghost", category = "physical", accuracy = 100, pp = 15 }
+"Nightmare" = { type = "Ghost", category = "status", pp = 15 }
+"Octazooka" = { type = "Water", category = "special", power = 65, accuracy = 85, pp = 10 }
+"Outrage" = { type = "Dragon", category = "special", power = 90, accuracy = 100, pp = 15 }
+"Pain Split" = { type = "Normal", category = "status", accuracy = 100, pp = 20 }
+"Pay Day" = { type = "Normal", category = "physical", power = 40, accuracy = 100, pp = 20 }
+"Peck" = { type = "Flying", category = "physical", power = 35, accuracy = 100, pp = 35 }
+"Perish Song" = { type = "Normal", category = "status", pp = 5 }
+"Petal Dance" = { type = "Grass", category = "special", power = 70, accuracy = 100, pp = 20 }
+"Pin Missile" = { type = "Bug", category = "physical", power = 14, accuracy = 85, pp = 20 }
+"Poison Gas" = { type = "Poison", category = "status", accuracy = 55, pp = 40 }
+"Poison Powder" = { type = "Poison", category = "status", accuracy = 75, pp = 35 }
+"Poison Sting" = { type = "Poison", category = "physical", power = 15, accuracy = 100, pp = 35 }
+"Pound" = { type = "Normal", category = "physical", power = 40, accuracy = 100, pp = 35 }
+"Powder Snow" = { type = "Ice", category = "special", power = 40, accuracy = 100, pp = 25 }
+"Present" = { type = "Normal", category = "physical", accuracy = 90, pp = 15 }
+"Protect" = { type = "Normal", category = "status", pp = 10 }
+"Psybeam" = { type = "Psychic", category = "special", power = 65, accuracy = 100, pp = 20 }
+"Psych Up" = { type = "Normal", category = "status", pp = 10 }
+"Psychic" = { type = "Psychic", category = "special", power = 90, accuracy = 100, pp = 10 }
+"Psywave" = { type = "Psychic", category = "special", accuracy = 80, pp = 15 }
+"Pursuit" = { type = "Dark", category = "special", power = 40, accuracy = 100, pp = 20 }
+"Quick Attack" = { type = "Normal", category = "physical", power = 40, accuracy = 100, pp = 30 }
+"Rage" = { type = "Normal", category = "physical", power = 20, accuracy = 100, pp = 20 }
+"Rain Dance" = { type = "Water", category = "status", pp = 5 }
+"Rapid Spin" = { type = "Normal", category = "physical", power = 20, accuracy = 100, pp = 40 }
+"Razor Leaf" = { type = "Grass", category = "special", power = 55, accuracy = 95, pp = 25 }
+"Razor Wind" = { type = "Normal", category = "physical", power = 80, accuracy = 75, pp = 10 }
+"Recover" = { type = "Normal", category = "status", pp = 20 }
+"Reflect" = { type = "Psychic", category = "status", pp = 20 }
+"Rest" = { type = "Psychic", category = "status", pp = 10 }
+"Return" = { type = "Normal", category = "physical", accuracy = 100, pp = 20 }
+"Reversal" = { type = "Fighting", category = "physical", accuracy = 100, pp = 15 }
+"Roar" = { type = "Normal", category = "status", accuracy = 100, pp = 20 }
+"Rock Slide" = { type = "Rock", category = "physical", power = 75, accuracy = 90, pp = 10 }
+"Rock Smash" = { type = "Fighting", category = "physical", power = 20, accuracy = 100, pp = 15 }
+"Rock Throw" = { type = "Rock", category = "physical", power = 50, accuracy = 90, pp = 15 }
+"Rolling Kick" = { type = "Fighting", category = "physical", power = 60, accuracy = 85, pp = 15 }
+"Rollout" = { type = "Rock", category = "physical", power = 30, accuracy = 90, pp = 20 }
+"Sacred Fire" = { type = "Fire", category = "special", power = 100, accuracy = 95, pp = 5 }
+"Safeguard" = { type = "Normal", category = "status", pp = 25 }
+"Sand Attack" = { type = "Ground", category = "status", accuracy = 100, pp = 15 }
+"Sandstorm" = { type = "Rock", category = "status", pp = 10 }
+"Scary Face" = { type = "Normal", category = "status", accuracy = 90, pp = 10 }
+"Scratch" = { type = "Normal", category = "physical", power = 40, accuracy = 100, pp = 35 }
+"Screech" = { type = "Normal", category = "status", accuracy = 85, pp = 40 }
+"Seismic Toss" = { type = "Fighting", category = "physical", accuracy = 100, pp = 20 }
+"Self-Destruct" = { type = "Normal", category = "physical", power = 200, accuracy = 100, pp = 5 }
+"Shadow Ball" = { type = "Ghost", category = "physical", power = 80, accuracy = 100, pp = 15 }
+"Sharpen" = { type = "Normal", category = "status", pp = 30 }
+"Sing" = { type = "Normal", category = "status", accuracy = 55, pp = 15 }
+"Sketch" = { type = "Normal", category = "status", pp = 1 }
+"Skull Bash" = { type = "Normal", category = "physical", power = 100, accuracy = 100, pp = 15 }
+"Sky Attack" = { type = "Flying", category = "physical", power = 140, accuracy = 90, pp = 5 }
+"Slam" = { type = "Normal", category = "physical", power = 80, accuracy = 75, pp = 20 }
+"Slash" = { type = "Normal", category = "physical", power = 70, accuracy = 100, pp = 20 }
+"Sleep Powder" = { type = "Grass", category = "status", accuracy = 75, pp = 15 }
+"Sleep Talk" = { type = "Normal", category = "status", pp = 10 }
+"Sludge Bomb" = { type = "Poison", category = "physical", power = 90, accuracy = 100, pp = 10 }
+"Sludge" = { type = "Poison", category = "physical", power = 65, accuracy = 100, pp = 20 }
+"Smog" = { type = "Poison", category = "physical", power = 20, accuracy = 70, pp = 20 }
+"Smokescreen" = { type = "Normal", category = "status", accuracy = 100, pp = 20 }
+"Snore" = { type = "Normal", category = "physical", power = 40, accuracy = 100, pp = 15 }
+"Soft-Boiled" = { type = "Normal", category = "status", pp = 10 }
+"Solar Beam" = { type = "Grass", category = "special", power = 120, accuracy = 100, pp = 10 }
+"Sonic Boom" = { type = "Normal", category = "physical", accuracy = 90, pp = 20 }
+"Spark" = { type = "Electric", category = "special", power = 65, accuracy = 100, pp = 20 }
+"Spider Web" = { type = "Bug", category = "status", pp = 10 }
+"Spike Cannon" = { type = "Normal", category = "physical", power = 20, accuracy = 100, pp = 15 }
+"Spikes" = { type = "Ground", category = "status", pp = 20 }
+"Spite" = { type = "Ghost", category = "status", accuracy = 100, pp = 10 }
+"Splash" = { type = "Normal", category = "status", pp = 40 }
+"Spore" = { type = "Grass", category = "status", accuracy = 100, pp = 15 }
+"Steel Wing" = { type = "Steel", category = "physical", power = 70, accuracy = 90, pp = 25 }
+"Stomp" = { type = "Normal", category = "physical", power = 65, accuracy = 100, pp = 20 }
+"Strength" = { type = "Normal", category = "physical", power = 80, accuracy = 100, pp = 15 }
+"String Shot" = { type = "Bug", category = "status", accuracy = 95, pp = 40 }
+"Struggle" = { type = "Normal", category = "physical", power = 50, accuracy = 100, pp = 1 }
+"Stun Spore" = { type = "Grass", category = "status", accuracy = 75, pp = 30 }
+"Submission" = { type = "Fighting", category = "physical", power = 80, accuracy = 80, pp = 25 }
+"Substitute" = { type = "Normal", category = "status", pp = 10 }
+"Sunny Day" = { type = "Fire", category = "status", pp = 5 }
+"Super Fang" = { type = "Normal", category = "physical", accuracy = 90, pp = 10 }
+"Supersonic" = { type = "Normal", category = "status", accuracy = 55, pp = 20 }
+"Surf" = { type = "Water", category = "special", power = 95, accuracy = 100, pp = 15 }
+"Swagger" = { type = "Normal", category = "status", accuracy = 90, pp = 15 }
+"Sweet Kiss" = { type = "Normal", category = "status", accuracy = 75, pp = 10 }
+"Sweet Scent" = { type = "Normal", category = "status", accuracy = 100, pp = 20 }
+"Swift" = { type = "Normal", category = "physical", power = 60, pp = 20 }
+"Swords Dance" = { type = "Normal", category = "status", pp = 30 }
+"Synthesis" = { type = "Grass", category = "status", pp = 5 }
+"Tackle" = { type = "Normal", category = "physical", power = 35, accuracy = 95, pp = 35 }
+"Tail Whip" = { type = "Normal", category = "status", accuracy = 100, pp = 30 }
+"Take Down" = { type = "Normal", category = "physical", power = 90, accuracy = 85, pp = 20 }
+"Teleport" = { type = "Psychic", category = "status", pp = 20 }
+"Thief" = { type = "Dark", category = "special", power = 40, accuracy = 100, pp = 10 }
+"Thrash" = { type = "Normal", category = "physical", power = 90, accuracy = 100, pp = 20 }
+"Thunder Punch" = { type = "Electric", category = "special", power = 75, accuracy = 100, pp = 15 }
+"Thunder Shock" = { type = "Electric", category = "special", power = 40, accuracy = 100, pp = 30 }
+"Thunder Wave" = { type = "Electric", category = "status", accuracy = 100, pp = 20 }
+"Thunder" = { type = "Electric", category = "special", power = 120, accuracy = 70, pp = 10 }
+"Thunderbolt" = { type = "Electric", category = "special", power = 95, accuracy = 100, pp = 15 }
+"Toxic" = { type = "Poison", category = "status", accuracy = 85, pp = 10 }
+"Transform" = { type = "Normal", category = "status", pp = 10 }
+"Tri Attack" = { type = "Normal", category = "physical", power = 80, accuracy = 100, pp = 10 }
+"Triple Kick" = { type = "Fighting", category = "physical", power = 10, accuracy = 90, pp = 10 }
+"Twineedle" = { type = "Bug", category = "physical", power = 25, accuracy = 100, pp = 20 }
+"Twister" = { type = "Dragon", category = "special", power = 40, accuracy = 100, pp = 20 }
+"Vine Whip" = { type = "Grass", category = "special", power = 35, accuracy = 100, pp = 10 }
+"Vise Grip" = { type = "Normal", category = "physical", power = 55, accuracy = 100, pp = 30 }
+"Vital Throw" = { type = "Fighting", category = "physical", power = 70, pp = 10 }
+"Water Gun" = { type = "Water", category = "special", power = 40, accuracy = 100, pp = 25 }
+"Waterfall" = { type = "Water", category = "special", power = 80, accuracy = 100, pp = 15 }
+"Whirlpool" = { type = "Water", category = "special", power = 15, accuracy = 70, pp = 15 }
+"Whirlwind" = { type = "Normal", category = "status", accuracy = 100, pp = 20 }
+"Wing Attack" = { type = "Flying", category = "physical", power = 60, accuracy = 100, pp = 35 }
+"Withdraw" = { type = "Water", category = "status", pp = 40 }
+"Wrap" = { type = "Normal", category = "physical", power = 15, accuracy = 85, pp = 20 }
+"Zap Cannon" = { type = "Electric", category = "special", power = 100, accuracy = 50, pp = 5 }
