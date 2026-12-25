@@ -244,7 +244,7 @@ small, .empty, footer.wrap, .page-intro p { color: var(--muted); }
 .quick-entry[data-state="alive"] { --encounter-accent: var(--success); }
 .quick-entry[data-state="fainted"] { --encounter-accent: var(--danger); }
 .quick-entry .species { background-color: color-mix(in srgb, var(--encounter-accent, var(--input)) 7%, var(--input)); }
-.entry.encounter:has(> .quick-entry[data-state="missed"]) > .entry-info { color: var(--muted); }
+.entry.encounter:has(> .quick-entry:is([data-state="missed"], [data-state="fainted"])) > .entry-info { color: var(--muted); }
 .quick-entry[data-state="missed"] .species:not(:focus) { background-color: color-mix(in srgb, var(--input), var(--bg)); }
 .quick-entry[data-state="missed"] .species:not(:focus)::placeholder { color: color-mix(in srgb, var(--muted) 75%, var(--bg)); }
 .quick-entry[data-state="fainted"] .encounter-action { color: var(--danger); }
