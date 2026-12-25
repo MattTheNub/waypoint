@@ -486,6 +486,22 @@ details[open] > summary .chevron { transform: translateY(-2px) rotate(135deg); }
 .lock-stop.endpoint .lock-waypoint::before { background: var(--muted); }
 .lock-waypoint small { display: block; font-weight: 400; }
 .trainer-route > li + li { margin-top: 6px; }
+.auto-heal-group {
+  position: relative;
+  padding-left: 17px;
+}
+.auto-heal-group::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 10px;
+  bottom: 16px;
+  width: 13px;
+  border: solid #a6d8f4;
+  border-width: 1px 0 1px 1px;
+  border-radius: 3px 0 0 3px;
+}
+.auto-heal-battles > li + li { margin-top: 6px; }
 .route-heal, .warning-row {
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr);
@@ -496,6 +512,10 @@ details[open] > summary .chevron { transform: translateY(-2px) rotate(135deg); }
   font-size: .875rem;
 }
 .route-heal { color: #a6d8f4; }
+.auto-heal-label {
+  grid-template-columns: 24px minmax(0, 1fr);
+  padding: 5px 6px 3px 0;
+}
 .warning-row { color: #e6c289; }
 .heal-icon, .warning-icon {
   display: grid;

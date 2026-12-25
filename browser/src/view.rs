@@ -1694,13 +1694,11 @@ fn write_route_step(
 	game: &Game,
 ) -> usize {
 	let escaped_id = escape(lock_id);
-	if let Some(healer) = stop.heal_after_each_battle {
-		let _ = write!(
-			html,
-			r#"<li class="route-heal"><span class="heal-icon">{}</span><span>{} heals your party after every battle</span></li>"#,
-			control_icon("heal"),
-			escape(healer),
-		);
+	let auto_heal = stop.heal_after_each_battle.filter(|_| {
+		!stop.trainers.is_empty() || !stop.forced_wild.is_empty()
+	});
+	if auto_heal.is_some() {
+		html.push_str(r#"<li class="auto-heal-group"><ol class="auto-heal-battles">"#);
 	}
 	for group in stop.trainers.chunk_by(|left, right| left.1 == right.1) {
 		let required = group[0].1;
@@ -1763,6 +1761,13 @@ fn write_route_step(
 			html,
 			r#"<li class="trainer"><details id="wild-{escaped_id}-{step_index}-{index}"><summary class="trainer-name"><span class="landmark"><span class="chevron" aria-hidden="true"></span>{heading}</span><span class="trainer-summary-end">{preview}{state}</span></summary>{}{calc}</details></li>"#,
 			opponents(&battle.team, game, Some(&battle.name))
+		);
+	}
+	if auto_heal.is_some() {
+		let _ = write!(
+			html,
+			r#"</ol><div class="route-heal auto-heal-label"><span class="heal-icon">{}</span><span>Auto-heal segment</span></div></li>"#,
+			control_icon("heal"),
 		);
 	}
 	if stop.forced_heal.is_some() {
