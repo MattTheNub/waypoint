@@ -78,6 +78,7 @@ impl Event {
 			"starter" => Method::Starter,
 			"static" => Method::Static,
 			"gift" => Method::Gift,
+			"hatched" => Method::Hatched,
 			_ => Method::Wild,
 		}
 	}

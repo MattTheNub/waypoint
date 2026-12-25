@@ -55,6 +55,7 @@ pub enum Method {
 	Wild,
 	Static,
 	Gift,
+	Hatched,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

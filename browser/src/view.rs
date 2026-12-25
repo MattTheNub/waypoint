@@ -182,6 +182,7 @@ fn method_label(method: Method) -> &'static str {
 		Method::Wild => "Wild encounter",
 		Method::Static => "Static encounter",
 		Method::Gift => "Gift",
+		Method::Hatched => "Hatched",
 	}
 }
 
@@ -705,6 +706,7 @@ impl<'a> EncounterFields<'a> {
 			Some(Method::Starter) => "starter",
 			Some(Method::Gift) => "gift",
 			Some(Method::Static) => "static",
+			Some(Method::Hatched) => "hatched",
 			_ if starter => "starter",
 			_ => "wild",
 		};
@@ -840,10 +842,15 @@ fn encounter_form(
 	let method = if starter {
 		r#"<input type="hidden" name="method" value="starter">"#.into()
 	} else {
-		let options = [("wild", "Wild"), ("static", "Static"), ("gift", "Gift")]
-			.into_iter()
-			.map(|(key, label)| option(key, label, fields.method == key))
-			.collect::<String>();
+		let options = [
+			("wild", "Wild"),
+			("static", "Static"),
+			("gift", "Gift"),
+			("hatched", "Hatched"),
+		]
+		.into_iter()
+		.map(|(key, label)| option(key, label, fields.method == key))
+		.collect::<String>();
 		format!(
 			r#"<select name="method" class="select encounter-method" aria-label="Encounter type for {name}">{options}</select>"#
 		)

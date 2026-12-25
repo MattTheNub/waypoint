@@ -732,12 +732,13 @@ const evolutionGame = {
 };
 const evolutionRun = {...run, revision: 2, encounters: {
   starter: {status: "caught", caught: {original: {species: "Mudkip", nickname: "Marsh"}, method: "starter"}},
-  "route-101": {status: "caught", caught: {original: {species: "Wurmple", nickname: "Fern"}, method: "wild"}},
+  "route-101": {status: "caught", caught: {original: {species: "Wurmple", nickname: "Fern"}, method: "hatched"}},
 }};
 evolutionTracker.reply("/api/runs", [{id: 1, game_id: run.game_id}]);
 evolutionTracker.reply("/api/games", [{id: game.id, name: game.name}]);
 evolutionTracker.reply("/api/runs/1", {id: 1, run: evolutionRun, summary});
 evolutionTracker.reply("/api/games/emerald", evolutionGame);
+assert.match(evolutionTracker.html, /<option value="hatched" selected>Hatched<\/option>/);
 assert.match(evolutionTracker.html, /data-command="evolve" data-value="starter">Evolve/);
 evolutionTracker.event("evolve", "starter");
 evolutionTracker.event("evolve", "starter");
@@ -749,6 +750,7 @@ evolutionTracker.reply("/api/runs/1", {id: 1, run: evolutionRun, summary}, {
 assert.match(evolutionTracker.html, /value="Marshtomp"/);
 assert.match(evolutionTracker.html, /data-command="undo_evolution" data-value="starter"/);
 evolutionTracker.event("mode", "box");
+assert.match(evolutionTracker.html, /Hatched/);
 assert.match(evolutionTracker.html, /Marsh \(Marshtomp\)/);
 evolutionTracker.event("evolve", "route-101");
 assert.match(evolutionTracker.modal, /Evolve Fern \(Wurmple\)/);
