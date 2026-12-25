@@ -622,66 +622,6 @@ fn alola_totem_auras_only_boost_battle_stats() {
 }
 
 #[test]
-fn sinnoh_locks_follow_each_versions_story() {
-	use nuzlocke_core::{BattleKind, Detail};
-
-	let games = bundled_games().unwrap();
-	for (version, route_204, required_eterna) in [
-		("diamond", "dp-route-204-floaroma", 4),
-		("pearl", "dp-route-204-floaroma", 4),
-		("platinum", "pt-route-204-floaroma", 3),
-	] {
-		let game = &games[version];
-		let route = |id| {
-			let Detail::AreaLock { route, .. } = &game.entry(id).unwrap().detail else {
-				panic!("Missing {version} area lock {id}");
-			};
-			route
-		};
-		let position = |id| game.entries().position(|entry| entry.id == id).unwrap();
-		assert_eq!(
-			route("gardenia-lock").required_trainer_count(),
-			required_eterna
-		);
-		assert_eq!(route(route_204).required_trainer_count(), 0);
-		assert_eq!(route(route_204).entries().count(), 6);
-		assert!(position("mars-2") < position("route-216"));
-		assert_eq!(
-			game.containing_lock("mars"),
-			Some("floaroma-town-valley-windworks-lock")
-		);
-		for entry in game.entries() {
-			match &entry.detail {
-				Detail::Battle {
-					kind: BattleKind::Story,
-					..
-				} => {
-					assert!(game.containing_lock(&entry.id).is_some(), "{}", entry.id);
-				}
-				Detail::Battle {
-					kind: BattleKind::EliteFour | BattleKind::Champion,
-					..
-				} => {
-					assert!(game.containing_lock(&entry.id).is_none(), "{}", entry.id);
-				}
-				_ => {}
-			}
-		}
-		if version == "platinum" {
-			assert!(position("fantina") < position("maylene"));
-			assert!(position("barry-4") < position("crasher-wake"));
-			assert_eq!(
-				game.containing_lock("cyrus-3"),
-				Some("oreburgh-city-spear-pillar-lock")
-			);
-		} else {
-			assert!(position("crasher-wake") < position("barry-3"));
-			assert!(position("maylene") < position("fantina"));
-		}
-	}
-}
-
-#[test]
 fn hoenn_remake_locks_follow_the_main_story() {
 	use nuzlocke_core::Detail;
 

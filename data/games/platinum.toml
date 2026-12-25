@@ -378,16 +378,14 @@ suggestions = ["Geodude", "Machop", "Kricketot", "Ponyta", "Zubat", "Stantler", 
 
 [[stages.entries]]
 id = "pt-jubilife-galactic"
-type = "area_lock"
-start = "Jubilife City Pokémon Center"
-end = "Jubilife City Pokémon Center"
-
-[[stages.entries.steps]]
-name = "Jubilife City"
-trainers = [
-  { name = "Galactic Grunt", location = "Jubilife City", team = [{ species = "Stunky", level = 11, ability = "Stench", moves = ["Focus Energy", "Poison Gas", "Screech", "Fury Swipes"], stats = [34, 16, 15, 14, 14, 23], nature = 10 }], required = true, sprite = "/trainer-portraits.png#599" },
-  { name = "Galactic Grunt", location = "Jubilife City", team = [{ species = "Glameow", level = 11, ability = "Limber", moves = ["Fake Out", "Scratch", "Growl"], stats = [31, 17, 14, 15, 11, 23], nature = 19 }], required = true, sprite = "/trainer-portraits.png#599" },
-]
+type = "battle"
+format = "multi"
+name = "Galactic Grunts"
+location = "Jubilife City"
+kind = "story"
+specialty = ""
+team = [{ species = "Stunky", level = 11, ability = "Stench", moves = ["Focus Energy", "Poison Gas", "Screech", "Fury Swipes"], stats = [34, 16, 15, 14, 14, 23], nature = 10 }, { species = "Glameow", level = 11, ability = "Limber", moves = ["Fake Out", "Scratch", "Growl"], stats = [31, 17, 14, 15, 11, 23], nature = 19 }]
+sprite = "/trainer-portraits.png#599"
 
 [[stages.entries]]
 id = "pt-route-204-floaroma"
@@ -440,12 +438,24 @@ trainers = [
   { name = "Galactic Grunt", location = "Valley Windworks", team = [{ species = "Glameow", level = 13, ability = "Limber", moves = ["Fake Out", "Scratch", "Growl", "Hypnosis"], stats = [36, 19, 17, 16, 13, 27], nature = 9 }], required = true, sprite = "/trainer-portraits.png#599" },
 ]
 
+[[stages.entries]]
+id = "pt-floaroma-meadow-grunts"
+type = "area_lock"
+start = "Floaroma Town Pokémon Center"
+end = "Floaroma Town Pokémon Center"
+
 [[stages.entries.steps]]
 name = "Floaroma Meadow"
 trainers = [
   { name = "Galactic Grunt", location = "Floaroma Meadow", team = [{ species = "Stunky", level = 13, ability = "Stench", moves = ["Focus Energy", "Poison Gas", "Screech", "Fury Swipes"], stats = [39, 21, 15, 15, 15, 26], nature = 11 }], required = true, sprite = "/trainer-portraits.png#599" },
   { warning_before = "No party change", name = "Galactic Grunt", location = "Floaroma Meadow", team = [{ species = "Zubat", level = 11, ability = "Inner Focus", moves = ["Leech Life", "Supersonic", "Astonish"], stats = [29, 14, 10, 11, 14, 17], nature = 21 }, { species = "Zubat", level = 11, ability = "Inner Focus", moves = ["Leech Life", "Supersonic", "Astonish"], stats = [29, 14, 10, 11, 14, 17], nature = 21 }], required = true, sprite = "/trainer-portraits.png#599" },
 ]
+
+[[stages.entries]]
+id = "pt-windworks-interior"
+type = "area_lock"
+start = "Floaroma Town Pokémon Center"
+end = "Floaroma Town Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Valley Windworks"
@@ -568,7 +578,7 @@ name = "Gardenia"
 location = "Eterna Gym"
 kind = "gym"
 specialty = "Grass"
-team = [{ species = "Turtwig", level = 20, ability = "Overgrow", moves = ["Razor Leaf", "Grass Knot", "Sunny Day", "Reflect"] }, { species = "Cherubi", level = 20, ability = "Flower Gift", moves = ["Grass Knot", "Leech Seed", "Magical Leaf", "Safeguard"] }, { species = "Roserade", level = 22, ability = "Natural Cure", item = "Sitrus Berry", moves = ["Magical Leaf", "Grass Knot", "Stun Spore", "Poison Sting"] }]
+team = [{ species = "Turtwig", level = 20, ability = "Overgrow", moves = ["Razor Leaf", "Grass Knot", "Sunny Day", "Reflect"], stats = [53, 33, 31, 24, 28, 18], nature = 24, ivs = [6, 6, 6, 6, 6, 6] }, { species = "Cherrim", level = 20, ability = "Flower Gift", moves = ["Grass Knot", "Leech Seed", "Magical Leaf", "Safeguard"], stats = [59, 30, 37, 41, 33, 40], nature = 9, ivs = [6, 6, 6, 6, 6, 6] }, { species = "Roserade", level = 22, ability = "Natural Cure", item = "Sitrus Berry", moves = ["Magical Leaf", "Grass Knot", "Stun Spore", "Poison Sting"], stats = [59, 37, 30, 61, 46, 49], nature = 14, ivs = [6, 6, 6, 6, 6, 6] }]
 sprite = "/trainer-portraits.png#260"
 badge = { name = "Forest Badge", icon = [267, 172, 16, 16] }
 
@@ -636,6 +646,16 @@ trainers = [
   { name = "Cyclist Ryan", location = "Route 206", team = [{ species = "Shinx", level = 21, ability = "Rivalry", moves = ["Charge", "Spark", "Bite", "Roar"], stats = [49, 35, 19, 21, 17, 23], nature = 4 }], sprite = "/trainer-portraits.png#549" },
   { name = "Cyclist Rachel", location = "Route 206", team = [{ species = "Ponyta", level = 20, ability = "Run Away", moves = ["Tail Whip", "Ember", "Flame Wheel", "Stomp"], stats = [50, 39, 27, 31, 31, 41], nature = 18 }, { species = "Shinx", level = 18, ability = "Rivalry", moves = ["Leer", "Charge", "Spark", "Bite"], stats = [44, 30, 17, 17, 17, 21], nature = 3 }], sprite = "/trainer-portraits.png#550" },
   { name = "Cyclist Kayla", location = "Route 206", team = [{ species = "Pikachu", level = 21, ability = "Static", moves = ["Thunder Wave", "Quick Attack", "Double Team", "Slam"], stats = [45, 25, 17, 28, 21, 42], nature = 15 }], sprite = "/trainer-portraits.png#550" },
+]
+
+[[stages.entries.steps]]
+name = "Route 207"
+trainers = [
+  { name = "Youngster Austin", location = "Route 207", team = [{ species = "Buizel", level = 18, ability = "Swift Swim", moves = ["Quick Attack", "Water Gun", "Pursuit", "Swift"], stats = [47, 25, 18, 26, 15, 35], nature = 5, ivs = [0, 0, 0, 0, 0, 0] }, { species = "Luxio", level = 18, ability = "Rivalry", moves = ["Leer", "Charge", "Spark", "Bite"], stats = [49, 35, 22, 26, 22, 26], nature = 18, ivs = [0, 0, 0, 0, 0, 0] }, { species = "Gligar", level = 21, ability = "Hyper Cutter", moves = ["Harden", "Knock Off", "Quick Attack", "Fury Cutter"], stats = [58, 39, 49, 19, 28, 40], nature = 4, ivs = [0, 0, 0, 0, 0, 0] }], sprite = "/trainer-portraits.png#557" },
+  { name = "Camper Anthony & Picnicker Lauren", location = "Route 207", format = "double", required = true, team = [{ species = "Chimchar", level = 22, ability = "Blaze", moves = ["Ember", "Taunt", "Fury Swipes", "Flame Wheel"], stats = [51, 30, 24, 27, 26, 31], nature = 23, ivs = [0, 0, 0, 0, 0, 0] }, { species = "Pachirisu", level = 22, ability = "Run Away", moves = ["Spark", "Quick Attack", "Charm"], stats = [58, 21, 38, 24, 44, 46], nature = 5, ivs = [0, 0, 0, 0, 0, 0] }], sprite = "/trainer-portraits.png#574" },
+  { name = "Hiker Kevin", location = "Route 207", team = [{ species = "Geodude", level = 17, ability = "Rock Head", moves = ["Mud Sport", "Rock Polish", "Rock Throw", "Magnitude"], stats = [40, 32, 42, 13, 15, 11], nature = 8, ivs = [0, 0, 0, 0, 0, 0] }, { species = "Geodude", level = 17, ability = "Rock Head", moves = ["Mud Sport", "Rock Polish", "Rock Throw", "Magnitude"], stats = [40, 32, 42, 13, 15, 11], nature = 8, ivs = [0, 0, 0, 0, 0, 0] }, { species = "Onix", level = 19, ability = "Rock Head", moves = ["Screech", "Rock Throw", "Rage", "Rock Tomb"], stats = [42, 22, 71, 14, 22, 31], nature = 8, ivs = [0, 0, 0, 0, 0, 0] }, { species = "Geodude", level = 19, ability = "Rock Head", moves = ["Rock Polish", "Rock Throw", "Magnitude", "Self-Destruct"], stats = [44, 35, 43, 16, 17, 10], nature = 22, ivs = [0, 0, 0, 0, 0, 0] }], sprite = "/trainer-portraits.png#602" },
+  { name = "Hiker Justin", location = "Route 207", team = [{ species = "Geodude", level = 20, ability = "Rock Head", moves = ["Rock Polish", "Rock Throw", "Magnitude", "Self-Destruct"], stats = [46, 37, 49, 15, 17, 13], nature = 8, ivs = [0, 0, 0, 0, 0, 0] }, { species = "Nosepass", level = 20, ability = "Sturdy", moves = ["Tackle", "Harden", "Rock Throw", "Block"], stats = [42, 23, 59, 23, 41, 17], nature = 12, ivs = [0, 0, 0, 0, 0, 0] }], sprite = "/trainer-portraits.png#602" },
+  { name = "Battle Girl Helen", location = "Route 207", team = [{ species = "Machop", level = 21, ability = "Guts", moves = ["Focus Energy", "Karate Chop", "Foresight", "Seismic Toss"], stats = [60, 42, 23, 20, 20, 20], nature = 1, ivs = [2, 2, 2, 2, 2, 2] }, { species = "Meditite", level = 21, ability = "Pure Power", moves = ["Confusion", "Detect", "Hidden Power", "Mind Reader"], stats = [44, 22, 28, 22, 28, 30], nature = 12, ivs = [2, 2, 2, 2, 2, 2] }], sprite = "/trainer-portraits.png#547" },
 ]
 
 [[stages.entries.steps]]
@@ -874,16 +894,14 @@ badge = { name = "Cobble Badge", icon = [267, 148, 16, 16] }
 
 [[stages.entries]]
 id = "pt-veilstone-warehouse"
-type = "area_lock"
-start = "Veilstone City Pokémon Center"
-end = "Veilstone City Pokémon Center"
-
-[[stages.entries.steps]]
-name = "Galactic Warehouse"
-trainers = [
-  { name = "Galactic Grunt", location = "Galactic Warehouse", team = [{ species = "Zubat", level = 24, ability = "Inner Focus", moves = ["Astonish", "Bite", "Wing Attack", "Confuse Ray"], stats = [53, 24, 22, 20, 26, 32], nature = 20 }, { species = "Stunky", level = 26, ability = "Stench", moves = ["Fury Swipes", "Smokescreen", "Feint", "Slash"], stats = [69, 34, 30, 27, 27, 48], nature = 10 }], required = true, sprite = "/trainer-portraits.png#599" },
-  { name = "Galactic Grunt", location = "Galactic Warehouse", team = [{ species = "Zubat", level = 24, ability = "Inner Focus", moves = ["Astonish", "Bite", "Wing Attack", "Confuse Ray"], stats = [53, 27, 22, 22, 24, 28], nature = 17 }, { species = "Croagunk", level = 26, ability = "Anticipation", moves = ["Pursuit", "Feint Attack", "Revenge", "Swagger"], stats = [61, 37, 23, 37, 26, 34], nature = 11 }], required = true, sprite = "/trainer-portraits.png#599" },
-]
+type = "battle"
+format = "multi"
+name = "Galactic Grunts"
+location = "Veilstone City"
+kind = "story"
+specialty = ""
+team = [{ species = "Zubat", level = 24, ability = "Inner Focus", moves = ["Astonish", "Bite", "Wing Attack", "Confuse Ray"], stats = [53, 24, 22, 20, 26, 32], nature = 20 }, { species = "Stunky", level = 26, ability = "Stench", moves = ["Fury Swipes", "Smokescreen", "Feint", "Slash"], stats = [69, 34, 30, 27, 27, 48], nature = 10 }, { species = "Zubat", level = 24, ability = "Inner Focus", moves = ["Astonish", "Bite", "Wing Attack", "Confuse Ray"], stats = [53, 27, 22, 22, 24, 28], nature = 17 }, { species = "Croagunk", level = 26, ability = "Anticipation", moves = ["Pursuit", "Feint Attack", "Revenge", "Swagger"], stats = [61, 37, 23, 37, 26, 34], nature = 11 }]
+sprite = "/trainer-portraits.png#599"
 
 [[stages]]
 name = "Fen Badge"
@@ -966,18 +984,6 @@ type = "encounter"
 name = "Great Marsh"
 area = "Great Marsh"
 suggestions = ["Wooper", "Bibarel", "Noctowl", "Quagsire", "Tropius", "Tangela", "Yanma", "Arbok", "Magikarp", "Barboach", "Carvanha", "Gyarados", "Whiscash", "Hoothoot", "Paras", "Exeggcute", "Kangaskhan", "Shroomish", "Roselia", "Gulpin", "Kecleon", "Staravia", "Skorupi", "Drapion", "Croagunk", "Toxicroak", "Carnivine"]
-
-[[stages.entries]]
-id = "pt-barry-pastoria-gym"
-type = "area_lock"
-start = "Pastoria City Pokémon Center"
-end = "Pastoria City Pokémon Center"
-
-[[stages.entries.steps]]
-name = "Pastoria City"
-trainers = [
-  { name = "Barry", location = "Pastoria City", team = [{ species = "Staravia", level = 34, ability = "Intimidate", moves = ["Wing Attack", "Quick Attack", "Endeavor", "Double Team"], stats = [84, 59, 42, 35, 35, 62], nature = 24 }, { species = "Buizel", level = 32, ability = "Swift Swim", moves = ["Aqua Jet", "Quick Attack", "Pursuit", "Growl"], stats = [80, 49, 27, 50, 27, 62], nature = 16 }, { species = "Roselia", level = 32, ability = "Natural Cure", moves = ["Mega Drain", "Poison Sting", "Leech Seed", "Magical Leaf"], stats = [76, 50, 36, 71, 59, 44], nature = 2 }, { species = "Monferno", level = 36, ability = "Blaze", moves = ["Flame Wheel", "Mach Punch", "Fury Swipes", "Leer"], stats = [95, 57, 45, 64, 45, 72], nature = 10 }], battle = "barry-4", required = true, sprite = "/trainer-portraits.png#192", starter_teams = { Chimchar = [{ species = "Staravia", level = 34, ability = "Intimidate", moves = ["Wing Attack", "Quick Attack", "Endeavor", "Double Team"], stats = [84, 59, 42, 35, 35, 62], nature = 18 }, { species = "Roselia", level = 32, ability = "Natural Cure", moves = ["Mega Drain", "Poison Sting", "Leech Seed", "Magical Leaf"], stats = [76, 46, 32, 71, 64, 49], nature = 21 }, { species = "Ponyta", level = 32, ability = "Run Away", moves = ["Ember", "Stomp", "Tail Whip", "Growl"], stats = [76, 62, 43, 49, 49, 65], nature = 6 }, { species = "Prinplup", level = 36, ability = "Torrent", moves = ["Bubble Beam", "Peck", "Metal Claw", "Growl"], stats = [95, 55, 57, 66, 62, 44], nature = 24 }], Piplup = [{ species = "Staravia", level = 34, ability = "Intimidate", moves = ["Wing Attack", "Quick Attack", "Endeavor", "Double Team"], stats = [84, 59, 42, 35, 31, 68], nature = 14 }, { species = "Buizel", level = 32, ability = "Swift Swim", moves = ["Aqua Jet", "Quick Attack", "Pursuit", "Growl"], stats = [80, 49, 27, 50, 27, 62], nature = 16 }, { species = "Ponyta", level = 32, ability = "Run Away", moves = ["Ember", "Stomp", "Tail Whip", "Growl"], stats = [76, 62, 43, 49, 49, 65], nature = 12 }, { species = "Grotle", level = 36, ability = "Overgrow", moves = ["Razor Leaf", "Bite", "Mega Drain", "Withdraw"], stats = [103, 72, 69, 47, 55, 34], nature = 6 }], Turtwig = [{ species = "Staravia", level = 34, ability = "Intimidate", moves = ["Wing Attack", "Quick Attack", "Endeavor", "Double Team"], stats = [84, 59, 42, 35, 35, 62], nature = 24 }, { species = "Buizel", level = 32, ability = "Swift Swim", moves = ["Aqua Jet", "Quick Attack", "Pursuit", "Growl"], stats = [80, 49, 27, 50, 27, 62], nature = 16 }, { species = "Roselia", level = 32, ability = "Natural Cure", moves = ["Mega Drain", "Poison Sting", "Leech Seed", "Magical Leaf"], stats = [76, 50, 36, 71, 59, 44], nature = 2 }, { species = "Monferno", level = 36, ability = "Blaze", moves = ["Flame Wheel", "Mach Punch", "Fury Swipes", "Leer"], stats = [95, 57, 45, 64, 45, 72], nature = 10 }] } },
-]
 
 [[stages.entries]]
 id = "barry-4"
@@ -1085,22 +1091,14 @@ trainers = [
 ]
 
 [[stages.entries]]
-id = "pt-celestic-ruins"
-type = "area_lock"
-start = "Celestic Town Pokémon Center"
-end = "Celestic Town Pokémon Center"
-
-[[stages.entries.steps]]
-name = "Celestic Town"
-trainers = [
-  { name = "Galactic Grunt", location = "Celestic Town", team = [{ species = "Houndour", level = 32, ability = "Early Bird", moves = ["Bite", "Odor Sleuth", "Beat Up", "Fire Fang"], stats = [71, 44, 25, 57, 40, 42], nature = 22 }, { species = "Golbat", level = 30, ability = "Inner Focus", moves = ["Bite", "Wing Attack", "Confuse Ray", "Air Cutter"], stats = [85, 53, 51, 44, 50, 53], nature = 7 }], required = true, sprite = "/trainer-portraits.png#599" },
-]
-
-[[stages.entries.steps]]
-name = "Celestic Ruins"
-trainers = [
-  { name = "Cyrus", location = "Celestic Ruins", team = [{ species = "Sneasel", level = 34, ability = "Inner Focus", moves = ["Slash", "Ice Punch", "Quick Attack", "Screech"], stats = [91, 79, 57, 39, 66, 83], nature = 7 }, { species = "Golbat", level = 34, ability = "Inner Focus", moves = ["Poison Fang", "Air Cutter", "Bite", "Supersonic"], stats = [105, 69, 62, 64, 66, 68], nature = 17 }, { species = "Murkrow", level = 36, ability = "Insomnia", item = "Sitrus Berry", moves = ["Drill Peck", "Night Shade", "Astonish", "Feint Attack"], stats = [100, 77, 50, 69, 46, 81], nature = 8 }], battle = "cyrus", required = true, sprite = "/trainer-portraits.png#241", bag_items = [{ name = "Hyper Potion", count = 1 }] },
-]
+id = "pt-celestic-grunt"
+type = "battle"
+name = "Galactic Grunt"
+location = "Celestic Town"
+kind = "story"
+specialty = ""
+team = [{ species = "Houndour", level = 32, ability = "Early Bird", moves = ["Bite", "Odor Sleuth", "Beat Up", "Fire Fang"], stats = [71, 44, 25, 57, 40, 42], nature = 22 }, { species = "Golbat", level = 30, ability = "Inner Focus", moves = ["Bite", "Wing Attack", "Confuse Ray", "Air Cutter"], stats = [85, 53, 51, 44, 50, 53], nature = 7 }]
+sprite = "/trainer-portraits.png#599"
 
 [[stages.entries]]
 id = "celestic-town"
@@ -1113,7 +1111,7 @@ suggestions = ["Psyduck", "Golduck", "Magikarp", "Goldeen", "Corphish", "Gyarado
 id = "cyrus"
 type = "battle"
 name = "Cyrus"
-location = "Celestic Town"
+location = "Celestic Ruins"
 kind = "story"
 specialty = ""
 team = [{ species = "Sneasel", level = 34, ability = "Inner Focus", moves = ["Slash", "Ice Punch", "Quick Attack", "Screech"], stats = [91, 79, 57, 39, 66, 83], nature = 7 }, { species = "Golbat", level = 34, ability = "Inner Focus", moves = ["Poison Fang", "Air Cutter", "Bite", "Supersonic"], stats = [105, 69, 62, 64, 66, 68], nature = 17 }, { species = "Murkrow", level = 36, ability = "Insomnia", item = "Sitrus Berry", moves = ["Drill Peck", "Night Shade", "Astonish", "Feint Attack"], stats = [100, 77, 50, 69, 46, 81], nature = 8 }]
@@ -1169,18 +1167,6 @@ type = "encounter"
 name = "Route 218"
 area = "Route 218"
 suggestions = ["Gastrodon", "Floatzel", "Chatot", "Mr. Mime", "Voltorb", "Tentacool", "Shellos", "Tentacruel", "Magikarp", "Finneon", "Gyarados", "Lumineon", "Aipom", "Heracross", "Wurmple", "Burmy", "Combee", "Cherubi", "Munchlax"]
-
-[[stages.entries]]
-id = "pt-barry-canalave"
-type = "area_lock"
-start = "Canalave City Pokémon Center"
-end = "Canalave City Pokémon Center"
-
-[[stages.entries.steps]]
-name = "Canalave City"
-trainers = [
-  { name = "Barry", location = "Canalave City", team = [{ species = "Staraptor", level = 36, ability = "Intimidate", moves = ["Aerial Ace", "Take Down", "Quick Attack", "Double Team"], stats = [111, 95, 59, 45, 45, 81], nature = 18 }, { species = "Floatzel", level = 35, ability = "Swift Swim", moves = ["Aqua Jet", "Pursuit", "Quick Attack", "Swift"], stats = [108, 73, 47, 68, 48, 89], nature = 20 }, { species = "Heracross", level = 37, ability = "Swarm", moves = ["Brick Break", "Aerial Ace", "Night Slash", "Horn Attack"], stats = [110, 101, 57, 39, 79, 79], nature = 11 }, { species = "Roserade", level = 35, ability = "Natural Cure", moves = ["Giga Drain", "Toxic Spikes", "Leech Seed", "Grass Whistle"], stats = [91, 52, 47, 96, 90, 72], nature = 20 }, { species = "Infernape", level = 38, ability = "Blaze", moves = ["Brick Break", "Flame Wheel", "Mach Punch", "Aerial Ace"], stats = [110, 79, 63, 88, 69, 91], nature = 20 }], battle = "barry-5", required = true, sprite = "/trainer-portraits.png#192", starter_teams = { Chimchar = [{ species = "Staraptor", level = 36, ability = "Intimidate", moves = ["Aerial Ace", "Take Down", "Quick Attack", "Double Team"], stats = [111, 95, 59, 45, 45, 81], nature = 12 }, { species = "Roserade", level = 35, ability = "Natural Cure", moves = ["Giga Drain", "Toxic Spikes", "Leech Seed", "Grass Whistle"], stats = [91, 58, 47, 96, 73, 79], nature = 14 }, { species = "Heracross", level = 37, ability = "Swarm", moves = ["Brick Break", "Aerial Ace", "Night Slash", "Horn Attack"], stats = [110, 90, 70, 39, 79, 72], nature = 5 }, { species = "Rapidash", level = 35, ability = "Run Away", moves = ["Fire Spin", "Take Down", "Stomp", "Tail Whip"], stats = [94, 71, 58, 65, 65, 90], nature = 10 }, { species = "Empoleon", level = 38, ability = "Torrent", moves = ["Bubble Beam", "Aerial Ace", "Metal Claw", "Fury Attack"], stats = [116, 74, 76, 93, 86, 55], nature = 18 }], Piplup = [{ species = "Staraptor", level = 36, ability = "Intimidate", moves = ["Aerial Ace", "Take Down", "Quick Attack", "Double Team"], stats = [111, 95, 59, 45, 45, 81], nature = 24 }, { species = "Floatzel", level = 35, ability = "Swift Swim", moves = ["Aqua Jet", "Pursuit", "Quick Attack", "Swift"], stats = [108, 73, 47, 68, 48, 89], nature = 20 }, { species = "Heracross", level = 37, ability = "Swarm", moves = ["Brick Break", "Aerial Ace", "Night Slash", "Horn Attack"], stats = [110, 101, 57, 39, 79, 79], nature = 11 }, { species = "Rapidash", level = 35, ability = "Run Away", moves = ["Fire Spin", "Take Down", "Stomp", "Tail Whip"], stats = [94, 79, 58, 65, 71, 73], nature = 22 }, { species = "Torterra", level = 38, ability = "Overgrow", moves = ["Razor Leaf", "Bite", "Mega Drain", "Leech Seed"], stats = [124, 92, 80, 72, 74, 52], nature = 16 }], Turtwig = [{ species = "Staraptor", level = 36, ability = "Intimidate", moves = ["Aerial Ace", "Take Down", "Quick Attack", "Double Team"], stats = [111, 95, 59, 45, 45, 81], nature = 18 }, { species = "Floatzel", level = 35, ability = "Swift Swim", moves = ["Aqua Jet", "Pursuit", "Quick Attack", "Swift"], stats = [108, 73, 47, 68, 48, 89], nature = 20 }, { species = "Heracross", level = 37, ability = "Swarm", moves = ["Brick Break", "Aerial Ace", "Night Slash", "Horn Attack"], stats = [110, 101, 57, 39, 79, 79], nature = 11 }, { species = "Roserade", level = 35, ability = "Natural Cure", moves = ["Giga Drain", "Toxic Spikes", "Leech Seed", "Grass Whistle"], stats = [91, 52, 47, 96, 90, 72], nature = 20 }, { species = "Infernape", level = 38, ability = "Blaze", moves = ["Brick Break", "Flame Wheel", "Mach Punch", "Aerial Ace"], stats = [110, 79, 63, 88, 69, 91], nature = 20 }] } },
-]
 
 [[stages.entries]]
 id = "canalave-city"
@@ -1247,8 +1233,7 @@ trainers = [
   { name = "Ace Trainer Brenda", location = "Iron Island B2F", team = [{ species = "Lopunny", level = 38, ability = "Cute Charm", moves = ["Jump Kick", "Baton Pass", "Agility", "Dizzy Punch"], stats = [99, 65, 71, 48, 80, 87], nature = 24 }, { species = "Kirlia", level = 36, ability = "Synchronize", moves = ["Magical Leaf", "Calm Mind", "Psychic", "Imprison"], stats = [75, 32, 32, 53, 41, 47], nature = 14 }, { species = "Medicham", level = 35, ability = "Pure Power", moves = ["Feint", "Calm Mind", "Force Palm", "High Jump Kick"], stats = [89, 49, 59, 53, 53, 63], nature = 19 }], sprite = "/trainer-portraits.png#563" },
   { name = "Black Belt Kendal", location = "Iron Island B2F", team = [{ species = "Toxicroak", level = 38, ability = "Anticipation", moves = ["Swagger", "Mud Bomb", "Sucker Punch", "Nasty Plot"], stats = [112, 86, 49, 78, 55, 70], nature = 16 }], sprite = "/trainer-portraits.png#551" },
   { name = "Battle Girl Tyler", location = "Iron Island B2F", team = [{ species = "Medicham", level = 38, ability = "Pure Power", moves = ["Calm Mind", "Force Palm", "High Jump Kick", "Psych Up"], stats = [94, 51, 63, 51, 69, 59], nature = 22 }], sprite = "/trainer-portraits.png#547" },
-  { name = "Galactic Grunt", location = "Iron Island B2F", team = [{ species = "Zubat", level = 34, ability = "Inner Focus", moves = ["Confuse Ray", "Air Cutter", "Mean Look", "Poison Fang"], stats = [72, 36, 29, 23, 36, 43], nature = 23 }, { species = "Houndour", level = 34, ability = "Early Bird", moves = ["Bite", "Odor Sleuth", "Beat Up", "Fire Fang"], stats = [75, 46, 26, 54, 40, 55], nature = 13 }, { species = "Golbat", level = 34, ability = "Inner Focus", moves = ["Wing Attack", "Confuse Ray", "Air Cutter", "Mean Look"], stats = [96, 60, 53, 45, 62, 67], nature = 23 }], sprite = "/trainer-portraits.png#599" },
-  { name = "Galactic Grunt", location = "Iron Island B2F", team = [{ species = "Glameow", level = 34, ability = "Limber", moves = ["Fury Swipes", "Charm", "Assist", "Captivate"], stats = [78, 43, 30, 37, 31, 63], nature = 16 }, { species = "Stunky", level = 34, ability = "Stench", moves = ["Feint", "Slash", "Toxic", "Night Slash"], stats = [87, 48, 37, 29, 33, 61], nature = 13 }, { species = "Croagunk", level = 34, ability = "Anticipation", moves = ["Revenge", "Swagger", "Mud Bomb", "Sucker Punch"], stats = [77, 47, 33, 51, 33, 36], nature = 17 }], sprite = "/trainer-portraits.png#599" },
+  { name = "Galactic Grunts", location = "Iron Island B2F", format = "multi", team = [{ species = "Zubat", level = 34, ability = "Inner Focus", moves = ["Confuse Ray", "Air Cutter", "Mean Look", "Poison Fang"], stats = [72, 36, 29, 23, 36, 43], nature = 23 }, { species = "Houndour", level = 34, ability = "Early Bird", moves = ["Bite", "Odor Sleuth", "Beat Up", "Fire Fang"], stats = [75, 46, 26, 54, 40, 55], nature = 13 }, { species = "Golbat", level = 34, ability = "Inner Focus", moves = ["Wing Attack", "Confuse Ray", "Air Cutter", "Mean Look"], stats = [96, 60, 53, 45, 62, 67], nature = 23 }, { species = "Glameow", level = 34, ability = "Limber", moves = ["Fury Swipes", "Charm", "Assist", "Captivate"], stats = [78, 43, 30, 37, 31, 63], nature = 16 }, { species = "Stunky", level = 34, ability = "Stench", moves = ["Feint", "Slash", "Toxic", "Night Slash"], stats = [87, 48, 37, 29, 33, 61], nature = 13 }, { species = "Croagunk", level = 34, ability = "Anticipation", moves = ["Revenge", "Swagger", "Mud Bomb", "Sucker Punch"], stats = [77, 47, 33, 51, 33, 36], nature = 17 }], required = true, sprite = "/trainer-portraits.png#599" },
 ]
 
 [[stages.entries]]
@@ -1461,7 +1446,7 @@ name = "Candice"
 location = "Snowpoint Gym"
 kind = "gym"
 specialty = "Ice"
-team = [{ species = "Piloswine", level = 38, ability = "Oblivious", moves = ["Earthquake", "Stone Edge", "Avalanche", "Hail"] }, { species = "Sneasel", level = 40, ability = "Inner Focus", moves = ["Aerial Ace", "Feint Attack", "Ice Shard", "Slash"] }, { species = "Abomasnow", level = 42, ability = "Snow Warning", moves = ["Wood Hammer", "Focus Blast", "Avalanche", "Water Pulse"] }, { species = "Froslass", level = 44, ability = "Snow Cloak", item = "Sitrus Berry", moves = ["Double Team", "Blizzard", "Shadow Ball", "Psychic"] }]
+team = [{ species = "Sneasel", level = 40, ability = "Inner Focus", moves = ["Aerial Ace", "Feint Attack", "Ice Shard", "Slash"], stats = [106, 93, 61, 45, 77, 109], nature = 6, ivs = [30, 30, 30, 30, 30, 30] }, { species = "Piloswine", level = 40, ability = "Oblivious", moves = ["Earthquake", "Stone Edge", "Avalanche", "Hail"], stats = [142, 97, 72, 71, 65, 57], nature = 16, ivs = [30, 30, 30, 30, 30, 30] }, { species = "Abomasnow", level = 42, ability = "Snow Warning", moves = ["Wood Hammer", "Focus Blast", "Avalanche", "Water Pulse"], stats = [140, 94, 88, 94, 89, 61], nature = 7, ivs = [30, 30, 30, 30, 30, 30] }, { species = "Froslass", level = 44, ability = "Snow Cloak", item = "Sitrus Berry", moves = ["Double Team", "Blizzard", "Shadow Ball", "Psychic"], stats = [128, 96, 71, 88, 79, 115], nature = 1, ivs = [30, 30, 30, 30, 30, 30] }]
 sprite = "/trainer-portraits.png#230"
 badge = { name = "Icicle Badge", icon = [40, 148, 18, 14] }
 
@@ -1668,6 +1653,7 @@ trainers = [
   { name = "Sailor Marc", location = "Route 222", team = [{ species = "Mantyke", level = 45, ability = "Swift Swim", moves = ["Water Pulse", "Take Down", "Confuse Ray", "Bounce"], stats = [95, 23, 50, 64, 113, 45], nature = 17 }], sprite = "/trainer-portraits.png#580" },
   { name = "Tuber Conner", location = "Route 222", team = [{ species = "Remoraid", level = 44, ability = "Hustle", moves = ["Bullet Seed", "Water Pulse", "Signal Beam", "Ice Beam"], stats = [84, 68, 31, 62, 35, 62], nature = 1 }], sprite = "/trainer-portraits.png#578" },
   { name = "Sailor Luther", location = "Route 222", team = [{ species = "Wingull", level = 41, ability = "Keen Eye", moves = ["Quick Attack", "Roost", "Pursuit", "Agility"], stats = [83, 26, 29, 50, 29, 81], nature = 10 }, { species = "Machoke", level = 42, ability = "Guts", moves = ["Vital Throw", "Submission", "Wake-Up Slap", "Cross Chop"], stats = [119, 80, 63, 51, 55, 42], nature = 15 }, { species = "Gastrodon", level = 43, ability = "Sticky Hold", moves = ["Hidden Power", "Rain Dance", "Body Slam", "Muddy Water"], stats = [148, 76, 63, 84, 75, 38], nature = 18 }], sprite = "/trainer-portraits.png#580" },
+  { name = "Poké Kid Janet", location = "Route 222", team = [{ species = "Pikachu", level = 42, ability = "Static", moves = ["Feint", "Agility", "Discharge", "Light Screen"], stats = [81, 51, 33, 47, 38, 72], nature = 7 }, { species = "Pikachu", level = 42, ability = "Static", moves = ["Feint", "Agility", "Discharge", "Light Screen"], stats = [81, 51, 33, 47, 38, 72], nature = 7 }], sprite = "/trainer-portraits.png#560" },
 ]
 
 [[stages.entries]]
@@ -1840,18 +1826,6 @@ sprite = "/trainer-portraits.png#192"
 
 [stages.entries.starter_teams."Turtwig"]
 team = [{ species = "Staraptor", level = 48, ability = "Intimidate", moves = ["Close Combat", "Aerial Ace", "Steel Wing", "U-turn"], stats = [151, 131, 83, 57, 70, 112], nature = 23 }, { species = "Floatzel", level = 47, ability = "Swift Swim", moves = ["Aqua Jet", "Crunch", "Ice Fang", "Brick Break"], stats = [148, 114, 67, 96, 63, 124], nature = 0 }, { species = "Heracross", level = 48, ability = "Swarm", moves = ["Close Combat", "Rock Slide", "Night Slash", "Aerial Ace"], stats = [146, 136, 88, 54, 107, 98], nature = 0 }, { species = "Roserade", level = 47, ability = "Natural Cure", moves = ["Poison Jab", "Giga Drain", "Shadow Ball", "Grass Whistle"], stats = [124, 82, 67, 146, 102, 100], nature = 19 }, { species = "Snorlax", level = 49, ability = "Immunity", moves = ["Body Slam", "Crunch", "Earthquake", "Rest"], stats = [227, 136, 80, 80, 111, 46], nature = 4 }, { species = "Infernape", level = 51, ability = "Blaze", moves = ["Flamethrower", "Focus Blast", "Shadow Claw", "Aerial Ace"], stats = [150, 123, 89, 135, 80, 127], nature = 19 }]
-
-[[stages.entries]]
-id = "pt-league-rival"
-type = "area_lock"
-start = "Pokémon League (north Pokémon Center)"
-end = "Pokémon League (north Pokémon Center)"
-
-[[stages.entries.steps]]
-name = "Pokémon League"
-trainers = [
-  { name = "Barry", location = "Pokémon League", team = [{ species = "Staraptor", level = 48, ability = "Intimidate", moves = ["Close Combat", "Aerial Ace", "Steel Wing", "U-turn"], stats = [151, 131, 83, 57, 70, 112], nature = 23 }, { species = "Floatzel", level = 47, ability = "Swift Swim", moves = ["Aqua Jet", "Crunch", "Ice Fang", "Brick Break"], stats = [148, 114, 67, 96, 63, 124], nature = 0 }, { species = "Heracross", level = 48, ability = "Swarm", moves = ["Close Combat", "Rock Slide", "Night Slash", "Aerial Ace"], stats = [146, 136, 88, 54, 107, 98], nature = 0 }, { species = "Roserade", level = 47, ability = "Natural Cure", moves = ["Poison Jab", "Giga Drain", "Shadow Ball", "Grass Whistle"], stats = [124, 82, 67, 146, 102, 100], nature = 19 }, { species = "Snorlax", level = 49, ability = "Immunity", moves = ["Body Slam", "Crunch", "Earthquake", "Rest"], stats = [227, 136, 80, 80, 111, 46], nature = 4 }, { species = "Infernape", level = 51, ability = "Blaze", moves = ["Flamethrower", "Focus Blast", "Shadow Claw", "Aerial Ace"], stats = [150, 123, 89, 135, 80, 127], nature = 19 }], battle = "barry-6", required = true, sprite = "/trainer-portraits.png#192", starter_teams = { Chimchar = [{ species = "Staraptor", level = 48, ability = "Intimidate", moves = ["Close Combat", "Aerial Ace", "Steel Wing", "U-turn"], stats = [151, 131, 83, 70, 64, 100], nature = 17 }, { species = "Roserade", level = 47, ability = "Natural Cure", moves = ["Poison Jab", "Giga Drain", "Shadow Ball", "Grass Whistle"], stats = [124, 82, 67, 146, 102, 100], nature = 19 }, { species = "Heracross", level = 48, ability = "Swarm", moves = ["Close Combat", "Rock Slide", "Night Slash", "Aerial Ace"], stats = [146, 122, 88, 54, 107, 107], nature = 10 }, { species = "Rapidash", level = 47, ability = "Run Away", moves = ["Fire Blast", "Sunny Day", "Bounce", "Will-O-Wisp"], stats = [129, 99, 82, 100, 91, 114], nature = 15 }, { species = "Snorlax", level = 49, ability = "Immunity", moves = ["Body Slam", "Crunch", "Earthquake", "Rest"], stats = [227, 124, 80, 72, 136, 46], nature = 23 }, { species = "Empoleon", level = 51, ability = "Torrent", moves = ["Brine", "Aerial Ace", "Metal Claw", "Shadow Claw"], stats = [158, 104, 107, 143, 120, 70], nature = 17 }], Piplup = [{ species = "Staraptor", level = 48, ability = "Intimidate", moves = ["Close Combat", "Aerial Ace", "Steel Wing", "U-turn"], stats = [151, 131, 91, 64, 64, 100], nature = 7 }, { species = "Floatzel", level = 47, ability = "Swift Swim", moves = ["Aqua Jet", "Crunch", "Ice Fang", "Brick Break"], stats = [148, 114, 67, 96, 63, 124], nature = 0 }, { species = "Heracross", level = 48, ability = "Swarm", moves = ["Close Combat", "Rock Slide", "Night Slash", "Aerial Ace"], stats = [146, 136, 88, 54, 107, 98], nature = 6 }, { species = "Rapidash", level = 47, ability = "Run Away", moves = ["Fire Blast", "Sunny Day", "Bounce", "Will-O-Wisp"], stats = [129, 99, 90, 91, 91, 114], nature = 5 }, { species = "Snorlax", level = 49, ability = "Immunity", moves = ["Body Slam", "Crunch", "Earthquake", "Rest"], stats = [227, 124, 80, 88, 111, 46], nature = 19 }, { species = "Torterra", level = 51, ability = "Overgrow", moves = ["Leaf Storm", "Earthquake", "Crunch", "Synthesis"], stats = [170, 115, 124, 102, 103, 74], nature = 15 }], Turtwig = [{ species = "Staraptor", level = 48, ability = "Intimidate", moves = ["Close Combat", "Aerial Ace", "Steel Wing", "U-turn"], stats = [151, 131, 83, 57, 70, 112], nature = 23 }, { species = "Floatzel", level = 47, ability = "Swift Swim", moves = ["Aqua Jet", "Crunch", "Ice Fang", "Brick Break"], stats = [148, 114, 67, 96, 63, 124], nature = 0 }, { species = "Heracross", level = 48, ability = "Swarm", moves = ["Close Combat", "Rock Slide", "Night Slash", "Aerial Ace"], stats = [146, 136, 88, 54, 107, 98], nature = 0 }, { species = "Roserade", level = 47, ability = "Natural Cure", moves = ["Poison Jab", "Giga Drain", "Shadow Ball", "Grass Whistle"], stats = [124, 82, 67, 146, 102, 100], nature = 19 }, { species = "Snorlax", level = 49, ability = "Immunity", moves = ["Body Slam", "Crunch", "Earthquake", "Rest"], stats = [227, 136, 80, 80, 111, 46], nature = 4 }, { species = "Infernape", level = 51, ability = "Blaze", moves = ["Flamethrower", "Focus Blast", "Shadow Claw", "Aerial Ace"], stats = [150, 123, 89, 135, 80, 127], nature = 19 }] } },
-]
 
 [[stages.entries]]
 id = "aaron"
