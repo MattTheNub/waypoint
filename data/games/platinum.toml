@@ -257,9 +257,9 @@ end = "Jubilife City Pokémon Center"
 [[stages.entries.steps]]
 name = "Route 202"
 trainers = [
-  { name = "Lass Natalie", location = "Route 202", team = [{ species = "Bidoof", level = 5, ability = "Simple", moves = ["Tackle", "Growl"], stats = [20, 9, 9, 8, 9, 7], nature = 17 }], sprite = "/trainer-portraits.png#567" },
-  { name = "Youngster Tristan", location = "Route 202", team = [{ species = "Starly", level = 5, ability = "Keen Eye", moves = ["Tackle", "Growl", "Quick Attack"], stats = [19, 10, 8, 7, 8, 11], nature = 23 }], sprite = "/trainer-portraits.png#557" },
-  { name = "Youngster Logan", location = "Route 202", team = [{ species = "Burmy", level = 5, ability = "Shed Skin", moves = ["Tackle"], stats = [19, 7, 9, 6, 9, 8], nature = 8 }], sprite = "/trainer-portraits.png#557" },
+  { name = "Youngster Tristan", location = "Route 202", required = true, team = [{ species = "Starly", level = 5, ability = "Keen Eye", moves = ["Tackle", "Growl", "Quick Attack"], stats = [19, 10, 8, 7, 8, 11], nature = 23 }], sprite = "/trainer-portraits.png#557" },
+  { name = "Lass Natalie", location = "Route 202", required = true, team = [{ species = "Bidoof", level = 5, ability = "Simple", moves = ["Tackle", "Growl"], stats = [20, 9, 9, 8, 9, 7], nature = 17 }], sprite = "/trainer-portraits.png#567" },
+  { name = "Youngster Logan", location = "Route 202", required = true, team = [{ species = "Burmy", level = 5, ability = "Shed Skin", moves = ["Tackle"], stats = [19, 7, 9, 6, 9, 8], nature = 8 }], sprite = "/trainer-portraits.png#557" },
 ]
 
 [[stages.entries]]
