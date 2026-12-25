@@ -130,6 +130,34 @@ fn replaced_trade_link(run: &Run, save: &SaveSnapshot, id: &str, record: &Tracke
 		})
 }
 
+/// Native save identities include the original trainer's combined public and secret ID.
+/// A different original trainer can also indicate a gift, so the player confirms the trade.
+pub fn different_original_trainer(save: &SaveSnapshot, set: &CalcSet) -> bool {
+	let Some((_, original)) = set.save_id.split_once('-') else {
+		return false;
+	};
+	matches!((u32::from_str_radix(original, 16), u32::from_str_radix(&save.trainer_id, 16)),
+		(Ok(original), Ok(current)) if original != current)
+}
+
+pub fn save_trade_options(game: &Game, run: &Run, save: &SaveSnapshot, set: &CalcSet) -> Vec<String> {
+	if !different_original_trainer(save, set) {
+		return Vec::new();
+	}
+	game.entries()
+		.filter(|entry| matches!(run.encounters.get(&entry.id), Some(Encounter::Caught { .. })))
+		.filter(|entry| {
+			!run.save_import.iter().filter(|import| import.trainer_id == save.trainer_id)
+				.flat_map(|import| &import.tracked)
+				.any(|(identity, record)| {
+					record.entry.as_ref() == Some(&entry.id)
+						&& save.sets.iter().any(|set| &set.save_id == identity)
+				})
+		})
+		.map(|entry| entry.id.clone())
+		.collect()
+}
+
 /// Candidates never replace an occupied encounter. An existing compatible catch
 /// can be linked without changing it; ambiguous matches require a choice.
 pub fn save_encounter_options(game: &Game, run: &Run, save: &SaveSnapshot, set: &CalcSet) -> Vec<String> {
@@ -181,7 +209,8 @@ fn suggested_entry(game: &Game, run: &Run, save: &SaveSnapshot, set: &CalcSet) -
 		.iter()
 		.filter(|id| located(game, id, set))
 		.collect();
-	if located_existing.len() == 1 {
+	let different_ot = different_original_trainer(save, set);
+	if !different_ot && located_existing.len() == 1 {
 		return Some((**located_existing[0]).clone());
 	}
 	let traded_existing: Vec<_> = existing
@@ -192,6 +221,9 @@ fn suggested_entry(game: &Game, run: &Run, save: &SaveSnapshot, set: &CalcSet) -
 		.collect();
 	if traded_existing.len() == 1 {
 		return Some((**traded_existing[0]).clone());
+	}
+	if different_ot {
+		return None;
 	}
 	if existing.len() == 1
 		&& caught(run, existing[0]).is_some_and(|c| {
@@ -514,19 +546,38 @@ impl Run {
 							.iter()
 							.find(|s| s.save_id == identity)
 							.ok_or(RunError::Invalid("Missing save Pokémon"))?;
-						let entry = choice.entry.as_ref().ok_or(RunError::Invalid(
+						let selection = choice.entry.as_ref().ok_or(RunError::Invalid(
 							"Choose an encounter for each selected Pokémon",
 						))?;
-						if !save_encounter_options(game, self, &save, set).contains(entry)
-							|| !used.insert(entry.clone())
-						{
+						let trade = selection.strip_prefix("trade:");
+						let entry = trade.unwrap_or(selection).to_owned();
+						if trade.is_some() {
+							if !save_trade_options(game, self, &save, set).contains(&entry) {
+								return Err(RunError::Invalid("Choose a living encounter for the trade"));
+							}
+							for (old_identity, old) in &mut import.tracked {
+								if old.entry.as_ref() == Some(&entry) && !save.sets.iter().any(|set| &set.save_id == old_identity) {
+									old.entry = None;
+									old.expected = None;
+									old.protect_species = false;
+									old.protect_nickname = false;
+									old.lineage.clear();
+									used.remove(&entry);
+								}
+							}
+						} else if !save_encounter_options(game, self, &save, set).contains(&entry) {
+							return Err(RunError::Invalid("Choose an available encounter"));
+						}
+						if !used.insert(entry.clone()) {
 							return Err(RunError::Invalid(
 								"Each imported Pokémon needs its own available encounter",
 							));
 						}
-						if !updated.encounters.contains_key(entry) {
+						if trade.is_some() {
+							updated.apply(game, Action::Trade { id: entry.clone(), pokemon: pokemon(set) })?;
+						} else if !updated.encounters.contains_key(&entry) {
 							let starter = matches!(
-								game.entry(entry).map(|e| &e.detail),
+								game.entry(&entry).map(|e| &e.detail),
 								Some(Detail::Encounter { starter: true, .. })
 							);
 							updated.apply(
@@ -549,12 +600,12 @@ impl Run {
 							TrackedPokemon {
 								observed: pokemon(set),
 								entry: Some(entry.clone()),
-								expected: caught(&updated, entry).map(|c| c.current().clone()),
-								protect_species: caught(&updated, entry)
+								expected: caught(&updated, &entry).map(|c| c.current().clone()),
+								protect_species: caught(&updated, &entry)
 									.is_some_and(|c| c.current().species != set.species),
-								protect_nickname: caught(&updated, entry)
+								protect_nickname: caught(&updated, &entry)
 									.is_some_and(|c| c.current().nickname != set.nickname),
-								lineage: caught(&updated, entry).map_or_else(String::new, lineage),
+								lineage: caught(&updated, &entry).map_or_else(String::new, lineage),
 							},
 						);
 					}
@@ -1117,6 +1168,34 @@ mod tests {
 		)
 		.unwrap();
 		assert!(run.calculator_sets(&game).iter().all(|s| !s.fainted));
+	}
+
+	#[test]
+	fn foreign_trainer_capture_can_replace_a_missing_living_encounter() {
+		let (game, mut run, save) = fixture();
+		apply(&mut run, &game, save.clone(), &[
+			("capture:starter-pid-ot", Some("starter")),
+			("capture:route-pid-ot", Some("route-1")),
+		]);
+		let mut traded = CalcSet::new(&game, "Cottonee", 20).unwrap();
+		traded.save_id = "00000001-87654321".into();
+		traded.nickname = "Trade name".into();
+		traded.met_location = "Nacrene City".into();
+		let next = SaveSnapshot { sets: vec![save.sets[0].clone(), traded.clone()], ..save };
+		assert!(different_original_trainer(&next, &traded));
+		assert_eq!(suggested_entry(&game, &run, &next, &traded), None);
+		let options = save_trade_options(&game, &run, &next, &traded);
+		assert!(options.contains(&"route-1".into()));
+		assert!(!options.contains(&"starter".into()));
+		apply(&mut run, &game, next.clone(), &[("capture:00000001-87654321", Some("trade:route-1"))]);
+		let caught = caught(&run, "route-1").unwrap();
+		assert_eq!(caught.original.species, "Lillipup");
+		assert_eq!(caught.current().species, "Cottonee");
+		assert_eq!(caught.method, Method::Wild);
+		let tracked = &run.save_import.as_ref().unwrap().tracked;
+		assert!(tracked["route-pid-ot"].entry.is_none());
+		assert_eq!(tracked["00000001-87654321"].entry.as_deref(), Some("route-1"));
+		assert!(run.review_save(&game, &next).unwrap().proposals.is_empty());
 	}
 
 	#[test]

@@ -773,10 +773,10 @@ evolutionTracker.reply("/api/runs/1", {id: 1, run: evolutionRun, summary}, {
 assert.match(evolutionTracker.html, /Fern \(Wurmple\)/);
 
 
-function emeraldBattery(species = 258, nickname = "MOSS", badgeBits = 1, metLevel = 5) {
+function emeraldBattery(species = 258, nickname = "MOSS", badgeBits = 1, metLevel = 5, originalTrainer = 0x3497) {
   const save = new Uint8Array(0x20000);
   const mon = new Uint8Array(100), view = new DataView(mon.buffer);
-  view.setUint32(4, 0x3497, true);
+  view.setUint32(4, originalTrainer, true);
   mon.fill(0xff, 8, 18);
   [...nickname].forEach((ch, i) => { mon[8 + i] = ch.charCodeAt(0) - 65 + 0xbb; });
   mon[0x13] = 2;
@@ -787,13 +787,13 @@ function emeraldBattery(species = 258, nickname = "MOSS", badgeBits = 1, metLeve
   let sum = 0;
   for (let i = 0; i < 48; i += 2) sum = (sum + pv.getUint16(i, true)) & 0xffff;
   view.setUint16(28, sum, true);
-  for (let i = 0; i < 48; i += 4) pv.setUint32(i, pv.getUint32(i, true) ^ 0x3497, true);
+  for (let i = 0; i < 48; i += 4) pv.setUint32(i, pv.getUint32(i, true) ^ originalTrainer, true);
   mon.set(payload, 32); mon[84] = 15;
   [30, 42, 21, 19, 24, 30, 29].forEach((n, i) => view.setUint16(86 + i * 2, n, true));
   const sizes = [0xf2c, 0xf80, 0xf80, 0xf80, 0xf08, 0xf80, 0xf80, 0xf80, 0xf80, 0xf80, 0xf80, 0xf80, 0xf80, 0x7d0];
   sizes.forEach((size, id) => {
     const sector = save.subarray(id * 0x1000, (id + 1) * 0x1000), sv = new DataView(sector.buffer, sector.byteOffset);
-    if (id === 0) sv.setUint32(0x0a, 0x12345678, true);
+    if (id === 0) sv.setUint32(0x0a, 0x3497, true);
     if (id === 1) { sv.setUint32(0x234, 1, true); sector.set(mon, 0x238); }
     if (id === 2) for (let i = 0; i < 8; i++) if (badgeBits & (1 << i)) {
       const flag = 0x867 + i;
@@ -890,6 +890,16 @@ assert.equal(resumeBody.action, "resume_save_sync");
 const resumedReply = protectedTracker.reduce(saveGame, protectedRun, resumeBody);
 protectedTracker.reply("/api/runs/1", resumedReply, resumeBody);
 assert.doesNotMatch(protectedTracker.html, /data-command="resume_save_sync"/);
+protectedTracker.importSave(emeraldBattery(258, "TRADE", 1, 5, 0x12345678));
+assert.match(protectedTracker.modal, /Different OT/);
+assert.match(protectedTracker.modal, /<option value="trade:starter">Trade for Manual \(Marshtomp\) · Starter<\/option>/);
+protectedTracker.event("submit_save_import", "", {"save:capture:00000000-12345678": "on", "entry:capture:00000000-12345678": "trade:starter"});
+const tradeBody = protectedTracker.nextRequest().body;
+const tradeReply = protectedTracker.reduce(saveGame, resumedReply.run, tradeBody);
+assert.equal(tradeReply.run.encounters.starter.caught.original.species, "Mudkip");
+assert.equal(tradeReply.run.encounters.starter.caught.trades[0].nickname, "TRADE");
+assert.equal(tradeReply.run.save_import.tracked["00000000-12345678"].entry, "starter");
+protectedTracker.reply("/api/runs/1", tradeReply, tradeBody);
 
 // Elite Four battles stay in the normal battle sequence, with the challenge
 // control on the first battle instead of an area lock.

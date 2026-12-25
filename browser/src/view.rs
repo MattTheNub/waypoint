@@ -1,7 +1,8 @@
 use crate::app::{caught_name, App, GameLabel, Overview, PickerChoice, Snapshot, View};
 use nuzlocke_core::{
-	save_encounter_options, Badge, BagItem, BattleFormat, BattleKind, BattlePlan, Catch, Detail,
-	Encounter, Entry, Game, LockScope, LockStatus, Method, MoveCategory, Opponent, Pokemon,
+	different_original_trainer, save_encounter_options, save_trade_options, Badge, BagItem,
+	BattleFormat, BattleKind, BattlePlan, Catch, Detail, Encounter, Entry, Game, LockScope,
+	LockStatus, Method, MoveCategory, Opponent, Pokemon,
 	RouteStop, Run, SaveProposalKind, SaveReview, SaveSnapshot, SpeciesInfo, Summary, Trainer,
 	TrainerRoute, ViewOptions, MAX_SAVE_BYTES, NATURES,
 };
@@ -2318,7 +2319,16 @@ pub fn save_review_dialog(
 					.iter()
 					.find(|set| proposal.key == format!("capture:{}", set.save_id))
 					.expect("review set");
-				let options: String = save_encounter_options(game, run, save, set)
+				let mut options = String::new();
+				for id in save_trade_options(game, run, save, set) {
+					let Some(Encounter::Caught { caught }) = run.encounters.get(&id) else {
+						continue;
+					};
+					let Some(entry) = game.entry(&id) else { continue; };
+					let label = format!("Trade for {} · {}", format_name(caught.current()), entry.name);
+					options.push_str(&option(&format!("trade:{id}"), &label, false));
+				}
+				options.extend(save_encounter_options(game, run, save, set)
 					.iter()
 					.filter_map(|id| {
 						let entry = game.entry(id)?;
@@ -2329,14 +2339,16 @@ pub fn save_review_dialog(
 						};
 						Some(option(id, &label, suggested.as_ref() == Some(id)))
 					})
-					.collect();
+				);
+				let different_ot = different_original_trainer(save, set);
 				(
 					suggested.is_some(),
 					format!(
-						r#"<small>Lv {} · {}{}</small><select class="field select" name="entry:{key}" aria-label="Encounter for {}"><option value="">Choose encounter…</option>{options}</select>"#,
+						r#"<small>Lv {} · {}{}{}</small><select class="field select" name="entry:{key}" aria-label="Encounter for {}"><option value="">Choose encounter…</option>{options}</select>"#,
 						set.level,
 						escape(&set.met_location),
 						if set.hatched { " · Hatched" } else { "" },
+						if different_ot { " · Possible trade (Different OT)" } else { "" },
 						escape(&proposal.label)
 					),
 				)
