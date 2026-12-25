@@ -62,6 +62,20 @@ fn pokemon(set: &CalcSet) -> Pokemon {
 }
 
 fn save_badge_bit(game_id: &str, badge: &str, index: usize) -> Option<u16> {
+	if game_id == "platinum" {
+		let position = match badge {
+			"Coal Badge" => 0,
+			"Forest Badge" => 1,
+			"Cobble Badge" => 2,
+			"Fen Badge" => 3,
+			"Relic Badge" => 4,
+			"Mine Badge" => 5,
+			"Icicle Badge" => 6,
+			"Beacon Badge" => 7,
+			_ => return None,
+		};
+		return Some(1u16 << position);
+	}
 	if matches!(game_id, "heartgold" | "soulsilver") {
 		let position = match badge {
 			"Zephyr Badge" => 0,
@@ -911,6 +925,13 @@ mod tests {
 					SaveProposalKind::Badge { entry: id } if id == &entry.id)));
 			}
 		}
+	}
+
+	#[test]
+	fn platinum_badges_follow_game_bits_instead_of_story_order() {
+		assert_eq!(save_badge_bit("platinum", "Relic Badge", 2), Some(1 << 4));
+		assert_eq!(save_badge_bit("platinum", "Cobble Badge", 3), Some(1 << 2));
+		assert_eq!(save_badge_bit("platinum", "Fen Badge", 4), Some(1 << 3));
 	}
 
 	#[test]

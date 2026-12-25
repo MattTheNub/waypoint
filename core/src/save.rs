@@ -33,7 +33,9 @@ const SHUFFLE: [[usize; 4]; 24] = [
 
 #[derive(Debug, thiserror::Error)]
 pub enum SaveError {
-	#[error("Save import is available for Emerald, HeartGold, SoulSilver, Black, and White.")]
+	#[error(
+		"Save import is available for Emerald, Platinum, HeartGold, SoulSilver, Black, and White."
+	)]
 	UnsupportedGame,
 	#[error("Choose a battery save (.sav or .dsv) for this game.")]
 	UnsupportedFormat,
@@ -63,7 +65,7 @@ pub fn supports_save_import(game: &Game) -> bool {
 	game.calc.is_some()
 		&& matches!(
 			game.id.as_str(),
-			"emerald" | "heartgold" | "soulsilver" | "black" | "white"
+			"emerald" | "platinum" | "heartgold" | "soulsilver" | "black" | "white"
 		)
 }
 
@@ -71,6 +73,7 @@ pub fn import_save(game: &Game, bytes: &[u8]) -> Result<SaveSnapshot, SaveError>
 	let catalog = game.calc.as_ref().ok_or(SaveError::UnsupportedGame)?;
 	let sets = match game.id.as_str() {
 		"emerald" => emerald(game, catalog, bytes)?,
+		"platinum" => platinum(game, catalog, bytes)?,
 		"heartgold" | "soulsilver" => hgss(game, catalog, bytes)?,
 		"black" | "white" => unova(game, catalog, bytes)?,
 		_ => return Err(SaveError::UnsupportedGame),
@@ -430,6 +433,67 @@ fn gen3_mon(
 	.map(Some)
 }
 
+fn platinum(game: &Game, catalog: &CalcData, bytes: &[u8]) -> Result<SaveSnapshot, SaveError> {
+	const PARTITION: usize = 0x40000;
+	const GENERAL_SIZE: usize = 0xcf2c;
+	const STORAGE_START: usize = 0xcf2c;
+	const STORAGE_SIZE: usize = 0x121e4;
+	let raw = match bytes.len() {
+		0x80000 => bytes,
+		0x8007a if bytes.ends_with(b"|-DESMUME SAVE-|") => &bytes[..0x80000],
+		_ => return Err(SaveError::UnsupportedFormat),
+	};
+	let active = |start: usize, size: usize| -> Result<&[u8], SaveError> {
+		[0, PARTITION]
+			.into_iter()
+			.map(|bank| &raw[bank + start..bank + start + size])
+			.filter(|block| {
+				read32(block, size - 8) == 0x20060623
+					&& crc16(&block[..size - 0x14]) == read16(block, size - 2)
+			})
+			.max_by_key(|block| (read32(block, size - 0x14), read32(block, size - 0x10)))
+			.ok_or(SaveError::InvalidSave)
+	};
+	let general = active(0, GENERAL_SIZE)?;
+	let storage = active(STORAGE_START, STORAGE_SIZE)?;
+	if general[0x84] != 12 {
+		return Err(SaveError::WrongGame);
+	}
+	let count = usize::from(general[0x9c]);
+	if count > PARTY_LIMIT {
+		return Err(SaveError::InvalidSave);
+	}
+	let mut sets = Vec::new();
+	for (index, record) in general[0xa0..0xa0 + count * 236]
+		.as_chunks::<236>()
+		.0
+		.iter()
+		.enumerate()
+	{
+		if let Some(set) = gen4_mon(game, catalog, record, format!("Party {}", index + 1))? {
+			sets.push(set);
+		}
+	}
+	for box_index in 0..18 {
+		let start = 4 + box_index * BOX_CAPACITY * 136;
+		for record in storage[start..start + BOX_CAPACITY * 136]
+			.as_chunks::<136>()
+			.0
+			.iter()
+		{
+			if let Some(set) = gen4_mon(game, catalog, record, format!("Box {}", box_index + 1))? {
+				sets.push(set);
+			}
+		}
+	}
+	Ok(SaveSnapshot {
+		trainer_id: format!("{:08x}", read32(general, 0x78)),
+		trainer_name: gen4_name(&general[0x68..0x78]),
+		badges: u16::from(general[0x82]),
+		sets,
+	})
+}
+
 fn hgss(game: &Game, catalog: &CalcData, bytes: &[u8]) -> Result<SaveSnapshot, SaveError> {
 	const PARTITION: usize = 0x40000;
 	const GENERAL_SIZE: usize = 0xf628;
@@ -535,8 +599,16 @@ fn gen4_mon(
 	set.save_id = format!("{pid:08x}-{:08x}", read32(&growth, 4));
 	let extended = read16(&attacks, 0x1e);
 	let original = read16(&origin, 0x18);
-	set.met_location = met_location("hgss", if extended != 0 { extended } else { original });
-	// HGSS retains both the extended and Diamond/Pearl egg receipt locations.
+	let location_game = if game.id == "platinum" {
+		"platinum"
+	} else {
+		"hgss"
+	};
+	set.met_location = met_location(
+		location_game,
+		if extended != 0 { extended } else { original },
+	);
+	// Gen IV retains both the extended and Diamond/Pearl egg receipt locations.
 	set.hatched = read16(&attacks, 0x1c) != 0 || read16(&origin, 0x16) != 0;
 	set.nickname = gen4_name(&nickname[..22]);
 	set.nature = (pid % 25) as u8;

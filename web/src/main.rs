@@ -523,6 +523,9 @@ fn bundled_games() -> Result<BTreeMap<String, Game>, String> {
 		.map(|source| {
 			let mut game = Game::from_toml(source)?;
 			match game.id.as_str() {
+				"platinum" => {
+					game.load_calc(include_str!("../../data/calc/hgss.toml"))?;
+				}
 				"heartgold" | "soulsilver" => {
 					game.load_calc(include_str!("../../data/calc/hgss.toml"))?;
 				}
