@@ -1763,6 +1763,7 @@ sprite = "/trainer-portraits.png#242"
 
 [[stages]]
 name = "Postgame"
+postgame = true
 
 [[stages.entries]]
 id = "sea-spirit-s-den"

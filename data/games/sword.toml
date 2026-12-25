@@ -1086,6 +1086,7 @@ team = [{ species = "Aegislash", level = 62, ability = "Stance Change", moves = 
 
 [[stages]]
 name = "Postgame"
+postgame = true
 
 [[stages.entries]]
 id = "fields-of-honor"

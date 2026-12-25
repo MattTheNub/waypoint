@@ -1027,6 +1027,7 @@ team = [{ species = "Pidgeot", level = 61, moves = ["Whirlwind", "Wing Attack", 
 
 [[stages]]
 name = "Postgame"
+postgame = true
 
 [[stages.entries]]
 id = "cerulean-cave"

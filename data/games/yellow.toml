@@ -934,6 +934,7 @@ sprite = "/trainer-portraits.png#203"
 
 [[stages]]
 name = "Postgame"
+postgame = true
 
 [[stages.entries]]
 id = "cerulean-cave"

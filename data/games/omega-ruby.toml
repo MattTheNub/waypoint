@@ -1875,6 +1875,7 @@ sprite = "/trainer-portraits.png#407"
 
 [[stages]]
 name = "Postgame"
+postgame = true
 
 [[stages.entries]]
 id = "s-s-tidal"

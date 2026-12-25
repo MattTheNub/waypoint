@@ -1270,6 +1270,7 @@ sprite = "/trainer-portraits.png#406"
 
 [[stages]]
 name = "Postgame"
+postgame = true
 
 [[stages.entries]]
 id = "sky-pillar"

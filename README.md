@@ -25,7 +25,7 @@ The server saves runs to `state/runs.toml` by default. Use one server per state 
 - **Damage calculator** is available where calculator data is bundled, including Emerald, HeartGold, SoulSilver, Black, White, Ultra Sun, and Ultra Moon. It uses imported or tracked sets, temporary set and move edits, stat stages, a configurable level override, and the Pokémon Showdown damage engine for each game's generation. Ultra Sun and Ultra Moon include preset Totem auras and damage rolls for individual hits when they differ. Open the calculator from a battle or the planner.
 - **Stream overlay** is at `/overlay/<run-id>` for an OBS browser source. It shows the latest server-synced run state.
 
-The per-run **Show area locks**, **Show team caps**, and **Show trainer teams** controls affect the tracker and planner presentation. HeartGold and SoulSilver also have an **Include Kanto** control for progression, badge display, and level caps. Elite Four is a battle sequence, not an area lock.
+The per-run **Show area locks**, **Show team caps**, and **Show trainer teams** controls affect the tracker and planner presentation. HeartGold and SoulSilver also have an **Include Kanto** control for progression, badge display, and level caps. Area locks cover the main campaign. Postgame paths, including HGSS Kanto and Black/White Eastern Unova, and the Elite Four do not have area locks.
 
 ## Save import
 

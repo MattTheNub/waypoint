@@ -10,6 +10,22 @@ pub const NATURES: [&str; 25] = [
 	"Calm", "Gentle", "Sassy", "Careful", "Quirky",
 ];
 
+pub fn hidden_power(ivs: [u8; 6]) -> (&'static str, u8) {
+	let bits = |shift| {
+		[0, 1, 2, 5, 3, 4]
+			.iter()
+			.enumerate()
+			.fold(0, |bits, (i, index)| {
+				bits | (usize::from(ivs[*index] >> shift & 1u8) << i)
+			})
+	};
+	let element = [
+		"Fighting", "Flying", "Poison", "Ground", "Rock", "Bug", "Ghost", "Steel", "Fire", "Water",
+		"Grass", "Electric", "Psychic", "Ice", "Dragon", "Dark",
+	][bits(0) * 15 / 63];
+	(element, (30 + bits(1) * 40 / 63) as u8)
+}
+
 #[derive(Debug, Serialize, Deserialize)]
 pub struct CalcData {
 	pub species: BTreeMap<String, Personal>,
@@ -159,7 +175,8 @@ pub fn calculate_stats(
 	let order = [1, 2, 5, 3, 4];
 	std::array::from_fn(|i| {
 		let value = (2 * u32::from(base[i]) + u32::from(ivs[i].min(31)) + u32::from(evs[i] / 4))
-			* level / 100;
+			* level
+			/ 100;
 		if i == 0 {
 			return if shedinja {
 				1
@@ -435,20 +452,11 @@ pub fn calculate_damage(
 	};
 	match name.as_str() {
 		"hiddenpower" => {
-			let bits = |shift| {
-				[0, 1, 2, 5, 3, 4]
-					.iter()
-					.enumerate()
-					.fold(0, |bits, (i, index)| {
-						bits | (usize::from(attacker.ivs[*index] >> shift & 1u8) << i)
-					})
-			};
-			element = [
-				"fighting", "flying", "poison", "ground", "rock", "bug", "ghost", "steel", "fire",
-				"water", "grass", "electric", "psychic", "ice", "dragon", "dark",
-			][bits(0) * 15 / 63]
-				.into();
-			power = options.power.unwrap_or((30 + bits(1) * 40 / 63) as u16);
+			let (kind, strength) = hidden_power(attacker.ivs);
+			element = kind.to_ascii_lowercase();
+			power = options
+				.power
+				.unwrap_or(if game.generation >= 6 { 60 } else { u16::from(strength) });
 		}
 		"weatherball" if weather != Weather::None => {
 			element = match weather {
@@ -536,10 +544,14 @@ pub fn calculate_damage(
 		matches!(
 			element.as_str(),
 			"normal"
-				| "fighting" | "flying"
-				| "poison" | "ground"
-				| "rock" | "bug"
-				| "ghost" | "steel"
+				| "fighting"
+				| "flying"
+				| "poison"
+				| "ground"
+				| "rock"
+				| "bug"
+				| "ghost"
+				| "steel"
 		)
 	} else {
 		matches!(data.category, MoveCategory::Physical)
@@ -632,7 +644,8 @@ pub fn calculate_damage(
 			defense_stat: defense_index,
 			element: element.clone(),
 			base_power: if name == "weatherball"
-				&& gen3 && weather != Weather::None
+				&& gen3
+				&& weather != Weather::None
 				&& options.power.is_none()
 			{
 				power * 2
@@ -898,11 +911,16 @@ pub fn calculate_damage(
 				&& matches!(
 					name.as_str(),
 					"bravebird"
-						| "doubleedge" | "flareblitz"
-						| "headsmash" | "submission"
-						| "takedown" | "volttackle"
-						| "wildcharge" | "woodhammer"
-						| "jumpkick" | "highjumpkick"
+						| "doubleedge"
+						| "flareblitz"
+						| "headsmash"
+						| "submission"
+						| "takedown"
+						| "volttackle"
+						| "wildcharge"
+						| "woodhammer"
+						| "jumpkick"
+						| "highjumpkick"
 				) {
 				roll = round_ratio(roll, 6, 5);
 			}
@@ -911,18 +929,19 @@ pub fn calculate_damage(
 		rolls
 	};
 	let mut damage = result(rolls)?;
-	let attacker_item_matters =
-		boost_type == element
-			|| (physical && item == "choiceband")
-			|| (!physical && item == "choicespecs")
-			|| (item == "souldew"
-				&& !physical && matches!(attacker.species.as_str(), "Latias" | "Latios"))
-			|| (item == "lightball" && key(&attacker.species) == "pikachu" && (!gen3 || !physical))
-			|| (item == "thickclub"
-				&& physical && matches!(key(&attacker.species).as_str(), "cubone" | "marowak"))
-			|| (item == "deepseatooth" && !physical && key(&attacker.species) == "clamperl")
-			|| (!gen3 && item.strip_suffix("gem") == Some(element.as_str()))
-			|| (!gen3 && (item == "lifeorb" || (item == "expertbelt" && effectiveness > 4)));
+	let attacker_item_matters = boost_type == element
+		|| (physical && item == "choiceband")
+		|| (!physical && item == "choicespecs")
+		|| (item == "souldew"
+			&& !physical
+			&& matches!(attacker.species.as_str(), "Latias" | "Latios"))
+		|| (item == "lightball" && key(&attacker.species) == "pikachu" && (!gen3 || !physical))
+		|| (item == "thickclub"
+			&& physical
+			&& matches!(key(&attacker.species).as_str(), "cubone" | "marowak"))
+		|| (item == "deepseatooth" && !physical && key(&attacker.species) == "clamperl")
+		|| (!gen3 && item.strip_suffix("gem") == Some(element.as_str()))
+		|| (!gen3 && (item == "lifeorb" || (item == "expertbelt" && effectiveness > 4)));
 	let defender_item_matters = (!gen3 && target_item == "eviolite")
 		|| (target_item == "souldew"
 			&& !physical
@@ -940,7 +959,8 @@ pub fn calculate_damage(
 			&& matches!(
 				(a.as_str(), element.as_str()),
 				("overgrow", "grass") | ("blaze", "fire") | ("torrent", "water") | ("swarm", "bug")
-			)) || (!gen3 && a == "adaptability" && stab)
+			))
+		|| (!gen3 && a == "adaptability" && stab)
 		|| (!gen3 && a == "sniper" && crit)
 		|| (!gen3 && a == "tintedlens" && effectiveness < 4)
 		|| (a == "scrappy"
@@ -954,12 +974,18 @@ pub fn calculate_damage(
 			&& matches!(
 				name.as_str(),
 				"bravebird"
-					| "doubleedge" | "flareblitz"
-					| "headsmash" | "submission"
-					| "takedown" | "volttackle"
-					| "wildcharge" | "woodhammer"
-					| "jumpkick" | "highjumpkick"
-			)) || (a == "skilllink" && hits.0 == 5 && hits.1 == 5)
+					| "doubleedge"
+					| "flareblitz"
+					| "headsmash"
+					| "submission"
+					| "takedown"
+					| "volttackle"
+					| "wildcharge"
+					| "woodhammer"
+					| "jumpkick"
+					| "highjumpkick"
+			))
+		|| (a == "skilllink" && hits.0 == 5 && hits.1 == 5)
 		|| (a == "infiltrator"
 			&& (if physical {
 				options.reflect
@@ -991,6 +1017,13 @@ pub fn calculate_damage(
 #[cfg(test)]
 mod tests {
 	use super::*;
+
+	#[test]
+	fn hidden_power_uses_iv_bits_for_type_and_power() {
+		assert_eq!(hidden_power([0; 6]), ("Fighting", 30));
+		assert_eq!(hidden_power([2; 6]), ("Fighting", 70));
+		assert_eq!(hidden_power([31; 6]), ("Dark", 70));
+	}
 
 	#[test]
 	fn description_names_only_applied_modifiers() {

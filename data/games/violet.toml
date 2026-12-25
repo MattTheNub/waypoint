@@ -1440,6 +1440,7 @@ sprite = "/trainer-portraits.png#261"
 
 [[stages]]
 name = "Postgame"
+postgame = true
 
 [[stages.entries]]
 id = "arven"

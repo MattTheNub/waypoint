@@ -1480,6 +1480,7 @@ team = [{ species = "Lycanroc", level = 57, ability = "Keen Eye", moves = ["Ston
 
 [[stages]]
 name = "Postgame"
+postgame = true
 
 [[stages.entries]]
 id = "poni-grove"

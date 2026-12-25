@@ -1,10 +1,10 @@
 use crate::app::{caught_name, App, GameLabel, Overview, PickerChoice, Snapshot, View};
 use nuzlocke_core::{
-	different_original_trainer, save_encounter_options, save_trade_options, Badge, BagItem,
-	BattleFormat, BattleKind, BattlePlan, Catch, Detail, Encounter, Entry, Game, LockScope,
-	LockStatus, Method, MoveCategory, Opponent, Pokemon,
-	RouteStop, Run, SaveProposalKind, SaveReview, SaveSnapshot, SpeciesInfo, Summary, Trainer,
-	TrainerRoute, ViewOptions, MAX_SAVE_BYTES, NATURES,
+	different_original_trainer, hidden_power, save_encounter_options, save_trade_options, Badge,
+	BagItem, BattleFormat, BattleKind, BattlePlan, Catch, Detail, Encounter, Entry, Game,
+	LockScope, LockStatus, Method, MoveCategory, Opponent, Pokemon, RouteStop, Run,
+	SaveProposalKind, SaveReview, SaveSnapshot, SpeciesInfo, Summary, Trainer, TrainerRoute,
+	ViewOptions, MAX_SAVE_BYTES, NATURES,
 };
 use serde::Deserialize;
 use std::collections::BTreeSet;
@@ -578,7 +578,7 @@ fn timeline(
 			let fields = encounter_form(entry, *starter, suggestions, game, run, recorded);
 			Some(format!(
 				r#"<li class="entry encounter editable">
-              <div class="entry-info">{name}{subtitle}</div>{fields}</li>"#
+			  <div class="entry-info">{name}{subtitle}</div>{fields}</li>"#
 			))
 		}
 		Detail::Battle {
@@ -997,7 +997,7 @@ fn dex_view(app: &App, snapshot: &Snapshot, game: &Game) -> String {
 	}
 	let mut compatibility = String::new();
 	if !app.dex_move.is_empty() {
-		compatibility.push_str(&moveset(&[app.dex_move.clone()], game));
+		compatibility.push_str(&moveset(&[app.dex_move.clone()], game, None));
 		let mut yes_rows = String::new();
 		let mut no_rows = String::new();
 		let mut unknown_rows = String::new();
@@ -1321,7 +1321,7 @@ fn dex_species_detail(snapshot: &Snapshot, game: &Game, name: &str, info: &Speci
 			},
 			details = details,
 			moves = if exact {
-				moveset(&set.moves, game)
+				moveset(&set.moves, game, None)
 			} else {
 				String::new()
 			}
@@ -1655,7 +1655,10 @@ fn lock_itinerary(
 			);
 		}
 		if parts.iter().any(|part| {
-			!part.trainers.is_empty() || !part.forced_wild.is_empty() || part.forced_heal.is_some()
+			!part.trainers.is_empty()
+				|| !part.forced_wild.is_empty()
+				|| part.forced_heal.is_some()
+				|| part.heal_after_each_battle.is_some()
 		}) {
 			html.push_str(r#"<ol class="trainer-route">"#);
 			for (offset, part) in parts.iter().enumerate() {
@@ -1691,6 +1694,14 @@ fn write_route_step(
 	game: &Game,
 ) -> usize {
 	let escaped_id = escape(lock_id);
+	if let Some(healer) = stop.heal_after_each_battle {
+		let _ = write!(
+			html,
+			r#"<li class="route-heal"><span class="heal-icon">{}</span><span>{} heals your party after every battle</span></li>"#,
+			control_icon("heal"),
+			escape(healer),
+		);
+	}
 	for group in stop.trainers.chunk_by(|left, right| left.1 == right.1) {
 		let required = group[0].1;
 		if !required {
@@ -1859,7 +1870,7 @@ fn opponents(team: &[Opponent], game: &Game, wild_heading: Option<&str>) -> Stri
 			)
 		});
 		let types = pokemon_types(game.pokemon(&mon.species));
-		let moves = moveset(&mon.moves, game);
+		let moves = moveset(&mon.moves, game, mon.ivs);
 		let species = if let Some((name, form)) = wild_heading
 			.and_then(|_| mon.species.strip_suffix(')'))
 			.and_then(|name| name.split_once(" ("))
@@ -1884,7 +1895,7 @@ fn opponents(team: &[Opponent], game: &Game, wild_heading: Option<&str>) -> Stri
 	html
 }
 
-fn moveset(moves: &[String], game: &Game) -> String {
+fn moveset(moves: &[String], game: &Game, ivs: Option<[u8; 6]>) -> String {
 	if moves.is_empty() {
 		return String::new();
 	}
@@ -1899,9 +1910,22 @@ fn moveset(moves: &[String], game: &Game) -> String {
 			continue;
 		};
 		let category = move_category_icon(&info.category);
-		let power = info
-			.power
-			.map_or_else(|| "—".into(), |value| value.to_string());
+		let hidden_power = (name == "Hidden Power").then(|| ivs.map(hidden_power));
+		let move_type = match hidden_power {
+			Some(Some((element, _))) => type_text(element),
+			Some(None) => String::from("<span class=\"type\">Unknown type</span>"),
+			None => type_text(&info.element),
+		};
+		let power = match hidden_power {
+			Some(result) => result.map(|(_, power)| if game.generation >= 6 { 60 } else { power }),
+			None => info.power,
+		}
+		.map_or_else(|| "—".into(), |value| value.to_string());
+		let kind = match hidden_power {
+			Some(Some((element, _))) => element,
+			Some(None) => "unknown",
+			None => info.element.as_str(),
+		};
 		let accuracy = info
 			.accuracy
 			.map_or_else(|| "—".into(), |value| format!("{value}%"));
@@ -1914,8 +1938,8 @@ fn moveset(moves: &[String], game: &Game) -> String {
           <div class="move-heading"><strong>{label}</strong>{element}</div>
           <div class="move-stats"><span>{category}</span><span>Power <b>{power}</b></span>
           <span>Acc <b>{accuracy}</b></span><span>PP <b>{pp}</b></span></div></li>"#,
-			key = escape(&info.element.to_ascii_lowercase()),
-			element = type_text(&info.element)
+			key = escape(&kind.to_ascii_lowercase()),
+			element = move_type
 		);
 	}
 	html.push_str("</ul>");
@@ -2324,21 +2348,30 @@ pub fn save_review_dialog(
 					let Some(Encounter::Caught { caught }) = run.encounters.get(&id) else {
 						continue;
 					};
-					let Some(entry) = game.entry(&id) else { continue; };
-					let label = format!("Trade for {} · {}", format_name(caught.current()), entry.name);
+					let Some(entry) = game.entry(&id) else {
+						continue;
+					};
+					let label = format!(
+						"Trade for {} · {}",
+						format_name(caught.current()),
+						entry.name
+					);
 					options.push_str(&option(&format!("trade:{id}"), &label, false));
 				}
-				options.extend(save_encounter_options(game, run, save, set)
-					.iter()
-					.filter_map(|id| {
-						let entry = game.entry(id)?;
-						let label = match run.encounters.get(id) {
-							Some(Encounter::Missed) => format!("Replace missed · {}", entry.name),
-							Some(_) => format!("Link · {}", entry.name),
-							None => format!("New catch · {}", entry.name),
-						};
-						Some(option(id, &label, suggested.as_ref() == Some(id)))
-					})
+				options.extend(
+					save_encounter_options(game, run, save, set)
+						.iter()
+						.filter_map(|id| {
+							let entry = game.entry(id)?;
+							let label = match run.encounters.get(id) {
+								Some(Encounter::Missed) => {
+									format!("Replace missed · {}", entry.name)
+								}
+								Some(_) => format!("Link · {}", entry.name),
+								None => format!("New catch · {}", entry.name),
+							};
+							Some(option(id, &label, suggested.as_ref() == Some(id)))
+						}),
 				);
 				let different_ot = different_original_trainer(save, set);
 				(
@@ -2348,7 +2381,11 @@ pub fn save_review_dialog(
 						set.level,
 						escape(&set.met_location),
 						if set.hatched { " · Hatched" } else { "" },
-						if different_ot { " · Possible trade (Different OT)" } else { "" },
+						if different_ot {
+							" · Possible trade (Different OT)"
+						} else {
+							""
+						},
 						escape(&proposal.label)
 					),
 				)

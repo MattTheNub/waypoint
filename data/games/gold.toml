@@ -1042,6 +1042,7 @@ sprite = "/trainer-portraits.png#307"
 
 [[stages]]
 name = "Boulder Badge"
+postgame = true
 
 [[stages.entries]]
 id = "vermillion-city"
@@ -1064,6 +1065,7 @@ badge = { name = "Boulder Badge", icon = [291, 148, 16, 16] }
 
 [[stages]]
 name = "Cascade Badge"
+postgame = true
 
 [[stages.entries]]
 id = "route-6"
@@ -1086,6 +1088,7 @@ badge = { name = "Cascade Badge", icon = [315, 150, 14, 16] }
 
 [[stages]]
 name = "Thunder Badge"
+postgame = true
 
 [[stages.entries]]
 id = "route-5"
@@ -1115,6 +1118,7 @@ badge = { name = "Thunder Badge", icon = [291, 124, 16, 16] }
 
 [[stages]]
 name = "Soul Badge"
+postgame = true
 
 [[stages.entries]]
 id = "route-8"
@@ -1165,6 +1169,7 @@ badge = { name = "Soul Badge", icon = [28, 269, 16, 15] }
 
 [[stages]]
 name = "Rainbow Badge"
+postgame = true
 
 [[stages.entries]]
 id = "route-24"
@@ -1229,6 +1234,7 @@ badge = { name = "Rainbow Badge", icon = [291, 100, 16, 16] }
 
 [[stages]]
 name = "Marsh Badge"
+postgame = true
 
 [[stages.entries]]
 id = "route-15"
@@ -1300,6 +1306,7 @@ badge = { name = "Marsh Badge", icon = [291, 76, 16, 16] }
 
 [[stages]]
 name = "Volcano Badge"
+postgame = true
 
 [[stages.entries]]
 id = "route-3"
@@ -1385,6 +1392,7 @@ badge = { name = "Volcano Badge", icon = [291, 52, 16, 16] }
 
 [[stages]]
 name = "Earth Badge"
+postgame = true
 
 [[stages.entries]]
 id = "blue"
@@ -1400,6 +1408,7 @@ badge = { name = "Earth Badge", icon = [291, 28, 16, 16] }
 
 [[stages]]
 name = "Mt. Silver"
+postgame = true
 
 [[stages.entries]]
 id = "route-20"

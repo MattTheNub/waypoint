@@ -1675,6 +1675,7 @@ sprite = "/trainer-portraits.png#64"
 
 [[stages]]
 name = "Postgame"
+postgame = true
 
 [[stages.entries]]
 id = "marvelous-bridge"

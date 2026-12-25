@@ -2027,6 +2027,7 @@ team = [{ species = "Raichu", level = 59, ability = "Surge Surfer", moves = ["Th
 
 [[stages]]
 name = "Postgame"
+postgame = true
 
 [[stages.entries]]
 id = "poni-grove"

@@ -1262,6 +1262,7 @@ team = [{ species = "Pidgeot", level = 59, ability = "Keen Eye", moves = ["Aeria
 
 [[stages]]
 name = "Postgame"
+postgame = true
 
 [[stages.entries]]
 id = "four-island"

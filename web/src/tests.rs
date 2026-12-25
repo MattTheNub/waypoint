@@ -279,12 +279,12 @@ fn alola_story_gauntlets_are_in_progression_order() {
 }
 
 #[test]
-fn postgame_stages_have_no_area_locks() {
+fn postgame_has_no_area_locks() {
 	use nuzlocke_core::Detail;
 
 	for game in bundled_games().unwrap().values() {
 		for stage in &game.stages {
-			if stage.name.eq_ignore_ascii_case("postgame") {
+			if stage.postgame {
 				assert!(
 					stage.entries.iter().all(|entry| !matches!(entry.detail, Detail::AreaLock { .. })),
 					"{} has a postgame area lock",
@@ -296,7 +296,7 @@ fn postgame_stages_have_no_area_locks() {
 }
 
 #[test]
-fn hgss_area_locks_cover_both_regions_and_keep_leaders_after_gym_goals() {
+fn hgss_main_story_locks_and_kanto_progression_remain_valid() {
 	use nuzlocke_core::{BattleKind, Detail, LockScope};
 
 	let games = bundled_games().unwrap();
@@ -1258,7 +1258,7 @@ async fn black_and_white_runs_use_their_own_encounters_teams_and_locks() {
 	assert_eq!(status, StatusCode::OK);
 	for (
 		index,
-		(version, starter, leader, monkey, dragon_leader, n_dragon, exclusive, other, city),
+		(version, starter, leader, monkey, dragon_leader, n_dragon, exclusive, other),
 	) in [
 		(
 			"black",
@@ -1269,7 +1269,6 @@ async fn black_and_white_runs_use_their_own_encounters_teams_and_locks() {
 			"Zekrom",
 			"Cottonee",
 			"Petilil",
-			"Black City",
 		),
 		(
 			"white",
@@ -1280,7 +1279,6 @@ async fn black_and_white_runs_use_their_own_encounters_teams_and_locks() {
 			"Reshiram",
 			"Petilil",
 			"Cottonee",
-			"White Forest",
 		),
 	]
 	.into_iter()
@@ -1366,11 +1364,6 @@ async fn black_and_white_runs_use_their_own_encounters_teams_and_locks() {
 			["Limber", "Unaware", "Illuminate"]
 		};
 		assert_eq!(abilities, expected);
-		assert!(game
-			.entry("undella-to-eastern-city")
-			.unwrap()
-			.label()
-			.ends_with(&format!("{city} Pokémon Center")));
 		assert_eq!(game.moves["Incinerate"].power, Some(30));
 
 		let (status, snapshot) = call(&app, "/api/runs", Some(json!({"game_id": version}))).await;

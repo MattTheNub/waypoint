@@ -115,6 +115,8 @@ pub struct Stage {
 	pub name: String,
 	#[serde(default, skip_serializing_if = "std::ops::Not::not")]
 	pub kanto: bool,
+	#[serde(default, skip_serializing_if = "std::ops::Not::not")]
+	pub postgame: bool,
 	pub entries: Vec<Entry>,
 }
 
@@ -363,6 +365,8 @@ pub struct RouteStep {
 	pub forced_wild: Vec<WildBattle>,
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	pub forced_heal: Option<String>,
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	pub heal_after_each_battle: Option<String>,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -383,6 +387,7 @@ pub struct RouteStop<'a> {
 	pub trainers: Vec<(&'a Trainer, bool)>,
 	pub forced_wild: &'a [WildBattle],
 	pub forced_heal: Option<&'a str>,
+	pub heal_after_each_battle: Option<&'a str>,
 }
 
 impl RouteStop<'_> {
@@ -470,6 +475,7 @@ impl TrainerRoute {
 					optional: step.optional,
 					choose_one: step.choose_one,
 					forced_heal: step.forced_heal.as_deref(),
+					heal_after_each_battle: step.heal_after_each_battle.as_deref(),
 					forced_wild: &step.forced_wild,
 					trainers: step
 						.trainers
@@ -489,6 +495,7 @@ impl TrainerRoute {
 				forced_wild: &[],
 				trainers: group.to_vec(),
 				forced_heal: None,
+				heal_after_each_battle: None,
 			})
 			.collect()
 	}
@@ -597,9 +604,15 @@ impl Game {
 			species: BTreeMap<String, Override>,
 		}
 		let overrides: Overrides = toml::from_str(source).map_err(|error| error.to_string())?;
-		let calc = self.calc.as_mut().ok_or("Calculator data must be loaded first")?;
+		let calc = self
+			.calc
+			.as_mut()
+			.ok_or("Calculator data must be loaded first")?;
 		for (name, update) in overrides.species {
-			let personal = calc.species.get_mut(&name).ok_or_else(|| format!("Unknown calculator species {name}"))?;
+			let personal = calc
+				.species
+				.get_mut(&name)
+				.ok_or_else(|| format!("Unknown calculator species {name}"))?;
 			if let Some(stats) = update.stats {
 				personal.stats = stats;
 			}
@@ -823,7 +836,8 @@ impl Game {
 				.and_then(|methods| methods.get(target))
 				.or_else(|| methods.methods.get(target))
 			{
-				self.evolution_methods.insert(target.clone(), method.clone());
+				self.evolution_methods
+					.insert(target.clone(), method.clone());
 			}
 		}
 		Ok(())
