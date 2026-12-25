@@ -811,7 +811,7 @@ const saveTracker = boot("/");
 const saveGame = {...evolutionGame, calc: {...game.calc, species: {...game.calc.species,
   Marshtomp: {...game.calc.species.Mudkip, id: 259},
 }}};
-let saveRun = {...run, revision: 0, encounters: {}, defeated: [], locks: {}, save_import: null};
+let saveRun = {...run, revision: 0, encounters: {"route-101": {status: "missed"}}, defeated: [], locks: {}, save_import: null};
 saveTracker.reply("/api/runs", [{id: 1, game_id: "emerald"}]);
 saveTracker.reply("/api/games", [{id: "emerald", name: "Pokémon Emerald"}]);
 saveTracker.reply("/api/runs/1", {id: 1, run: saveRun, summary});
@@ -820,13 +820,14 @@ saveTracker.event("save_review_open");
 assert.match(saveTracker.modal, /Choose save/);
 saveTracker.importSave(emeraldBattery(258, "MOSS", 1, 0));
 assert.match(saveTracker.modal, /Route 101 · Hatched/);
-assert.match(saveTracker.modal, /<option value="route-101" selected>/);
+assert.match(saveTracker.modal, /<option value="route-101" selected>Replace missed · Route 101<\/option>/);
 assert.doesNotMatch(saveTracker.modal, /New catch · Starter/);
 saveTracker.event("close");
 saveTracker.importSave(emeraldBattery());
 assert.match(saveTracker.modal, /Review save changes/);
 assert.match(saveTracker.modal, /MOSS \(Mudkip\)/);
 assert.match(saveTracker.modal, /New catch · Starter/);
+assert.doesNotMatch(saveTracker.modal, /<option value="route-101"/);
 assert.match(saveTracker.modal, /Badge earned/);
 assert.equal(saveTracker.nextRequest(), undefined);
 saveTracker.event("close");

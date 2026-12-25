@@ -2332,10 +2332,10 @@ pub fn save_review_dialog(
 					.iter()
 					.filter_map(|id| {
 						let entry = game.entry(id)?;
-						let label = if run.encounters.contains_key(id) {
-							format!("Link · {}", entry.name)
-						} else {
-							format!("New catch · {}", entry.name)
+						let label = match run.encounters.get(id) {
+							Some(Encounter::Missed) => format!("Replace missed · {}", entry.name),
+							Some(_) => format!("Link · {}", entry.name),
+							None => format!("New catch · {}", entry.name),
 						};
 						Some(option(id, &label, suggested.as_ref() == Some(id)))
 					})

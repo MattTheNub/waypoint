@@ -1,6 +1,6 @@
 use crate::{
-	calculate_stats, species_key, Action, BattleKind, CalcSet, Detail, Encounter, Game, Method,
-	Pokemon, Run, RunError, SaveSnapshot,
+	calculate_stats, species_key, Action, BattleKind, CalcSet, Detail, Encounter, EncounterState,
+	Game, Method, Pokemon, Run, RunError, SaveSnapshot,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
@@ -158,8 +158,8 @@ pub fn save_trade_options(game: &Game, run: &Run, save: &SaveSnapshot, set: &Cal
 		.collect()
 }
 
-/// Candidates never replace an occupied encounter. An existing compatible catch
-/// can be linked without changing it; ambiguous matches require a choice.
+/// An existing compatible catch can be linked without changing it, and a hatch
+/// can replace a missed encounter. Ambiguous matches require a choice.
 pub fn save_encounter_options(game: &Game, run: &Run, save: &SaveSnapshot, set: &CalcSet) -> Vec<String> {
 	let used: BTreeSet<_> = run
 		.save_import
@@ -168,6 +168,7 @@ pub fn save_encounter_options(game: &Game, run: &Run, save: &SaveSnapshot, set: 
 		.filter(|(id, record)| !replaced_trade_link(run, save, id, record))
 		.map(|(_, record)| record)
 		.filter_map(|record| record.entry.as_deref())
+		.filter(|id| !(set.hatched && matches!(run.encounters.get(*id), Some(Encounter::Missed))))
 		.collect();
 	game.entries()
 		.filter_map(|entry| {
@@ -182,6 +183,7 @@ pub fn save_encounter_options(game: &Game, run: &Run, save: &SaveSnapshot, set: 
 					None
 				}
 				None => Some(entry.id.clone()),
+				Some(Encounter::Missed) if set.hatched => Some(entry.id.clone()),
 				Some(_)
 					if caught(run, &entry.id).is_some_and(|c| {
 						compatible(game, c.current(), set)
@@ -551,12 +553,19 @@ impl Run {
 						))?;
 						let trade = selection.strip_prefix("trade:");
 						let entry = trade.unwrap_or(selection).to_owned();
+						let replace_missed = trade.is_none() && set.hatched
+								&& matches!(updated.encounters.get(&entry), Some(Encounter::Missed));
 						if trade.is_some() {
 							if !save_trade_options(game, self, &save, set).contains(&entry) {
 								return Err(RunError::Invalid("Choose a living encounter for the trade"));
 							}
+						} else if !save_encounter_options(game, self, &save, set).contains(&entry) {
+							return Err(RunError::Invalid("Choose an available encounter"));
+						}
+						if trade.is_some() || replace_missed {
 							for (old_identity, old) in &mut import.tracked {
-								if old.entry.as_ref() == Some(&entry) && !save.sets.iter().any(|set| &set.save_id == old_identity) {
+								if old.entry.as_ref() == Some(&entry)
+									&& (replace_missed || !save.sets.iter().any(|set| &set.save_id == old_identity)) {
 									old.entry = None;
 									old.expected = None;
 									old.protect_species = false;
@@ -565,8 +574,6 @@ impl Run {
 									used.remove(&entry);
 								}
 							}
-						} else if !save_encounter_options(game, self, &save, set).contains(&entry) {
-							return Err(RunError::Invalid("Choose an available encounter"));
 						}
 						if !used.insert(entry.clone()) {
 							return Err(RunError::Invalid(
@@ -575,6 +582,13 @@ impl Run {
 						}
 						if trade.is_some() {
 							updated.apply(game, Action::Trade { id: entry.clone(), pokemon: pokemon(set) })?;
+						} else if replace_missed {
+							updated.apply(game, Action::EditEncounter {
+								id: entry.clone(),
+								pokemon: Some(pokemon(set)),
+								method: Method::Hatched,
+								state: EncounterState::Alive,
+							})?;
 						} else if !updated.encounters.contains_key(&entry) {
 							let starter = matches!(
 								game.entry(&entry).map(|e| &e.detail),
@@ -780,7 +794,7 @@ impl Run {
 #[cfg(test)]
 mod tests {
 	use super::*;
-	use crate::{sync::Change, EncounterState};
+	use crate::sync::Change;
 
 	fn fixture() -> (Game, Run, SaveSnapshot) {
 		let game = Game::from_toml(include_str!("../../data/games/white.toml")).unwrap();
@@ -839,6 +853,31 @@ mod tests {
 			&[("capture:route-pid-ot", Some("route-1"))],
 		);
 		assert_eq!(caught(&run, "route-1").unwrap().method, Method::Hatched);
+	}
+
+	#[test]
+	fn hatched_save_capture_can_replace_a_missed_encounter() {
+		let (game, mut run, mut save) = fixture();
+		run.apply(&game, Action::Miss { id: "route-1".into() }).unwrap();
+		assert!(!save_encounter_options(&game, &run, &save, &save.sets[1])
+			.contains(&"route-1".into()));
+		save.sets[1].hatched = true;
+		assert_eq!(suggested_entry(&game, &run, &save, &save.sets[1]).as_deref(), Some("route-1"));
+		apply(&mut run, &game, save.clone(), &[("capture:route-pid-ot", Some("route-1"))]);
+		assert_eq!(caught(&run, "route-1").unwrap().method, Method::Hatched);
+		assert_eq!(run.save_import.as_ref().unwrap().tracked["route-pid-ot"].entry.as_deref(), Some("route-1"));
+		// A prior link may remain after the player corrects an encounter to missed.
+		run.apply(&game, Action::EditEncounter {
+			id: "route-1".into(), pokemon: None, method: Method::Wild, state: EncounterState::Missed,
+		}).unwrap();
+		let mut new_hatch = save.sets[1].clone();
+		new_hatch.save_id = "new-hatch".into();
+		save.sets.push(new_hatch);
+		assert_eq!(suggested_entry(&game, &run, &save, &save.sets[2]).as_deref(), Some("route-1"));
+		apply(&mut run, &game, save, &[("capture:new-hatch", Some("route-1"))]);
+		let tracked = &run.save_import.as_ref().unwrap().tracked;
+		assert!(tracked["route-pid-ot"].entry.is_none());
+		assert_eq!(tracked["new-hatch"].entry.as_deref(), Some("route-1"));
 	}
 
 	#[test]

@@ -31,7 +31,7 @@ The per-run **Show area locks**, **Show team caps**, and **Show trainer teams** 
 
 The pinned **Import save** control accepts battery saves (`.sav` and supported DeSmuME `.dsv` files) for Emerald, HeartGold, SoulSilver, Black, and White. HGSS import reads party and boxes and both Johto and Kanto badges. A review lets you select proposed new catches, trades, evolutions, nicknames, and badges, or import calculator sets only. A file with no new proposals does not open an empty review.
 
-Record an egg under the encounter location where it hatched and select **Hatched**. Save import detects hatched Pokémon from their stored met level in Emerald and egg receipt location in HGSS and Black/White, then uses the hatch location for its suggested encounter. Unhatched eggs are excluded.
+Record an egg under the encounter location where it hatched and select **Hatched**. Save import detects hatched Pokémon from their stored met level in Emerald and egg receipt location in HGSS and Black/White, then uses the hatch location for its suggested encounter. A hatch can replace a missed encounter. Unhatched eggs are excluded.
 
 To log a trade manually, use **Trade** on the living Pokémon you gave away. Save review flags new Pokémon whose original trainer differs from the save's trainer and offers **Trade for** choices for the living encounters they may replace. Choose the Pokémon you gave away to preserve its original encounter location and link the received Pokémon to it. A different original trainer may also indicate a gift, so the review requires your choice.
 
