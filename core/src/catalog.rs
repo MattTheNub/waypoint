@@ -336,6 +336,8 @@ pub struct Trainer {
 	pub team: Vec<Opponent>,
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	pub format: Option<BattleFormat>,
+	#[serde(default, skip_serializing_if = "std::ops::Not::not")]
+	pub can_fight_singly: bool,
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	pub warning_before: Option<String>,
 	#[serde(default, skip_serializing_if = "Option::is_none")]
@@ -733,6 +735,7 @@ impl Game {
 				Detail::AreaLock { route, .. }
 					if route.entries().any(|(trainer, _)| {
 						!valid_team(&trainer.team)
+						|| (trainer.can_fight_singly && trainer.format != Some(BattleFormat::Double))
 							|| trainer.starter_teams.values().any(|team| !valid_team(team))
 					}) =>
 				{

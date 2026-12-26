@@ -324,6 +324,7 @@ fn tracker(app: &App, snapshot: &Snapshot, game: &Game) -> String {
     <div class="toolbar">
       <div class="toolbar-group">
 		{run_menu}{settings}
+		{calc}
       </div>
       <div class="toolbar-group">
 		{jump}
@@ -331,6 +332,7 @@ fn tracker(app: &App, snapshot: &Snapshot, game: &Game) -> String {
     </div>
     <div aria-label="Journey">{stages}</div>"#,
 		game_name = escape(&game.name),
+		calc = if game.calc.is_some() { button("calc", "", "Damage calc", "plain") } else { String::new() },
 		page_jump = jump_button("page-jump")
 	)
 }
@@ -1666,6 +1668,17 @@ fn battle_format_label(format: Option<BattleFormat>) -> String {
 	)
 }
 
+fn trainer_format_label(trainer: &Trainer) -> String {
+	if trainer.can_fight_singly {
+		format!(
+			r#"<span class="battle-format" title="Fight separately as singles or together as a double battle">{}Singles / Double</span>"#,
+			control_icon("double")
+		)
+	} else {
+		battle_format_label(trainer.format)
+	}
+}
+
 fn battle_caption(battle: &BattlePlan<'_>, show_team_caps: bool) -> String {
 	let mut caption = format!("{} · {}", escape(battle.location), kind_label(battle.kind));
 	if show_team_caps && battle.kind.matches_team_size() {
@@ -1911,7 +1924,7 @@ fn write_trainer(
 			html,
 			r#"<li class="trainer"><div class="trainer-name"><span class="landmark">{portrait}<span><strong>{}</strong> {format}{location}{credit}</span></span><span class="trainer-summary-end">{status}</span></div></li>"#,
 			escape(&trainer.name),
-			format = battle_format_label(trainer.format),
+			format = trainer_format_label(trainer),
 		);
 		return;
 	}
@@ -1924,7 +1937,7 @@ fn write_trainer(
 		{bag}{}{calc}</details></li>"#,
 		escape(&trainer.name),
 		opponents(team, game, None),
-		format = battle_format_label(trainer.format),
+		format = trainer_format_label(trainer),
 		bag = bag_items(&trainer.bag_items)
 	);
 }

@@ -240,6 +240,7 @@ pub struct App {
 	pub dex_return_calc: Option<String>,
 	picker: Option<Picker>,
 	calculator: Option<Calculator>,
+	suspended_calc: Option<(String, Calculator)>,
 	calc_target: String,
 	url_calc: Option<String>,
 	calc_drafts: CalcDrafts,
@@ -345,7 +346,8 @@ impl App {
 						.is_some_and(|game| game.pokemon(value).is_some())
 				{
 					if let Some(calc) = self.calculator.take() {
-						self.calc_drafts = calc.into_drafts();
+						self.calc_drafts = calc.drafts_snapshot();
+						self.suspended_calc = Some((self.calc_target.clone(), calc));
 					}
 					self.persist_calc_drafts();
 					self.dex_species = value.into();
@@ -541,8 +543,8 @@ impl App {
 			return;
 		};
 		let starter = snapshot.run.starter(game);
-		let (name, opponents) = if value.is_empty() {
-			(game.name.as_str(), &[][..])
+		let (name, opponents, doubles) = if value.is_empty() {
+			(game.name.as_str(), &[][..], false)
 		} else if let Some(plan) = battle_target(game, value, starter) {
 			plan
 		} else {
@@ -555,16 +557,20 @@ impl App {
 		if let Some(calc) = self.calculator.take() {
 			self.calc_drafts = calc.into_drafts();
 		}
-		self.calculator = Calculator::new(
+		let resumed = self.suspended_calc.take().and_then(|(target, calc)| {
+			(target == value && calc.game_id == game.id).then_some(calc)
+		});
+		self.calculator = resumed.or_else(|| Calculator::new(
 			game,
 			name,
 			opponents,
 			starter,
+			doubles,
 			snapshot.summary.level_cap.unwrap_or(50),
 			self.calc_level_override,
 			imported,
 			std::mem::take(&mut self.calc_drafts),
-		);
+		));
 		if let Some(calc) = &self.calculator {
 			bridge::show_modal(&calc.html(game, imported));
 		}
@@ -904,7 +910,8 @@ impl App {
 		let requested_calc = query_value(url, "calc");
 		if self.url_calc != requested_calc {
 			if let Some(calc) = self.calculator.take() {
-				self.calc_drafts = calc.into_drafts();
+				self.calc_drafts = calc.drafts_snapshot();
+				self.suspended_calc = Some((self.calc_target.clone(), calc));
 				self.persist_calc_drafts();
 				bridge::show_modal("");
 			}
@@ -1269,6 +1276,7 @@ impl App {
 		self.snapshot = None;
 		self.picker = None;
 		self.calculator = None;
+		self.suspended_calc = None;
 		self.calc_drafts = CalcDrafts::default();
 		self.dex_species.clear();
 		self.dex_move.clear();

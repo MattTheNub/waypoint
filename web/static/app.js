@@ -145,12 +145,6 @@ import {writeShowdownResult} from "./showdown-bridge.mjs";
     render(pointer, length) {
       const active = document.activeElement;
       const previousRun = root.querySelector("[data-run]")?.dataset.run;
-      const previousView = root.querySelector('.navigation [aria-current="page"]')?.dataset.value;
-      const oldJump = [...root.querySelectorAll(".jump-button")].find(button => {
-        const style = getComputedStyle(button);
-        return style.display !== "none" && style.visibility === "visible" && style.opacity !== "0";
-      });
-      const oldJumpBounds = oldJump?.getBoundingClientRect();
       const scrollTop = window.scrollY;
       const control = root.contains(active) && active?.matches("button[data-command], a[data-command]")
         ? {command: active.dataset.command, value: active.dataset.value, id: active.id}
@@ -166,21 +160,6 @@ import {writeShowdownResult} from "./showdown-bridge.mjs";
       document.documentElement.style.overflowAnchor = "none";
       root.innerHTML = read(pointer, length);
       const run = root.querySelector("[data-run]")?.dataset.run;
-      const nextView = root.querySelector('.navigation [aria-current="page"]')?.dataset.value;
-      if (previousView && nextView && previousView !== nextView) {
-        if (oldJump && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          const fading = oldJump.cloneNode(true);
-          fading.classList.add("jump-exit");
-          Object.assign(fading.style, {top: `${oldJumpBounds.top}px`, left: `${oldJumpBounds.left}px`, right: "auto", width: `${oldJumpBounds.width}px`, height: `${oldJumpBounds.height}px`, transform: "none", opacity: "1"});
-          fading.removeAttribute("data-command");
-          fading.tabIndex = -1;
-          fading.setAttribute("aria-hidden", "true");
-          document.body.append(fading);
-          fading.animate([{opacity: 1}, {opacity: 0}], {duration: 180, easing: "ease-in", fill: "forwards"})
-            .finished.finally(() => fading.remove());
-        }
-        for (const button of root.querySelectorAll(".jump-button")) button.classList.add("jump-enter");
-      }
       if (run !== loadedCalcRun) {
         loadedCalcRun = run;
         if (run) queueMicrotask(() => {
@@ -365,7 +344,6 @@ import {writeShowdownResult} from "./showdown-bridge.mjs";
       const list = document.getElementById(`choices-${id}`);
       if (!field || !list) return;
       const previousScroll = list.scrollTop;
-      const wasHidden = list.hidden;
       list.innerHTML = read(htmlPointer, htmlLength);
       list.hidden = htmlLength === 0;
       field.setAttribute("aria-expanded", String(!list.hidden));
@@ -373,9 +351,6 @@ import {writeShowdownResult} from "./showdown-bridge.mjs";
         field.removeAttribute("aria-activedescendant");
         if (field.dataset.calcSet) field.value = field.dataset.selectionLabel;
         return;
-      }
-      if (wasHidden && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        list.animate([{opacity: 0}, {opacity: 1}], {duration: 135, easing: "ease-out"});
       }
       const rect = field.getBoundingClientRect();
       const bounds = field.dataset.calcSet ? dialog.getBoundingClientRect() :
@@ -442,7 +417,6 @@ import {writeShowdownResult} from "./showdown-bridge.mjs";
       }
       const form = document.getElementById(`entry-${update.id}`);
       if (!form) return false;
-      const previousState = form.dataset.state;
       form.dataset.state = update.fields.state;
       if (latest) {
         for (const [name, value] of Object.entries(update.fields)) {
@@ -450,7 +424,6 @@ import {writeShowdownResult} from "./showdown-bridge.mjs";
           if (field.value !== value && document.activeElement !== field) field.value = value;
         }
         const icon = form.querySelector(".encounter-icon");
-        const hadSprite = icon.querySelector(".pokemon-sprite");
         if (icon.innerHTML !== update.icon) icon.innerHTML = update.icon;
         const actions = form.querySelector(".encounter-actions");
         const focusedAction = actions.contains(document.activeElement);
@@ -461,16 +434,6 @@ import {writeShowdownResult} from "./showdown-bridge.mjs";
         }
         const syncControl = form.querySelector(".sync-control-slot");
         if (syncControl && syncControl.innerHTML !== update.syncControl) syncControl.innerHTML = update.syncControl;
-        const caught = update.fields.state === "alive" && previousState !== "fainted" &&
-          (previousState !== "alive" || !hadSprite) && icon.querySelector(".pokemon-sprite");
-        if (caught && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          icon.classList.add("capture-feedback");
-          icon.addEventListener("animationend", function finishCatch(event) {
-            if (event.animationName !== "catch-pop") return;
-            icon.classList.remove("capture-feedback");
-            icon.removeEventListener("animationend", finishCatch);
-          });
-        }
       }
       form.dataset.hideResolved = String(update.hideResolved);
       hideResolved(form);

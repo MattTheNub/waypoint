@@ -689,7 +689,7 @@ impl Run {
 			for entry in &stage.entries {
 				let id = &entry.id;
 				let (complete, visible) = match &entry.detail {
-					Detail::Encounter { .. } => (self.encounters.contains_key(id), false),
+					Detail::Encounter { .. } => continue,
 					Detail::Battle { .. } => (
 						self.battle_completed(game, id),
 						!show_locks || game.containing_lock(id).is_none(),

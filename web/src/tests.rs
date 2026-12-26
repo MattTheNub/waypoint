@@ -6,6 +6,30 @@ use axum::{
 use tower::ServiceExt;
 
 #[test]
+fn recording_an_encounter_does_not_skip_the_next_milestone() {
+	use nuzlocke_core::{Detail, Encounter};
+
+	let mut checked = false;
+	for game in bundled_games().unwrap().into_values() {
+		let mut run = Run::new(&game);
+		let Some(next) = run.next_milestone(&game).map(|entry| entry.id.clone()) else {
+			continue;
+		};
+		let Some(encounter) = game.entries()
+			.skip_while(|entry| entry.id != next)
+			.skip(1)
+			.find(|entry| matches!(entry.detail, Detail::Encounter { .. }))
+		else {
+			continue;
+		};
+		run.encounters.insert(encounter.id.clone(), Encounter::Missed);
+		assert_eq!(run.next_milestone(&game).map(|entry| entry.id.as_str()), Some(next.as_str()), "{}", game.id);
+		checked = true;
+	}
+	assert!(checked, "Expected a bundled journey with an encounter after a milestone");
+}
+
+#[test]
 fn locked_battles_follow_the_lock_and_driftveil_bianca_stays_standalone() {
 	use nuzlocke_core::{Action, Detail, LockStatus};
 

@@ -584,6 +584,7 @@ impl Calculator {
 		title: &str,
 		opponents: &[Opponent],
 		starter: Option<&str>,
+		doubles: bool,
 		default_level: u8,
 		level_override: LevelOverride,
 		imported: &[CalcSet],
@@ -679,7 +680,7 @@ impl Calculator {
 			terrain: Terrain::None,
 			showdown_field: BTreeMap::new(),
 			extreme_weather: String::new(),
-			doubles: false,
+			doubles,
 			spread: false,
 			default_level,
 			level_override,
@@ -779,6 +780,10 @@ impl Calculator {
 					label: Some(label),
 					group: if set.fainted {
 						"Fainted Pokémon"
+					} else if side == "player" && set.source.starts_with("Party ") {
+						"Party"
+					} else if side == "player" && set.source.starts_with("Box ") {
+						"Box"
 					} else {
 						group
 					},
@@ -1029,7 +1034,7 @@ impl Calculator {
 		let player = combatant(
 			game,
 			"player",
-			"Pokémon 1",
+			"Your Pokémon",
 			&self.sides[PLAYER],
 			imported,
 			&[],
@@ -1043,7 +1048,7 @@ impl Calculator {
 		let enemy = combatant(
 			game,
 			"enemy",
-			"Pokémon 2",
+			"Opponent",
 			&self.sides[OPPONENT],
 			&[],
 			&self.enemies,
@@ -1167,8 +1172,8 @@ impl Calculator {
               <div class="calc-segments" role="group" aria-label="Weather">{weather}</div>
               {terrain}{spread}{field_options}
               <div class="calc-screens">
-                <span>Pokémon 1</span>{player_reflect}{player_screen}{player_veil}
-                <span>Pokémon 2</span>{enemy_reflect}{enemy_screen}{enemy_veil}
+				<span>Your Pokémon</span>{player_reflect}{player_screen}{player_veil}
+				<span>Opponent</span>{enemy_reflect}{enemy_screen}{enemy_veil}
               </div>
             </fieldset>
           {enemy}</div>
@@ -1834,9 +1839,9 @@ pub fn battle_target<'a>(
 	game: &'a Game,
 	value: &str,
 	starter: Option<&str>,
-) -> Option<(&'a str, &'a [Opponent])> {
+) -> Option<(&'a str, &'a [Opponent], bool)> {
 	if let Some(battle) = game.entry(value).and_then(|entry| entry.battle(starter)) {
-		return Some((battle.name, battle.team));
+		return Some((battle.name, battle.team, battle.format.is_some()));
 	}
 	let wild = value.rsplit_once(":wild:");
 	let (id, target) = wild.or_else(|| value.rsplit_once(':'))?;
@@ -1848,8 +1853,8 @@ pub fn battle_target<'a>(
 		let stops = route.stops();
 		let step = stops.get(step.parse::<usize>().ok()?)?;
 		let battle = step.forced_wild.get(index.parse::<usize>().ok()?)?;
-		return Some((&battle.name, &battle.team));
+		return Some((&battle.name, &battle.team, false));
 	}
 	let (trainer, _) = route.entries().nth(target.parse().ok()?)?;
-	Some((&trainer.name, trainer.team(starter)))
+	Some((&trainer.name, trainer.team(starter), trainer.format.is_some()))
 }
