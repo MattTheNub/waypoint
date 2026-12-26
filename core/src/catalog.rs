@@ -737,7 +737,8 @@ impl Game {
 				Detail::AreaLock { route, .. }
 					if route.entries().any(|(trainer, _)| {
 						!valid_team(&trainer.team)
-						|| (trainer.can_fight_singly && trainer.format != Some(BattleFormat::Double))
+						|| (trainer.can_fight_singly
+							&& !matches!(trainer.format, Some(BattleFormat::Double | BattleFormat::Multi)))
 							|| trainer.starter_teams.values().any(|team| !valid_team(team))
 					}) =>
 				{

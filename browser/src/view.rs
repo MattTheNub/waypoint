@@ -1670,9 +1670,14 @@ fn battle_format_label(format: Option<BattleFormat>) -> String {
 
 fn trainer_format_label(trainer: &Trainer) -> String {
 	if trainer.can_fight_singly {
+		let together = if trainer.format == Some(BattleFormat::Multi) {
+			"Multi"
+		} else {
+			"Double"
+		};
 		format!(
-			r#"<span class="battle-format" title="Fight separately as singles or together as a double battle">{}Singles / Double</span>"#,
-			control_icon("double")
+			r#"<span class="battle-format" title="Fight separately as singles or together as a {together} battle">{}Singles / {together}</span>"#,
+			control_icon("double"),
 		)
 	} else {
 		battle_format_label(trainer.format)
