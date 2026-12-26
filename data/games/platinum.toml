@@ -1202,9 +1202,8 @@ team = [{ species = "Staraptor", level = 36, ability = "Intimidate", moves = ["A
 
 [[stages.entries]]
 id = "canalave-city-iron-island-lock"
-type = "area_lock"
-start = "Canalave City Pokémon Center"
-end = "Canalave City Pokémon Center"
+type = "side_area"
+name = "Iron Island"
 
 [[stages.entries.steps]]
 name = "Iron Island"
@@ -1227,7 +1226,6 @@ trainers = [
 
 [[stages.entries.steps]]
 name = "Iron Island B2F (left)"
-optional = true
 heal_after_each_battle = "Riley"
 trainers = [
   { name = "Hikers Maurice & Damon", location = "Iron Island B2F", format = "multi", can_fight_singly = true, team = [{ species = "Graveler", level = 35, ability = "Rock Head", moves = ["Self-Destruct", "Rollout", "Rock Blast", "Earthquake"], stats = [83, 71, 85, 36, 36, 29], nature = 6, ivs = [0, 0, 0, 0, 0, 0] }, { species = "Nosepass", level = 35, ability = "Sturdy", moves = ["Rock Throw", "Block", "Thunder Wave", "Rock Slide"], stats = [66, 32, 108, 36, 68, 26], nature = 5, ivs = [0, 0, 0, 0, 0, 0] }, { species = "Rhyhorn", level = 35, ability = "Lightning Rod", moves = ["Fury Attack", "Scary Face", "Rock Blast", "Take Down"], stats = [101, 70, 63, 26, 26, 22], nature = 1, ivs = [0, 0, 0, 0, 0, 0] }, { species = "Onix", level = 33, ability = "Rock Head", moves = ["Sandstorm", "Slam", "Rock Polish", "Dragon Breath"], stats = [66, 37, 99, 24, 34, 51], nature = 1, ivs = [0, 0, 0, 0, 0, 0] }, { species = "Steelix", level = 34, ability = "Rock Head", moves = ["Sandstorm", "Slam", "Rock Polish", "Dragon Breath"], stats = [95, 62, 126, 46, 49, 25], nature = 16, ivs = [0, 0, 0, 0, 0, 0] }], sprite = "/trainer-portraits.png#602" },

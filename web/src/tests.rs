@@ -539,7 +539,7 @@ fn bundled_battle_teams_reference_catalog_species_and_moves() {
 						check_team(&format!("{}/{starter}", entry.id), &plan.team);
 					}
 				}
-				Detail::AreaLock { route, .. } => {
+				Detail::AreaLock { route, .. } | Detail::SideArea { route } => {
 					for (trainer, _) in route.entries() {
 						let place = format!("{}/{}", entry.id, trainer.name);
 						check_team(&place, &trainer.team);

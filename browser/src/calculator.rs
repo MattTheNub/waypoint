@@ -1845,8 +1845,10 @@ pub fn battle_target<'a>(
 	}
 	let wild = value.rsplit_once(":wild:");
 	let (id, target) = wild.or_else(|| value.rsplit_once(':'))?;
-	let nuzlocke_core::Detail::AreaLock { route, .. } = &game.entry(id)?.detail else {
-		return None;
+	let route = match &game.entry(id)?.detail {
+		nuzlocke_core::Detail::AreaLock { route, .. }
+		| nuzlocke_core::Detail::SideArea { route } => route,
+		_ => return None,
 	};
 	if wild.is_some() {
 		let (step, index) = target.split_once(':')?;

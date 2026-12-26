@@ -661,9 +661,21 @@ import {writeShowdownResult} from "./showdown-bridge.mjs";
     closeDexPicker(field);
     emit(field.dataset.dexPicker === "species" ? "dex_species" : "dex_move", row.querySelector("button").dataset.value);
   }
+  function filterTrainerLookup(field) {
+    const results = field.closest(".trainer-lookup").querySelector(".trainer-lookup-results");
+    const words = field.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const row of results.querySelectorAll("[data-trainer-result]")) {
+      row.hidden = !words.length || !words.every(word => row.dataset.trainerResult.includes(word));
+      if (!row.hidden) shown++;
+    }
+    results.hidden = !words.length;
+    results.querySelector(".trainer-lookup-empty").hidden = shown > 0;
+  }
   document.addEventListener("input", event => {
     const field = event.target;
     if (event.isComposing || !field.matches("input")) return;
+    if (field.dataset.trainerLookup !== undefined) { filterTrainerLookup(field); return; }
     if (field.dataset.dexPicker) { showDexPicker(field); return; }
     if (field.dataset.calcSet) {
       pickerFilter(field);

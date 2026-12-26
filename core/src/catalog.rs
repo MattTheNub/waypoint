@@ -270,6 +270,10 @@ pub enum Detail {
 		#[serde(flatten)]
 		route: TrainerRoute,
 	},
+	SideArea {
+		#[serde(flatten)]
+		route: TrainerRoute,
+	},
 }
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -723,6 +727,8 @@ impl Game {
 				Detail::AreaLock {
 					route: TrainerRoute::Steps { steps },
 					..
+				} | Detail::SideArea {
+					route: TrainerRoute::Steps { steps },
 				} if steps.iter().any(|step| {
 					step.name.trim().is_empty()
 						|| step.forced_wild.iter().any(|battle| {
@@ -732,9 +738,9 @@ impl Game {
 						})
 				}) =>
 				{
-					return Err(format!("Invalid area lock stop: {}", entry.id));
+					return Err(format!("Invalid route stop: {}", entry.id));
 				}
-				Detail::AreaLock { route, .. }
+				Detail::AreaLock { route, .. } | Detail::SideArea { route }
 					if route.entries().any(|(trainer, _)| {
 						!valid_team(&trainer.team)
 						|| (trainer.can_fight_singly
@@ -744,7 +750,7 @@ impl Game {
 				{
 					return Err(format!("Invalid trainer team: {}", entry.id));
 				}
-				Detail::AreaLock { route, .. } => {
+				Detail::AreaLock { route, .. } | Detail::SideArea { route } => {
 					for battle in route.battle_ids() {
 						if !linked_battles.insert(battle)
 							|| !game.entry(battle).is_some_and(|battle| {

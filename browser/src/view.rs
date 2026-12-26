@@ -398,7 +398,7 @@ pub fn starter_previews<'a>(
 	game.entries()
 		.filter(|entry| match &entry.detail {
 			Detail::Battle { starter_teams, .. } => !starter_teams.is_empty(),
-			Detail::AreaLock { route, .. } => route
+			Detail::AreaLock { route, .. } | Detail::SideArea { route } => route
 				.entries()
 				.any(|(trainer, _)| !trainer.starter_teams.is_empty()),
 			Detail::Encounter { .. } => false,
@@ -696,6 +696,17 @@ fn timeline(
 				details = inline_plan(entry, &title, &controls, run, game)
 			))
 		}
+		Detail::SideArea { .. } => Some(format!(
+			r#"<li class="entry milestone" id="milestone-{id}">{details}</li>"#,
+			id = escape(id),
+			details = inline_plan(
+				entry,
+				&format!("<strong>{name}</strong><small>Optional area</small>"),
+				"",
+				run,
+				game,
+			)
+		)),
 	}
 }
 
@@ -1557,6 +1568,7 @@ fn planner(snapshot: &Snapshot, game: &Game) -> String {
 			String::new()
 		},
 	);
+	html.push_str(&trainer_lookup(game, run));
 	for stage in &game.stages {
 		if stage.kanto && !run.include_kanto_sequence {
 			continue;
@@ -1606,6 +1618,10 @@ fn planner(snapshot: &Snapshot, game: &Game) -> String {
 					lock_heading(scope, route, run.starter(game)),
 					lock_indicator(run, entry),
 				),
+				Detail::SideArea { .. } => (
+					format!("<strong>{}</strong>", escape(&entry.name)),
+					status("Optional area", ""),
+				),
 				_ => continue,
 			};
 			let open = if Some(entry.id.as_str()) == selected {
@@ -1645,6 +1661,72 @@ fn planner(snapshot: &Snapshot, game: &Game) -> String {
 	html
 }
 
+fn trainer_lookup(game: &Game, run: &Run) -> String {
+	let mut choices = String::new();
+	for entry in game.entries() {
+		match &entry.detail {
+			Detail::Battle { .. } => {
+				if let Some(battle) = entry.battle(run.starter(game)) {
+					trainer_lookup_choice(
+						&mut choices,
+						game,
+						battle.name,
+						battle.location,
+						battle.team,
+						battle.sprite,
+						&entry.id,
+					);
+				}
+			}
+			Detail::AreaLock { route, .. } | Detail::SideArea { route } => {
+				for (index, (trainer, _)) in route.entries().enumerate() {
+					if trainer.battle.is_some() {
+						continue;
+					}
+					trainer_lookup_choice(
+						&mut choices,
+						game,
+						&trainer.name,
+						&trainer.location,
+						trainer.team(run.starter(game)),
+						trainer.sprite.as_deref(),
+						&format!("{}:{index}", entry.id),
+					);
+				}
+			}
+			Detail::Encounter { .. } => {}
+		}
+	}
+	format!(
+		r#"<div class="trainer-lookup"><label for="trainer-lookup-query">Find trainer</label><input class="field" id="trainer-lookup-query" type="search" data-trainer-lookup placeholder="Name or location" autocomplete="off"><div class="trainer-lookup-results" hidden><ul>{choices}</ul><p class="trainer-lookup-empty" hidden>No trainers found</p></div></div>"#
+	)
+}
+
+fn trainer_lookup_choice(
+	choices: &mut String,
+	game: &Game,
+	name: &str,
+	location: &str,
+	team: &[Opponent],
+	sprite: Option<&str>,
+	target: &str,
+) {
+	let search = format!(
+		"{name} {location} {}",
+		team.iter().map(|mon| mon.species.as_str()).collect::<Vec<_>>().join(" ")
+	)
+	.to_lowercase();
+	let _ = write!(
+		choices,
+		r#"<li data-trainer-result="{}" hidden><button type="button" data-command="trainer_lookup" data-value="{}">{}<span><strong>{}</strong><small>{}</small></span></button></li>"#,
+		escape(&search),
+		escape(target),
+		trainer_portrait(game, name, sprite, 32),
+		escape(name),
+		escape(location),
+	);
+}
+
 fn battle_warning(text: &str, in_list: bool) -> String {
 	let tag = if in_list { "li" } else { "div" };
 	format!(
@@ -1670,13 +1752,13 @@ fn battle_format_label(format: Option<BattleFormat>) -> String {
 
 fn trainer_format_label(trainer: &Trainer) -> String {
 	if trainer.can_fight_singly {
-		let together = if trainer.format == Some(BattleFormat::Multi) {
-			"Multi"
+		let (together, battle_kind) = if trainer.format == Some(BattleFormat::Multi) {
+			("Multi", "multi")
 		} else {
-			"Double"
+			("Double", "double")
 		};
 		format!(
-			r#"<span class="battle-format" title="Fight separately as singles or together as a {together} battle">{}Singles / {together}</span>"#,
+			r#"<span class="battle-format" title="Fight separately as singles or together as a {battle_kind} battle">{}Singles / {together}</span>"#,
 			control_icon("double"),
 		)
 	} else {
@@ -1699,7 +1781,10 @@ fn battle_caption(battle: &BattlePlan<'_>, show_team_caps: bool) -> String {
 
 fn plan_content(entry: &Entry, run: &Run, game: &Game) -> String {
 	match &entry.detail {
-		Detail::AreaLock { scope, route } => lock_itinerary(&entry.id, scope, route, run, game),
+		Detail::AreaLock { scope, route } => {
+			route_itinerary(&entry.id, Some(scope), route, run, game)
+		}
+		Detail::SideArea { route } => route_itinerary(&entry.id, None, route, run, game),
 		Detail::Battle { starter_teams, .. } => {
 			let starter = run.starter(game);
 			let battle = entry.battle(starter).expect("battle entry");
@@ -1729,9 +1814,9 @@ fn plan_content(entry: &Entry, run: &Run, game: &Game) -> String {
 	}
 }
 
-fn lock_itinerary(
+fn route_itinerary(
 	id: &str,
-	scope: &LockScope,
+	scope: Option<&LockScope>,
 	route: &TrainerRoute,
 	run: &Run,
 	game: &Game,
@@ -1745,12 +1830,12 @@ fn lock_itinerary(
 			escape(name)
 		)
 	};
-	if let LockScope::Route { start, .. } = scope {
+	if let Some(LockScope::Route { start, .. }) = scope {
 		html.push_str(&endpoint(start));
 	}
 	for parts in route.stops().chunk_by(RouteStop::same_waypoint) {
 		let stop = &parts[0];
-		if matches!(scope, LockScope::Location { location } if location == stop.name) {
+		if matches!(scope, Some(LockScope::Location { location }) if location == stop.name) {
 			html.push_str("<li>");
 		} else {
 			let _ = write!(
@@ -1787,7 +1872,7 @@ fn lock_itinerary(
 		step_index += parts.len();
 		html.push_str("</li>");
 	}
-	if let LockScope::Route { end, .. } = scope {
+	if let Some(LockScope::Route { end, .. }) = scope {
 		html.push_str(&endpoint(end));
 	}
 	html.push_str("</ol>");
@@ -2265,6 +2350,9 @@ pub fn evolution_dialog(id: &str, pokemon: &Pokemon, options: &[String], game: &
 }
 
 pub fn dialog(command: &str, id: &str, snapshot: &Snapshot, game: &Game) -> Option<String> {
+	if command == "trainer_lookup" {
+		return trainer_lookup_dialog(id, &snapshot.run, game);
+	}
 	let run = &snapshot.run;
 	let (title, body, submit) = match command {
 		"delete_run" => {
@@ -2309,6 +2397,49 @@ pub fn dialog(command: &str, id: &str, snapshot: &Snapshot, game: &Game) -> Opti
 		_ => return None,
 	};
 	Some(form_dialog(command, id, title, &body, submit, "primary"))
+}
+
+fn trainer_lookup_dialog(target: &str, run: &Run, game: &Game) -> Option<String> {
+	let starter = run.starter(game);
+	let (name, location, team, bag, format_label, sprite) =
+		if let Some(battle) = game.entry(target).and_then(|entry| entry.battle(starter)) {
+			(
+				battle.name,
+				battle.location,
+				battle.team,
+				battle.bag_items,
+				battle_format_label(battle.format),
+				battle.sprite,
+			)
+		} else {
+			let (id, index) = target.rsplit_once(':')?;
+			let route = match &game.entry(id)?.detail {
+				Detail::AreaLock { route, .. } | Detail::SideArea { route } => route,
+				_ => return None,
+			};
+			let (trainer, _) = route.entries().nth(index.parse().ok()?)?;
+			(
+				trainer.name.as_str(),
+				trainer.location.as_str(),
+				trainer.team(starter),
+				trainer.bag_items.as_slice(),
+				trainer_format_label(trainer),
+				trainer.sprite.as_deref(),
+			)
+		};
+	let calc = if game.calc.is_some() && !team.is_empty() {
+		button("calc", target, "Damage calc", "plain")
+	} else {
+		String::new()
+	};
+	Some(format!(
+		r#"<div class="trainer-lookup-dialog"><header>{portrait}<span><h2 id="dialog-title">{name} {format_label}</h2><small>{location}</small></span><button type="button" class="button plain" data-command="close" aria-label="Close">×</button></header>{bag}{team}<div class="plan-actions">{calc}</div></div>"#,
+		portrait = trainer_portrait(game, name, sprite, 40),
+		name = escape(name),
+		location = escape(location),
+		bag = bag_items(bag),
+		team = opponents(team, game, None),
+	))
 }
 
 fn form_dialog(

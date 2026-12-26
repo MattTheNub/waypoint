@@ -689,7 +689,7 @@ impl Run {
 			for entry in &stage.entries {
 				let id = &entry.id;
 				let (complete, visible) = match &entry.detail {
-					Detail::Encounter { .. } => continue,
+					Detail::Encounter { .. } | Detail::SideArea { .. } => continue,
 					Detail::Battle { .. } => (
 						self.battle_completed(game, id),
 						!show_locks || game.containing_lock(id).is_none(),
@@ -744,6 +744,7 @@ impl Run {
 						}),
 						None => {}
 					},
+					Detail::SideArea { .. } => {},
 					Detail::AreaLock { .. } => match self.lock_status(&entry.id) {
 						LockStatus::Pending => {
 							next_lock.get_or_insert(entry.id.as_str());

@@ -276,6 +276,11 @@ draftGame.stages[0].entries.find(entry => entry.id === "roxanne").format = "mult
 draftGame.stages[0].entries.find(entry => entry.id === "woods").trainers[1].warning_before = "No party change";
 draftGame.stages[0].entries.find(entry => entry.id === "woods").trainers[1].format = "double";
 draftGame.stages[0].entries.find(entry => entry.id === "woods").trainers[1].can_fight_singly = true;
+draftGame.stages[0].entries.push({type: "side_area", id: "optional-cave", name: "Optional Cave",
+  steps: [{name: "Optional Cave", heal_after_each_battle: "Partner", trainers: [
+    {name: "Cave Trainer", location: "Optional Cave", team: [{species: "Nosepass", level: 12}]},
+  ]}],
+});
 draftGame.learnsets.Mudkip["Take Down"] = ["3L20", "3E"];
 draftGame.learnsets.Mudkip.Acrobatics = ["3E"];
 draftGame.learnsets.Mudkip["Sand Attack"] = ["3S"];
@@ -293,6 +298,19 @@ assert.match(draftTracker.html, /class="warning-row"[^>]*>[\s\S]*class="warning-
 assert.match(draftTracker.html, /class="warning-row"[^>]*>[\s\S]*No party change[\s\S]*id="trainer-woods-1"/);
 assert.match(draftTracker.html, /class="battle-format" title="Multi battle"/);
 assert.match(draftTracker.html, /class="battle-format" title="Fight separately as singles or together as a double battle"[\s\S]*?Singles \/ Double/);
+assert.match(draftTracker.html, /id="milestone-optional-cave"[\s\S]*?Optional area[\s\S]*?Auto-heal segment/);
+assert.doesNotMatch(draftTracker.html, /data-command="lock_start" data-value="optional-cave"/);
+draftTracker.event("calc", "optional-cave:0");
+assert.match(draftTracker.modal, /Cave Trainer/);
+draftTracker.event("close");
+draftTracker.event("mode", "planner");
+assert.match(draftTracker.html, /data-command="trainer_lookup" data-value="optional-cave:0"/);
+assert.match(draftTracker.html, /data-command="trainer_lookup" data-value="woods:0"/);
+assert.match(draftTracker.html, /data-command="trainer_lookup" data-value="roxanne"/);
+draftTracker.event("trainer_lookup", "optional-cave:0");
+assert.match(draftTracker.modal, /Cave Trainer[\s\S]*Nosepass/);
+draftTracker.event("close");
+draftTracker.event("mode", "tracker");
 assert.match(draftTracker.html, /<li class="is-duplicate"><button type="button" class="encounter-table-pokemon" data-command="dex_species" data-value="Poochyena" aria-label="View Poochyena in Pokédex">/);
 assert.match(draftTracker.html, /After rain/);
 draftTracker.event("dex_species", "Poochyena");
