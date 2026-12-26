@@ -766,8 +766,8 @@ fn encounter_table(area: &str, game: &Game, run: &Run) -> String {
 				} else if !unrestricted && !times.is_empty() {
 					times.into_iter().map(escape).collect::<Vec<_>>().join(", ")
 				} else { String::new() };
-				let _ = write!(location_html, "<li{duplicate_class}>{}<span>{}{duplicate_label}</span><small>{}</small><small>{}</small></li>",
-					pokemon_sprite(game, name), escape(name), levels, details);
+				let _ = write!(location_html, "<li{duplicate_class}><button type=\"button\" class=\"encounter-table-pokemon\" data-command=\"dex_species\" data-value=\"{}\" aria-label=\"View {} in Pokédex\">{}<span>{}{duplicate_label}</span><small>{}</small><small>{}</small></button></li>",
+					escape(name), escape(name), pokemon_sprite(game, name), escape(name), levels, details);
 			}
 			location_html.push_str("</ul></section>");
 		}

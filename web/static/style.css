@@ -184,6 +184,9 @@ small, .empty, footer.wrap, .page-intro p { color: var(--muted); }
 .encounter-table-popover h5::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .encounter-table-popover ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 3px 12px; margin: 0; padding: 0; list-style: none; }
 .encounter-table-popover li { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.encounter-table-popover .encounter-table-pokemon { display: flex; align-items: center; gap: 5px; width: 100%; min-width: 0; padding: 2px 0; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.encounter-table-popover .encounter-table-pokemon:hover { background: color-mix(in srgb, var(--text) 7%, transparent); }
+.encounter-table-popover .encounter-table-pokemon:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .encounter-table-popover li .pokemon-sprite { width: 40px; height: 30px; }
 .encounter-table-popover li .local-sprite { transform: scale(.75); }
 .encounter-table-popover li span { min-width: 0; overflow-wrap: anywhere; }
