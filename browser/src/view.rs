@@ -720,12 +720,12 @@ fn encounter_table(area: &str, game: &Game, run: &Run) -> String {
 			_ => 9,
 		});
 		for (method, slots) in ordered_methods {
-			let mut species = std::collections::BTreeMap::<(&str, Option<&str>), (Option<u8>, Option<u8>, BTreeSet<&str>, bool)>::new();
+			let mut species = std::collections::BTreeMap::<(&str, Option<&str>, Option<&str>), (Option<u8>, Option<u8>, BTreeSet<&str>, bool)>::new();
 			for slot in slots {
 				if slot.version.as_deref().is_some_and(|version| version != game.name && version != game.id) {
 					continue;
 				}
-				let item = species.entry((&slot.pokemon, slot.trade_for.as_deref())).or_insert((None, None, BTreeSet::new(), false));
+				let item = species.entry((&slot.pokemon, slot.trade_for.as_deref(), slot.condition.as_deref())).or_insert((None, None, BTreeSet::new(), false));
 				if let Some(level) = slot.min_level {
 					item.0 = Some(item.0.map_or(level, |old| old.min(level)));
 				}
@@ -752,7 +752,7 @@ fn encounter_table(area: &str, game: &Game, run: &Run) -> String {
 			};
 			let method = if method == "Walk" { "Grass" } else { method };
 			let _ = write!(location_html, "<section class=\"encounter-method method-{kind}\"><h5>{}</h5><ul>", escape(method));
-			for ((name, trade_for), (min, max, times, unrestricted)) in species {
+			for ((name, trade_for, condition), (min, max, times, unrestricted)) in species {
 				let duplicate = game.pokemon_id(name).is_some_and(|id| duplicates.contains(&id));
 				let duplicate_class = if duplicate { " class=\"is-duplicate\"" } else { "" };
 				let duplicate_label = if duplicate { "<small class=\"encounter-table-duplicate\">Duplicate</small>" } else { "" };
@@ -761,11 +761,11 @@ fn encounter_table(area: &str, game: &Game, run: &Run) -> String {
 					(Some(a), Some(b)) => format!("Lv {a}–{b}"),
 					_ => String::new(),
 				};
-				let details = if let Some(requested) = trade_for {
-					format!("Trade {}", escape(requested))
-				} else if !unrestricted && !times.is_empty() {
-					times.into_iter().map(escape).collect::<Vec<_>>().join(", ")
-				} else { String::new() };
+				let mut details = Vec::new();
+				if let Some(requested) = trade_for { details.push(format!("Trade {}", escape(requested))); }
+				if let Some(condition) = condition { details.push(escape(condition)); }
+				if !unrestricted && !times.is_empty() { details.push(times.into_iter().map(escape).collect::<Vec<_>>().join(", ")); }
+				let details = details.join(" · ");
 				let _ = write!(location_html, "<li{duplicate_class}><button type=\"button\" class=\"encounter-table-pokemon\" data-command=\"dex_species\" data-value=\"{}\" aria-label=\"View {} in Pokédex\">{}<span>{}{duplicate_label}</span><small>{}</small><small>{}</small></button></li>",
 					escape(name), escape(name), pokemon_sprite(game, name), escape(name), levels, details);
 			}

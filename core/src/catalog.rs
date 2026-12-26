@@ -48,6 +48,8 @@ pub struct EncounterSlot {
 	pub season: Vec<String>,
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	pub trade_for: Option<String>,
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	pub condition: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -845,8 +847,9 @@ impl Game {
 			_ => area,
 		};
 		let prefix = format!("{source} (");
+		let named_section = format!("{source} —");
 		let source = source.to_owned();
-		self.encounter_tables.iter().filter(move |(location, _)| location.as_str() == source || location.starts_with(&prefix))
+		self.encounter_tables.iter().filter(move |(location, _)| location.as_str() == source || location.starts_with(&prefix) || location.starts_with(&named_section))
 	}
 
 	pub fn learn_methods(&self, species: &str, move_name: &str) -> Option<&[String]> {

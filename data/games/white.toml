@@ -1122,7 +1122,7 @@ id = "dragonspiral-tower"
 type = "encounter"
 name = "Dragonspiral Tower"
 area = "Dragonspiral Tower"
-suggestions = ["Golett", "Mienfoo", "Druddigon", "Vanillite", "Deerling", "Tranquill", "Cubchoo", "Vanillish", "Sawsbuck", "Beartic", "Audino", "Emolga", "Unfezant", "Basculin (Blue Striped)", "Basculin", "Dratini", "Dragonair", "Dragonite"]
+suggestions = ["Golett", "Mienfoo", "Druddigon", "Vanillite", "Deerling", "Tranquill", "Cubchoo", "Vanillish", "Sawsbuck", "Beartic", "Audino", "Emolga", "Unfezant", "Basculin (Blue Striped)", "Basculin", "Dratini", "Dragonair", "Dragonite", "Zekrom"]
 
 [[stages.entries]]
 id = "nimbasa-relic-castle"

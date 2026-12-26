@@ -592,7 +592,7 @@ id = "ambrette-town"
 type = "encounter"
 name = "Ambrette Town"
 area = "Ambrette Town"
-suggestions = ["Tentacool", "Wailmer", "Luvdisc", "Skrelp", "Horsea", "Relicanth", "Dragalge", "Seadra", "Dwebble", "Binacle", "Magikarp", "Eevee", "Omanyte", "Kabuto", "Aerodactyl", "Lileep", "Anorith", "Cranidos", "Shieldon", "Tirtouga", "Archen", "Tyrunt", "Amaura"]
+suggestions = ["Tentacool", "Wailmer", "Luvdisc", "Skrelp", "Horsea", "Relicanth", "Dragalge", "Seadra", "Dwebble", "Binacle", "Magikarp", "Eevee", "Omanyte", "Kabuto", "Aerodactyl", "Cranidos", "Shieldon", "Tirtouga", "Archen", "Tyrunt", "Amaura"]
 
 [[stages.entries]]
 id = "route-9"

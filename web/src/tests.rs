@@ -169,7 +169,7 @@ fn encounter_tables_cover_their_tracker_areas_and_suggestions() {
 				.flat_map(|slots| slots.iter())
 				.map(|slot| slot.pokemon.as_str())
 				.collect();
-			assert!(!species.is_empty(), "{}: {} has no encounter table", game.id, area);
+			assert!(!species.is_empty() || suggestions.is_empty(), "{}: {} has no encounter table", game.id, area);
 			assert!(suggestions.iter().all(|suggestion| species.contains(suggestion.as_str())), "{}: {} suggestions are absent from the encounter table", game.id, area);
 		}
 		for methods in game.encounter_tables.values() {

@@ -591,9 +591,17 @@ fn bundled_games() -> Result<BTreeMap<String, Game>, String> {
 				_ => return Err(format!("Missing learnset source for {}", game.id)),
 			};
 			game.load_learnsets(learnsets)?;
-			if game.id == "platinum" {
-				game.load_encounter_tables(include_str!("../../data/encounters/platinum.json"))?;
-			}
+			let encounters = match game.id.as_str() {
+				"platinum" => Some(include_str!("../../data/encounters/platinum.json")),
+				"x" => Some(include_str!("../../data/encounters/x.json")),
+				"y" => Some(include_str!("../../data/encounters/y.json")),
+				"heartgold" => Some(include_str!("../../data/encounters/heartgold.json")),
+				"soulsilver" => Some(include_str!("../../data/encounters/soulsilver.json")),
+				"black" => Some(include_str!("../../data/encounters/black.json")),
+				"white" => Some(include_str!("../../data/encounters/white.json")),
+				_ => None,
+			};
+			if let Some(encounters) = encounters { game.load_encounter_tables(encounters)?; }
 			Ok((game.id.clone(), game))
 		})
 		.collect()

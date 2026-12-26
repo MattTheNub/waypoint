@@ -267,7 +267,7 @@ assert.match(tracker.modal, /name="override_level"[^>]*value="24"/);
 assert.match(tracker.modal, /name="player_level" value="24" disabled>/);
 tracker.event("close");
 const draftGame = structuredClone(game);
-draftGame.encounter_tables = {"Route 101": {Walk: [{pokemon: "Poochyena", min_level: 2, max_level: 3}]}};
+draftGame.encounter_tables = {"Route 101": {Walk: [{pokemon: "Poochyena", min_level: 2, max_level: 3, condition: "After rain"}]}};
 draftGame.pokedex.Marshtomp = {id: 259, types: ["Water", "Ground"], icon: [12, 16, 20, 22]};
 draftGame.calc.species.Marshtomp = {stats: [70, 85, 70, 60, 70, 50], growth: "medium_slow", id: 259, abilities: ["Torrent"]};
 draftGame.evolutions = {Mudkip: ["Marshtomp"]};
@@ -294,6 +294,7 @@ assert.match(draftTracker.html, /class="warning-row"[^>]*>[\s\S]*No party change
 assert.match(draftTracker.html, /class="battle-format" title="Multi battle"/);
 assert.match(draftTracker.html, /class="battle-format" title="Fight separately as singles or together as a double battle"[\s\S]*?Singles \/ Double/);
 assert.match(draftTracker.html, /<li class="is-duplicate"><button type="button" class="encounter-table-pokemon" data-command="dex_species" data-value="Poochyena" aria-label="View Poochyena in Pokédex">/);
+assert.match(draftTracker.html, /After rain/);
 draftTracker.event("dex_species", "Poochyena");
 assert.match(draftTracker.html, /<h2>Poochyena<\/h2>/);
 draftTracker.event("mode", "tracker");
