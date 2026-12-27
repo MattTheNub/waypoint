@@ -520,8 +520,10 @@ fn lock_path(start: &str, end: &str, route: &TrainerRoute) -> String {
 		escape(start),
 		endpoint(start)
 	);
+	let stops = route.stops();
 	let mut at_start = true;
-	for parts in route.stops().chunk_by(RouteStop::same_waypoint) {
+	let mut waypoints = Vec::new();
+	for parts in stops.chunk_by(RouteStop::same_waypoint) {
 		if parts.iter().all(|part| {
 			part.forced_heal.is_some() && part.trainers.is_empty() && part.forced_wild.is_empty()
 		}) {
@@ -532,16 +534,29 @@ fn lock_path(start: &str, end: &str, route: &TrainerRoute) -> String {
 			continue;
 		}
 		at_start = false;
-		let name = escape(stop.name);
+		waypoints.push(stop);
+	}
+	let mut index = 0;
+	while index < waypoints.len() {
+		let parent = waypoints.get(index + 1)
+			.and_then(|next| shared_waypoint_name(waypoints[index].name, next.name));
+		let mut next_index = index + 1;
+		if let Some(parent) = &parent {
+			while next_index < waypoints.len() && waypoint_starts_with(waypoints[next_index].name, parent) {
+				next_index += 1;
+			}
+		}
+		let name = escape(parent.as_deref().unwrap_or(waypoints[index].name));
 		let _ = write!(
 			html,
 			r#"<span class="lock-path-via"{optional}>{arrow}<span class="lock-path-name">{name}</span></span>"#,
-			optional = if stop.optional {
+			optional = if waypoints[index..next_index].iter().all(|stop| stop.optional) {
 				r#" title="Optional stop""#
 			} else {
 				""
 			},
 		);
+		index = next_index;
 	}
 	let _ = write!(
 		html,
@@ -550,6 +565,22 @@ fn lock_path(start: &str, end: &str, route: &TrainerRoute) -> String {
 		endpoint(end)
 	);
 	html
+}
+
+fn shared_waypoint_name(left: &str, right: &str) -> Option<String> {
+	let words: Vec<_> = left.split_whitespace().zip(right.split_whitespace())
+		.take_while(|(left, right)| left == right)
+		.map(|(word, _)| word)
+		.collect();
+	let shared = words.join(" ");
+	let parent = shared.split(" (").next().unwrap_or(&shared);
+	(parent.split_whitespace().count() >= 2).then(|| parent.to_owned())
+}
+
+fn waypoint_starts_with(name: &str, parent: &str) -> bool {
+	name.strip_prefix(parent).is_some_and(|suffix| {
+		suffix.is_empty() || suffix.starts_with(' ') || suffix.starts_with('(')
+	})
 }
 
 fn timeline(

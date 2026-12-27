@@ -6,6 +6,29 @@ use axum::{
 use tower::ServiceExt;
 
 #[test]
+fn singles_or_doubles_pairs_identify_both_trainers_and_their_teams() {
+	use nuzlocke_core::Detail;
+
+	for game in bundled_games().unwrap().into_values() {
+		for entry in game.entries() {
+			let (Detail::AreaLock { route, .. } | Detail::SideArea { route }) = &entry.detail else {
+				continue;
+			};
+			for (trainer, _) in route.entries().filter(|(trainer, _)| trainer.can_fight_singly) {
+				assert_eq!(trainer.participants.len(), 2, "{} / {} / {}", game.id, entry.id, trainer.name);
+				assert_ne!(trainer.participants[0].name, trainer.participants[1].name,
+					"{} / {} / {}", game.id, entry.id, trainer.name);
+				let mut slots: Vec<_> = trainer.participants.iter()
+					.flat_map(|person| person.slots.iter().copied()).collect();
+				slots.sort_unstable();
+				assert_eq!(slots, (0..trainer.team.len()).collect::<Vec<_>>(),
+					"{} / {} / {}", game.id, entry.id, trainer.name);
+			}
+		}
+	}
+}
+
+#[test]
 fn recording_an_encounter_does_not_skip_the_next_milestone() {
 	use nuzlocke_core::{Detail, Encounter};
 

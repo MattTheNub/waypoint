@@ -762,7 +762,9 @@ impl Game {
 						!valid_team(&trainer.team)
 						|| !valid_participants(&trainer.participants, trainer.team.len(), Some(required))
 						|| (trainer.can_fight_singly
-							&& !matches!(trainer.format, Some(BattleFormat::Double | BattleFormat::Multi)))
+							&& (!matches!(trainer.format, Some(BattleFormat::Double | BattleFormat::Multi))
+								|| trainer.participants.len() != 2
+								|| trainer.participants[0].name == trainer.participants[1].name))
 							|| trainer.starter_teams.values().any(|team| !valid_team(team))
 					}) =>
 				{
