@@ -1797,7 +1797,7 @@ fn plan_content(entry: &Entry, run: &Run, game: &Game) -> String {
 				String::new()
 			};
 			html.push_str(&bag_items(battle.bag_items));
-			html.push_str(&opponents(battle.team, game, None));
+			html.push_str(&opponents_by_trainer(battle.team, battle.participants, game));
 			let calc = if game.calc.is_some() {
 				button("calc", &entry.id, "Damage calc", "plain")
 			} else {
@@ -1997,7 +1997,18 @@ fn write_trainer(
 	} else {
 		String::new()
 	};
-	let status = if required {
+	let mixed_participants = trainer
+		.participants
+		.iter()
+		.any(|person| person.required == Some(false));
+	let status = if mixed_participants {
+		let count = trainer
+			.participants
+			.iter()
+			.filter(|person| person.required == Some(true))
+			.count();
+		status(&format!("{count} required"), "")
+	} else if required {
 		status("Required", "")
 	} else {
 		String::new()
@@ -2026,7 +2037,7 @@ fn write_trainer(
 			  <strong>{}</strong> {format}{location}{credit}</span></span><span class="trainer-summary-end">{preview}{status}</span></summary>
 		{bag}{}{calc}</details></li>"#,
 		escape(&trainer.name),
-		opponents(team, game, None),
+		opponents_by_trainer(team, &trainer.participants, game),
 		format = trainer_format_label(trainer),
 		bag = bag_items(&trainer.bag_items)
 	);
@@ -2092,6 +2103,33 @@ fn opponents(team: &[Opponent], game: &Game, wild_heading: Option<&str>) -> Stri
 		);
 	}
 	html.push_str("</ol>");
+	html
+}
+
+fn opponents_by_trainer(
+	team: &[Opponent],
+	participants: &[nuzlocke_core::BattleParticipant],
+	game: &Game,
+) -> String {
+	if participants.is_empty() {
+		return opponents(team, game, None);
+	}
+	let mut html = String::from(r#"<div class="battle-participants">"#);
+	for participant in participants {
+		let trainer_team: Vec<_> = participant.slots.iter().map(|&slot| team[slot].clone()).collect();
+		let participant_status = match participant.required {
+			Some(true) => status("Required", ""),
+			Some(false) => status("Optional", ""),
+			None => String::new(),
+		};
+		let _ = write!(
+			html,
+			r#"<section class="battle-participant"><h4>{} {participant_status}</h4>{}</section>"#,
+			escape(&participant.name),
+			opponents(&trainer_team, game, None)
+		);
+	}
+	html.push_str("</div>");
 	html
 }
 
@@ -2401,12 +2439,13 @@ pub fn dialog(command: &str, id: &str, snapshot: &Snapshot, game: &Game) -> Opti
 
 fn trainer_lookup_dialog(target: &str, run: &Run, game: &Game) -> Option<String> {
 	let starter = run.starter(game);
-	let (name, location, team, bag, format_label, sprite) =
+	let (name, location, team, participants, bag, format_label, sprite) =
 		if let Some(battle) = game.entry(target).and_then(|entry| entry.battle(starter)) {
 			(
 				battle.name,
 				battle.location,
 				battle.team,
+				battle.participants,
 				battle.bag_items,
 				battle_format_label(battle.format),
 				battle.sprite,
@@ -2422,6 +2461,7 @@ fn trainer_lookup_dialog(target: &str, run: &Run, game: &Game) -> Option<String>
 				trainer.name.as_str(),
 				trainer.location.as_str(),
 				trainer.team(starter),
+				trainer.participants.as_slice(),
 				trainer.bag_items.as_slice(),
 				trainer_format_label(trainer),
 				trainer.sprite.as_deref(),
@@ -2438,7 +2478,7 @@ fn trainer_lookup_dialog(target: &str, run: &Run, game: &Game) -> Option<String>
 		name = escape(name),
 		location = escape(location),
 		bag = bag_items(bag),
-		team = opponents(team, game, None),
+		team = opponents_by_trainer(team, participants, game),
 	))
 }
 

@@ -473,6 +473,8 @@ details[open] > summary .chevron { transform: translateY(-2px) rotate(135deg); }
 .battle-bag { color: var(--muted); font-size: .8125rem; margin-bottom: 7px; }
 .battle-bag dd { color: var(--text); }
 .party { margin-top: 3px; }
+.battle-participant + .battle-participant { margin-top: 12px; }
+.battle-participant h4 { color: var(--muted); font-size: .8125rem; font-weight: 600; margin: 10px 0 2px; }
 .opponent { display: flex; align-items: flex-start; gap: 8px; padding-block: 5px; }
 .opponent + .opponent { margin-top: 7px; }
 .opponent-title, .trainer-name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }

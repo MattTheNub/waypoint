@@ -175,6 +175,7 @@ impl Entry {
 			location,
 			specialty,
 			team,
+			participants,
 			format,
 			bag_items,
 			sprite,
@@ -195,6 +196,7 @@ impl Entry {
 				.and_then(|plan| plan.specialty.as_deref())
 				.unwrap_or(specialty),
 			team: variant.map_or(team, |plan| &plan.team),
+			participants,
 			format: *format,
 			bag_items,
 			sprite: variant
@@ -210,6 +212,7 @@ pub struct BattlePlan<'a> {
 	pub location: &'a str,
 	pub specialty: &'a str,
 	pub team: &'a [Opponent],
+	pub participants: &'a [BattleParticipant],
 	pub format: Option<BattleFormat>,
 	pub bag_items: &'a [BagItem],
 	pub sprite: Option<&'a str>,
@@ -251,6 +254,8 @@ pub enum Detail {
 		location: String,
 		specialty: String,
 		team: Vec<Opponent>,
+		#[serde(default, skip_serializing_if = "Vec::is_empty")]
+		participants: Vec<BattleParticipant>,
 		#[serde(default, skip_serializing_if = "Option::is_none")]
 		format: Option<BattleFormat>,
 		#[serde(default, skip_serializing_if = "Option::is_none")]
@@ -340,6 +345,8 @@ pub struct Trainer {
 	pub name: String,
 	pub location: String,
 	pub team: Vec<Opponent>,
+	#[serde(default, skip_serializing_if = "Vec::is_empty")]
+	pub participants: Vec<BattleParticipant>,
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	pub format: Option<BattleFormat>,
 	#[serde(default, skip_serializing_if = "std::ops::Not::not")]
@@ -356,6 +363,14 @@ pub struct Trainer {
 	pub required: bool,
 	#[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
 	pub starter_teams: BTreeMap<String, Vec<Opponent>>,
+}
+
+#[derive(Debug, Serialize, Deserialize)]
+pub struct BattleParticipant {
+	pub name: String,
+	pub slots: Vec<usize>,
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	pub required: Option<bool>,
 }
 
 impl Trainer {
@@ -567,7 +582,7 @@ impl BattleAura {
 	}
 }
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Opponent {
 	pub species: String,
 	pub level: u8,
@@ -708,10 +723,12 @@ impl Game {
 				}
 				Detail::Battle {
 					team,
+					participants,
 					starter_teams,
 					..
 				} if team.is_empty()
 					|| !valid_team(team)
+					|| !valid_participants(participants, team.len(), None)
 					|| starter_teams
 						.values()
 						.any(|plan| plan.team.is_empty() || !valid_team(&plan.team)) =>
@@ -741,8 +758,9 @@ impl Game {
 					return Err(format!("Invalid route stop: {}", entry.id));
 				}
 				Detail::AreaLock { route, .. } | Detail::SideArea { route }
-					if route.entries().any(|(trainer, _)| {
+					if route.entries().any(|(trainer, required)| {
 						!valid_team(&trainer.team)
+						|| !valid_participants(&trainer.participants, trainer.team.len(), Some(required))
 						|| (trainer.can_fight_singly
 							&& !matches!(trainer.format, Some(BattleFormat::Double | BattleFormat::Multi)))
 							|| trainer.starter_teams.values().any(|team| !valid_team(team))
@@ -941,4 +959,26 @@ pub fn species_key(name: &str) -> String {
 fn valid_team(team: &[Opponent]) -> bool {
 	team.iter()
 		.all(|mon| !mon.species.trim().is_empty() && (1..=100).contains(&mon.level))
+}
+
+fn valid_participants(
+	participants: &[BattleParticipant],
+	team_size: usize,
+	required: Option<bool>,
+) -> bool {
+	participants.is_empty()
+		|| (participants.len() >= 2
+			&& participants
+				.iter()
+				.all(|person| !person.slots.is_empty() && !person.name.trim().is_empty())
+			&& (participants.iter().all(|person| person.required.is_none())
+				|| (participants.iter().all(|person| person.required.is_some())
+					&& required.is_none_or(|flag| {
+						participants.iter().any(|person| person.required == Some(true)) == flag
+					})))
+			&& {
+				let mut slots: Vec<usize> = participants.iter().flat_map(|person| person.slots.iter().copied()).collect();
+				slots.sort_unstable();
+				slots == (0..team_size).collect::<Vec<_>>()
+			})
 }
