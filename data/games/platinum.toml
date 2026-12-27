@@ -1678,6 +1678,13 @@ bag_items = [{ name = "Full Restore", count = 2 }]
 sprite = "/trainer-portraits.png#241"
 
 [[stages.entries]]
+id = "sendoff-spring"
+type = "encounter"
+name = "Sendoff Spring"
+area = "Sendoff Spring"
+suggestions = ["Bibarel", "Graveler", "Dusclops", "Golbat", "Staravia", "Chingling", "Golduck", "Magikarp", "Goldeen"]
+
+[[stages.entries]]
 id = "lake-valor"
 type = "encounter"
 name = "Lake Valor"
