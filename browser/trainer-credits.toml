@@ -811,3 +811,223 @@ artist = "Gnomowladny"
 slot = 435
 file = "xerosic.png"
 artist = "Gnomowladny"
+
+[[sprite]]
+slot = 688
+file = "acetrainerf-gen6xy.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 689
+file = "artist-gen6.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 690
+file = "artistf-gen6.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 691
+file = "backpacker-gen6.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 692
+file = "battlegirl-gen6xy.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 693
+file = "beauty-gen6xy.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 694
+file = "blackbelt-gen6.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 695
+file = "fairytalegirl.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 696
+file = "fisherman-gen6xy.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 697
+file = "flaregrunt.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 698
+file = "flaregruntf.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 699
+file = "furisodegirl-black.png"
+artist = "Gnomowladny"
+
+[[sprite]]
+slot = 700
+file = "furisodegirl-blue.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 701
+file = "furisodegirl-pink.png"
+artist = "Gnomowladny"
+
+[[sprite]]
+slot = 702
+file = "furisodegirl-white.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 703
+file = "gardener.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 704
+file = "hexmaniac-gen6.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 705
+file = "hiker-gen6.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 706
+file = "lass-gen6.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 707
+file = "pokefan-gen6xy.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 708
+file = "pokemonbreeder-gen6xy.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 709
+file = "pokemonbreederf-gen6xy.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 710
+file = "pokemonranger-gen6xy.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 711
+file = "pokemonrangerf-gen6xy.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 712
+file = "preschooler-gen6.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 713
+file = "preschoolerf-gen6.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 714
+file = "psychic-gen6.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 715
+file = "punkgirl.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 716
+file = "punkguy.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 717
+file = "risingstar-gen6.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 718
+file = "rollerskater.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 719
+file = "rollerskaterf.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 720
+file = "schoolgirl.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 721
+file = "skytrainer.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 722
+file = "skytrainerf.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 723
+file = "swimmer-gen6.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 724
+file = "swimmerf-gen6.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 725
+file = "tourist.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 726
+file = "touristf.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 727
+file = "twins-gen6.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 728
+file = "veteran-gen6.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 729
+file = "veteranf-gen6.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 730
+file = "worker-gen6.png"
+artist = "kyledove"
+
+[[sprite]]
+slot = 731
+file = "youngster-gen6xy.png"
+artist = "kyledove"

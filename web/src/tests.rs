@@ -1211,6 +1211,44 @@ fn evolution_choices_use_the_games_species_and_regional_forms() {
 }
 
 #[test]
+fn kalos_trainers_have_local_portraits() {
+	use nuzlocke_core::Detail;
+
+	let width = u32::from_be_bytes(TRAINER_PORTRAITS[16..20].try_into().unwrap());
+	let height = u32::from_be_bytes(TRAINER_PORTRAITS[20..24].try_into().unwrap());
+	let slots = (width / 80) * (height / 80);
+	let check = |sprite: Option<&str>, name: &str| {
+		let slot = sprite
+			.and_then(|url| url.strip_prefix("/trainer-portraits.png#"))
+			.and_then(|slot| slot.parse::<u32>().ok())
+			.unwrap_or_else(|| panic!("Missing local portrait for {name}"));
+		assert!(slot < slots, "Portrait for {name} is outside the sprite sheet");
+	};
+	for source in [
+		include_str!("../../data/games/x.toml"),
+		include_str!("../../data/games/y.toml"),
+	] {
+		let game = Game::from_toml(source).unwrap();
+		for entry in game.entries() {
+			match &entry.detail {
+				Detail::Battle { sprite, starter_teams, .. } => {
+					check(sprite.as_deref(), &entry.id);
+					for battle in starter_teams.values() {
+						check(battle.sprite.as_deref().or(sprite.as_deref()), &entry.id);
+					}
+				}
+				Detail::AreaLock { route, .. } | Detail::SideArea { route } => {
+					for (trainer, _) in route.entries() {
+						check(trainer.sprite.as_deref(), &trainer.name);
+					}
+				}
+				_ => {}
+			}
+		}
+	}
+}
+
+#[test]
 fn kalos_gym_teams_have_calculator_sets() {
 	use nuzlocke_core::{BattleKind, Detail};
 
