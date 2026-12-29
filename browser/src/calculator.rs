@@ -1,7 +1,7 @@
 use crate::{
 	app::{Event, PickerChoice},
 	bridge,
-	view::{escape, option, pokemon_sprite, sprite_html},
+	view::{escape, item_sprite, option, pokemon_sprite, sprite_html},
 };
 use nuzlocke_core::{
 	calculate_damage, calculate_stats, species_key, CalcSet, Damage, DamageOptions, Game, Opponent,
@@ -490,7 +490,7 @@ impl Side {
 			|| self.light_screen != before.light_screen
 			|| self.aurora_veil != before.aurora_veil
 			|| self.showdown != before.showdown;
-		stat_change || move_change || evolved
+		stat_change || move_change || evolved || self.set.item != before.set.item
 	}
 
 	fn temporary_evolve(&mut self, game: &Game, target: &str) -> bool {
@@ -1716,6 +1716,15 @@ fn combatant(
 		let url = format!("https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/{dex}.png");
 		sprite_html(Some(&url), "calc-sprite", 96, 96)
 	});
+	let held_item = if set.item.is_empty() {
+		String::new()
+	} else {
+		format!(
+			r#"<span class="calc-held-item" role="img" aria-label="Held item: {item}" title="{item}">{sprite}</span>"#,
+			item = escape(&set.item),
+			sprite = item_sprite(&set.item, 28),
+		)
+	};
 	let types: String = set
 		.types
 		.iter()
@@ -1755,7 +1764,7 @@ fn combatant(
         <input class="field" id="calc:{key}" data-picker="calc:{key}" data-calc-set="{key}" data-selection-label="{selected}" value="{selected}" aria-label="{label} set" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="choices-calc:{key}" autocomplete="off" spellcheck="false">
         <ul id="choices-calc:{key}" class="picker-list" role="listbox" aria-label="{label} sets" hidden></ul>
       </div>
-      <div class="calc-mon"><span class="calc-portrait">{sprite}{fallback}</span><div><strong>{species}</strong>{dex_link}<div class="calc-types">{types}</div><small>{source}</small>{evolution_note}</div></div>
+      <div class="calc-mon"><span class="calc-portrait">{sprite}{fallback}{held_item}</span><div><strong>{species}</strong>{dex_link}<div class="calc-types">{types}</div><small>{source}</small>{evolution_note}</div></div>
       {temporary_evolution}
       <div class="calc-identity">
         <label>Level<input class="field" type="number" min="1" max="100" name="{key}_level" value="{level}"{disabled}></label>

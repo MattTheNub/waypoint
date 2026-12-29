@@ -636,9 +636,10 @@ dialog.calc-dialog { width: min(1080px, calc(100% - 28px)); max-height: calc(100
 .calc-screens span { margin-top: 4px; }
 .calc-mon { display: flex; align-items: center; gap: 7px; min-width: 0; }
 .calc-mon > div { min-width: 0; overflow-wrap: anywhere; }
-.calc-portrait { display: inline-grid; width: 78px; height: 76px; place-items: center; flex: 0 0 auto; }
+.calc-portrait { position: relative; display: inline-grid; width: 78px; height: 76px; place-items: center; flex: 0 0 auto; }
 .calc-sprite { width: 78px; height: 76px; object-fit: contain; image-rendering: pixelated; }
 .calc-portrait:has(.calc-sprite:not([hidden])) > .pokemon-sprite { display: none; }
+.calc-held-item { position: absolute; right: 0; bottom: 0; display: flex; }
 .calc-types { display: flex; flex-wrap: wrap; gap: 4px; margin-block: 2px; }
 .calc-stat-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .8125rem; }
 .calc-stat-table th { font-weight: 500; text-align: left; }

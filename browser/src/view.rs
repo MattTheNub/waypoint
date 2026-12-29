@@ -2244,7 +2244,10 @@ fn pokemon_types(info: Option<&SpeciesInfo>) -> String {
 		.collect()
 }
 
-fn item_label(item: &str, count: Option<NonZeroU8>) -> String {
+pub fn item_sprite(item: &str, size: u8) -> String {
+	if item.trim().is_empty() {
+		return String::new();
+	}
 	let key = item
 		.replace(['.', '\'', '’'], "")
 		.split_whitespace()
@@ -2253,7 +2256,11 @@ fn item_label(item: &str, count: Option<NonZeroU8>) -> String {
 		.to_ascii_lowercase();
 	let url =
 		format!("https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/{key}.png");
-	let icon = sprite_html(Some(&url), "item-sprite", 20, 20);
+	sprite_html(Some(&url), "item-sprite", size, size)
+}
+
+fn item_label(item: &str, count: Option<NonZeroU8>) -> String {
+	let icon = item_sprite(item, 20);
 	let quantity = count.map_or_else(String::new, |number| format!(" ×{number}"));
 	format!(
 		r#"<span class="item-label">{icon}{}{quantity}</span>"#,

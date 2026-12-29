@@ -231,14 +231,17 @@ assert.match(tracker.modal, /Possible damage amounts:/);
 assert.match(tracker.modal, /name="player_power0"[^>]*placeholder="35"/);
 assert.doesNotMatch(tracker.modal, /<strong>35 BP ·/);
 assert.match(tracker.modal, /class="calc-sprite"[^>]*\/pokemon\/258\.png/);
+assert.match(tracker.modal, /<legend>Opponent<\/legend>[\s\S]*?class="calc-held-item"[^>]*title="Oran Berry"[^>]*>[^<]*<img[^>]*\/items\/oran-berry\.png/);
 tracker.event("calc_update", "weather", {player: "dex:Mudkip", enemy: "team:0", attack: "player:0",
-  player_move0: "Tackle", enemy_move0: "Rock Tomb", weather: "rain"});
+  player_move0: "Tackle", enemy_move0: "Rock Tomb", enemy_item: "Oran Berry", weather: "rain"});
 assert.match(tracker.calcOutput.html, /Possible damage amounts:/);
 tracker.event("calc_update", "player_item", {player: "dex:Mudkip", enemy: "team:0", attack: "player:0",
-  player_move0: "Tackle", enemy_move0: "Rock Tomb", player_item: "Silk Scarf"});
-assert.match(tracker.calcOutput.html, /Silk Scarf Mudkip Tackle vs\./);
+  player_move0: "Tackle", enemy_move0: "Rock Tomb", player_item: "Silk Scarf", enemy_item: "Oran Berry"});
+assert.match(tracker.modal, /Silk Scarf Mudkip Tackle vs\./);
+assert.match(tracker.modal, /class="calc-held-item"[^>]*title="Silk Scarf"[^>]*><img[^>]*\/items\/silk-scarf\.png/);
 tracker.event("calc_update", "player_move0", {player: "dex:Mudkip", enemy: "team:0", attack: "player:0",
   player_move0: "Take Down", enemy_move0: "Rock Tomb"});
+assert.doesNotMatch(tracker.modal, /class="calc-held-item"/);
 assert.match(tracker.modal, /name="player_power0"[^>]*placeholder="90"/);
 assert.match(tracker.modal, /recoil damage/);
 tracker.event("calc_update", "player_move0", {player: "dex:Mudkip", enemy: "team:0", attack: "player:0",
@@ -246,7 +249,11 @@ tracker.event("calc_update", "player_move0", {player: "dex:Mudkip", enemy: "team
 assert.match(tracker.modal, /Acrobatics<\/strong><p>Move data unavailable<\/p>/);
 tracker.event("calc_update", "player_item", {player: "dex:Mudkip", enemy: "team:0", attack: "player:0",
   player_move0: "Acrobatics", player_item: "Oran Berry", enemy_move0: "Rock Tomb"});
-assert.match(tracker.calcOutput.html, /Acrobatics<\/strong><p>Move data unavailable<\/p>/);
+assert.match(tracker.modal, /Acrobatics<\/strong><p>Move data unavailable<\/p>/);
+assert.match(tracker.modal, /class="calc-held-item"[^>]*title="Oran Berry"/);
+tracker.event("calc_update", "player_item", {player: "dex:Mudkip", enemy: "team:0", attack: "player:0",
+  player_move0: "Acrobatics", player_item: "", enemy_move0: "Rock Tomb"});
+assert.doesNotMatch(tracker.modal, /class="calc-held-item"/);
 const calcFields = {player: "dex:Mudkip", enemy: "team:0", attack: "player:0",
   player_move0: "Tackle", enemy_move0: "Rock Tomb", player_level: "12"};
 tracker.event("calc_update", "player_level", calcFields);
