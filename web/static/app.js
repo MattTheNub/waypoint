@@ -91,6 +91,17 @@ import {writeShowdownResult} from "./showdown-bridge.mjs";
     },
   });
   const controls = overlay ? null : deviceControls(tracker);
+  function showSaveError(message) {
+    const error = dialog.open ? dialog.querySelector("#calc-import-error") : null;
+    if (error) {
+      error.textContent = message;
+      error.hidden = !message;
+    } else if (message) {
+      notice.textContent = message;
+      clearTimeout(noticeTimer);
+      noticeTimer = setTimeout(() => { notice.textContent = ""; }, 5000);
+    }
+  }
   const saveFiles = new SaveFiles({
     database: tracker.database,
     context: () => {
@@ -98,11 +109,7 @@ import {writeShowdownResult} from "./showdown-bridge.mjs";
       return {id: Number(main?.dataset.run) || null, enabled: main?.dataset.saveSync === "true"};
     },
     load: bytes => transfer("import_save", bytes),
-    error: message => {
-      notice.textContent = message;
-      clearTimeout(noticeTimer);
-      noticeTimer = setTimeout(() => { notice.textContent = ""; }, 5000);
-    },
+    error: showSaveError,
     notice: changed => {
       root.querySelector("[data-save-change]")?.remove();
       if (!changed) return;
@@ -241,21 +248,20 @@ import {writeShowdownResult} from "./showdown-bridge.mjs";
       if (!dialog.open) dialog.showModal();
     },
     calc_output(error, pointer, length) {
-      const target = dialog.querySelector(error ? "#calc-import-error" : "#calc-results");
+      if (error) {
+        showSaveError(read(pointer, length));
+        return;
+      }
+      const target = dialog.querySelector("#calc-results");
       if (!target) return;
       const message = read(pointer, length);
-      if (error) {
-        target.textContent = message;
-        target.hidden = !message;
-      } else {
-        const focused = target.contains(document.activeElement) ? document.activeElement.id : null;
-        target.innerHTML = message;
-        if (focused) document.getElementById(focused)?.focus({preventScroll: true});
-        for (const move of target.querySelectorAll('input[data-base-power]')) {
-          const [side, index] = move.value.split(":");
-          const power = dialog.querySelector(`input[name="${side}_power${index}"]`);
-          if (power && !power.value) power.placeholder = move.dataset.basePower;
-        }
+      const focused = target.contains(document.activeElement) ? document.activeElement.id : null;
+      target.innerHTML = message;
+      if (focused) document.getElementById(focused)?.focus({preventScroll: true});
+      for (const move of target.querySelectorAll('input[data-base-power]')) {
+        const [side, index] = move.value.split(":");
+        const power = dialog.querySelector(`input[name="${side}_power${index}"]`);
+        if (power && !power.value) power.placeholder = move.dataset.basePower;
       }
     },
     calc_drafts(idPointer, idLength, dataPointer, dataLength) {
@@ -471,6 +477,7 @@ import {writeShowdownResult} from "./showdown-bridge.mjs";
   document.addEventListener("click", event => {
     if (event.target.closest("[data-open-save]")) {
       flushDrafts();
+      showSaveError("");
       void saveFiles.choose(dialog.querySelector("#calc-save"));
       return;
     }

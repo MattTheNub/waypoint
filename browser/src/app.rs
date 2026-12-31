@@ -610,6 +610,7 @@ impl App {
 
 	pub fn import_save(&mut self, bytes: &[u8]) {
 		if bytes.len() > nuzlocke_core::MAX_SAVE_BYTES {
+			bridge::show_calc_output("Choose a battery save (.sav or .dsv).", true);
 			return;
 		}
 		self.save_bytes = Some(bytes.to_vec());
@@ -652,9 +653,9 @@ impl App {
 					));
 					self.pending_save = Some((snapshot.id, snapshot.run.revision, save));
 				}
-				Err(error) => bridge::toast(&error.to_string()),
+				Err(error) => bridge::show_calc_output(&error.to_string(), true),
 			},
-			Err(error) => bridge::toast(&error.to_string()),
+			Err(error) => bridge::show_calc_output(&error.to_string(), true),
 		}
 	}
 

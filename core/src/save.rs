@@ -289,9 +289,12 @@ fn emerald(game: &Game, catalog: &CalcData, bytes: &[u8]) -> Result<SaveSnapshot
 		0xF2C, 0xF80, 0xF80, 0xF80, 0xF08, 0xF80, 0xF80, 0xF80, 0xF80, 0xF80, 0xF80, 0xF80, 0xF80,
 		0x7D0,
 	];
-	if !matches!(bytes.len(), 0x20000 | 0x10000) {
-		return Err(SaveError::UnsupportedFormat);
-	}
+	let bytes = match bytes.len() {
+		0x20000 | 0x10000 => bytes,
+		// Some emulators append 16 bytes of clock data to the battery save.
+		0x20010 => &bytes[..0x20000],
+		_ => return Err(SaveError::UnsupportedFormat),
+	};
 	let mut latest = None;
 	for slot in bytes[..bytes.len().min(SLOT * 2)]
 		.as_chunks::<SLOT>()
@@ -953,6 +956,14 @@ mod tests {
 		assert_eq!(sets[1].source, "Box 2");
 		assert_eq!(sets[1].level, 15);
 		assert_eq!(sets[1].current_hp, sets[1].stats[0]);
+		raw.extend_from_slice(&[0x42; 16]);
+		let with_footer = import_save(&game, &raw).unwrap();
+		assert_eq!(with_footer.trainer_id, imported.trainer_id);
+		assert_eq!(with_footer.badges, imported.badges);
+		assert_eq!(
+			serde_json::to_value(with_footer.sets).unwrap(),
+			serde_json::to_value(imported.sets).unwrap()
+		);
 	}
 
 	#[test]
