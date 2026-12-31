@@ -1,0 +1,5277 @@
+{
+  "game": "platinum",
+  "source": "pret/pokeplatinum",
+  "complete_maps": [
+    "cafe",
+    "canalave_city_gym",
+    "eterna_forest",
+    "fuego_ironworks_building",
+    "galactic_hq_1f",
+    "galactic_hq_2f",
+    "galactic_hq_3f",
+    "galactic_hq_b2f",
+    "hearthome_city_dp_gym_trainer_room_3",
+    "hearthome_city_dp_gym_trainer_room_4",
+    "hearthome_city_dp_gym_trainer_room_5",
+    "hearthome_city_dp_gym_trainer_room_6",
+    "hearthome_city_gym_trainer_room_1",
+    "hearthome_city_gym_trainer_room_2",
+    "iron_island_b1f_left_room",
+    "iron_island_b1f_right_room",
+    "iron_island_b2f_left_room",
+    "iron_island_b2f_right_room",
+    "lake_valor_drained",
+    "lake_verity",
+    "mt_coronet_1f_tunnel_room",
+    "mt_coronet_3f",
+    "mt_coronet_4f_rooms_1_and_2",
+    "mt_coronet_5f",
+    "mt_coronet_6f",
+    "oreburgh_city_gym",
+    "oreburgh_gate_1f",
+    "oreburgh_gate_b1f",
+    "oreburgh_mine_b2f",
+    "pastoria_city_gym",
+    "route_202",
+    "route_203",
+    "route_204_north",
+    "route_204_south",
+    "route_205_north",
+    "route_205_south",
+    "route_206",
+    "route_207",
+    "route_208",
+    "route_209",
+    "route_209_lost_tower_2f",
+    "route_209_lost_tower_3f",
+    "route_209_lost_tower_4f",
+    "route_210_north",
+    "route_210_south",
+    "route_211_east",
+    "route_211_west",
+    "route_212_north",
+    "route_212_south",
+    "route_213",
+    "route_214",
+    "route_215",
+    "route_216",
+    "route_217",
+    "route_218",
+    "route_219",
+    "route_220",
+    "route_221",
+    "route_222",
+    "route_222_west_house",
+    "route_223",
+    "snowpoint_city_gym",
+    "solaceon_ruins_room_3",
+    "sunyshore_city_gym_room_1",
+    "sunyshore_city_gym_room_2",
+    "sunyshore_city_gym_room_3",
+    "team_galactic_eterna_building_1f",
+    "team_galactic_eterna_building_2f",
+    "team_galactic_eterna_building_3f",
+    "valley_windworks_building",
+    "veilstone_city_gym",
+    "victory_road_1f",
+    "victory_road_2f",
+    "victory_road_b1f",
+    "wayward_cave_1f"
+  ],
+  "entries": [
+    {
+      "entry": "pt-route-201-initial-rival",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Barry",
+      "location": "Route 201",
+      "trainers": [
+        {
+          "id": 851,
+          "source": "rival_route_201_turtwig"
+        }
+      ],
+      "starter_trainers": {
+        "Chimchar": [
+          {
+            "id": 852,
+            "source": "rival_route_201_chimchar"
+          }
+        ],
+        "Piplup": [
+          {
+            "id": 850,
+            "source": "rival_route_201_piplup"
+          }
+        ],
+        "Turtwig": [
+          {
+            "id": 851,
+            "source": "rival_route_201_turtwig"
+          }
+        ]
+      }
+    },
+    {
+      "entry": "barry",
+      "kind": "battle",
+      "name": "Barry",
+      "location": "Route 201",
+      "trainers": [
+        {
+          "id": 851,
+          "source": "rival_route_201_turtwig"
+        }
+      ],
+      "starter_trainers": {
+        "Chimchar": [
+          {
+            "id": 852,
+            "source": "rival_route_201_chimchar"
+          }
+        ],
+        "Piplup": [
+          {
+            "id": 850,
+            "source": "rival_route_201_piplup"
+          }
+        ],
+        "Turtwig": [
+          {
+            "id": 851,
+            "source": "rival_route_201_turtwig"
+          }
+        ]
+      }
+    },
+    {
+      "entry": "pt-route-202-jubilife",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Youngster Tristan",
+      "location": "Route 202",
+      "trainers": [
+        {
+          "id": 1,
+          "source": "youngster_tristan"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-202-jubilife",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Lass Natalie",
+      "location": "Route 202",
+      "trainers": [
+        {
+          "id": 3,
+          "source": "lass_natalie"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-202-jubilife",
+      "kind": "trainer",
+      "step": 0,
+      "index": 2,
+      "name": "Youngster Logan",
+      "location": "Route 202",
+      "trainers": [
+        {
+          "id": 2,
+          "source": "youngster_logan"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-203-oreburgh",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Barry",
+      "location": "Route 203",
+      "trainers": [
+        {
+          "id": 248,
+          "source": "rival_route_203_turtwig"
+        }
+      ],
+      "starter_trainers": {
+        "Chimchar": [
+          {
+            "id": 249,
+            "source": "rival_route_203_chimchar"
+          }
+        ],
+        "Piplup": [
+          {
+            "id": 247,
+            "source": "rival_route_203_piplup"
+          }
+        ],
+        "Turtwig": [
+          {
+            "id": 248,
+            "source": "rival_route_203_turtwig"
+          }
+        ]
+      }
+    },
+    {
+      "entry": "pt-route-203-oreburgh",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Youngster Michael",
+      "location": "Route 203",
+      "trainers": [
+        {
+          "id": 4,
+          "source": "youngster_michael"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-203-oreburgh",
+      "kind": "trainer",
+      "step": 0,
+      "index": 2,
+      "name": "Youngster Dallas",
+      "location": "Route 203",
+      "trainers": [
+        {
+          "id": 355,
+          "source": "youngster_dallas"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-203-oreburgh",
+      "kind": "trainer",
+      "step": 0,
+      "index": 3,
+      "name": "Youngster Sebastian",
+      "location": "Route 203",
+      "trainers": [
+        {
+          "id": 356,
+          "source": "youngster_sebastian"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-203-oreburgh",
+      "kind": "trainer",
+      "step": 0,
+      "index": 4,
+      "name": "Lass Madeline",
+      "location": "Route 203",
+      "trainers": [
+        {
+          "id": 322,
+          "source": "lass_madeline"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-203-oreburgh",
+      "kind": "trainer",
+      "step": 0,
+      "index": 5,
+      "name": "Lass Kaitlin",
+      "location": "Route 203",
+      "trainers": [
+        {
+          "id": 323,
+          "source": "lass_kaitlin"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-203-oreburgh",
+      "kind": "trainer",
+      "step": 1,
+      "index": 0,
+      "name": "Picnicker Diana",
+      "location": "Oreburgh Gate",
+      "trainers": [
+        {
+          "id": 329,
+          "source": "picnicker_diana"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-203-oreburgh",
+      "kind": "trainer",
+      "step": 1,
+      "index": 1,
+      "name": "Camper Curtis",
+      "location": "Oreburgh Gate",
+      "trainers": [
+        {
+          "id": 265,
+          "source": "camper_curtis"
+        }
+      ]
+    },
+    {
+      "entry": "barry-2",
+      "kind": "battle",
+      "name": "Barry",
+      "location": "Route 203",
+      "trainers": [
+        {
+          "id": 248,
+          "source": "rival_route_203_turtwig"
+        }
+      ],
+      "starter_trainers": {
+        "Chimchar": [
+          {
+            "id": 249,
+            "source": "rival_route_203_chimchar"
+          }
+        ],
+        "Piplup": [
+          {
+            "id": 247,
+            "source": "rival_route_203_piplup"
+          }
+        ],
+        "Turtwig": [
+          {
+            "id": 248,
+            "source": "rival_route_203_turtwig"
+          }
+        ]
+      }
+    },
+    {
+      "entry": "pt-oreburgh-mine",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Worker Mason",
+      "location": "Oreburgh Mine B1F",
+      "trainers": [
+        {
+          "id": 196,
+          "source": "worker_mason"
+        }
+      ]
+    },
+    {
+      "entry": "pt-oreburgh-mine",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Worker Colin",
+      "location": "Oreburgh Mine B1F",
+      "trainers": [
+        {
+          "id": 195,
+          "source": "worker_colin"
+        }
+      ]
+    },
+    {
+      "entry": "roark-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Youngster Jonathon",
+      "location": "Oreburgh Gym",
+      "trainers": [
+        {
+          "id": 244,
+          "source": "youngster_jonathon"
+        }
+      ]
+    },
+    {
+      "entry": "roark-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Youngster Darius",
+      "location": "Oreburgh Gym",
+      "trainers": [
+        {
+          "id": 245,
+          "source": "youngster_darius"
+        }
+      ]
+    },
+    {
+      "entry": "roark",
+      "kind": "battle",
+      "name": "Roark",
+      "location": "Oreburgh Gym",
+      "trainers": [
+        {
+          "id": 246,
+          "source": "leader_roark"
+        }
+      ]
+    },
+    {
+      "entry": "pt-oreburgh-gate-basement",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Veteran Grant",
+      "location": "Oreburgh Gate B1F",
+      "trainers": [
+        {
+          "id": 240,
+          "source": "veteran_grant"
+        }
+      ]
+    },
+    {
+      "entry": "pt-jubilife-galactic",
+      "kind": "battle",
+      "name": "Galactic Grunts",
+      "location": "Jubilife City",
+      "trainers": [
+        {
+          "id": 414,
+          "source": "galactic_grunt_jubilife_city_1"
+        },
+        {
+          "id": 415,
+          "source": "galactic_grunt_jubilife_city_2"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-204-floaroma",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Lass Sarah",
+      "location": "Route 204",
+      "trainers": [
+        {
+          "id": 12,
+          "source": "lass_sarah"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-204-floaroma",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Youngster Tyler",
+      "location": "Route 204",
+      "trainers": [
+        {
+          "id": 10,
+          "source": "youngster_tyler"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-204-floaroma",
+      "kind": "trainer",
+      "step": 0,
+      "index": 2,
+      "name": "Lass Samantha",
+      "location": "Route 204",
+      "trainers": [
+        {
+          "id": 11,
+          "source": "lass_samantha"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-204-floaroma",
+      "kind": "trainer",
+      "step": 2,
+      "index": 0,
+      "name": "Aroma Lady Taylor",
+      "location": "Route 204",
+      "trainers": [
+        {
+          "id": 14,
+          "source": "aroma_lady_taylor"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-204-floaroma",
+      "kind": "trainer",
+      "step": 2,
+      "index": 1,
+      "name": "Bug Catcher Brandon",
+      "location": "Route 204",
+      "trainers": [
+        {
+          "id": 13,
+          "source": "bug_catcher_brandon"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-204-floaroma",
+      "kind": "trainer",
+      "step": 2,
+      "index": 2,
+      "name": "Twins Liv & Liz",
+      "location": "Route 204",
+      "trainers": [
+        {
+          "id": 15,
+          "source": "twins_liv_and_liz"
+        }
+      ]
+    },
+    {
+      "entry": "pt-floaroma-meadow-grunts",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Galactic Grunt",
+      "location": "Floaroma Meadow",
+      "trainers": [
+        {
+          "id": 296,
+          "source": "galactic_grunt_floaroma_meadow_1"
+        }
+      ]
+    },
+    {
+      "entry": "pt-floaroma-meadow-grunts",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Galactic Grunt",
+      "location": "Floaroma Meadow",
+      "trainers": [
+        {
+          "id": 297,
+          "source": "galactic_grunt_floaroma_meadow_2"
+        }
+      ]
+    },
+    {
+      "entry": "floaroma-town-valley-windworks-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Galactic Grunt",
+      "location": "Valley Windworks",
+      "trainers": [
+        {
+          "id": 843,
+          "source": "galactic_grunt_valley_windworks_1"
+        }
+      ]
+    },
+    {
+      "entry": "floaroma-town-valley-windworks-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Galactic Grunt",
+      "location": "Valley Windworks",
+      "trainers": [
+        {
+          "id": 298,
+          "source": "galactic_grunt_valley_windworks_2"
+        }
+      ]
+    },
+    {
+      "entry": "floaroma-town-valley-windworks-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 2,
+      "name": "Galactic Grunt",
+      "location": "Valley Windworks",
+      "trainers": [
+        {
+          "id": 299,
+          "source": "galactic_grunt_valley_windworks_3"
+        }
+      ]
+    },
+    {
+      "entry": "floaroma-town-valley-windworks-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 3,
+      "name": "Mars",
+      "location": "Valley Windworks",
+      "trainers": [
+        {
+          "id": 295,
+          "source": "commander_mars_valley_windworks"
+        }
+      ]
+    },
+    {
+      "entry": "mars",
+      "kind": "battle",
+      "name": "Mars",
+      "location": "Valley Windworks",
+      "trainers": [
+        {
+          "id": 295,
+          "source": "commander_mars_valley_windworks"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-205-eterna",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Camper Jacob",
+      "location": "Route 205",
+      "trainers": [
+        {
+          "id": 16,
+          "source": "camper_jacob"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-205-eterna",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Hiker Daniel",
+      "location": "Route 205",
+      "trainers": [
+        {
+          "id": 18,
+          "source": "hiker_daniel"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-205-eterna",
+      "kind": "trainer",
+      "step": 0,
+      "index": 2,
+      "name": "Aroma Lady Elizabeth",
+      "location": "Route 205",
+      "trainers": [
+        {
+          "id": 21,
+          "source": "aroma_lady_elizabeth"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-205-eterna",
+      "kind": "trainer",
+      "step": 0,
+      "index": 3,
+      "name": "Camper Zackary",
+      "location": "Route 205",
+      "trainers": [
+        {
+          "id": 377,
+          "source": "camper_zackary"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-205-eterna",
+      "kind": "trainer",
+      "step": 0,
+      "index": 4,
+      "name": "Picnicker Siena",
+      "location": "Route 205",
+      "trainers": [
+        {
+          "id": 17,
+          "source": "picnicker_siena"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-205-eterna",
+      "kind": "trainer",
+      "step": 0,
+      "index": 5,
+      "name": "Hiker Nicholas",
+      "location": "Route 205",
+      "trainers": [
+        {
+          "id": 19,
+          "source": "hiker_nicholas"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-205-eterna",
+      "kind": "trainer",
+      "step": 0,
+      "index": 6,
+      "name": "Battle Girl Kelsey",
+      "location": "Route 205",
+      "trainers": [
+        {
+          "id": 20,
+          "source": "battle_girl_kelsey"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-205-eterna",
+      "kind": "trainer",
+      "step": 0,
+      "index": 7,
+      "name": "Picnicker Karina",
+      "location": "Route 205",
+      "trainers": [
+        {
+          "id": 456,
+          "source": "picnicker_karina"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-205-eterna",
+      "kind": "trainer",
+      "step": 1,
+      "index": 0,
+      "name": "Bug Catcher Jack & Lass Briana",
+      "location": "Eterna Forest",
+      "trainers": [
+        {
+          "id": 201,
+          "source": "bug_catcher_jack"
+        },
+        {
+          "id": 204,
+          "source": "lass_briana"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-205-eterna",
+      "kind": "trainer",
+      "step": 1,
+      "index": 1,
+      "name": "Psychic Lindsey & Psychic Elijah",
+      "location": "Eterna Forest",
+      "trainers": [
+        {
+          "id": 206,
+          "source": "psychic_lindsey"
+        },
+        {
+          "id": 205,
+          "source": "psychic_elijah"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-205-eterna",
+      "kind": "trainer",
+      "step": 1,
+      "index": 2,
+      "name": "Bug Catcher Phillip & Bug Catcher Donald",
+      "location": "Eterna Forest",
+      "trainers": [
+        {
+          "id": 202,
+          "source": "bug_catcher_phillip"
+        },
+        {
+          "id": 203,
+          "source": "bug_catcher_donald"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-205-eterna",
+      "kind": "trainer",
+      "step": 1,
+      "index": 3,
+      "name": "Psychic Kody & Psychic Rachael",
+      "location": "Eterna Forest",
+      "trainers": [
+        {
+          "id": 395,
+          "source": "psychic_kody"
+        },
+        {
+          "id": 398,
+          "source": "psychic_rachael"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-205-eterna",
+      "kind": "trainer",
+      "step": 2,
+      "index": 0,
+      "name": "Fisherman Joseph",
+      "location": "Route 205",
+      "trainers": [
+        {
+          "id": 23,
+          "source": "fisherman_joseph"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-205-eterna",
+      "kind": "trainer",
+      "step": 2,
+      "index": 1,
+      "name": "Fisherman Andrew",
+      "location": "Route 205",
+      "trainers": [
+        {
+          "id": 22,
+          "source": "fisherman_andrew"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-205-eterna",
+      "kind": "trainer",
+      "step": 2,
+      "index": 2,
+      "name": "Fisherman Zachary",
+      "location": "Route 205",
+      "trainers": [
+        {
+          "id": 24,
+          "source": "fisherman_zachary"
+        }
+      ]
+    },
+    {
+      "entry": "gardenia-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Lass Caroline",
+      "location": "Eterna Gym",
+      "trainers": [
+        {
+          "id": 324,
+          "source": "lass_caroline"
+        }
+      ]
+    },
+    {
+      "entry": "gardenia-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Aroma Lady Jenna",
+      "location": "Eterna Gym",
+      "trainers": [
+        {
+          "id": 259,
+          "source": "aroma_lady_jenna"
+        }
+      ]
+    },
+    {
+      "entry": "gardenia-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 2,
+      "name": "Aroma Lady Angela",
+      "location": "Eterna Gym",
+      "trainers": [
+        {
+          "id": 260,
+          "source": "aroma_lady_angela"
+        }
+      ]
+    },
+    {
+      "entry": "gardenia",
+      "kind": "battle",
+      "name": "Gardenia",
+      "location": "Eterna Gym",
+      "trainers": [
+        {
+          "id": 315,
+          "source": "leader_gardenia"
+        }
+      ]
+    },
+    {
+      "entry": "eterna-city-galactic-building-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Galactic Grunt",
+      "location": "Team Galactic Eterna Building 1F",
+      "trainers": [
+        {
+          "id": 421,
+          "source": "galactic_grunt_team_galactic_eterna_building_1f_2"
+        }
+      ]
+    },
+    {
+      "entry": "eterna-city-galactic-building-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Galactic Grunt",
+      "location": "Team Galactic Eterna Building 1F",
+      "trainers": [
+        {
+          "id": 410,
+          "source": "galactic_grunt_team_galactic_eterna_building_1f_1"
+        }
+      ]
+    },
+    {
+      "entry": "eterna-city-galactic-building-lock",
+      "kind": "trainer",
+      "step": 1,
+      "index": 0,
+      "name": "Galactic Grunt",
+      "location": "Team Galactic Eterna Building 2F",
+      "trainers": [
+        {
+          "id": 412,
+          "source": "galactic_grunt_team_galactic_eterna_building_2f_1"
+        }
+      ]
+    },
+    {
+      "entry": "eterna-city-galactic-building-lock",
+      "kind": "trainer",
+      "step": 1,
+      "index": 1,
+      "name": "Galactic Grunt",
+      "location": "Team Galactic Eterna Building 2F",
+      "trainers": [
+        {
+          "id": 422,
+          "source": "galactic_grunt_team_galactic_eterna_building_2f_2"
+        }
+      ]
+    },
+    {
+      "entry": "eterna-city-galactic-building-lock",
+      "kind": "trainer",
+      "step": 2,
+      "index": 0,
+      "name": "Galactic Grunt",
+      "location": "Team Galactic Eterna Building 3F",
+      "trainers": [
+        {
+          "id": 423,
+          "source": "galactic_grunt_team_galactic_eterna_building_3f"
+        }
+      ]
+    },
+    {
+      "entry": "eterna-city-galactic-building-lock",
+      "kind": "trainer",
+      "step": 2,
+      "index": 1,
+      "name": "Scientist Travon",
+      "location": "Team Galactic Eterna Building 3F",
+      "trainers": [
+        {
+          "id": 831,
+          "source": "scientist_travon"
+        }
+      ]
+    },
+    {
+      "entry": "eterna-city-galactic-building-lock",
+      "kind": "trainer",
+      "step": 3,
+      "index": 0,
+      "name": "Jupiter",
+      "location": "Team Galactic Eterna Building 4F",
+      "trainers": [
+        {
+          "id": 406,
+          "source": "commander_jupiter_team_galactic_eterna_building"
+        }
+      ]
+    },
+    {
+      "entry": "jupiter",
+      "kind": "battle",
+      "name": "Jupiter",
+      "location": "Eterna Building",
+      "trainers": [
+        {
+          "id": 406,
+          "source": "commander_jupiter_team_galactic_eterna_building"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-211-west-trainers",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Ninja Boy Zach",
+      "location": "Route 211",
+      "trainers": [
+        {
+          "id": 78,
+          "source": "ninja_boy_zach"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-211-west-trainers",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Hiker Louis",
+      "location": "Route 211",
+      "trainers": [
+        {
+          "id": 326,
+          "source": "hiker_louis"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-211-west-trainers",
+      "kind": "trainer",
+      "step": 0,
+      "index": 2,
+      "name": "Bird Keeper Alexandra",
+      "location": "Route 211",
+      "trainers": [
+        {
+          "id": 76,
+          "source": "bird_keeper_alexandra"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-206-hearthome",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Cyclist Axel",
+      "location": "Route 206",
+      "trainers": [
+        {
+          "id": 25,
+          "source": "cyclist_axel"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-206-hearthome",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Cyclist Megan",
+      "location": "Route 206",
+      "trainers": [
+        {
+          "id": 29,
+          "source": "cyclist_megan"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-206-hearthome",
+      "kind": "trainer",
+      "step": 0,
+      "index": 2,
+      "name": "Cyclist James",
+      "location": "Route 206",
+      "trainers": [
+        {
+          "id": 26,
+          "source": "cyclist_james"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-206-hearthome",
+      "kind": "trainer",
+      "step": 0,
+      "index": 3,
+      "name": "Hiker Theodore",
+      "location": "Route 206",
+      "trainers": [
+        {
+          "id": 451,
+          "source": "hiker_theodore"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-206-hearthome",
+      "kind": "trainer",
+      "step": 0,
+      "index": 4,
+      "name": "Cyclist Nicole",
+      "location": "Route 206",
+      "trainers": [
+        {
+          "id": 30,
+          "source": "cyclist_nicole"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-206-hearthome",
+      "kind": "trainer",
+      "step": 0,
+      "index": 5,
+      "name": "Cyclist John",
+      "location": "Route 206",
+      "trainers": [
+        {
+          "id": 27,
+          "source": "cyclist_john"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-206-hearthome",
+      "kind": "trainer",
+      "step": 0,
+      "index": 6,
+      "name": "Cyclist Ryan",
+      "location": "Route 206",
+      "trainers": [
+        {
+          "id": 28,
+          "source": "cyclist_ryan"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-206-hearthome",
+      "kind": "trainer",
+      "step": 0,
+      "index": 7,
+      "name": "Cyclist Rachel",
+      "location": "Route 206",
+      "trainers": [
+        {
+          "id": 32,
+          "source": "cyclist_rachel"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-206-hearthome",
+      "kind": "trainer",
+      "step": 0,
+      "index": 8,
+      "name": "Cyclist Kayla",
+      "location": "Route 206",
+      "trainers": [
+        {
+          "id": 31,
+          "source": "cyclist_kayla"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-206-hearthome",
+      "kind": "trainer",
+      "step": 1,
+      "index": 0,
+      "name": "Youngster Austin",
+      "location": "Route 207",
+      "trainers": [
+        {
+          "id": 33,
+          "source": "youngster_austin"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-206-hearthome",
+      "kind": "trainer",
+      "step": 1,
+      "index": 1,
+      "name": "Camper Anthony & Picnicker Lauren",
+      "location": "Route 207",
+      "trainers": [
+        {
+          "id": 34,
+          "source": "camper_anthony"
+        },
+        {
+          "id": 35,
+          "source": "picnicker_lauren"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-206-hearthome",
+      "kind": "trainer",
+      "step": 1,
+      "index": 2,
+      "name": "Hiker Kevin",
+      "location": "Route 207",
+      "trainers": [
+        {
+          "id": 36,
+          "source": "hiker_kevin"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-206-hearthome",
+      "kind": "trainer",
+      "step": 1,
+      "index": 3,
+      "name": "Hiker Justin",
+      "location": "Route 207",
+      "trainers": [
+        {
+          "id": 37,
+          "source": "hiker_justin"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-206-hearthome",
+      "kind": "trainer",
+      "step": 1,
+      "index": 4,
+      "name": "Battle Girl Helen",
+      "location": "Route 207",
+      "trainers": [
+        {
+          "id": 38,
+          "source": "battle_girl_helen"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-206-hearthome",
+      "kind": "trainer",
+      "step": 3,
+      "index": 0,
+      "name": "Hiker Robert",
+      "location": "Route 208",
+      "trainers": [
+        {
+          "id": 39,
+          "source": "hiker_robert"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-206-hearthome",
+      "kind": "trainer",
+      "step": 3,
+      "index": 1,
+      "name": "Black Belt Kyle",
+      "location": "Route 208",
+      "trainers": [
+        {
+          "id": 42,
+          "source": "black_belt_kyle"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-206-hearthome",
+      "kind": "trainer",
+      "step": 3,
+      "index": 2,
+      "name": "Hiker Jonathan",
+      "location": "Route 208",
+      "trainers": [
+        {
+          "id": 41,
+          "source": "hiker_jonathan"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-206-hearthome",
+      "kind": "trainer",
+      "step": 3,
+      "index": 3,
+      "name": "Aroma Lady Hannah",
+      "location": "Route 208",
+      "trainers": [
+        {
+          "id": 44,
+          "source": "aroma_lady_hannah"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-206-hearthome",
+      "kind": "trainer",
+      "step": 3,
+      "index": 4,
+      "name": "Artist William",
+      "location": "Route 208",
+      "trainers": [
+        {
+          "id": 45,
+          "source": "artist_william"
+        }
+      ]
+    },
+    {
+      "entry": "pt-wayward-cave-trainers",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Hiker Reginald & Hiker Lorenzo",
+      "location": "Wayward Cave",
+      "trainers": [
+        {
+          "id": 454,
+          "source": "hiker_reginald"
+        },
+        {
+          "id": 455,
+          "source": "hiker_lorenzo"
+        }
+      ]
+    },
+    {
+      "entry": "pt-wayward-cave-trainers",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Lass Cassidy & Youngster Wayne",
+      "location": "Wayward Cave",
+      "trainers": [
+        {
+          "id": 450,
+          "source": "lass_cassidy"
+        },
+        {
+          "id": 496,
+          "source": "youngster_wayne"
+        }
+      ]
+    },
+    {
+      "entry": "pt-wayward-cave-trainers",
+      "kind": "trainer",
+      "step": 0,
+      "index": 2,
+      "name": "Picnicker Tori & Camper Diego",
+      "location": "Wayward Cave",
+      "trainers": [
+        {
+          "id": 458,
+          "source": "picnicker_tori"
+        },
+        {
+          "id": 379,
+          "source": "camper_diego"
+        }
+      ]
+    },
+    {
+      "entry": "pt-wayward-cave-trainers",
+      "kind": "trainer",
+      "step": 0,
+      "index": 3,
+      "name": "Picnicker Ana & Camper Parker",
+      "location": "Wayward Cave",
+      "trainers": [
+        {
+          "id": 459,
+          "source": "picnicker_ana"
+        },
+        {
+          "id": 380,
+          "source": "camper_parker"
+        }
+      ]
+    },
+    {
+      "entry": "pt-wayward-cave-trainers",
+      "kind": "trainer",
+      "step": 0,
+      "index": 4,
+      "name": "Collector Terry & Ruin Maniac Gerald",
+      "location": "Wayward Cave",
+      "trainers": [
+        {
+          "id": 383,
+          "source": "collector_terry"
+        },
+        {
+          "id": 443,
+          "source": "ruin_maniac_gerald"
+        }
+      ]
+    },
+    {
+      "entry": "fantina-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Lass Molly",
+      "location": "Hearthome Gym",
+      "trainers": [
+        {
+          "id": 325,
+          "source": "lass_molly"
+        }
+      ]
+    },
+    {
+      "entry": "fantina-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Youngster Donny",
+      "location": "Hearthome Gym",
+      "trainers": [
+        {
+          "id": 357,
+          "source": "youngster_donny"
+        }
+      ]
+    },
+    {
+      "entry": "fantina-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 2,
+      "name": "School Kid Mackenzie",
+      "location": "Hearthome Gym",
+      "trainers": [
+        {
+          "id": 343,
+          "source": "school_kid_mackenzie"
+        }
+      ]
+    },
+    {
+      "entry": "fantina-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 3,
+      "name": "Ace Trainer Catherine",
+      "location": "Hearthome Gym",
+      "trainers": [
+        {
+          "id": 284,
+          "source": "ace_trainer_catherine"
+        }
+      ]
+    },
+    {
+      "entry": "fantina-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 4,
+      "name": "Ace Trainer Allen",
+      "location": "Hearthome Gym",
+      "trainers": [
+        {
+          "id": 280,
+          "source": "ace_trainer_allen"
+        }
+      ]
+    },
+    {
+      "entry": "fantina-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 5,
+      "name": "School Kid Chance",
+      "location": "Hearthome Gym",
+      "trainers": [
+        {
+          "id": 340,
+          "source": "school_kid_chance"
+        }
+      ]
+    },
+    {
+      "entry": "fantina",
+      "kind": "battle",
+      "name": "Fantina",
+      "location": "Hearthome Gym",
+      "trainers": [
+        {
+          "id": 318,
+          "source": "leader_fantina"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-209-solaceon",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Barry",
+      "location": "Route 209",
+      "trainers": [
+        {
+          "id": 471,
+          "source": "rival_route_209_turtwig"
+        }
+      ],
+      "starter_trainers": {
+        "Chimchar": [
+          {
+            "id": 472,
+            "source": "rival_route_209_chimchar"
+          }
+        ],
+        "Piplup": [
+          {
+            "id": 470,
+            "source": "rival_route_209_piplup"
+          }
+        ],
+        "Turtwig": [
+          {
+            "id": 471,
+            "source": "rival_route_209_turtwig"
+          }
+        ]
+      }
+    },
+    {
+      "entry": "pt-route-209-solaceon",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Pokémon Breeder Albert",
+      "location": "Route 209",
+      "trainers": [
+        {
+          "id": 46,
+          "source": "breeder_albert"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-209-solaceon",
+      "kind": "trainer",
+      "step": 0,
+      "index": 2,
+      "name": "Jogger Richard",
+      "location": "Route 209",
+      "trainers": [
+        {
+          "id": 49,
+          "source": "jogger_richard"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-209-solaceon",
+      "kind": "trainer",
+      "step": 0,
+      "index": 3,
+      "name": "Twins Emma & Lil",
+      "location": "Route 209",
+      "trainers": [
+        {
+          "id": 294,
+          "source": "twins_emma_and_lil"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-209-solaceon",
+      "kind": "trainer",
+      "step": 0,
+      "index": 4,
+      "name": "Poké Kid Danielle",
+      "location": "Route 209",
+      "trainers": [
+        {
+          "id": 53,
+          "source": "poke_kid_danielle"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-209-solaceon",
+      "kind": "trainer",
+      "step": 0,
+      "index": 5,
+      "name": "Pokémon Breeder Jennifer",
+      "location": "Route 209",
+      "trainers": [
+        {
+          "id": 47,
+          "source": "breeder_jennifer"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-209-solaceon",
+      "kind": "trainer",
+      "step": 0,
+      "index": 6,
+      "name": "Cowgirl Shelley",
+      "location": "Route 209",
+      "trainers": [
+        {
+          "id": 48,
+          "source": "cowgirl_shelley"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-209-solaceon",
+      "kind": "trainer",
+      "step": 0,
+      "index": 7,
+      "name": "Jogger Raul",
+      "location": "Route 209",
+      "trainers": [
+        {
+          "id": 308,
+          "source": "jogger_raul"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-209-solaceon",
+      "kind": "trainer",
+      "step": 0,
+      "index": 8,
+      "name": "Young Couple Ty & Sue",
+      "location": "Route 209",
+      "trainers": [
+        {
+          "id": 55,
+          "source": "young_couple_ty_and_sue"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-209-solaceon",
+      "kind": "trainer",
+      "step": 1,
+      "index": 0,
+      "name": "Youngster Oliver",
+      "location": "Lost Tower",
+      "trainers": [
+        {
+          "id": 532,
+          "source": "youngster_oliver"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-209-solaceon",
+      "kind": "trainer",
+      "step": 1,
+      "index": 1,
+      "name": "Roughneck Kirby",
+      "location": "Lost Tower",
+      "trainers": [
+        {
+          "id": 529,
+          "source": "roughneck_kirby"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-209-solaceon",
+      "kind": "trainer",
+      "step": 1,
+      "index": 2,
+      "name": "Pokéfan Leonard",
+      "location": "Lost Tower",
+      "trainers": [
+        {
+          "id": 530,
+          "source": "pokefan_leonard"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-209-solaceon",
+      "kind": "trainer",
+      "step": 1,
+      "index": 3,
+      "name": "Belle & Pa Beth & Bob",
+      "location": "Lost Tower",
+      "trainers": [
+        {
+          "id": 533,
+          "source": "belle_and_pa_beth_and_bob"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-209-solaceon",
+      "kind": "trainer",
+      "step": 1,
+      "index": 4,
+      "name": "Pokéfan Rebekah",
+      "location": "Lost Tower",
+      "trainers": [
+        {
+          "id": 531,
+          "source": "pokefan_rebekah"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-209-solaceon",
+      "kind": "trainer",
+      "step": 1,
+      "index": 5,
+      "name": "Young Couple Mike & Nat",
+      "location": "Lost Tower",
+      "trainers": [
+        {
+          "id": 534,
+          "source": "young_couple_mike_and_nat"
+        }
+      ]
+    },
+    {
+      "entry": "barry-3",
+      "kind": "battle",
+      "name": "Barry",
+      "location": "Route 209",
+      "trainers": [
+        {
+          "id": 471,
+          "source": "rival_route_209_turtwig"
+        }
+      ],
+      "starter_trainers": {
+        "Chimchar": [
+          {
+            "id": 472,
+            "source": "rival_route_209_chimchar"
+          }
+        ],
+        "Piplup": [
+          {
+            "id": 470,
+            "source": "rival_route_209_piplup"
+          }
+        ],
+        "Turtwig": [
+          {
+            "id": 471,
+            "source": "rival_route_209_turtwig"
+          }
+        ]
+      }
+    },
+    {
+      "entry": "pt-solaceon-ruins-trainer",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Ruin Maniac Karl",
+      "location": "Solaceon Ruins",
+      "trainers": [
+        {
+          "id": 553,
+          "source": "ruin_maniac_karl"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-210-215-veilstone",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Rancher Marco",
+      "location": "Route 210",
+      "trainers": [
+        {
+          "id": 292,
+          "source": "rancher_marco"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-210-215-veilstone",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Jogger Wyatt",
+      "location": "Route 210",
+      "trainers": [
+        {
+          "id": 306,
+          "source": "jogger_wyatt"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-210-215-veilstone",
+      "kind": "trainer",
+      "step": 0,
+      "index": 2,
+      "name": "Belle & Pa Ava & Matt",
+      "location": "Route 210",
+      "trainers": [
+        {
+          "id": 290,
+          "source": "belle_and_pa_ava_and_matt"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-210-215-veilstone",
+      "kind": "trainer",
+      "step": 0,
+      "index": 3,
+      "name": "Twins Teri & Tia",
+      "location": "Route 210",
+      "trainers": [
+        {
+          "id": 65,
+          "source": "twins_teri_and_tia"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-210-215-veilstone",
+      "kind": "trainer",
+      "step": 0,
+      "index": 4,
+      "name": "Pokémon Breeder Kahlil",
+      "location": "Route 210",
+      "trainers": [
+        {
+          "id": 56,
+          "source": "breeder_kahlil"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-210-215-veilstone",
+      "kind": "trainer",
+      "step": 0,
+      "index": 5,
+      "name": "Pokémon Breeder Amber",
+      "location": "Route 210",
+      "trainers": [
+        {
+          "id": 57,
+          "source": "breeder_amber"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-210-215-veilstone",
+      "kind": "trainer",
+      "step": 1,
+      "index": 0,
+      "name": "Waitress Kati",
+      "location": "Café Cabin",
+      "trainers": [
+        {
+          "id": 366,
+          "source": "waitress_kati"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-210-215-veilstone",
+      "kind": "trainer",
+      "step": 1,
+      "index": 1,
+      "name": "Collector Fernando",
+      "location": "Café Cabin",
+      "trainers": [
+        {
+          "id": 275,
+          "source": "collector_fernando"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-210-215-veilstone",
+      "kind": "trainer",
+      "step": 1,
+      "index": 2,
+      "name": "Collector Edwin",
+      "location": "Café Cabin",
+      "trainers": [
+        {
+          "id": 276,
+          "source": "collector_edwin"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-210-215-veilstone",
+      "kind": "trainer",
+      "step": 2,
+      "index": 0,
+      "name": "Ruin Maniac Calvin",
+      "location": "Route 215",
+      "trainers": [
+        {
+          "id": 304,
+          "source": "ruin_maniac_calvin"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-210-215-veilstone",
+      "kind": "trainer",
+      "step": 2,
+      "index": 1,
+      "name": "Jogger Craig",
+      "location": "Route 215",
+      "trainers": [
+        {
+          "id": 307,
+          "source": "jogger_craig"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-210-215-veilstone",
+      "kind": "trainer",
+      "step": 2,
+      "index": 2,
+      "name": "Black Belt Derek",
+      "location": "Route 215",
+      "trainers": [
+        {
+          "id": 128,
+          "source": "black_belt_derek"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-210-215-veilstone",
+      "kind": "trainer",
+      "step": 2,
+      "index": 3,
+      "name": "Black Belt Gregory",
+      "location": "Route 215",
+      "trainers": [
+        {
+          "id": 127,
+          "source": "black_belt_gregory"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-210-215-veilstone",
+      "kind": "trainer",
+      "step": 2,
+      "index": 4,
+      "name": "Black Belt Nathaniel",
+      "location": "Route 215",
+      "trainers": [
+        {
+          "id": 129,
+          "source": "black_belt_nathaniel"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-210-215-veilstone",
+      "kind": "trainer",
+      "step": 2,
+      "index": 5,
+      "name": "Jogger Scott",
+      "location": "Route 215",
+      "trainers": [
+        {
+          "id": 130,
+          "source": "jogger_scott"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-210-215-veilstone",
+      "kind": "trainer",
+      "step": 2,
+      "index": 6,
+      "name": "Ace Trainers Maya & Dennis",
+      "location": "Route 215",
+      "trainers": [
+        {
+          "id": 287,
+          "source": "ace_trainer_maya"
+        },
+        {
+          "id": 278,
+          "source": "ace_trainer_dennis"
+        }
+      ]
+    },
+    {
+      "entry": "maylene-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Black Belt Colby",
+      "location": "Veilstone Gym",
+      "trainers": [
+        {
+          "id": 309,
+          "source": "black_belt_colby"
+        }
+      ]
+    },
+    {
+      "entry": "maylene-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Black Belt Darren",
+      "location": "Veilstone Gym",
+      "trainers": [
+        {
+          "id": 310,
+          "source": "black_belt_darren"
+        }
+      ]
+    },
+    {
+      "entry": "maylene-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 2,
+      "name": "Black Belt Rafael",
+      "location": "Veilstone Gym",
+      "trainers": [
+        {
+          "id": 311,
+          "source": "black_belt_rafael"
+        }
+      ]
+    },
+    {
+      "entry": "maylene-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 3,
+      "name": "Black Belt Jeffery",
+      "location": "Veilstone Gym",
+      "trainers": [
+        {
+          "id": 312,
+          "source": "black_belt_jeffery"
+        }
+      ]
+    },
+    {
+      "entry": "maylene",
+      "kind": "battle",
+      "name": "Maylene",
+      "location": "Veilstone Gym",
+      "trainers": [
+        {
+          "id": 317,
+          "source": "leader_maylene"
+        }
+      ]
+    },
+    {
+      "entry": "pt-veilstone-warehouse",
+      "kind": "battle",
+      "name": "Galactic Grunts",
+      "location": "Veilstone City",
+      "trainers": [
+        {
+          "id": 848,
+          "source": "galactic_grunt_veilstone_city_1"
+        },
+        {
+          "id": 849,
+          "source": "galactic_grunt_veilstone_city_2"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-214-pastoria",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Psychic Abigail",
+      "location": "Route 214",
+      "trainers": [
+        {
+          "id": 120,
+          "source": "psychic_abigail"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-214-pastoria",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "PI Carlos",
+      "location": "Route 214",
+      "trainers": [
+        {
+          "id": 121,
+          "source": "pi_carlos"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-214-pastoria",
+      "kind": "trainer",
+      "step": 0,
+      "index": 2,
+      "name": "Collector Brady",
+      "location": "Route 214",
+      "trainers": [
+        {
+          "id": 273,
+          "source": "collector_brady"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-214-pastoria",
+      "kind": "trainer",
+      "step": 0,
+      "index": 3,
+      "name": "Beauty Devon",
+      "location": "Route 214",
+      "trainers": [
+        {
+          "id": 491,
+          "source": "beauty_devon"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-214-pastoria",
+      "kind": "trainer",
+      "step": 0,
+      "index": 4,
+      "name": "Ruin Maniac Bryan",
+      "location": "Route 214",
+      "trainers": [
+        {
+          "id": 113,
+          "source": "ruin_maniac_bryan"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-214-pastoria",
+      "kind": "trainer",
+      "step": 0,
+      "index": 5,
+      "name": "Psychic Mitchell",
+      "location": "Route 214",
+      "trainers": [
+        {
+          "id": 119,
+          "source": "psychic_mitchell"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-214-pastoria",
+      "kind": "trainer",
+      "step": 0,
+      "index": 6,
+      "name": "Collector Jamal",
+      "location": "Route 214",
+      "trainers": [
+        {
+          "id": 382,
+          "source": "collector_jamal"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-214-pastoria",
+      "kind": "trainer",
+      "step": 0,
+      "index": 7,
+      "name": "Ruin Maniac Ronald",
+      "location": "Route 214",
+      "trainers": [
+        {
+          "id": 114,
+          "source": "ruin_maniac_ronald"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-214-pastoria",
+      "kind": "trainer",
+      "step": 0,
+      "index": 8,
+      "name": "Collector Douglas",
+      "location": "Route 214",
+      "trainers": [
+        {
+          "id": 272,
+          "source": "collector_douglas"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-214-pastoria",
+      "kind": "trainer",
+      "step": 2,
+      "index": 0,
+      "name": "Beauty Cyndy",
+      "location": "Route 213",
+      "trainers": [
+        {
+          "id": 346,
+          "source": "beauty_cyndy"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-214-pastoria",
+      "kind": "trainer",
+      "step": 2,
+      "index": 1,
+      "name": "Tuber Chelsea",
+      "location": "Route 213",
+      "trainers": [
+        {
+          "id": 108,
+          "source": "tuber_chelsea"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-214-pastoria",
+      "kind": "trainer",
+      "step": 2,
+      "index": 2,
+      "name": "Tuber Jared",
+      "location": "Route 213",
+      "trainers": [
+        {
+          "id": 107,
+          "source": "tuber_jared"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-214-pastoria",
+      "kind": "trainer",
+      "step": 2,
+      "index": 3,
+      "name": "Fisherman Kenneth",
+      "location": "Route 213",
+      "trainers": [
+        {
+          "id": 111,
+          "source": "fisherman_kenneth"
+        }
+      ]
+    },
+    {
+      "entry": "barry-4",
+      "kind": "battle",
+      "name": "Barry",
+      "location": "Pastoria City",
+      "trainers": [
+        {
+          "id": 474,
+          "source": "rival_pastoria_city_turtwig"
+        }
+      ],
+      "starter_trainers": {
+        "Chimchar": [
+          {
+            "id": 475,
+            "source": "rival_pastoria_city_chimchar"
+          }
+        ],
+        "Piplup": [
+          {
+            "id": 473,
+            "source": "rival_pastoria_city_piplup"
+          }
+        ],
+        "Turtwig": [
+          {
+            "id": 474,
+            "source": "rival_pastoria_city_turtwig"
+          }
+        ]
+      }
+    },
+    {
+      "entry": "crasher-wake-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Tuber Jacky",
+      "location": "Pastoria Gym",
+      "trainers": [
+        {
+          "id": 497,
+          "source": "tuber_jacky"
+        }
+      ]
+    },
+    {
+      "entry": "crasher-wake-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Fisherman Walter",
+      "location": "Pastoria Gym",
+      "trainers": [
+        {
+          "id": 401,
+          "source": "fisherman_walter"
+        }
+      ]
+    },
+    {
+      "entry": "crasher-wake-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 2,
+      "name": "Sailor Damian",
+      "location": "Pastoria Gym",
+      "trainers": [
+        {
+          "id": 339,
+          "source": "sailor_damian"
+        }
+      ]
+    },
+    {
+      "entry": "crasher-wake-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 3,
+      "name": "Tuber Caitlyn",
+      "location": "Pastoria Gym",
+      "trainers": [
+        {
+          "id": 498,
+          "source": "tuber_caitlyn"
+        }
+      ]
+    },
+    {
+      "entry": "crasher-wake-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 4,
+      "name": "Fisherman Erick",
+      "location": "Pastoria Gym",
+      "trainers": [
+        {
+          "id": 293,
+          "source": "fisherman_erick"
+        }
+      ]
+    },
+    {
+      "entry": "crasher-wake-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 5,
+      "name": "Sailor Samson",
+      "location": "Pastoria Gym",
+      "trainers": [
+        {
+          "id": 483,
+          "source": "sailor_samson"
+        }
+      ]
+    },
+    {
+      "entry": "crasher-wake",
+      "kind": "battle",
+      "name": "Crasher Wake",
+      "location": "Pastoria Gym",
+      "trainers": [
+        {
+          "id": 316,
+          "source": "leader_wake"
+        }
+      ]
+    },
+    {
+      "entry": "pt-galactic-grunt-chase",
+      "kind": "trainer",
+      "step": 2,
+      "index": 0,
+      "name": "Galactic Grunt",
+      "location": "Valor Lakefront",
+      "trainers": [
+        {
+          "id": 847,
+          "source": "galactic_grunt_valor_lakefront"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-212-trainers",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Parasol Lady Alexa",
+      "location": "Route 212",
+      "trainers": [
+        {
+          "id": 327,
+          "source": "parasol_lady_alexa"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-212-trainers",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Ranger Taylor",
+      "location": "Route 212",
+      "trainers": [
+        {
+          "id": 94,
+          "source": "ranger_taylor"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-212-trainers",
+      "kind": "trainer",
+      "step": 0,
+      "index": 2,
+      "name": "Fisherman Juan",
+      "location": "Route 212",
+      "trainers": [
+        {
+          "id": 91,
+          "source": "fisherman_juan"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-212-trainers",
+      "kind": "trainer",
+      "step": 0,
+      "index": 3,
+      "name": "Fisherman Josh",
+      "location": "Route 212",
+      "trainers": [
+        {
+          "id": 92,
+          "source": "fisherman_josh"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-212-trainers",
+      "kind": "trainer",
+      "step": 0,
+      "index": 4,
+      "name": "Fisherman Travis",
+      "location": "Route 212",
+      "trainers": [
+        {
+          "id": 93,
+          "source": "fisherman_travis"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-212-trainers",
+      "kind": "trainer",
+      "step": 0,
+      "index": 5,
+      "name": "Ranger Jeffrey & Ranger Allison",
+      "location": "Route 212",
+      "trainers": [
+        {
+          "id": 95,
+          "source": "ranger_jeffrey"
+        },
+        {
+          "id": 96,
+          "source": "ranger_allison"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-212-trainers",
+      "kind": "trainer",
+      "step": 0,
+      "index": 6,
+      "name": "Policeman Danny",
+      "location": "Route 212",
+      "trainers": [
+        {
+          "id": 332,
+          "source": "policeman_danny"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-212-trainers",
+      "kind": "trainer",
+      "step": 0,
+      "index": 7,
+      "name": "Scientist Stefano",
+      "location": "Route 212",
+      "trainers": [
+        {
+          "id": 99,
+          "source": "scientist_stefano"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-212-trainers",
+      "kind": "trainer",
+      "step": 0,
+      "index": 8,
+      "name": "Collector Dean",
+      "location": "Route 212",
+      "trainers": [
+        {
+          "id": 381,
+          "source": "collector_dean"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-212-trainers",
+      "kind": "trainer",
+      "step": 0,
+      "index": 9,
+      "name": "Scientist Shaun",
+      "location": "Route 212",
+      "trainers": [
+        {
+          "id": 486,
+          "source": "scientist_shaun"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-212-trainers",
+      "kind": "trainer",
+      "step": 0,
+      "index": 10,
+      "name": "Parasol Lady Sabrina",
+      "location": "Route 212",
+      "trainers": [
+        {
+          "id": 328,
+          "source": "parasol_lady_sabrina"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-212-trainers",
+      "kind": "trainer",
+      "step": 1,
+      "index": 0,
+      "name": "Policeman Caleb",
+      "location": "Route 212",
+      "trainers": [
+        {
+          "id": 102,
+          "source": "policeman_caleb"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-212-trainers",
+      "kind": "trainer",
+      "step": 1,
+      "index": 1,
+      "name": "Socialite Reina & Gentleman Jeremy",
+      "location": "Route 212",
+      "trainers": [
+        {
+          "id": 85,
+          "source": "socialite_reina"
+        },
+        {
+          "id": 84,
+          "source": "gentleman_jeremy"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-212-trainers",
+      "kind": "trainer",
+      "step": 1,
+      "index": 2,
+      "name": "Policeman Dylan",
+      "location": "Route 212",
+      "trainers": [
+        {
+          "id": 90,
+          "source": "policeman_dylan"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-212-trainers",
+      "kind": "trainer",
+      "step": 1,
+      "index": 3,
+      "name": "Policeman Alex",
+      "location": "Route 212",
+      "trainers": [
+        {
+          "id": 89,
+          "source": "policeman_alex"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-212-trainers",
+      "kind": "trainer",
+      "step": 1,
+      "index": 4,
+      "name": "Policeman Bobby",
+      "location": "Route 212",
+      "trainers": [
+        {
+          "id": 88,
+          "source": "policeman_bobby"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-212-trainers",
+      "kind": "trainer",
+      "step": 1,
+      "index": 5,
+      "name": "Rich Boy Jason & Lady Melissa",
+      "location": "Route 212",
+      "trainers": [
+        {
+          "id": 82,
+          "source": "rich_boy_jason"
+        },
+        {
+          "id": 83,
+          "source": "lady_melissa"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-210-celestic",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Ninja Boy Brennan",
+      "location": "Route 210",
+      "trainers": [
+        {
+          "id": 489,
+          "source": "ninja_boy_brennan"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-210-celestic",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Ninja Boy Fabian",
+      "location": "Route 210",
+      "trainers": [
+        {
+          "id": 488,
+          "source": "ninja_boy_fabian"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-210-celestic",
+      "kind": "trainer",
+      "step": 0,
+      "index": 2,
+      "name": "Ninja Boy Bruce",
+      "location": "Route 210",
+      "trainers": [
+        {
+          "id": 490,
+          "source": "ninja_boy_bruce"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-210-celestic",
+      "kind": "trainer",
+      "step": 0,
+      "index": 3,
+      "name": "Ninja Boy Joel",
+      "location": "Route 210",
+      "trainers": [
+        {
+          "id": 70,
+          "source": "ninja_boy_joel"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-210-celestic",
+      "kind": "trainer",
+      "step": 0,
+      "index": 4,
+      "name": "Ace Trainer Alyssa",
+      "location": "Route 210",
+      "trainers": [
+        {
+          "id": 67,
+          "source": "ace_trainer_alyssa"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-210-celestic",
+      "kind": "trainer",
+      "step": 0,
+      "index": 5,
+      "name": "Double Team Zac & Jen",
+      "location": "Route 210",
+      "trainers": [
+        {
+          "id": 75,
+          "source": "double_team_zac_and_jen"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-210-celestic",
+      "kind": "trainer",
+      "step": 0,
+      "index": 6,
+      "name": "Ace Trainer Ernest",
+      "location": "Route 210",
+      "trainers": [
+        {
+          "id": 66,
+          "source": "ace_trainer_ernest"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-210-celestic",
+      "kind": "trainer",
+      "step": 0,
+      "index": 7,
+      "name": "Ninja Boy Nathan",
+      "location": "Route 210",
+      "trainers": [
+        {
+          "id": 71,
+          "source": "ninja_boy_nathan"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-210-celestic",
+      "kind": "trainer",
+      "step": 0,
+      "index": 8,
+      "name": "Black Belt Adam",
+      "location": "Route 210",
+      "trainers": [
+        {
+          "id": 69,
+          "source": "black_belt_adam"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-210-celestic",
+      "kind": "trainer",
+      "step": 0,
+      "index": 9,
+      "name": "Bird Keeper Brianna",
+      "location": "Route 210",
+      "trainers": [
+        {
+          "id": 74,
+          "source": "bird_keeper_brianna"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-210-celestic",
+      "kind": "trainer",
+      "step": 0,
+      "index": 10,
+      "name": "Ninja Boy Davido",
+      "location": "Route 210",
+      "trainers": [
+        {
+          "id": 72,
+          "source": "ninja_boy_davido"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-210-celestic",
+      "kind": "trainer",
+      "step": 0,
+      "index": 11,
+      "name": "Veteran Brian",
+      "location": "Route 210",
+      "trainers": [
+        {
+          "id": 68,
+          "source": "veteran_brian"
+        }
+      ]
+    },
+    {
+      "entry": "pt-celestic-grunt",
+      "kind": "battle",
+      "name": "Galactic Grunt",
+      "location": "Celestic Town",
+      "trainers": [
+        {
+          "id": 416,
+          "source": "galactic_grunt_celestic_town"
+        }
+      ]
+    },
+    {
+      "entry": "cyrus",
+      "kind": "battle",
+      "name": "Cyrus",
+      "location": "Celestic Ruins",
+      "trainers": [
+        {
+          "id": 913,
+          "source": "galactic_boss_cyrus_celestic_town_ruins"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-208-surf-trainers",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Fisherman Cody",
+      "location": "Route 208",
+      "trainers": [
+        {
+          "id": 43,
+          "source": "fisherman_cody"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-213-surf-trainers",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Swimmer Sheltin",
+      "location": "Route 213",
+      "trainers": [
+        {
+          "id": 103,
+          "source": "swimmer_sheltin"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-213-surf-trainers",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Swimmer Haley",
+      "location": "Route 213",
+      "trainers": [
+        {
+          "id": 105,
+          "source": "swimmer_haley"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-213-surf-trainers",
+      "kind": "trainer",
+      "step": 0,
+      "index": 2,
+      "name": "Sailor Paul",
+      "location": "Route 213",
+      "trainers": [
+        {
+          "id": 110,
+          "source": "sailor_paul"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-213-surf-trainers",
+      "kind": "trainer",
+      "step": 0,
+      "index": 3,
+      "name": "Swimmer Evan",
+      "location": "Route 213",
+      "trainers": [
+        {
+          "id": 104,
+          "source": "swimmer_evan"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-213-surf-trainers",
+      "kind": "trainer",
+      "step": 0,
+      "index": 4,
+      "name": "Swimmer Mary",
+      "location": "Route 213",
+      "trainers": [
+        {
+          "id": 106,
+          "source": "swimmer_mary"
+        }
+      ]
+    },
+    {
+      "entry": "pt-fuego-ironworks-trainers",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Worker Dillan",
+      "location": "Fuego Ironworks",
+      "trainers": [
+        {
+          "id": 844,
+          "source": "worker_dillan"
+        }
+      ]
+    },
+    {
+      "entry": "pt-fuego-ironworks-trainers",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Worker Holden",
+      "location": "Fuego Ironworks",
+      "trainers": [
+        {
+          "id": 845,
+          "source": "worker_holden"
+        }
+      ]
+    },
+    {
+      "entry": "pt-fuego-ironworks-trainers",
+      "kind": "trainer",
+      "step": 0,
+      "index": 2,
+      "name": "Worker Conrad",
+      "location": "Fuego Ironworks",
+      "trainers": [
+        {
+          "id": 846,
+          "source": "worker_conrad"
+        }
+      ]
+    },
+    {
+      "entry": "pt-routes-219-221-trainers",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Tuber Trenton",
+      "location": "Route 219",
+      "trainers": [
+        {
+          "id": 358,
+          "source": "tuber_trenton"
+        }
+      ]
+    },
+    {
+      "entry": "pt-routes-219-221-trainers",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Tuber Mariel",
+      "location": "Route 219",
+      "trainers": [
+        {
+          "id": 360,
+          "source": "tuber_mariel"
+        }
+      ]
+    },
+    {
+      "entry": "pt-routes-219-221-trainers",
+      "kind": "trainer",
+      "step": 1,
+      "index": 0,
+      "name": "Swimmer Erik",
+      "location": "Route 220",
+      "trainers": [
+        {
+          "id": 160,
+          "source": "swimmer_erik"
+        }
+      ]
+    },
+    {
+      "entry": "pt-routes-219-221-trainers",
+      "kind": "trainer",
+      "step": 1,
+      "index": 1,
+      "name": "Swimmer Vincent",
+      "location": "Route 220",
+      "trainers": [
+        {
+          "id": 161,
+          "source": "swimmer_vincent"
+        }
+      ]
+    },
+    {
+      "entry": "pt-routes-219-221-trainers",
+      "kind": "trainer",
+      "step": 1,
+      "index": 2,
+      "name": "Swimmer Jessica",
+      "location": "Route 220",
+      "trainers": [
+        {
+          "id": 162,
+          "source": "swimmer_jessica"
+        }
+      ]
+    },
+    {
+      "entry": "pt-routes-219-221-trainers",
+      "kind": "trainer",
+      "step": 1,
+      "index": 3,
+      "name": "Swimmer Erica",
+      "location": "Route 220",
+      "trainers": [
+        {
+          "id": 163,
+          "source": "swimmer_erica"
+        }
+      ]
+    },
+    {
+      "entry": "pt-routes-219-221-trainers",
+      "kind": "trainer",
+      "step": 1,
+      "index": 4,
+      "name": "Swimmer Adrian",
+      "location": "Route 220",
+      "trainers": [
+        {
+          "id": 159,
+          "source": "swimmer_adrian"
+        }
+      ]
+    },
+    {
+      "entry": "pt-routes-219-221-trainers",
+      "kind": "trainer",
+      "step": 1,
+      "index": 5,
+      "name": "Swimmer Katelyn",
+      "location": "Route 220",
+      "trainers": [
+        {
+          "id": 164,
+          "source": "swimmer_katelyn"
+        }
+      ]
+    },
+    {
+      "entry": "pt-routes-219-221-trainers",
+      "kind": "trainer",
+      "step": 1,
+      "index": 6,
+      "name": "Swimmer Claire",
+      "location": "Route 220",
+      "trainers": [
+        {
+          "id": 494,
+          "source": "swimmer_claire"
+        }
+      ]
+    },
+    {
+      "entry": "pt-routes-219-221-trainers",
+      "kind": "trainer",
+      "step": 2,
+      "index": 0,
+      "name": "Swimmer Dillon",
+      "location": "Route 221",
+      "trainers": [
+        {
+          "id": 166,
+          "source": "swimmer_dillon"
+        }
+      ]
+    },
+    {
+      "entry": "pt-routes-219-221-trainers",
+      "kind": "trainer",
+      "step": 2,
+      "index": 1,
+      "name": "Swimmer Vanessa",
+      "location": "Route 221",
+      "trainers": [
+        {
+          "id": 167,
+          "source": "swimmer_vanessa"
+        }
+      ]
+    },
+    {
+      "entry": "pt-routes-219-221-trainers",
+      "kind": "trainer",
+      "step": 2,
+      "index": 2,
+      "name": "Fisherman Cory",
+      "location": "Route 221",
+      "trainers": [
+        {
+          "id": 168,
+          "source": "fisherman_cory"
+        }
+      ]
+    },
+    {
+      "entry": "pt-routes-219-221-trainers",
+      "kind": "trainer",
+      "step": 2,
+      "index": 3,
+      "name": "Collector Ivan",
+      "location": "Route 221",
+      "trainers": [
+        {
+          "id": 274,
+          "source": "collector_ivan"
+        }
+      ]
+    },
+    {
+      "entry": "pt-routes-219-221-trainers",
+      "kind": "trainer",
+      "step": 2,
+      "index": 4,
+      "name": "Ace Trainer Jake",
+      "location": "Route 221",
+      "trainers": [
+        {
+          "id": 170,
+          "source": "ace_trainer_jake"
+        }
+      ]
+    },
+    {
+      "entry": "pt-routes-219-221-trainers",
+      "kind": "trainer",
+      "step": 2,
+      "index": 5,
+      "name": "Ace Trainer Shannon",
+      "location": "Route 221",
+      "trainers": [
+        {
+          "id": 171,
+          "source": "ace_trainer_shannon"
+        }
+      ]
+    },
+    {
+      "entry": "pt-canalave-bridge",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Fisherman Miguel",
+      "location": "Route 218",
+      "trainers": [
+        {
+          "id": 153,
+          "source": "fisherman_miguel"
+        }
+      ]
+    },
+    {
+      "entry": "pt-canalave-bridge",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Fisherman Luc",
+      "location": "Route 218",
+      "trainers": [
+        {
+          "id": 154,
+          "source": "fisherman_luc"
+        }
+      ]
+    },
+    {
+      "entry": "pt-canalave-bridge",
+      "kind": "trainer",
+      "step": 0,
+      "index": 2,
+      "name": "Guitarist Tony",
+      "location": "Route 218",
+      "trainers": [
+        {
+          "id": 300,
+          "source": "guitarist_tony"
+        }
+      ]
+    },
+    {
+      "entry": "pt-canalave-bridge",
+      "kind": "trainer",
+      "step": 0,
+      "index": 3,
+      "name": "Sailor Skyler",
+      "location": "Route 218",
+      "trainers": [
+        {
+          "id": 338,
+          "source": "sailor_skyler"
+        }
+      ]
+    },
+    {
+      "entry": "barry-5",
+      "kind": "battle",
+      "name": "Barry",
+      "location": "Canalave City",
+      "trainers": [
+        {
+          "id": 477,
+          "source": "rival_canalave_city_turtwig"
+        }
+      ],
+      "starter_trainers": {
+        "Chimchar": [
+          {
+            "id": 478,
+            "source": "rival_canalave_city_chimchar"
+          }
+        ],
+        "Piplup": [
+          {
+            "id": 476,
+            "source": "rival_canalave_city_piplup"
+          }
+        ],
+        "Turtwig": [
+          {
+            "id": 477,
+            "source": "rival_canalave_city_turtwig"
+          }
+        ]
+      }
+    },
+    {
+      "entry": "canalave-city-iron-island-lock",
+      "kind": "trainer",
+      "step": 1,
+      "index": 0,
+      "name": "Camper Lawrence",
+      "location": "Iron Island B1F",
+      "trainers": [
+        {
+          "id": 378,
+          "source": "camper_lawrence"
+        }
+      ]
+    },
+    {
+      "entry": "canalave-city-iron-island-lock",
+      "kind": "trainer",
+      "step": 1,
+      "index": 1,
+      "name": "Picnicker Summer",
+      "location": "Iron Island B1F",
+      "trainers": [
+        {
+          "id": 457,
+          "source": "picnicker_summer"
+        }
+      ]
+    },
+    {
+      "entry": "canalave-city-iron-island-lock",
+      "kind": "trainer",
+      "step": 2,
+      "index": 0,
+      "name": "Worker Braden",
+      "location": "Iron Island B2F",
+      "trainers": [
+        {
+          "id": 504,
+          "source": "worker_braden"
+        }
+      ]
+    },
+    {
+      "entry": "canalave-city-iron-island-lock",
+      "kind": "trainer",
+      "step": 2,
+      "index": 1,
+      "name": "Worker Noel",
+      "location": "Iron Island B2F",
+      "trainers": [
+        {
+          "id": 503,
+          "source": "worker_noel"
+        }
+      ]
+    },
+    {
+      "entry": "canalave-city-iron-island-lock",
+      "kind": "trainer",
+      "step": 3,
+      "index": 0,
+      "name": "Hikers Maurice & Damon",
+      "location": "Iron Island B2F",
+      "trainers": [
+        {
+          "id": 453,
+          "source": "hiker_maurice"
+        },
+        {
+          "id": 452,
+          "source": "hiker_damon"
+        }
+      ]
+    },
+    {
+      "entry": "canalave-city-iron-island-lock",
+      "kind": "trainer",
+      "step": 3,
+      "index": 1,
+      "name": "Workers Quentin & Brendon",
+      "location": "Iron Island B2F",
+      "trainers": [
+        {
+          "id": 506,
+          "source": "worker_quentin"
+        },
+        {
+          "id": 505,
+          "source": "worker_brendon"
+        }
+      ]
+    },
+    {
+      "entry": "canalave-city-iron-island-lock",
+      "kind": "trainer",
+      "step": 3,
+      "index": 2,
+      "name": "Black Belt Kendal & Battle Girl Tyler",
+      "location": "Iron Island B2F",
+      "trainers": [
+        {
+          "id": 445,
+          "source": "black_belt_kendal"
+        },
+        {
+          "id": 372,
+          "source": "battle_girl_tyler"
+        }
+      ]
+    },
+    {
+      "entry": "canalave-city-iron-island-lock",
+      "kind": "trainer",
+      "step": 3,
+      "index": 3,
+      "name": "Ace Trainers Jonah & Brenda",
+      "location": "Iron Island B2F",
+      "trainers": [
+        {
+          "id": 388,
+          "source": "ace_trainer_jonah"
+        },
+        {
+          "id": 392,
+          "source": "ace_trainer_brenda"
+        }
+      ]
+    },
+    {
+      "entry": "canalave-city-iron-island-lock",
+      "kind": "trainer",
+      "step": 3,
+      "index": 4,
+      "name": "Galactic Grunts",
+      "location": "Iron Island B2F",
+      "trainers": [
+        {
+          "id": 835,
+          "source": "galactic_grunt_iron_island_1"
+        },
+        {
+          "id": 836,
+          "source": "galactic_grunt_iron_island_2"
+        }
+      ]
+    },
+    {
+      "entry": "byron-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Black Belt Ricky",
+      "location": "Canalave Gym",
+      "trainers": [
+        {
+          "id": 314,
+          "source": "black_belt_ricky"
+        }
+      ]
+    },
+    {
+      "entry": "byron-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Worker Gary",
+      "location": "Canalave Gym",
+      "trainers": [
+        {
+          "id": 257,
+          "source": "worker_gary"
+        }
+      ]
+    },
+    {
+      "entry": "byron-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 2,
+      "name": "Worker Jackson",
+      "location": "Canalave Gym",
+      "trainers": [
+        {
+          "id": 256,
+          "source": "worker_jackson"
+        }
+      ]
+    },
+    {
+      "entry": "byron-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 3,
+      "name": "Ace Trainer Cesar",
+      "location": "Canalave Gym",
+      "trainers": [
+        {
+          "id": 279,
+          "source": "ace_trainer_cesar"
+        }
+      ]
+    },
+    {
+      "entry": "byron-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 4,
+      "name": "Worker Gerardo",
+      "location": "Canalave Gym",
+      "trainers": [
+        {
+          "id": 367,
+          "source": "worker_gerardo"
+        }
+      ]
+    },
+    {
+      "entry": "byron-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 5,
+      "name": "Black Belt David",
+      "location": "Canalave Gym",
+      "trainers": [
+        {
+          "id": 232,
+          "source": "black_belt_david"
+        }
+      ]
+    },
+    {
+      "entry": "byron-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 6,
+      "name": "Ace Trainer Breanna",
+      "location": "Canalave Gym",
+      "trainers": [
+        {
+          "id": 283,
+          "source": "ace_trainer_breanna"
+        }
+      ]
+    },
+    {
+      "entry": "byron",
+      "kind": "battle",
+      "name": "Byron",
+      "location": "Canalave Gym",
+      "trainers": [
+        {
+          "id": 250,
+          "source": "leader_byron"
+        }
+      ]
+    },
+    {
+      "entry": "pastoria-city-lake-valor-lock",
+      "kind": "trainer",
+      "step": 2,
+      "index": 0,
+      "name": "Galactic Grunt",
+      "location": "Lake Valor",
+      "trainers": [
+        {
+          "id": 425,
+          "source": "galactic_grunt_lake_valor_3"
+        }
+      ]
+    },
+    {
+      "entry": "pastoria-city-lake-valor-lock",
+      "kind": "trainer",
+      "step": 2,
+      "index": 1,
+      "name": "Galactic Grunt",
+      "location": "Lake Valor",
+      "trainers": [
+        {
+          "id": 417,
+          "source": "galactic_grunt_lake_valor_1"
+        }
+      ]
+    },
+    {
+      "entry": "pastoria-city-lake-valor-lock",
+      "kind": "trainer",
+      "step": 2,
+      "index": 2,
+      "name": "Galactic Grunt",
+      "location": "Lake Valor",
+      "trainers": [
+        {
+          "id": 418,
+          "source": "galactic_grunt_lake_valor_2"
+        }
+      ]
+    },
+    {
+      "entry": "pastoria-city-lake-valor-lock",
+      "kind": "trainer",
+      "step": 3,
+      "index": 0,
+      "name": "Saturn",
+      "location": "Valor Cavern",
+      "trainers": [
+        {
+          "id": 408,
+          "source": "commander_saturn_valor_cavern"
+        }
+      ]
+    },
+    {
+      "entry": "saturn",
+      "kind": "battle",
+      "name": "Saturn",
+      "location": "Valor Cavern",
+      "trainers": [
+        {
+          "id": 408,
+          "source": "commander_saturn_valor_cavern"
+        }
+      ]
+    },
+    {
+      "entry": "sandgem-town-lake-verity-lock",
+      "kind": "trainer",
+      "step": 1,
+      "index": 0,
+      "name": "Galactic Grunts",
+      "location": "Lake Verity",
+      "trainers": [
+        {
+          "id": 419,
+          "source": "galactic_grunt_lake_verity_1"
+        },
+        {
+          "id": 426,
+          "source": "galactic_grunt_lake_verity_2"
+        }
+      ]
+    },
+    {
+      "entry": "sandgem-town-lake-verity-lock",
+      "kind": "trainer",
+      "step": 1,
+      "index": 1,
+      "name": "Galactic Grunts",
+      "location": "Lake Verity",
+      "trainers": [
+        {
+          "id": 420,
+          "source": "galactic_grunt_lake_verity_3"
+        },
+        {
+          "id": 427,
+          "source": "galactic_grunt_lake_verity_4"
+        }
+      ]
+    },
+    {
+      "entry": "sandgem-town-lake-verity-lock",
+      "kind": "trainer",
+      "step": 1,
+      "index": 2,
+      "name": "Mars",
+      "location": "Lake Verity",
+      "trainers": [
+        {
+          "id": 405,
+          "source": "commander_mars_lake_verity"
+        }
+      ]
+    },
+    {
+      "entry": "mars-2",
+      "kind": "battle",
+      "name": "Mars",
+      "location": "Lake Verity",
+      "trainers": [
+        {
+          "id": 405,
+          "source": "commander_mars_lake_verity"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-211-216-snowpoint",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Black Belt Sean",
+      "location": "Route 211",
+      "trainers": [
+        {
+          "id": 79,
+          "source": "black_belt_sean"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-211-216-snowpoint",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Bird Keeper Katherine",
+      "location": "Route 211",
+      "trainers": [
+        {
+          "id": 81,
+          "source": "bird_keeper_katherine"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-211-216-snowpoint",
+      "kind": "trainer",
+      "step": 0,
+      "index": 2,
+      "name": "Ruin Maniac Harry",
+      "location": "Route 211",
+      "trainers": [
+        {
+          "id": 442,
+          "source": "ruin_maniac_harry"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-211-216-snowpoint",
+      "kind": "trainer",
+      "step": 0,
+      "index": 3,
+      "name": "Ninja Boy Nick",
+      "location": "Route 211",
+      "trainers": [
+        {
+          "id": 80,
+          "source": "ninja_boy_nick"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-211-216-snowpoint",
+      "kind": "trainer",
+      "step": 2,
+      "index": 0,
+      "name": "Skier Andrea",
+      "location": "Route 216",
+      "trainers": [
+        {
+          "id": 139,
+          "source": "skier_andrea"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-211-216-snowpoint",
+      "kind": "trainer",
+      "step": 2,
+      "index": 1,
+      "name": "Ace Trainer Blake",
+      "location": "Route 216",
+      "trainers": [
+        {
+          "id": 132,
+          "source": "ace_trainer_blake"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-211-216-snowpoint",
+      "kind": "trainer",
+      "step": 2,
+      "index": 2,
+      "name": "Skier Bradley",
+      "location": "Route 216",
+      "trainers": [
+        {
+          "id": 136,
+          "source": "skier_bradley"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-211-216-snowpoint",
+      "kind": "trainer",
+      "step": 2,
+      "index": 3,
+      "name": "Ace Trainer Maria",
+      "location": "Route 216",
+      "trainers": [
+        {
+          "id": 135,
+          "source": "ace_trainer_maria"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-211-216-snowpoint",
+      "kind": "trainer",
+      "step": 2,
+      "index": 4,
+      "name": "Skier Kaitlyn",
+      "location": "Route 216",
+      "trainers": [
+        {
+          "id": 138,
+          "source": "skier_kaitlyn"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-211-216-snowpoint",
+      "kind": "trainer",
+      "step": 2,
+      "index": 5,
+      "name": "Black Belt Philip",
+      "location": "Route 216",
+      "trainers": [
+        {
+          "id": 258,
+          "source": "black_belt_philip"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-211-216-snowpoint",
+      "kind": "trainer",
+      "step": 2,
+      "index": 6,
+      "name": "Ace Trainer Laura",
+      "location": "Route 216",
+      "trainers": [
+        {
+          "id": 134,
+          "source": "ace_trainer_laura"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-211-216-snowpoint",
+      "kind": "trainer",
+      "step": 2,
+      "index": 7,
+      "name": "Skier Edward",
+      "location": "Route 216",
+      "trainers": [
+        {
+          "id": 137,
+          "source": "skier_edward"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-211-216-snowpoint",
+      "kind": "trainer",
+      "step": 2,
+      "index": 8,
+      "name": "Ace Trainer Garrett",
+      "location": "Route 216",
+      "trainers": [
+        {
+          "id": 133,
+          "source": "ace_trainer_garrett"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-211-216-snowpoint",
+      "kind": "trainer",
+      "step": 3,
+      "index": 0,
+      "name": "Ace Trainer Dalton",
+      "location": "Route 217",
+      "trainers": [
+        {
+          "id": 140,
+          "source": "ace_trainer_dalton"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-211-216-snowpoint",
+      "kind": "trainer",
+      "step": 3,
+      "index": 1,
+      "name": "Ninja Boy Matthew",
+      "location": "Route 217",
+      "trainers": [
+        {
+          "id": 146,
+          "source": "ninja_boy_matthew"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-211-216-snowpoint",
+      "kind": "trainer",
+      "step": 3,
+      "index": 2,
+      "name": "Skier Shawn",
+      "location": "Route 217",
+      "trainers": [
+        {
+          "id": 142,
+          "source": "skier_shawn"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-211-216-snowpoint",
+      "kind": "trainer",
+      "step": 3,
+      "index": 3,
+      "name": "Skier Madison",
+      "location": "Route 217",
+      "trainers": [
+        {
+          "id": 145,
+          "source": "skier_madison"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-211-216-snowpoint",
+      "kind": "trainer",
+      "step": 3,
+      "index": 4,
+      "name": "Ninja Boy Ethan",
+      "location": "Route 217",
+      "trainers": [
+        {
+          "id": 147,
+          "source": "ninja_boy_ethan"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-211-216-snowpoint",
+      "kind": "trainer",
+      "step": 3,
+      "index": 5,
+      "name": "Skier Lexie",
+      "location": "Route 217",
+      "trainers": [
+        {
+          "id": 144,
+          "source": "skier_lexie"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-211-216-snowpoint",
+      "kind": "trainer",
+      "step": 3,
+      "index": 6,
+      "name": "Skier Bjorn",
+      "location": "Route 217",
+      "trainers": [
+        {
+          "id": 143,
+          "source": "skier_bjorn"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-211-216-snowpoint",
+      "kind": "trainer",
+      "step": 3,
+      "index": 7,
+      "name": "Black Belt Luke",
+      "location": "Route 217",
+      "trainers": [
+        {
+          "id": 148,
+          "source": "black_belt_luke"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-211-216-snowpoint",
+      "kind": "trainer",
+      "step": 3,
+      "index": 8,
+      "name": "Ace Trainer Olivia",
+      "location": "Route 217",
+      "trainers": [
+        {
+          "id": 141,
+          "source": "ace_trainer_olivia"
+        }
+      ]
+    },
+    {
+      "entry": "candice-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Ace Trainer Sergio",
+      "location": "Snowpoint Gym",
+      "trainers": [
+        {
+          "id": 268,
+          "source": "ace_trainer_sergio"
+        }
+      ]
+    },
+    {
+      "entry": "candice-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Ace Trainer Isaiah",
+      "location": "Snowpoint Gym",
+      "trainers": [
+        {
+          "id": 269,
+          "source": "ace_trainer_isaiah"
+        }
+      ]
+    },
+    {
+      "entry": "candice-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 2,
+      "name": "Ace Trainer Savannah",
+      "location": "Snowpoint Gym",
+      "trainers": [
+        {
+          "id": 270,
+          "source": "ace_trainer_savannah"
+        }
+      ]
+    },
+    {
+      "entry": "candice-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 3,
+      "name": "Ace Trainer Alicia",
+      "location": "Snowpoint Gym",
+      "trainers": [
+        {
+          "id": 271,
+          "source": "ace_trainer_alicia"
+        }
+      ]
+    },
+    {
+      "entry": "candice-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 4,
+      "name": "Ace Trainer Anton",
+      "location": "Snowpoint Gym",
+      "trainers": [
+        {
+          "id": 827,
+          "source": "ace_trainer_anton"
+        }
+      ]
+    },
+    {
+      "entry": "candice-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 5,
+      "name": "Ace Trainer Brenna",
+      "location": "Snowpoint Gym",
+      "trainers": [
+        {
+          "id": 828,
+          "source": "ace_trainer_brenna"
+        }
+      ]
+    },
+    {
+      "entry": "candice",
+      "kind": "battle",
+      "name": "Candice",
+      "location": "Snowpoint Gym",
+      "trainers": [
+        {
+          "id": 319,
+          "source": "leader_candice"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-210-rock-climb",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Dragon Tamer Patrick",
+      "location": "Route 210",
+      "trainers": [
+        {
+          "id": 73,
+          "source": "dragon_tamer_patrick"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-208-rock-climb-trainer",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Hiker Alexander",
+      "location": "Route 208",
+      "trainers": [
+        {
+          "id": 40,
+          "source": "hiker_alexander"
+        }
+      ]
+    },
+    {
+      "entry": "veilstone-city-galactic-warehouse-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Galactic Grunt",
+      "location": "Galactic Warehouse",
+      "trainers": [
+        {
+          "id": 507,
+          "source": "galactic_grunt_galactic_hq_b2f_1"
+        }
+      ]
+    },
+    {
+      "entry": "veilstone-city-galactic-warehouse-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Galactic Grunt",
+      "location": "Galactic Warehouse",
+      "trainers": [
+        {
+          "id": 508,
+          "source": "galactic_grunt_galactic_hq_b2f_2"
+        }
+      ]
+    },
+    {
+      "entry": "veilstone-city-galactic-warehouse-lock",
+      "kind": "trainer",
+      "step": 1,
+      "index": 0,
+      "name": "Scientist Fredrick",
+      "location": "Galactic HQ 1F",
+      "trainers": [
+        {
+          "id": 830,
+          "source": "scientist_fredrick"
+        }
+      ]
+    },
+    {
+      "entry": "veilstone-city-galactic-warehouse-lock",
+      "kind": "trainer",
+      "step": 1,
+      "index": 1,
+      "name": "Galactic Grunt",
+      "location": "Galactic HQ 1F",
+      "trainers": [
+        {
+          "id": 428,
+          "source": "galactic_grunt_galactic_hq_1f"
+        }
+      ]
+    },
+    {
+      "entry": "veilstone-city-galactic-warehouse-lock",
+      "kind": "trainer",
+      "step": 2,
+      "index": 0,
+      "name": "Galactic Grunt",
+      "location": "Galactic HQ 2F",
+      "trainers": [
+        {
+          "id": 510,
+          "source": "galactic_grunt_galactic_hq_2f_1"
+        }
+      ]
+    },
+    {
+      "entry": "veilstone-city-galactic-warehouse-lock",
+      "kind": "trainer",
+      "step": 3,
+      "index": 0,
+      "name": "Galactic Grunt",
+      "location": "Galactic HQ 3F",
+      "trainers": [
+        {
+          "id": 509,
+          "source": "galactic_grunt_galactic_hq_3f_1"
+        }
+      ]
+    },
+    {
+      "entry": "veilstone-city-galactic-warehouse-lock",
+      "kind": "trainer",
+      "step": 3,
+      "index": 1,
+      "name": "Galactic Grunt",
+      "location": "Galactic HQ 3F",
+      "trainers": [
+        {
+          "id": 512,
+          "source": "galactic_grunt_galactic_hq_3f_2"
+        }
+      ]
+    },
+    {
+      "entry": "veilstone-city-galactic-hq-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Galactic Grunts",
+      "location": "Galactic HQ 2F",
+      "trainers": [
+        {
+          "id": 513,
+          "source": "galactic_grunt_galactic_hq_2f_2"
+        },
+        {
+          "id": 430,
+          "source": "galactic_grunt_galactic_hq_2f_3"
+        }
+      ]
+    },
+    {
+      "entry": "veilstone-city-galactic-hq-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Scientist Darrius",
+      "location": "Galactic HQ 2F",
+      "trainers": [
+        {
+          "id": 829,
+          "source": "scientist_darrius"
+        }
+      ]
+    },
+    {
+      "entry": "veilstone-city-galactic-hq-lock",
+      "kind": "trainer",
+      "step": 1,
+      "index": 0,
+      "name": "Galactic Grunts",
+      "location": "Galactic HQ 3F",
+      "trainers": [
+        {
+          "id": 514,
+          "source": "galactic_grunt_galactic_hq_3f_3"
+        },
+        {
+          "id": 522,
+          "source": "galactic_grunt_galactic_hq_3f_4"
+        }
+      ]
+    },
+    {
+      "entry": "veilstone-city-galactic-hq-lock",
+      "kind": "trainer",
+      "step": 2,
+      "index": 0,
+      "name": "Cyrus",
+      "location": "Galactic HQ 4F",
+      "trainers": [
+        {
+          "id": 403,
+          "source": "galactic_boss_cyrus_galactic_hq"
+        }
+      ]
+    },
+    {
+      "entry": "veilstone-city-galactic-hq-lock",
+      "kind": "trainer",
+      "step": 3,
+      "index": 0,
+      "name": "Saturn",
+      "location": "Galactic HQ Laboratory",
+      "trainers": [
+        {
+          "id": 409,
+          "source": "commander_saturn_galactic_hq"
+        }
+      ]
+    },
+    {
+      "entry": "cyrus-2",
+      "kind": "battle",
+      "name": "Cyrus",
+      "location": "Galactic HQ",
+      "trainers": [
+        {
+          "id": 403,
+          "source": "galactic_boss_cyrus_galactic_hq"
+        }
+      ]
+    },
+    {
+      "entry": "saturn-2",
+      "kind": "battle",
+      "name": "Saturn",
+      "location": "Galactic HQ",
+      "trainers": [
+        {
+          "id": 409,
+          "source": "commander_saturn_galactic_hq"
+        }
+      ]
+    },
+    {
+      "entry": "oreburgh-city-spear-pillar-lock",
+      "kind": "trainer",
+      "step": 1,
+      "index": 0,
+      "name": "Galactic Grunt",
+      "location": "Mt. Coronet 3F",
+      "trainers": [
+        {
+          "id": 523,
+          "source": "galactic_grunt_mt_coronet_3f_2"
+        }
+      ]
+    },
+    {
+      "entry": "oreburgh-city-spear-pillar-lock",
+      "kind": "trainer",
+      "step": 1,
+      "index": 1,
+      "name": "Galactic Grunt",
+      "location": "Mt. Coronet 3F",
+      "trainers": [
+        {
+          "id": 515,
+          "source": "galactic_grunt_mt_coronet_3f_1"
+        }
+      ]
+    },
+    {
+      "entry": "oreburgh-city-spear-pillar-lock",
+      "kind": "trainer",
+      "step": 3,
+      "index": 0,
+      "name": "Galactic Grunt",
+      "location": "Mt. Coronet 4F",
+      "trainers": [
+        {
+          "id": 516,
+          "source": "galactic_grunt_mt_coronet_4f_1"
+        }
+      ]
+    },
+    {
+      "entry": "oreburgh-city-spear-pillar-lock",
+      "kind": "trainer",
+      "step": 3,
+      "index": 1,
+      "name": "Galactic Grunt",
+      "location": "Mt. Coronet 4F",
+      "trainers": [
+        {
+          "id": 517,
+          "source": "galactic_grunt_mt_coronet_4f_2"
+        }
+      ]
+    },
+    {
+      "entry": "oreburgh-city-spear-pillar-lock",
+      "kind": "trainer",
+      "step": 5,
+      "index": 0,
+      "name": "Galactic Grunt",
+      "location": "Mt. Coronet Tunnel Room",
+      "trainers": [
+        {
+          "id": 519,
+          "source": "galactic_grunt_mt_coronet_tunnel_room_2"
+        }
+      ]
+    },
+    {
+      "entry": "oreburgh-city-spear-pillar-lock",
+      "kind": "trainer",
+      "step": 5,
+      "index": 1,
+      "name": "Galactic Grunt",
+      "location": "Mt. Coronet Tunnel Room",
+      "trainers": [
+        {
+          "id": 524,
+          "source": "galactic_grunt_mt_coronet_tunnel_room_3"
+        }
+      ]
+    },
+    {
+      "entry": "oreburgh-city-spear-pillar-lock",
+      "kind": "trainer",
+      "step": 5,
+      "index": 2,
+      "name": "Galactic Grunt",
+      "location": "Mt. Coronet Tunnel Room",
+      "trainers": [
+        {
+          "id": 518,
+          "source": "galactic_grunt_mt_coronet_tunnel_room_1"
+        }
+      ]
+    },
+    {
+      "entry": "oreburgh-city-spear-pillar-lock",
+      "kind": "trainer",
+      "step": 7,
+      "index": 0,
+      "name": "Galactic Grunt",
+      "location": "Mt. Coronet 5F",
+      "trainers": [
+        {
+          "id": 525,
+          "source": "galactic_grunt_mt_coronet_5f_2"
+        }
+      ]
+    },
+    {
+      "entry": "oreburgh-city-spear-pillar-lock",
+      "kind": "trainer",
+      "step": 7,
+      "index": 1,
+      "name": "Galactic Grunt",
+      "location": "Mt. Coronet 5F",
+      "trainers": [
+        {
+          "id": 520,
+          "source": "galactic_grunt_mt_coronet_5f_1"
+        }
+      ]
+    },
+    {
+      "entry": "oreburgh-city-spear-pillar-lock",
+      "kind": "trainer",
+      "step": 8,
+      "index": 0,
+      "name": "Galactic Grunt",
+      "location": "Mt. Coronet 6F",
+      "trainers": [
+        {
+          "id": 526,
+          "source": "galactic_grunt_mt_coronet_6f"
+        }
+      ]
+    },
+    {
+      "entry": "oreburgh-city-spear-pillar-lock",
+      "kind": "trainer",
+      "step": 9,
+      "index": 0,
+      "name": "Galactic Grunts",
+      "location": "Spear Pillar",
+      "trainers": [
+        {
+          "id": 521,
+          "source": "galactic_grunt_spear_pillar_1"
+        },
+        {
+          "id": 527,
+          "source": "galactic_grunt_spear_pillar_2"
+        }
+      ]
+    },
+    {
+      "entry": "oreburgh-city-spear-pillar-lock",
+      "kind": "trainer",
+      "step": 10,
+      "index": 0,
+      "name": "Mars & Jupiter",
+      "location": "Spear Pillar",
+      "trainers": [
+        {
+          "id": 528,
+          "source": "commander_mars_spear_pillar"
+        },
+        {
+          "id": 407,
+          "source": "commander_jupiter_spear_pillar"
+        }
+      ]
+    },
+    {
+      "entry": "oreburgh-city-spear-pillar-lock",
+      "kind": "trainer",
+      "step": 11,
+      "index": 0,
+      "name": "Cyrus",
+      "location": "Distortion World",
+      "trainers": [
+        {
+          "id": 404,
+          "source": "galactic_boss_cyrus_distortion_world"
+        }
+      ]
+    },
+    {
+      "entry": "mars-jupiter",
+      "kind": "battle",
+      "name": "Mars & Jupiter",
+      "location": "Spear Pillar",
+      "trainers": [
+        {
+          "id": 528,
+          "source": "commander_mars_spear_pillar"
+        },
+        {
+          "id": 407,
+          "source": "commander_jupiter_spear_pillar"
+        }
+      ]
+    },
+    {
+      "entry": "cyrus-3",
+      "kind": "battle",
+      "name": "Cyrus",
+      "location": "Distortion World",
+      "trainers": [
+        {
+          "id": 404,
+          "source": "galactic_boss_cyrus_distortion_world"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-222-sunyshore",
+      "kind": "trainer",
+      "step": 2,
+      "index": 0,
+      "name": "Rich Boy Trey",
+      "location": "Route 222",
+      "trainers": [
+        {
+          "id": 335,
+          "source": "rich_boy_trey"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-222-sunyshore",
+      "kind": "trainer",
+      "step": 2,
+      "index": 1,
+      "name": "Fisherman Alec",
+      "location": "Route 222",
+      "trainers": [
+        {
+          "id": 173,
+          "source": "fisherman_alec"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-222-sunyshore",
+      "kind": "trainer",
+      "step": 2,
+      "index": 2,
+      "name": "Fisherman George",
+      "location": "Route 222",
+      "trainers": [
+        {
+          "id": 174,
+          "source": "fisherman_george"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-222-sunyshore",
+      "kind": "trainer",
+      "step": 2,
+      "index": 3,
+      "name": "Beauty Nicola",
+      "location": "Route 222",
+      "trainers": [
+        {
+          "id": 492,
+          "source": "beauty_nicola"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-222-sunyshore",
+      "kind": "trainer",
+      "step": 2,
+      "index": 4,
+      "name": "Fisherman Brett",
+      "location": "Route 222",
+      "trainers": [
+        {
+          "id": 172,
+          "source": "fisherman_brett"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-222-sunyshore",
+      "kind": "trainer",
+      "step": 2,
+      "index": 5,
+      "name": "Fisherman Cole",
+      "location": "Route 222",
+      "trainers": [
+        {
+          "id": 175,
+          "source": "fisherman_cole"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-222-sunyshore",
+      "kind": "trainer",
+      "step": 2,
+      "index": 6,
+      "name": "Tuber Holly",
+      "location": "Route 222",
+      "trainers": [
+        {
+          "id": 361,
+          "source": "tuber_holly"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-222-sunyshore",
+      "kind": "trainer",
+      "step": 2,
+      "index": 7,
+      "name": "Policeman Thomas",
+      "location": "Route 222",
+      "trainers": [
+        {
+          "id": 333,
+          "source": "policeman_thomas"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-222-sunyshore",
+      "kind": "trainer",
+      "step": 2,
+      "index": 8,
+      "name": "Poké Kid Janet",
+      "location": "Route 222",
+      "trainers": [
+        {
+          "id": 832,
+          "source": "poke_kid_janet"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-222-sunyshore",
+      "kind": "trainer",
+      "step": 2,
+      "index": 9,
+      "name": "Sailor Marc & Tuber Conner",
+      "location": "Route 222",
+      "trainers": [
+        {
+          "id": 337,
+          "source": "sailor_marc"
+        },
+        {
+          "id": 359,
+          "source": "tuber_conner"
+        }
+      ]
+    },
+    {
+      "entry": "pt-route-222-sunyshore",
+      "kind": "trainer",
+      "step": 2,
+      "index": 10,
+      "name": "Sailor Luther",
+      "location": "Route 222",
+      "trainers": [
+        {
+          "id": 180,
+          "source": "sailor_luther"
+        }
+      ]
+    },
+    {
+      "entry": "volkner-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "School Kid Tiera",
+      "location": "Sunyshore Gym (Room 1)",
+      "trainers": [
+        {
+          "id": 344,
+          "source": "school_kid_tiera"
+        }
+      ]
+    },
+    {
+      "entry": "volkner-lock",
+      "kind": "trainer",
+      "step": 1,
+      "index": 0,
+      "name": "School Kid Forrest",
+      "location": "Sunyshore Gym (Room 2)",
+      "trainers": [
+        {
+          "id": 341,
+          "source": "school_kid_forrest"
+        }
+      ]
+    },
+    {
+      "entry": "volkner-lock",
+      "kind": "trainer",
+      "step": 1,
+      "index": 1,
+      "name": "Guitarist Jerry",
+      "location": "Sunyshore Gym (Room 2)",
+      "trainers": [
+        {
+          "id": 301,
+          "source": "guitarist_jerry"
+        }
+      ]
+    },
+    {
+      "entry": "volkner-lock",
+      "kind": "trainer",
+      "step": 1,
+      "index": 2,
+      "name": "Poké Kid Meghan",
+      "location": "Sunyshore Gym (Room 2)",
+      "trainers": [
+        {
+          "id": 331,
+          "source": "poke_kid_meghan"
+        }
+      ]
+    },
+    {
+      "entry": "volkner-lock",
+      "kind": "trainer",
+      "step": 2,
+      "index": 0,
+      "name": "Guitarist Lonnie",
+      "location": "Sunyshore Gym (Room 3)",
+      "trainers": [
+        {
+          "id": 303,
+          "source": "guitarist_lonnie"
+        }
+      ]
+    },
+    {
+      "entry": "volkner-lock",
+      "kind": "trainer",
+      "step": 2,
+      "index": 1,
+      "name": "Ace Trainer Destiny",
+      "location": "Sunyshore Gym (Room 3)",
+      "trainers": [
+        {
+          "id": 285,
+          "source": "ace_trainer_destiny"
+        }
+      ]
+    },
+    {
+      "entry": "volkner-lock",
+      "kind": "trainer",
+      "step": 2,
+      "index": 2,
+      "name": "Guitarist Preston",
+      "location": "Sunyshore Gym (Room 3)",
+      "trainers": [
+        {
+          "id": 302,
+          "source": "guitarist_preston"
+        }
+      ]
+    },
+    {
+      "entry": "volkner-lock",
+      "kind": "trainer",
+      "step": 2,
+      "index": 3,
+      "name": "Ace Trainer Zachery",
+      "location": "Sunyshore Gym (Room 3)",
+      "trainers": [
+        {
+          "id": 281,
+          "source": "ace_trainer_zachery"
+        }
+      ]
+    },
+    {
+      "entry": "volkner",
+      "kind": "battle",
+      "name": "Volkner",
+      "location": "Sunyshore Gym",
+      "trainers": [
+        {
+          "id": 320,
+          "source": "leader_volkner"
+        }
+      ]
+    },
+    {
+      "entry": "sunyshore-city-pokemon-league-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Swimmer Miranda",
+      "location": "Route 223",
+      "trainers": [
+        {
+          "id": 189,
+          "source": "swimmer_miranda"
+        }
+      ]
+    },
+    {
+      "entry": "sunyshore-city-pokemon-league-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Swimmer Aubree",
+      "location": "Route 223",
+      "trainers": [
+        {
+          "id": 190,
+          "source": "swimmer_aubree"
+        }
+      ]
+    },
+    {
+      "entry": "sunyshore-city-pokemon-league-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 2,
+      "name": "Swimmer Oscar",
+      "location": "Route 223",
+      "trainers": [
+        {
+          "id": 188,
+          "source": "swimmer_oscar"
+        }
+      ]
+    },
+    {
+      "entry": "sunyshore-city-pokemon-league-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 3,
+      "name": "Swimmers Colton & Paige",
+      "location": "Route 223",
+      "trainers": [
+        {
+          "id": 186,
+          "source": "swimmer_colton"
+        },
+        {
+          "id": 191,
+          "source": "swimmer_paige"
+        }
+      ]
+    },
+    {
+      "entry": "sunyshore-city-pokemon-league-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 4,
+      "name": "Swimmer Ricardo",
+      "location": "Route 223",
+      "trainers": [
+        {
+          "id": 184,
+          "source": "swimmer_ricardo"
+        }
+      ]
+    },
+    {
+      "entry": "sunyshore-city-pokemon-league-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 5,
+      "name": "Swimmer Crystal",
+      "location": "Route 223",
+      "trainers": [
+        {
+          "id": 192,
+          "source": "swimmer_crystal"
+        }
+      ]
+    },
+    {
+      "entry": "sunyshore-city-pokemon-league-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 6,
+      "name": "Swimmer Wesley",
+      "location": "Route 223",
+      "trainers": [
+        {
+          "id": 183,
+          "source": "swimmer_wesley"
+        }
+      ]
+    },
+    {
+      "entry": "sunyshore-city-pokemon-league-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 7,
+      "name": "Swimmer Francisco",
+      "location": "Route 223",
+      "trainers": [
+        {
+          "id": 185,
+          "source": "swimmer_francisco"
+        }
+      ]
+    },
+    {
+      "entry": "sunyshore-city-pokemon-league-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 8,
+      "name": "Sailor Zachariah",
+      "location": "Route 223",
+      "trainers": [
+        {
+          "id": 482,
+          "source": "sailor_zachariah"
+        }
+      ]
+    },
+    {
+      "entry": "sunyshore-city-pokemon-league-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 9,
+      "name": "Swimmer Gabrielle",
+      "location": "Route 223",
+      "trainers": [
+        {
+          "id": 194,
+          "source": "swimmer_gabrielle"
+        }
+      ]
+    },
+    {
+      "entry": "sunyshore-city-pokemon-league-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 10,
+      "name": "Swimmer Cassandra",
+      "location": "Route 223",
+      "trainers": [
+        {
+          "id": 193,
+          "source": "swimmer_cassandra"
+        }
+      ]
+    },
+    {
+      "entry": "sunyshore-city-pokemon-league-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 11,
+      "name": "Swimmer Troy",
+      "location": "Route 223",
+      "trainers": [
+        {
+          "id": 187,
+          "source": "swimmer_troy"
+        }
+      ]
+    },
+    {
+      "entry": "sinnoh-victory-road-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 0,
+      "name": "Psychic Bryce",
+      "location": "Victory Road 1F",
+      "trainers": [
+        {
+          "id": 234,
+          "source": "psychic_bryce"
+        }
+      ]
+    },
+    {
+      "entry": "sinnoh-victory-road-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 1,
+      "name": "Ace Trainer Mariah",
+      "location": "Victory Road 1F",
+      "trainers": [
+        {
+          "id": 226,
+          "source": "ace_trainer_mariah"
+        }
+      ]
+    },
+    {
+      "entry": "sinnoh-victory-road-lock",
+      "kind": "trainer",
+      "step": 0,
+      "index": 2,
+      "name": "Bird Keeper Hana",
+      "location": "Victory Road 1F",
+      "trainers": [
+        {
+          "id": 233,
+          "source": "bird_keeper_hana"
+        }
+      ]
+    },
+    {
+      "entry": "sinnoh-victory-road-lock",
+      "kind": "trainer",
+      "step": 1,
+      "index": 0,
+      "name": "Ace Trainer Omar",
+      "location": "Victory Road 2F",
+      "trainers": [
+        {
+          "id": 224,
+          "source": "ace_trainer_omar"
+        }
+      ]
+    },
+    {
+      "entry": "sinnoh-victory-road-lock",
+      "kind": "trainer",
+      "step": 1,
+      "index": 1,
+      "name": "Ace Trainer Sydney",
+      "location": "Victory Road 2F",
+      "trainers": [
+        {
+          "id": 227,
+          "source": "ace_trainer_sydney"
+        }
+      ]
+    },
+    {
+      "entry": "sinnoh-victory-road-lock",
+      "kind": "trainer",
+      "step": 1,
+      "index": 2,
+      "name": "Veteran Clayton",
+      "location": "Victory Road 2F",
+      "trainers": [
+        {
+          "id": 229,
+          "source": "veteran_clayton"
+        }
+      ]
+    },
+    {
+      "entry": "sinnoh-victory-road-lock",
+      "kind": "trainer",
+      "step": 1,
+      "index": 3,
+      "name": "Double Team Al & Kay",
+      "location": "Victory Road 2F",
+      "trainers": [
+        {
+          "id": 237,
+          "source": "double_team_al_and_kay"
+        }
+      ]
+    },
+    {
+      "entry": "sinnoh-victory-road-lock",
+      "kind": "trainer",
+      "step": 2,
+      "index": 0,
+      "name": "Black Belt Miles",
+      "location": "Victory Road 1F",
+      "trainers": [
+        {
+          "id": 444,
+          "source": "black_belt_miles"
+        }
+      ]
+    },
+    {
+      "entry": "sinnoh-victory-road-lock",
+      "kind": "trainer",
+      "step": 3,
+      "index": 0,
+      "name": "Double Team Jo & Pat",
+      "location": "Victory Road B1F",
+      "trainers": [
+        {
+          "id": 236,
+          "source": "double_team_jo_and_pat"
+        }
+      ]
+    },
+    {
+      "entry": "sinnoh-victory-road-lock",
+      "kind": "trainer",
+      "step": 3,
+      "index": 1,
+      "name": "Psychic Valencia",
+      "location": "Victory Road B1F",
+      "trainers": [
+        {
+          "id": 235,
+          "source": "psychic_valencia"
+        }
+      ]
+    },
+    {
+      "entry": "sinnoh-victory-road-lock",
+      "kind": "trainer",
+      "step": 3,
+      "index": 2,
+      "name": "Ace Trainer Henry",
+      "location": "Victory Road B1F",
+      "trainers": [
+        {
+          "id": 225,
+          "source": "ace_trainer_henry"
+        }
+      ]
+    },
+    {
+      "entry": "sinnoh-victory-road-lock",
+      "kind": "trainer",
+      "step": 3,
+      "index": 3,
+      "name": "Dragon Tamer Ondrej",
+      "location": "Victory Road B1F",
+      "trainers": [
+        {
+          "id": 230,
+          "source": "dragon_tamer_ondrej"
+        }
+      ]
+    },
+    {
+      "entry": "sinnoh-victory-road-lock",
+      "kind": "trainer",
+      "step": 4,
+      "index": 0,
+      "name": "Veteran Edgar",
+      "location": "Victory Road 1F",
+      "trainers": [
+        {
+          "id": 228,
+          "source": "veteran_edgar"
+        }
+      ]
+    },
+    {
+      "entry": "sinnoh-victory-road-lock",
+      "kind": "trainer",
+      "step": 4,
+      "index": 1,
+      "name": "Dragon Tamer Clinton",
+      "location": "Victory Road 1F",
+      "trainers": [
+        {
+          "id": 231,
+          "source": "dragon_tamer_clinton"
+        }
+      ]
+    },
+    {
+      "entry": "barry-6",
+      "kind": "battle",
+      "name": "Barry",
+      "location": "Pokémon League",
+      "trainers": [
+        {
+          "id": 480,
+          "source": "rival_pokemon_league_turtwig"
+        }
+      ],
+      "starter_trainers": {
+        "Chimchar": [
+          {
+            "id": 481,
+            "source": "rival_pokemon_league_chimchar"
+          }
+        ],
+        "Piplup": [
+          {
+            "id": 479,
+            "source": "rival_pokemon_league_piplup"
+          }
+        ],
+        "Turtwig": [
+          {
+            "id": 480,
+            "source": "rival_pokemon_league_turtwig"
+          }
+        ]
+      }
+    },
+    {
+      "entry": "aaron",
+      "kind": "battle",
+      "name": "Aaron",
+      "location": "Elite Four",
+      "trainers": [
+        {
+          "id": 261,
+          "source": "elite_four_aaron"
+        }
+      ]
+    },
+    {
+      "entry": "bertha",
+      "kind": "battle",
+      "name": "Bertha",
+      "location": "Elite Four",
+      "trainers": [
+        {
+          "id": 262,
+          "source": "elite_four_bertha"
+        }
+      ]
+    },
+    {
+      "entry": "flint",
+      "kind": "battle",
+      "name": "Flint",
+      "location": "Elite Four",
+      "trainers": [
+        {
+          "id": 263,
+          "source": "elite_four_flint"
+        }
+      ]
+    },
+    {
+      "entry": "lucian",
+      "kind": "battle",
+      "name": "Lucian",
+      "location": "Elite Four",
+      "trainers": [
+        {
+          "id": 264,
+          "source": "elite_four_lucian"
+        }
+      ]
+    },
+    {
+      "entry": "cynthia",
+      "kind": "battle",
+      "name": "Cynthia",
+      "location": "Champion",
+      "trainers": [
+        {
+          "id": 267,
+          "source": "champion_cynthia"
+        }
+      ]
+    }
+  ]
+}

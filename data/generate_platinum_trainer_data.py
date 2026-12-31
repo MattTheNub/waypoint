@@ -1,6 +1,6 @@
-"""Regenerate late Platinum trainer teams from the Platinum ROM.
+"""Regenerate Platinum trainer teams from the Platinum ROM.
 
-The source-ID mapping in trainer_sources/platinum-late.json identifies the
+The source-ID mapping in trainer_sources/platinum.json identifies the
 game's trainer records for each catalog battle. An unmodified pret/pokeplatinum
 checkout cross-checks the ROM records and supplies the trainer-class gender
 table used by the game's deterministic personality algorithm. Required flags,
@@ -26,6 +26,8 @@ import tomllib
 from ndspy.narc import NARC
 from ndspy.rom import NintendoDSRom
 
+from audit_emerald_rival import inline
+
 
 ROOT = Path(__file__).resolve().parent.parent
 PARSER = argparse.ArgumentParser(description=__doc__)
@@ -43,11 +45,13 @@ LEARNSETS = NARC(ROM.getFileByName('poketool/personal/wotbl.narc'))
 CALC = tomllib.loads((ROOT / 'data/calc/hgss.toml').read_text())
 SPECIES = CALC['species']
 BY_ID = {value['id']: name for name, value in SPECIES.items() if not value.get('form')}
+FORM_BY_ID = {(value['id'], value.get('form', 0)): name
+              for name, value in SPECIES.items()}
 IDS = (ARGS.decomp / 'generated/trainers.txt').read_text().splitlines()
 CLASSES = (ARGS.decomp / 'generated/trainer_classes.txt').read_text().splitlines()
 GENDER_SOURCE = (ARGS.decomp / 'include/data/trainer_class_genders.h').read_text()
 FEMALE_CLASSES = set(re.findall(r'\[(TRAINER_CLASS_[A-Z0-9_]+)\]\s*= GENDER_FEMALE', GENDER_SOURCE))
-SOURCE_MAP = json.loads((ROOT / 'data/trainer_sources/platinum-late.json').read_text())
+SOURCE_MAP = json.loads((ROOT / 'data/trainer_sources/platinum.json').read_text())
 MAPPING = SOURCE_MAP['entries']
 CATALOG_PATH = ROOT / 'data/games/platinum.toml'
 
@@ -141,9 +145,8 @@ def exact_trainer(source_ref: dict) -> tuple[list[dict], list[dict]]:
         species_id = species_form & 0x3FF
         form = species_form >> 10
         assert raw_source['iv_scale'] == scale and raw_source['level'] == level and raw_source['form'] == form
-        assert form == 0, (source_name, index, 'unsupported form')
-        species = BY_ID[species_id]
-        assert key(raw_source['species'].removeprefix('SPECIES_')) == key(species)
+        species = FORM_BY_ID.get((species_id, form), BY_ID[species_id])
+        assert key(raw_source['species'].removeprefix('SPECIES_')) == key(species.split(' (')[0])
         item_id = struct.unpack_from('<H', party, offset + 6)[0] if record_type in (2, 3) else 0
         item = CALC['item_names'][item_id] if item_id else None
         source_item = raw_source['item'] or 'ITEM_NONE'
@@ -158,7 +161,10 @@ def exact_trainer(source_ref: dict) -> tuple[list[dict], list[dict]]:
         else:
             moves = level_moves(species_id, level)
             assert raw_source['moves'] is None
-        personal = PERSONAL.files[species_id]
+        # Pokemon_GetFormNarcIndex in pret/pokeplatinum/src/pokemon.c maps
+        # Wormadam form 1/2 to personal records 499/500.
+        personal_index = (498 + form if species_id == 413 and form else species_id)
+        personal = PERSONAL.files[personal_index]
         raw_stats = list(personal[:6])
         base = [raw_stats[i] for i in (0, 1, 2, 4, 5, 3)]
         assert base == SPECIES[species]['stats']
@@ -173,7 +179,7 @@ def exact_trainer(source_ref: dict) -> tuple[list[dict], list[dict]]:
         ivs = generated_ivs(seed, pid, scale)
         mon = {'species': species, 'level': level, 'ability': ability,
                'moves': moves, 'stats': generated_stats(base, level, ivs, nature),
-               'nature': nature, 'ivs': ivs}
+               'nature': nature, 'ivs': ivs, 'evs': [0] * 6}
         if item:
             mon['item'] = item
         result.append(mon)
@@ -182,12 +188,8 @@ def exact_trainer(source_ref: dict) -> tuple[list[dict], list[dict]]:
 
 def combined_team(refs: list[dict], participants: list[dict]) -> tuple[list[dict], list[dict]]:
     sources = [exact_trainer(ref) for ref in refs]
-    bags = [bag for _, bag in sources if bag]
-    if len(bags) > 1:
-        raise ValueError('Multiple grouped trainers have battle items')
-    bag = bags[0] if bags else []
     if len(sources) == 1:
-        return sources[0][0], bag
+        return sources[0]
     if len(sources) != len(participants):
         raise ValueError('Grouped source count does not match participants')
     size = sum(len(team) for team, _ in sources)
@@ -201,7 +203,9 @@ def combined_team(refs: list[dict], participants: list[dict]) -> tuple[list[dict
             assembled[slot] = mon
     if any(mon is None for mon in assembled):
         raise ValueError('Missing participant slot')
-    return assembled, bag
+    # Each trainer in a paired battle owns their own bag. Their items belong
+    # on the participant records rather than a shared battle-level bag.
+    return assembled, []
 
 
 def verify_format(refs: list[dict], catalog: dict) -> None:
@@ -222,7 +226,8 @@ def inline_team(team: list[dict]) -> str:
                  'moves = ' + json.dumps(mon['moves'], ensure_ascii=False),
                  'stats = ' + json.dumps(mon['stats']),
                  f'nature = {mon["nature"]}',
-                 'ivs = ' + json.dumps(mon['ivs'])]
+                 'ivs = ' + json.dumps(mon['ivs']),
+                 'evs = ' + json.dumps(mon['evs'])]
         if mon.get('item'):
             parts.insert(3, 'item = ' + json.dumps(mon['item'], ensure_ascii=False))
         return '{ ' + ', '.join(parts) + ' }'
@@ -288,7 +293,7 @@ def update_battle(section: str, mapping: dict, catalog: dict) -> tuple[str, list
     team, bag = combined_team(mapping['trainers'], catalog.get('participants', []))
     if catalog['team'] != team:
         issues.append(f'{mapping["entry"]}: team differs from ROM')
-        section = re.sub(r'^team = \[.*$', 'team = ' + inline_team(team), section, count=1, flags=re.M)
+        section = replace_inline_value(section, 'team', inline_team(team))
     if catalog.get('bag_items', []) != bag:
         issues.append(f'{mapping["entry"]}: battle items differ from ROM')
         bag_line = 'bag_items = ' + inline_bag(bag)
@@ -363,10 +368,32 @@ def update_area_lock(section: str, mappings: list[dict], catalog: dict) -> tuple
             original = step['trainers'][index]
             assert original['name'] == mapping['name'] and original['location'] == mapping['location']
             verify_format(mapping['trainers'], original)
-            if original.get('starter_teams'):
-                raise ValueError(f'{catalog["id"]} / {mapping["name"]}: unmapped starter variants')
+            if set(original.get('starter_teams', {})) != set(mapping.get('starter_trainers', {})):
+                raise ValueError(f'{catalog["id"]} / {mapping["name"]}: missing starter variant source mapping')
             generated, bag = combined_team(mapping['trainers'], original.get('participants', []))
-            if original['team'] == generated and original.get('bag_items', []) == bag:
+            participants = list(original.get('participants', []))
+            if len(mapping['trainers']) > 1:
+                participants = []
+                for participant, ref in zip(original['participants'], mapping['trainers']):
+                    _, participant_bag = exact_trainer(ref)
+                    updated = dict(participant)
+                    if participant_bag:
+                        updated['bag_items'] = participant_bag
+                    else:
+                        updated.pop('bag_items', None)
+                    participants.append(updated)
+            variants = dict(original.get('starter_teams', {}))
+            for starter, refs in mapping.get('starter_trainers', {}).items():
+                previous = variants[starter]
+                team, variant_bag = combined_team(refs, [])
+                if variant_bag != bag:
+                    raise ValueError(f'{catalog["id"]} / {mapping["name"]} ({starter}): battle items differ')
+                if (previous['team'] if isinstance(previous, dict) else previous) != team:
+                    issues.append(f'{catalog["id"]} / {mapping["name"]} ({starter}): team differs from ROM')
+                    variants[starter] = (dict(previous, team=team) if isinstance(previous, dict) else team)
+            if (original['team'] == generated and original.get('bag_items', []) == bag
+                    and original.get('participants', []) == participants
+                    and variants == original.get('starter_teams', {})):
                 continue
             left, right = spans[index]
             trainer = array[left:right]
@@ -379,6 +406,11 @@ def update_area_lock(section: str, mappings: list[dict], catalog: dict) -> tuple
                     trainer = replace_inline_value(trainer, 'bag_items', inline_bag(bag))
                 elif bag:
                     trainer = trainer[:-1] + ', bag_items = ' + inline_bag(bag) + ' }'
+            if original.get('participants', []) != participants:
+                issues.append(f'{catalog["id"]} / {mapping["name"]}: participant battle items differ from ROM')
+                trainer = replace_inline_value(trainer, 'participants', inline(participants))
+            if variants != original.get('starter_teams', {}):
+                trainer = replace_inline_value(trainer, 'starter_teams', inline(variants))
             array = array[:left] + trainer + array[right:]
         step_sections[step_index + 1] = text[:start] + array + text[end:]
     return '[[stages.entries.steps]]'.join(part.removeprefix('[[stages.entries.steps]]')
@@ -393,8 +425,6 @@ def main() -> int:
     if len(mapped) != len(set(mapped)):
         raise ValueError('Duplicate trainer source mapping')
     for stage in catalog['stages']:
-        if stage['name'] not in SOURCE_MAP['complete_stages']:
-            continue
         for entry in stage['entries']:
             if entry['type'] == 'battle':
                 expected = (entry['id'], None, None)
@@ -436,7 +466,7 @@ def main() -> int:
         sections[indexed[name]] = section
     result = ''.join(sections)
     tomllib.loads(result)
-    print(f'Checked {len(MAPPING)} late Platinum trainer records across '
+    print(f'Checked {len(MAPPING)} Platinum catalog trainer records across '
           f'{len(SOURCE_MAP["complete_maps"])} field maps; mismatches: {len(issues)}')
     for issue in issues[:30]:
         print(issue)

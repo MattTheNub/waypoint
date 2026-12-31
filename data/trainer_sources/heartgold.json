@@ -1,0 +1,1791 @@
+{
+  "game": "heartgold",
+  "source": "pret/pokeheartgold",
+  "source_sha256": "d5b9a843403bd985874b1c67939ccfae3dd53013f27242873c8c7378fd73ddc5",
+  "covered_field_maps": [
+    "005_D18R0101",
+    "027_R26",
+    "028_R27",
+    "031_R30",
+    "032_R31",
+    "033_R32",
+    "034_R33",
+    "035_R34",
+    "036_R35",
+    "037_R36",
+    "038_R37",
+    "039_R38",
+    "040_R39",
+    "041_R42",
+    "042_R43",
+    "043_R44",
+    "044_R45",
+    "045_R46",
+    "077_T27GYM0101",
+    "085_T29",
+    "091_W40",
+    "092_W41",
+    "093_D22R0101",
+    "096_D25R0101",
+    "107_D15R0101",
+    "110_D24R0101",
+    "131_T22GYM0101",
+    "133_T25GYM0101",
+    "135_T24GYM0101",
+    "136_T28GYM0101",
+    "137_T30GYM0101",
+    "146_R47",
+    "148_D25R0102",
+    "149_D25R0103",
+    "150_D15R0102",
+    "151_D15R0103",
+    "170_D26R0102",
+    "173_T23GYM0102",
+    "179_D23R0102",
+    "180_D23R0103",
+    "181_D23R0104",
+    "182_D23R0105",
+    "192_D37R0102",
+    "194_D37R0104",
+    "195_D37R0105",
+    "206_D27R0102",
+    "208_D27R0104",
+    "209_D27R0105",
+    "210_D27R0106",
+    "233_D35R0102",
+    "234_D35R0103",
+    "235_D35R0104",
+    "236_D38R0102",
+    "237_D38R0103",
+    "239_D44R0102",
+    "353_T28GYM0102"
+  ],
+  "covered_field_scripts": [
+    "scr_seq_0018_D15R0103",
+    "scr_seq_0023_D18R0101",
+    "scr_seq_0029_D23R0101",
+    "scr_seq_0032_D23R0104",
+    "scr_seq_0033_D23R0105",
+    "scr_seq_0034_D23R0106",
+    "scr_seq_0060_D26R0102",
+    "scr_seq_0089_D35R0102",
+    "scr_seq_0091_D35R0104",
+    "scr_seq_0096_D37R0104",
+    "scr_seq_0098_D38R0104",
+    "scr_seq_0107_D41R0108",
+    "scr_seq_0237_R34",
+    "scr_seq_0850_T21",
+    "scr_seq_0859_T22GYM0101",
+    "scr_seq_0866_T23",
+    "scr_seq_0869_T23GYM0102",
+    "scr_seq_0875_T24",
+    "scr_seq_0877_T24GYM0101",
+    "scr_seq_0886_T25GYM0101",
+    "scr_seq_0913_T26GYM0101",
+    "scr_seq_0914_T26PC0101",
+    "scr_seq_0922_T27GYM0101",
+    "scr_seq_0928_T27R0501",
+    "scr_seq_0932_T28GYM0101",
+    "scr_seq_0943_T30GYM0101"
+  ],
+  "entries": [
+    {
+      "entry": "silver",
+      "step": null,
+      "index": null,
+      "source": 496,
+      "starter_sources": {
+        "Cyndaquil": 497,
+        "Totodile": 495,
+        "Chikorita": 496
+      }
+    },
+    {
+      "entry": "route-30-31-lock",
+      "step": 0,
+      "index": 0,
+      "source": 47
+    },
+    {
+      "entry": "route-30-31-lock",
+      "step": 0,
+      "index": 1,
+      "source": 249
+    },
+    {
+      "entry": "route-30-31-lock",
+      "step": 0,
+      "index": 2,
+      "source": 8
+    },
+    {
+      "entry": "route-30-31-lock",
+      "step": 1,
+      "index": 0,
+      "source": 4
+    },
+    {
+      "entry": "violet-city-sprout-tower-lock",
+      "step": 0,
+      "index": 0,
+      "source": 51
+    },
+    {
+      "entry": "violet-city-sprout-tower-lock",
+      "step": 1,
+      "index": 0,
+      "source": 43
+    },
+    {
+      "entry": "violet-city-sprout-tower-lock",
+      "step": 2,
+      "index": 0,
+      "source": 52
+    },
+    {
+      "entry": "violet-city-sprout-tower-lock",
+      "step": 3,
+      "index": 0,
+      "source": 53
+    },
+    {
+      "entry": "violet-city-sprout-tower-lock",
+      "step": 3,
+      "index": 1,
+      "source": 55
+    },
+    {
+      "entry": "violet-city-sprout-tower-lock",
+      "step": 3,
+      "index": 2,
+      "source": 290
+    },
+    {
+      "entry": "violet-city-sprout-tower-lock",
+      "step": 4,
+      "index": 0,
+      "source": 54
+    },
+    {
+      "entry": "elder-li",
+      "step": null,
+      "index": null,
+      "source": 290
+    },
+    {
+      "entry": "falkner-lock",
+      "step": 0,
+      "index": 0,
+      "source": 50
+    },
+    {
+      "entry": "falkner-lock",
+      "step": 0,
+      "index": 1,
+      "source": 29
+    },
+    {
+      "entry": "falkner",
+      "step": null,
+      "index": null,
+      "source": 20
+    },
+    {
+      "entry": "route-32-lock",
+      "step": 0,
+      "index": 0,
+      "source": 49
+    },
+    {
+      "entry": "route-32-lock",
+      "step": 0,
+      "index": 1,
+      "source": 27
+    },
+    {
+      "entry": "route-32-lock",
+      "step": 0,
+      "index": 2,
+      "source": 26
+    },
+    {
+      "entry": "route-32-lock",
+      "step": 0,
+      "index": 3,
+      "source": 60
+    },
+    {
+      "entry": "route-32-lock",
+      "step": 0,
+      "index": 4,
+      "source": 18
+    },
+    {
+      "entry": "route-32-lock",
+      "step": 0,
+      "index": 5,
+      "source": 57
+    },
+    {
+      "entry": "route-32-lock",
+      "step": 0,
+      "index": 6,
+      "source": 56
+    },
+    {
+      "entry": "union-cave-lock",
+      "step": 0,
+      "index": 0,
+      "source": 383
+    },
+    {
+      "entry": "union-cave-lock",
+      "step": 1,
+      "index": 0,
+      "source": 390
+    },
+    {
+      "entry": "union-cave-lock",
+      "step": 1,
+      "index": 1,
+      "source": 384
+    },
+    {
+      "entry": "union-cave-lock",
+      "step": 1,
+      "index": 2,
+      "source": 25
+    },
+    {
+      "entry": "union-cave-lock",
+      "step": 1,
+      "index": 3,
+      "source": 319
+    },
+    {
+      "entry": "union-cave-lock",
+      "step": 1,
+      "index": 4,
+      "source": 23
+    },
+    {
+      "entry": "union-cave-lock",
+      "step": 2,
+      "index": 0,
+      "source": 61
+    },
+    {
+      "entry": "azalea-town-to-azalea-town-slowpoke-well",
+      "step": 0,
+      "index": 0,
+      "source": 101
+    },
+    {
+      "entry": "azalea-town-to-azalea-town-slowpoke-well",
+      "step": 0,
+      "index": 1,
+      "source": 13
+    },
+    {
+      "entry": "azalea-town-to-azalea-town-slowpoke-well",
+      "step": 0,
+      "index": 2,
+      "source": 12
+    },
+    {
+      "entry": "azalea-town-to-azalea-town-slowpoke-well",
+      "step": 0,
+      "index": 3,
+      "source": 486
+    },
+    {
+      "entry": "executive-proton",
+      "step": null,
+      "index": null,
+      "source": 486
+    },
+    {
+      "entry": "bugsy-lock",
+      "step": 0,
+      "index": 0,
+      "source": 67
+    },
+    {
+      "entry": "bugsy-lock",
+      "step": 0,
+      "index": 1,
+      "source": 68
+    },
+    {
+      "entry": "bugsy-lock",
+      "step": 0,
+      "index": 2,
+      "source": 69
+    },
+    {
+      "entry": "bugsy-lock",
+      "step": 0,
+      "index": 3,
+      "source": 10
+    },
+    {
+      "entry": "bugsy",
+      "step": null,
+      "index": null,
+      "source": 21
+    },
+    {
+      "entry": "silver-2",
+      "step": null,
+      "index": null,
+      "source": 266,
+      "starter_sources": {
+        "Cyndaquil": 269,
+        "Totodile": 1,
+        "Chikorita": 266
+      }
+    },
+    {
+      "entry": "ilex-route34-lock",
+      "step": 0,
+      "index": 0,
+      "source": 120
+    },
+    {
+      "entry": "ilex-route34-lock",
+      "step": 0,
+      "index": 1,
+      "source": 417
+    },
+    {
+      "entry": "ilex-route34-lock",
+      "step": 0,
+      "index": 2,
+      "source": 118
+    },
+    {
+      "entry": "ilex-route34-lock",
+      "step": 0,
+      "index": 3,
+      "source": 66
+    },
+    {
+      "entry": "ilex-route34-lock",
+      "step": 0,
+      "index": 4,
+      "source": 65
+    },
+    {
+      "entry": "ilex-route34-lock",
+      "step": 0,
+      "index": 5,
+      "source": 409
+    },
+    {
+      "entry": "ilex-route34-lock",
+      "step": 0,
+      "index": 6,
+      "source": 6
+    },
+    {
+      "entry": "ilex-route34-lock",
+      "step": 0,
+      "index": 7,
+      "source": 64
+    },
+    {
+      "entry": "ilex-route34-lock",
+      "step": 0,
+      "index": 8,
+      "source": 62
+    },
+    {
+      "entry": "goldenrod-tunnel-trainers",
+      "step": 0,
+      "index": 0,
+      "source": 233
+    },
+    {
+      "entry": "goldenrod-tunnel-trainers",
+      "step": 0,
+      "index": 1,
+      "source": 391
+    },
+    {
+      "entry": "goldenrod-tunnel-trainers",
+      "step": 0,
+      "index": 2,
+      "source": 393
+    },
+    {
+      "entry": "goldenrod-tunnel-trainers",
+      "step": 0,
+      "index": 3,
+      "source": 392
+    },
+    {
+      "entry": "whitney-lock",
+      "step": 0,
+      "index": 0,
+      "source": 22
+    },
+    {
+      "entry": "whitney-lock",
+      "step": 0,
+      "index": 1,
+      "source": 71
+    },
+    {
+      "entry": "whitney-lock",
+      "step": 0,
+      "index": 2,
+      "source": 70
+    },
+    {
+      "entry": "whitney-lock",
+      "step": 0,
+      "index": 3,
+      "source": 5
+    },
+    {
+      "entry": "whitney",
+      "step": null,
+      "index": null,
+      "source": 30
+    },
+    {
+      "entry": "goldenrod-ecruteak-lock",
+      "step": 0,
+      "index": 0,
+      "source": 74
+    },
+    {
+      "entry": "goldenrod-ecruteak-lock",
+      "step": 0,
+      "index": 1,
+      "source": 78
+    },
+    {
+      "entry": "goldenrod-ecruteak-lock",
+      "step": 0,
+      "index": 2,
+      "source": 72
+    },
+    {
+      "entry": "goldenrod-ecruteak-lock",
+      "step": 0,
+      "index": 3,
+      "source": 75
+    },
+    {
+      "entry": "goldenrod-ecruteak-lock",
+      "step": 0,
+      "index": 4,
+      "source": 388
+    },
+    {
+      "entry": "goldenrod-ecruteak-lock",
+      "step": 0,
+      "index": 5,
+      "source": 7
+    },
+    {
+      "entry": "goldenrod-ecruteak-lock",
+      "step": 0,
+      "index": 6,
+      "source": 76
+    },
+    {
+      "entry": "goldenrod-ecruteak-lock",
+      "step": 0,
+      "index": 7,
+      "source": 77
+    },
+    {
+      "entry": "goldenrod-ecruteak-lock",
+      "step": 0,
+      "index": 8,
+      "source": 80
+    },
+    {
+      "entry": "goldenrod-ecruteak-lock",
+      "step": 1,
+      "index": 0,
+      "source": 178
+    },
+    {
+      "entry": "goldenrod-ecruteak-lock",
+      "step": 1,
+      "index": 1,
+      "source": 181
+    },
+    {
+      "entry": "goldenrod-ecruteak-lock",
+      "step": 1,
+      "index": 2,
+      "source": 182
+    },
+    {
+      "entry": "goldenrod-ecruteak-lock",
+      "step": 1,
+      "index": 3,
+      "source": 184
+    },
+    {
+      "entry": "goldenrod-ecruteak-lock",
+      "step": 2,
+      "index": 0,
+      "source": 395
+    },
+    {
+      "entry": "goldenrod-ecruteak-lock",
+      "step": 2,
+      "index": 1,
+      "source": 24
+    },
+    {
+      "entry": "goldenrod-ecruteak-lock",
+      "step": 3,
+      "index": 0,
+      "source": 679
+    },
+    {
+      "entry": "goldenrod-ecruteak-lock",
+      "step": 3,
+      "index": 1,
+      "source": 680
+    },
+    {
+      "entry": "goldenrod-ecruteak-lock",
+      "step": 3,
+      "index": 2,
+      "source": 386
+    },
+    {
+      "entry": "goldenrod-ecruteak-lock",
+      "step": 3,
+      "index": 3,
+      "source": 81
+    },
+    {
+      "entry": "burned-tower-lock",
+      "step": 0,
+      "index": 0,
+      "source": 267,
+      "starter_sources": {
+        "Cyndaquil": 270,
+        "Totodile": 263,
+        "Chikorita": 267
+      }
+    },
+    {
+      "entry": "burned-tower-lock",
+      "step": 0,
+      "index": 1,
+      "source": 282
+    },
+    {
+      "entry": "burned-tower-lock",
+      "step": 0,
+      "index": 2,
+      "source": 281
+    },
+    {
+      "entry": "silver-3",
+      "step": null,
+      "index": null,
+      "source": 267,
+      "starter_sources": {
+        "Cyndaquil": 270,
+        "Totodile": 263,
+        "Chikorita": 267
+      }
+    },
+    {
+      "entry": "dance-theater-grunt-lock",
+      "step": 0,
+      "index": 0,
+      "source": 601
+    },
+    {
+      "entry": "morty-lock",
+      "step": 0,
+      "index": 0,
+      "source": 494
+    },
+    {
+      "entry": "morty-lock",
+      "step": 0,
+      "index": 1,
+      "source": 89
+    },
+    {
+      "entry": "morty-lock",
+      "step": 0,
+      "index": 2,
+      "source": 493
+    },
+    {
+      "entry": "morty-lock",
+      "step": 0,
+      "index": 3,
+      "source": 46
+    },
+    {
+      "entry": "morty",
+      "step": null,
+      "index": null,
+      "source": 31
+    },
+    {
+      "entry": "union-cave-surf-trainers",
+      "step": 0,
+      "index": 0,
+      "source": 204
+    },
+    {
+      "entry": "union-cave-surf-trainers",
+      "step": 0,
+      "index": 1,
+      "source": 203
+    },
+    {
+      "entry": "union-cave-surf-trainers",
+      "step": 1,
+      "index": 0,
+      "source": 201
+    },
+    {
+      "entry": "union-cave-surf-trainers",
+      "step": 1,
+      "index": 1,
+      "source": 202
+    },
+    {
+      "entry": "union-cave-surf-trainers",
+      "step": 2,
+      "index": 0,
+      "source": 205
+    },
+    {
+      "entry": "union-cave-surf-trainers",
+      "step": 2,
+      "index": 1,
+      "source": 206
+    },
+    {
+      "entry": "union-cave-surf-trainers",
+      "step": 2,
+      "index": 2,
+      "source": 363
+    },
+    {
+      "entry": "union-cave-surf-trainers",
+      "step": 3,
+      "index": 0,
+      "source": 42
+    },
+    {
+      "entry": "route42-lock",
+      "step": 2,
+      "index": 0,
+      "source": 123
+    },
+    {
+      "entry": "route42-lock",
+      "step": 2,
+      "index": 1,
+      "source": 134
+    },
+    {
+      "entry": "route42-lock",
+      "step": 2,
+      "index": 2,
+      "source": 129
+    },
+    {
+      "entry": "mt-mortar-early-trainers",
+      "step": 0,
+      "index": 0,
+      "source": 537
+    },
+    {
+      "entry": "lake-of-rage-lock",
+      "step": 0,
+      "index": 0,
+      "source": 403
+    },
+    {
+      "entry": "lake-of-rage-lock",
+      "step": 0,
+      "index": 1,
+      "source": 122
+    },
+    {
+      "entry": "lake-of-rage-lock",
+      "step": 0,
+      "index": 2,
+      "source": 402
+    },
+    {
+      "entry": "lake-of-rage-lock",
+      "step": 0,
+      "index": 3,
+      "source": 130
+    },
+    {
+      "entry": "lake-of-rage-lock",
+      "step": 0,
+      "index": 4,
+      "source": 131
+    },
+    {
+      "entry": "lake-of-rage-lock",
+      "step": 0,
+      "index": 5,
+      "source": 132
+    },
+    {
+      "entry": "lake-of-rage-lock",
+      "step": 1,
+      "index": 0,
+      "source": 109
+    },
+    {
+      "entry": "lake-of-rage-lock",
+      "step": 1,
+      "index": 1,
+      "source": 116
+    },
+    {
+      "entry": "lake-of-rage-lock",
+      "step": 1,
+      "index": 2,
+      "source": 126
+    },
+    {
+      "entry": "lake-of-rage-lock",
+      "step": 1,
+      "index": 3,
+      "source": 127
+    },
+    {
+      "entry": "mahogany-town-rocket-hideout-lock",
+      "step": 0,
+      "index": 0,
+      "source": 223
+    },
+    {
+      "entry": "mahogany-town-rocket-hideout-lock",
+      "step": 0,
+      "index": 1,
+      "source": 224
+    },
+    {
+      "entry": "mahogany-town-rocket-hideout-lock",
+      "step": 0,
+      "index": 2,
+      "source": 216
+    },
+    {
+      "entry": "mahogany-town-rocket-hideout-lock",
+      "step": 0,
+      "index": 3,
+      "source": 470
+    },
+    {
+      "entry": "mahogany-town-rocket-hideout-lock",
+      "step": 2,
+      "index": 0,
+      "source": 218
+    },
+    {
+      "entry": "mahogany-town-rocket-hideout-lock",
+      "step": 2,
+      "index": 1,
+      "source": 220
+    },
+    {
+      "entry": "mahogany-town-rocket-hideout-lock",
+      "step": 3,
+      "index": 0,
+      "source": 404
+    },
+    {
+      "entry": "mahogany-town-rocket-hideout-lock",
+      "step": 3,
+      "index": 1,
+      "source": 222
+    },
+    {
+      "entry": "mahogany-town-rocket-hideout-lock",
+      "step": 3,
+      "index": 2,
+      "source": 468
+    },
+    {
+      "entry": "mahogany-town-rocket-hideout-lock",
+      "step": 3,
+      "index": 3,
+      "source": 469
+    },
+    {
+      "entry": "mahogany-town-rocket-hideout-lock",
+      "step": 4,
+      "index": 0,
+      "source": 219
+    },
+    {
+      "entry": "mahogany-town-rocket-hideout-lock",
+      "step": 5,
+      "index": 0,
+      "source": 488
+    },
+    {
+      "entry": "mahogany-town-rocket-hideout-lock",
+      "step": 6,
+      "index": 0,
+      "source": 479
+    },
+    {
+      "entry": "mahogany-town-rocket-hideout-lock",
+      "step": 6,
+      "index": 1,
+      "source": 499
+    },
+    {
+      "entry": "executive-petrel",
+      "step": null,
+      "index": null,
+      "source": 488
+    },
+    {
+      "entry": "executive-ariana-grunt",
+      "step": null,
+      "index": null,
+      "participant_sources": {
+        "Executive Ariana": 479,
+        "Rocket Grunt": 499
+      }
+    },
+    {
+      "entry": "pryce-lock",
+      "step": 0,
+      "index": 0,
+      "source": 480
+    },
+    {
+      "entry": "pryce-lock",
+      "step": 0,
+      "index": 1,
+      "source": 481
+    },
+    {
+      "entry": "pryce-lock",
+      "step": 0,
+      "index": 2,
+      "source": 482
+    },
+    {
+      "entry": "pryce-lock",
+      "step": 0,
+      "index": 3,
+      "source": 484
+    },
+    {
+      "entry": "pryce-lock",
+      "step": 0,
+      "index": 4,
+      "source": 483
+    },
+    {
+      "entry": "pryce",
+      "step": null,
+      "index": null,
+      "source": 32
+    },
+    {
+      "entry": "maho-olivine-lock",
+      "step": 3,
+      "index": 0,
+      "source": 398
+    },
+    {
+      "entry": "maho-olivine-lock",
+      "step": 3,
+      "index": 1,
+      "source": 82
+    },
+    {
+      "entry": "maho-olivine-lock",
+      "step": 3,
+      "index": 2,
+      "source": 400
+    },
+    {
+      "entry": "maho-olivine-lock",
+      "step": 3,
+      "index": 3,
+      "source": 410
+    },
+    {
+      "entry": "maho-olivine-lock",
+      "step": 3,
+      "index": 4,
+      "source": 397
+    },
+    {
+      "entry": "maho-olivine-lock",
+      "step": 4,
+      "index": 0,
+      "source": 44
+    },
+    {
+      "entry": "maho-olivine-lock",
+      "step": 4,
+      "index": 1,
+      "source": 45
+    },
+    {
+      "entry": "maho-olivine-lock",
+      "step": 4,
+      "index": 2,
+      "source": 389
+    },
+    {
+      "entry": "maho-olivine-lock",
+      "step": 4,
+      "index": 3,
+      "source": 39
+    },
+    {
+      "entry": "mt-mortar-strength-trainer",
+      "step": 0,
+      "index": 0,
+      "source": 539
+    },
+    {
+      "entry": "olivine-pokemon-center-charlotte",
+      "step": 0,
+      "index": 0,
+      "source": 728
+    },
+    {
+      "entry": "lighthouse-lock",
+      "step": 0,
+      "index": 0,
+      "source": 401
+    },
+    {
+      "entry": "lighthouse-lock",
+      "step": 0,
+      "index": 1,
+      "source": 211
+    },
+    {
+      "entry": "lighthouse-lock",
+      "step": 1,
+      "index": 0,
+      "source": 73
+    },
+    {
+      "entry": "lighthouse-lock",
+      "step": 1,
+      "index": 1,
+      "source": 213
+    },
+    {
+      "entry": "lighthouse-lock",
+      "step": 1,
+      "index": 2,
+      "source": 217
+    },
+    {
+      "entry": "lighthouse-lock",
+      "step": 2,
+      "index": 0,
+      "source": 37
+    },
+    {
+      "entry": "lighthouse-lock",
+      "step": 2,
+      "index": 1,
+      "source": 215
+    },
+    {
+      "entry": "lighthouse-lock",
+      "step": 3,
+      "index": 0,
+      "source": 212
+    },
+    {
+      "entry": "lighthouse-lock",
+      "step": 3,
+      "index": 1,
+      "source": 214
+    },
+    {
+      "entry": "route40-41-lock",
+      "step": 0,
+      "index": 0,
+      "source": 9
+    },
+    {
+      "entry": "route40-41-lock",
+      "step": 0,
+      "index": 1,
+      "source": 85
+    },
+    {
+      "entry": "route40-41-lock",
+      "step": 0,
+      "index": 2,
+      "source": 86
+    },
+    {
+      "entry": "route40-41-lock",
+      "step": 0,
+      "index": 3,
+      "source": 16
+    },
+    {
+      "entry": "route40-41-lock",
+      "step": 1,
+      "index": 0,
+      "source": 97
+    },
+    {
+      "entry": "route40-41-lock",
+      "step": 1,
+      "index": 1,
+      "source": 95
+    },
+    {
+      "entry": "route40-41-lock",
+      "step": 1,
+      "index": 2,
+      "source": 92
+    },
+    {
+      "entry": "route40-41-lock",
+      "step": 1,
+      "index": 3,
+      "source": 96
+    },
+    {
+      "entry": "route40-41-lock",
+      "step": 1,
+      "index": 4,
+      "source": 93
+    },
+    {
+      "entry": "route40-41-lock",
+      "step": 1,
+      "index": 5,
+      "source": 90
+    },
+    {
+      "entry": "route40-41-lock",
+      "step": 1,
+      "index": 6,
+      "source": 99
+    },
+    {
+      "entry": "route40-41-lock",
+      "step": 1,
+      "index": 7,
+      "source": 98
+    },
+    {
+      "entry": "route40-41-lock",
+      "step": 1,
+      "index": 8,
+      "source": 91
+    },
+    {
+      "entry": "route40-41-lock",
+      "step": 1,
+      "index": 9,
+      "source": 94
+    },
+    {
+      "entry": "cianwood-safari-gate-lock",
+      "step": 0,
+      "index": 0,
+      "source": 729
+    },
+    {
+      "entry": "cianwood-safari-gate-lock",
+      "step": 0,
+      "index": 1,
+      "source": 730
+    },
+    {
+      "entry": "cianwood-safari-gate-lock",
+      "step": 0,
+      "index": 2,
+      "source": 731
+    },
+    {
+      "entry": "cianwood-safari-gate-lock",
+      "step": 0,
+      "index": 3,
+      "source": 732
+    },
+    {
+      "entry": "eusine",
+      "step": null,
+      "index": null,
+      "source": 498
+    },
+    {
+      "entry": "chuck-lock",
+      "step": 0,
+      "index": 0,
+      "source": 159
+    },
+    {
+      "entry": "chuck-lock",
+      "step": 0,
+      "index": 1,
+      "source": 251
+    },
+    {
+      "entry": "chuck-lock",
+      "step": 0,
+      "index": 2,
+      "source": 157
+    },
+    {
+      "entry": "chuck-lock",
+      "step": 0,
+      "index": 3,
+      "source": 156
+    },
+    {
+      "entry": "chuck",
+      "step": null,
+      "index": null,
+      "source": 34
+    },
+    {
+      "entry": "jasmine",
+      "step": null,
+      "index": null,
+      "source": 33
+    },
+    {
+      "entry": "goldenrod-city-radio-tower-lock",
+      "step": 0,
+      "index": 0,
+      "source": 185
+    },
+    {
+      "entry": "goldenrod-city-radio-tower-lock",
+      "step": 1,
+      "index": 0,
+      "source": 198
+    },
+    {
+      "entry": "goldenrod-city-radio-tower-lock",
+      "step": 1,
+      "index": 1,
+      "source": 187
+    },
+    {
+      "entry": "goldenrod-city-radio-tower-lock",
+      "step": 1,
+      "index": 2,
+      "source": 188
+    },
+    {
+      "entry": "goldenrod-city-radio-tower-lock",
+      "step": 1,
+      "index": 3,
+      "source": 186
+    },
+    {
+      "entry": "goldenrod-city-radio-tower-lock",
+      "step": 2,
+      "index": 0,
+      "source": 190
+    },
+    {
+      "entry": "goldenrod-city-radio-tower-lock",
+      "step": 2,
+      "index": 1,
+      "source": 189
+    },
+    {
+      "entry": "goldenrod-city-radio-tower-lock",
+      "step": 2,
+      "index": 2,
+      "source": 471
+    },
+    {
+      "entry": "goldenrod-city-radio-tower-lock",
+      "step": 3,
+      "index": 0,
+      "source": 192
+    },
+    {
+      "entry": "goldenrod-city-radio-tower-lock",
+      "step": 3,
+      "index": 1,
+      "source": 472
+    },
+    {
+      "entry": "goldenrod-city-radio-tower-lock",
+      "step": 3,
+      "index": 2,
+      "source": 200
+    },
+    {
+      "entry": "goldenrod-city-radio-tower-lock",
+      "step": 4,
+      "index": 0,
+      "source": 487
+    },
+    {
+      "entry": "executive-petrel-2",
+      "step": null,
+      "index": null,
+      "source": 487
+    },
+    {
+      "entry": "goldenrod-underground-rescue-lock",
+      "step": 1,
+      "index": 0,
+      "source": 289,
+      "starter_sources": {
+        "Cyndaquil": 271,
+        "Totodile": 288,
+        "Chikorita": 289
+      }
+    },
+    {
+      "entry": "goldenrod-underground-rescue-lock",
+      "step": 2,
+      "index": 0,
+      "source": 193
+    },
+    {
+      "entry": "goldenrod-underground-rescue-lock",
+      "step": 2,
+      "index": 1,
+      "source": 199
+    },
+    {
+      "entry": "goldenrod-underground-rescue-lock",
+      "step": 2,
+      "index": 2,
+      "source": 195
+    },
+    {
+      "entry": "goldenrod-underground-rescue-lock",
+      "step": 2,
+      "index": 3,
+      "source": 228
+    },
+    {
+      "entry": "goldenrod-underground-rescue-lock",
+      "step": 2,
+      "index": 4,
+      "source": 14
+    },
+    {
+      "entry": "goldenrod-underground-rescue-lock",
+      "step": 2,
+      "index": 5,
+      "source": 283
+    },
+    {
+      "entry": "goldenrod-underground-rescue-lock",
+      "step": 3,
+      "index": 0,
+      "source": 227
+    },
+    {
+      "entry": "goldenrod-underground-rescue-lock",
+      "step": 3,
+      "index": 1,
+      "source": 196
+    },
+    {
+      "entry": "goldenrod-underground-rescue-lock",
+      "step": 3,
+      "index": 2,
+      "source": 197
+    },
+    {
+      "entry": "silver-4",
+      "step": null,
+      "index": null,
+      "source": 289,
+      "starter_sources": {
+        "Cyndaquil": 271,
+        "Totodile": 288,
+        "Chikorita": 289
+      }
+    },
+    {
+      "entry": "radio-tower-return-lock",
+      "step": 0,
+      "index": 0,
+      "source": 191
+    },
+    {
+      "entry": "radio-tower-return-lock",
+      "step": 1,
+      "index": 0,
+      "source": 706
+    },
+    {
+      "entry": "radio-tower-return-lock",
+      "step": 2,
+      "index": 0,
+      "source": 478
+    },
+    {
+      "entry": "radio-tower-return-lock",
+      "step": 3,
+      "index": 0,
+      "source": 485
+    },
+    {
+      "entry": "executive-proton-2",
+      "step": null,
+      "index": null,
+      "source": 706
+    },
+    {
+      "entry": "executive-ariana",
+      "step": null,
+      "index": null,
+      "source": 478
+    },
+    {
+      "entry": "executive-archer",
+      "step": null,
+      "index": null,
+      "source": 485
+    },
+    {
+      "entry": "ice-path-lock",
+      "step": 0,
+      "index": 0,
+      "source": 407
+    },
+    {
+      "entry": "ice-path-lock",
+      "step": 0,
+      "index": 1,
+      "source": 408
+    },
+    {
+      "entry": "ice-path-lock",
+      "step": 0,
+      "index": 2,
+      "source": 137
+    },
+    {
+      "entry": "ice-path-lock",
+      "step": 0,
+      "index": 3,
+      "source": 125
+    },
+    {
+      "entry": "ice-path-lock",
+      "step": 0,
+      "index": 4,
+      "source": 124
+    },
+    {
+      "entry": "ice-path-lock",
+      "step": 0,
+      "index": 5,
+      "source": 406
+    },
+    {
+      "entry": "ice-path-lock",
+      "step": 0,
+      "index": 6,
+      "source": 405
+    },
+    {
+      "entry": "blackthorn-to-new-bark-lock",
+      "step": 0,
+      "index": 0,
+      "source": 17
+    },
+    {
+      "entry": "blackthorn-to-new-bark-lock",
+      "step": 0,
+      "index": 1,
+      "source": 108
+    },
+    {
+      "entry": "blackthorn-to-new-bark-lock",
+      "step": 0,
+      "index": 2,
+      "source": 121
+    },
+    {
+      "entry": "blackthorn-to-new-bark-lock",
+      "step": 0,
+      "index": 3,
+      "source": 143
+    },
+    {
+      "entry": "blackthorn-to-new-bark-lock",
+      "step": 0,
+      "index": 4,
+      "source": 144
+    },
+    {
+      "entry": "blackthorn-to-new-bark-lock",
+      "step": 0,
+      "index": 5,
+      "source": 145
+    },
+    {
+      "entry": "blackthorn-to-new-bark-lock",
+      "step": 0,
+      "index": 6,
+      "source": 146
+    },
+    {
+      "entry": "blackthorn-to-new-bark-lock",
+      "step": 1,
+      "index": 0,
+      "source": 147
+    },
+    {
+      "entry": "blackthorn-to-new-bark-lock",
+      "step": 1,
+      "index": 1,
+      "source": 151
+    },
+    {
+      "entry": "blackthorn-to-new-bark-lock",
+      "step": 1,
+      "index": 2,
+      "source": 154
+    },
+    {
+      "entry": "clair-lock",
+      "step": 0,
+      "index": 0,
+      "source": 117
+    },
+    {
+      "entry": "clair-lock",
+      "step": 0,
+      "index": 1,
+      "source": 111
+    },
+    {
+      "entry": "clair-lock",
+      "step": 0,
+      "index": 2,
+      "source": 112
+    },
+    {
+      "entry": "clair-lock",
+      "step": 0,
+      "index": 3,
+      "source": 119
+    },
+    {
+      "entry": "clair-lock",
+      "step": 0,
+      "index": 4,
+      "source": 110
+    },
+    {
+      "entry": "clair",
+      "step": null,
+      "index": null,
+      "source": 35
+    },
+    {
+      "entry": "mt-mortar-waterfall-trainers",
+      "step": 0,
+      "index": 0,
+      "source": 538
+    },
+    {
+      "entry": "mt-mortar-waterfall-trainers",
+      "step": 1,
+      "index": 0,
+      "source": 158
+    },
+    {
+      "entry": "dragons-den-lock",
+      "step": 0,
+      "index": 0,
+      "source": 500
+    },
+    {
+      "entry": "dragons-den-lock",
+      "step": 0,
+      "index": 1,
+      "source": 501
+    },
+    {
+      "entry": "dragons-den-lock",
+      "step": 0,
+      "index": 2,
+      "source": 502
+    },
+    {
+      "entry": "ecruteak-city-dance-theater-lock",
+      "step": 0,
+      "index": 0,
+      "source": 162
+    },
+    {
+      "entry": "ecruteak-city-dance-theater-lock",
+      "step": 0,
+      "index": 1,
+      "source": 160
+    },
+    {
+      "entry": "ecruteak-city-dance-theater-lock",
+      "step": 0,
+      "index": 2,
+      "source": 164
+    },
+    {
+      "entry": "ecruteak-city-dance-theater-lock",
+      "step": 0,
+      "index": 3,
+      "source": 161
+    },
+    {
+      "entry": "ecruteak-city-dance-theater-lock",
+      "step": 0,
+      "index": 4,
+      "source": 163
+    },
+    {
+      "entry": "kimono-girls-zuki",
+      "step": null,
+      "index": null,
+      "source": 162
+    },
+    {
+      "entry": "kimono-girls-naoko",
+      "step": null,
+      "index": null,
+      "source": 160
+    },
+    {
+      "entry": "kimono-girls-miki",
+      "step": null,
+      "index": null,
+      "source": 164
+    },
+    {
+      "entry": "kimono-girls-sayo",
+      "step": null,
+      "index": null,
+      "source": 161
+    },
+    {
+      "entry": "kimono-girls-kuni",
+      "step": null,
+      "index": null,
+      "source": 163
+    },
+    {
+      "entry": "new-bark-town-indigo-plateau-lock",
+      "step": 2,
+      "index": 0,
+      "source": 103
+    },
+    {
+      "entry": "new-bark-town-indigo-plateau-lock",
+      "step": 2,
+      "index": 1,
+      "source": 104
+    },
+    {
+      "entry": "new-bark-town-indigo-plateau-lock",
+      "step": 2,
+      "index": 2,
+      "source": 115
+    },
+    {
+      "entry": "new-bark-town-indigo-plateau-lock",
+      "step": 2,
+      "index": 3,
+      "source": 114
+    },
+    {
+      "entry": "new-bark-town-indigo-plateau-lock",
+      "step": 2,
+      "index": 4,
+      "source": 414
+    },
+    {
+      "entry": "new-bark-town-indigo-plateau-lock",
+      "step": 2,
+      "index": 5,
+      "source": 412
+    },
+    {
+      "entry": "new-bark-town-indigo-plateau-lock",
+      "step": 3,
+      "index": 0,
+      "source": 102
+    },
+    {
+      "entry": "new-bark-town-indigo-plateau-lock",
+      "step": 3,
+      "index": 1,
+      "source": 28
+    },
+    {
+      "entry": "new-bark-town-indigo-plateau-lock",
+      "step": 3,
+      "index": 2,
+      "source": 113
+    },
+    {
+      "entry": "new-bark-town-indigo-plateau-lock",
+      "step": 3,
+      "index": 3,
+      "source": 36
+    },
+    {
+      "entry": "new-bark-town-indigo-plateau-lock",
+      "step": 3,
+      "index": 4,
+      "source": 413
+    },
+    {
+      "entry": "new-bark-town-indigo-plateau-lock",
+      "step": 3,
+      "index": 5,
+      "source": 411
+    },
+    {
+      "entry": "new-bark-town-indigo-plateau-lock",
+      "step": 4,
+      "index": 0,
+      "source": 268,
+      "starter_sources": {
+        "Cyndaquil": 272,
+        "Totodile": 264,
+        "Chikorita": 268
+      }
+    },
+    {
+      "entry": "silver-5",
+      "step": null,
+      "index": null,
+      "source": 268,
+      "starter_sources": {
+        "Cyndaquil": 272,
+        "Totodile": 264,
+        "Chikorita": 268
+      }
+    },
+    {
+      "entry": "will",
+      "step": null,
+      "index": null,
+      "source": 245
+    },
+    {
+      "entry": "koga",
+      "step": null,
+      "index": null,
+      "source": 247
+    },
+    {
+      "entry": "bruno",
+      "step": null,
+      "index": null,
+      "source": 418
+    },
+    {
+      "entry": "karen",
+      "step": null,
+      "index": null,
+      "source": 246
+    },
+    {
+      "entry": "lance",
+      "step": null,
+      "index": null,
+      "source": 244
+    },
+    {
+      "entry": "sabrina",
+      "step": null,
+      "index": null,
+      "source": 258
+    },
+    {
+      "entry": "misty",
+      "step": null,
+      "index": null,
+      "source": 254
+    },
+    {
+      "entry": "lt-surge",
+      "step": null,
+      "index": null,
+      "source": 255
+    },
+    {
+      "entry": "silver-6",
+      "step": null,
+      "index": null,
+      "source": 286,
+      "starter_sources": {
+        "Cyndaquil": 287,
+        "Totodile": 285,
+        "Chikorita": 286
+      }
+    },
+    {
+      "entry": "brock",
+      "step": null,
+      "index": null,
+      "source": 253
+    },
+    {
+      "entry": "blaine",
+      "step": null,
+      "index": null,
+      "source": 259
+    },
+    {
+      "entry": "erika",
+      "step": null,
+      "index": null,
+      "source": 256
+    },
+    {
+      "entry": "janine",
+      "step": null,
+      "index": null,
+      "source": 257
+    },
+    {
+      "entry": "blue",
+      "step": null,
+      "index": null,
+      "source": 261
+    },
+    {
+      "entry": "red",
+      "step": null,
+      "index": null,
+      "source": 260
+    }
+  ]
+}
