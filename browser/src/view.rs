@@ -609,7 +609,7 @@ fn timeline(
 				String::new()
 			};
 			let fields = encounter_form(entry, *starter, suggestions, game, run, recorded);
-			let table = encounter_table(area, game, run);
+			let table = encounter_table(area, *starter, game, run);
 			let (heading, panel) = if table.is_empty() {
 				(name, String::new())
 			} else {
@@ -741,10 +741,12 @@ fn timeline(
 	}
 }
 
-fn encounter_table(area: &str, game: &Game, run: &Run) -> String {
+fn encounter_table(area: &str, starter: bool, game: &Game, run: &Run) -> String {
 	let mut html = String::new();
 	let mut shown = BTreeSet::new();
 	let duplicates = run.duplicate_species(game, "");
+	let has_starter_method = game.encounter_tables_for_area(area)
+		.any(|(_, methods)| methods.contains_key("Starter"));
 	for (location, methods) in game.encounter_tables_for_area(area) {
 		let mut location_html = String::new();
 		let mut ordered_methods = methods.iter().collect::<Vec<_>>();
@@ -762,6 +764,9 @@ fn encounter_table(area: &str, game: &Game, run: &Run) -> String {
 			_ => 9,
 		});
 		for (method, slots) in ordered_methods {
+			if has_starter_method && (method == "Starter") != starter {
+				continue;
+			}
 			let mut species = std::collections::BTreeMap::<(&str, Option<&str>, Option<&str>), (Option<u8>, Option<u8>, BTreeSet<&str>, bool)>::new();
 			for slot in slots {
 				if slot.version.as_deref().is_some_and(|version| version != game.name && version != game.id) {

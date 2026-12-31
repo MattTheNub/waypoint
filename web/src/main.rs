@@ -592,6 +592,7 @@ fn bundled_games() -> Result<BTreeMap<String, Game>, String> {
 			};
 			game.load_learnsets(learnsets)?;
 			let encounters = match game.id.as_str() {
+				"emerald" => Some(include_str!("../../data/encounters/emerald.json")),
 				"platinum" => Some(include_str!("../../data/encounters/platinum.json")),
 				"x" => Some(include_str!("../../data/encounters/x.json")),
 				"y" => Some(include_str!("../../data/encounters/y.json")),

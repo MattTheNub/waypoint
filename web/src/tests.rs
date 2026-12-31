@@ -207,6 +207,42 @@ fn encounter_tables_cover_their_tracker_areas_and_suggestions() {
 }
 
 #[test]
+fn emerald_encounters_cover_available_areas_and_weighted_methods() {
+	use nuzlocke_core::Detail;
+	use std::collections::BTreeSet;
+	let games = bundled_games().unwrap();
+	let game = &games["emerald"];
+	for entry in game.entries() {
+		let Detail::Encounter { area, suggestions, starter, .. } = &entry.detail else {
+			continue;
+		};
+		let species: BTreeSet<_> = game.encounter_tables_for_area(area)
+			.flat_map(|(_, methods)| methods)
+			.filter(|(method, _)| (method.as_str() == "Starter") == *starter)
+			.flat_map(|(_, slots)| slots)
+			.map(|slot| slot.pokemon.as_str())
+			.collect();
+		if matches!(area.as_str(), "Mauville City" | "Verdanturf Town" | "Fallarbor Town") {
+			assert!(species.is_empty(), "{area} has no available encounters");
+		} else {
+			assert!(!species.is_empty(), "{area} is missing its encounters");
+		}
+		assert_eq!(species, suggestions.iter().map(String::as_str).collect(), "{area}");
+	}
+	for (location, methods) in &game.encounter_tables {
+		for (method, slots) in methods {
+			if matches!(method.as_str(), "Walk" | "Walking" | "Sand" | "Seaweed" | "Surf" | "Rock Smash" | "Old Rod" | "Good Rod" | "Super Rod") {
+				let total: u16 = slots.iter().map(|slot| {
+					assert!(slot.min_level.is_some() && slot.max_level.is_some(), "{location}: {method}");
+					u16::from(slot.chance.expect("wild encounter slot weight"))
+				}).sum();
+				assert_eq!(total, 100, "{location}: {method}");
+			}
+		}
+	}
+}
+
+#[test]
 fn gendered_species_keep_their_own_learnsets() {
 	for game in bundled_games().unwrap().into_values() {
 		for species in ["Nidoran♀", "Nidoran♂"] {

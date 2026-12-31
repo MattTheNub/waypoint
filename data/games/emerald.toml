@@ -259,7 +259,7 @@ id = "rustboro-city"
 name = "Rustboro City"
 type = "encounter"
 area = "Rustboro City"
-suggestions = ["Lileep", "Anorith"]
+suggestions = ["Lileep", "Anorith", "Seedot"]
 
 [[stages.entries]]
 id = "roxanne-lock"
@@ -511,7 +511,7 @@ id = "route-110"
 name = "Route 110"
 type = "encounter"
 area = "Route 110"
-suggestions = ["Poochyena", "Electrike", "Gulpin", "Minun", "Oddish", "Wingull", "Plusle", "Tentacool", "Pelipper", "Magikarp", "Wailmer"]
+suggestions = ["Poochyena", "Electrike", "Gulpin", "Minun", "Oddish", "Wingull", "Plusle", "Tentacool", "Pelipper", "Magikarp", "Wailmer", "Latias", "Latios"]
 
 [[stages.entries]]
 id = "mauville-city"
@@ -544,7 +544,7 @@ id = "route-117"
 name = "Route 117"
 type = "encounter"
 area = "Route 117"
-suggestions = ["Poochyena", "Oddish", "Marill", "Illumise", "Volbeat", "Seedot", "Goldeen", "Magikarp", "Corphish"]
+suggestions = ["Poochyena", "Oddish", "Marill", "Illumise", "Volbeat", "Seedot", "Goldeen", "Magikarp", "Corphish", "Latias", "Latios"]
 
 [[stages.entries]]
 id = "verdanturf-town"
@@ -661,7 +661,7 @@ id = "route-111"
 name = "Route 111"
 type = "encounter"
 area = "Route 111"
-suggestions = ["Sandshrew", "Trapinch", "Baltoy", "Cacnea", "Marill", "Goldeen", "Geodude", "Magikarp", "Barboach"]
+suggestions = ["Sandshrew", "Trapinch", "Baltoy", "Cacnea", "Marill", "Goldeen", "Geodude", "Magikarp", "Barboach", "Latias", "Latios"]
 
 [[stages.entries]]
 id = "route-112"
@@ -947,20 +947,21 @@ id = "route-118"
 name = "Route 118"
 type = "encounter"
 area = "Route 118"
-suggestions = ["Zigzagoon", "Electrike", "Linoone", "Manectric", "Wingull", "Kecleon", "Tentacool", "Pelipper", "Magikarp", "Carvanha", "Sharpedo"]
+suggestions = ["Zigzagoon", "Electrike", "Linoone", "Manectric", "Wingull", "Kecleon", "Tentacool", "Pelipper", "Magikarp", "Carvanha", "Sharpedo", "Latias", "Latios"]
 
 [[stages.entries]]
 id = "route-119"
 name = "Route 119"
 type = "encounter"
 area = "Route 119"
-suggestions = ["Zigzagoon", "Linoone", "Oddish", "Tropius", "Kecleon", "Tentacool", "Wingull", "Pelipper", "Magikarp", "Carvanha", "Castform"]
+suggestions = ["Zigzagoon", "Linoone", "Oddish", "Tropius", "Kecleon", "Tentacool", "Wingull", "Pelipper", "Magikarp", "Carvanha", "Castform", "Feebas", "Latias", "Latios"]
 
 [[stages.entries]]
 id = "fortree-city"
 name = "Fortree City"
 type = "encounter"
 area = "Fortree City"
+suggestions = ["Plusle"]
 
 [[stages.entries]]
 id = "fortree-route-120"
@@ -981,7 +982,7 @@ id = "route-120"
 name = "Route 120"
 type = "encounter"
 area = "Route 120"
-suggestions = ["Poochyena", "Mightyena", "Oddish", "Marill", "Absol", "Kecleon", "Seedot", "Goldeen", "Magikarp", "Barboach"]
+suggestions = ["Poochyena", "Mightyena", "Oddish", "Marill", "Absol", "Kecleon", "Seedot", "Goldeen", "Magikarp", "Barboach", "Latias", "Latios"]
 
 [[stages.entries]]
 id = "winona-lock"
@@ -1061,7 +1062,7 @@ id = "route-121"
 name = "Route 121"
 type = "encounter"
 area = "Route 121"
-suggestions = ["Poochyena", "Shuppet", "Mightyena", "Oddish", "Gloom", "Wingull", "Kecleon", "Tentacool", "Pelipper", "Magikarp", "Wailmer"]
+suggestions = ["Poochyena", "Shuppet", "Mightyena", "Oddish", "Gloom", "Wingull", "Kecleon", "Tentacool", "Pelipper", "Magikarp", "Wailmer", "Latias", "Latios"]
 
 [[stages.entries]]
 id = "safari-zone"
@@ -1118,14 +1119,14 @@ id = "route-122"
 name = "Route 122"
 type = "encounter"
 area = "Route 122"
-suggestions = ["Tentacool", "Wingull", "Pelipper", "Magikarp", "Wailmer", "Sharpedo"]
+suggestions = ["Tentacool", "Wingull", "Pelipper", "Magikarp", "Wailmer", "Sharpedo", "Latias", "Latios"]
 
 [[stages.entries]]
 id = "route-123"
 name = "Route 123"
 type = "encounter"
 area = "Route 123"
-suggestions = ["Poochyena", "Shuppet", "Mightyena", "Oddish", "Gloom", "Wingull", "Kecleon", "Tentacool", "Pelipper", "Magikarp", "Wailmer"]
+suggestions = ["Poochyena", "Shuppet", "Mightyena", "Oddish", "Gloom", "Wingull", "Kecleon", "Tentacool", "Pelipper", "Magikarp", "Wailmer", "Latias", "Latios"]
 
 [[stages.entries]]
 id = "mt-pyre"
@@ -1230,7 +1231,7 @@ id = "route-124"
 name = "Route 124"
 type = "encounter"
 area = "Route 124"
-suggestions = ["Tentacool", "Wingull", "Pelipper", "Magikarp", "Wailmer", "Sharpedo"]
+suggestions = ["Tentacool", "Wingull", "Pelipper", "Magikarp", "Wailmer", "Sharpedo", "Latias", "Latios"]
 
 [[stages.entries]]
 id = "mossdeep-city"
@@ -1244,7 +1245,7 @@ id = "route-125"
 name = "Route 125"
 type = "encounter"
 area = "Route 125"
-suggestions = ["Tentacool", "Wingull", "Pelipper", "Magikarp", "Wailmer", "Sharpedo"]
+suggestions = ["Tentacool", "Wingull", "Pelipper", "Magikarp", "Wailmer", "Sharpedo", "Latias", "Latios"]
 
 [[stages.entries]]
 id = "shoal-cave"
@@ -1398,21 +1399,21 @@ id = "route-126"
 name = "Route 126"
 type = "encounter"
 area = "Route 126"
-suggestions = ["Tentacool", "Wingull", "Pelipper", "Magikarp", "Wailmer", "Sharpedo"]
+suggestions = ["Tentacool", "Wingull", "Pelipper", "Magikarp", "Wailmer", "Sharpedo", "Latias", "Latios"]
 
 [[stages.entries]]
 id = "route-127"
 name = "Route 127"
 type = "encounter"
 area = "Route 127"
-suggestions = ["Tentacool", "Wingull", "Pelipper", "Magikarp", "Wailmer", "Sharpedo"]
+suggestions = ["Tentacool", "Wingull", "Pelipper", "Magikarp", "Wailmer", "Sharpedo", "Latias", "Latios"]
 
 [[stages.entries]]
 id = "route-128"
 name = "Route 128"
 type = "encounter"
 area = "Route 128"
-suggestions = ["Tentacool", "Wingull", "Pelipper", "Magikarp", "Luvdisc", "Wailmer", "Corsola"]
+suggestions = ["Tentacool", "Wingull", "Pelipper", "Magikarp", "Luvdisc", "Wailmer", "Corsola", "Latias", "Latios"]
 
 [[stages.entries]]
 id = "underwater"
@@ -1495,35 +1496,35 @@ id = "route-129"
 name = "Route 129"
 type = "encounter"
 area = "Route 129"
-suggestions = ["Tentacool", "Wingull", "Pelipper", "Wailord", "Magikarp", "Wailmer", "Sharpedo"]
+suggestions = ["Tentacool", "Wingull", "Pelipper", "Wailord", "Magikarp", "Wailmer", "Sharpedo", "Latias", "Latios"]
 
 [[stages.entries]]
 id = "route-130"
 name = "Route 130"
 type = "encounter"
 area = "Route 130"
-suggestions = ["Wynaut", "Tentacool", "Wingull", "Pelipper", "Magikarp", "Wailmer", "Sharpedo"]
+suggestions = ["Wynaut", "Tentacool", "Wingull", "Pelipper", "Magikarp", "Wailmer", "Sharpedo", "Latias", "Latios"]
 
 [[stages.entries]]
 id = "route-131"
 name = "Route 131"
 type = "encounter"
 area = "Route 131"
-suggestions = ["Tentacool", "Wingull", "Pelipper", "Magikarp", "Wailmer", "Sharpedo"]
+suggestions = ["Tentacool", "Wingull", "Pelipper", "Magikarp", "Wailmer", "Sharpedo", "Latias", "Latios"]
 
 [[stages.entries]]
 id = "sky-pillar"
 name = "Sky Pillar"
 type = "encounter"
 area = "Sky Pillar"
-suggestions = ["Sableye", "Golbat", "Claydol", "Banette", "Altaria"]
+suggestions = ["Sableye", "Golbat", "Claydol", "Banette", "Altaria", "Rayquaza"]
 
 [[stages.entries]]
 id = "pacifidlog-town"
 name = "Pacifidlog Town"
 type = "encounter"
 area = "Pacifidlog Town"
-suggestions = ["Tentacool", "Wingull", "Pelipper", "Magikarp", "Wailmer", "Sharpedo"]
+suggestions = ["Tentacool", "Wingull", "Pelipper", "Magikarp", "Wailmer", "Sharpedo", "Horsea"]
 
 [[stages.entries]]
 id = "juan-lock"
@@ -1572,21 +1573,21 @@ id = "route-132"
 name = "Route 132"
 type = "encounter"
 area = "Route 132"
-suggestions = ["Tentacool", "Wingull", "Pelipper", "Magikarp", "Wailmer", "Sharpedo", "Horsea"]
+suggestions = ["Tentacool", "Wingull", "Pelipper", "Magikarp", "Wailmer", "Sharpedo", "Horsea", "Latias", "Latios"]
 
 [[stages.entries]]
 id = "route-133"
 name = "Route 133"
 type = "encounter"
 area = "Route 133"
-suggestions = ["Tentacool", "Wingull", "Pelipper", "Magikarp", "Wailmer", "Sharpedo", "Horsea"]
+suggestions = ["Tentacool", "Wingull", "Pelipper", "Magikarp", "Wailmer", "Sharpedo", "Horsea", "Latias", "Latios"]
 
 [[stages.entries]]
 id = "route-134"
 name = "Route 134"
 type = "encounter"
 area = "Route 134"
-suggestions = ["Tentacool", "Wingull", "Pelipper", "Magikarp", "Wailmer", "Sharpedo", "Horsea"]
+suggestions = ["Tentacool", "Wingull", "Pelipper", "Magikarp", "Wailmer", "Sharpedo", "Horsea", "Latias", "Latios"]
 
 [[stages.entries]]
 id = "sootopolis-to-ever-grande"

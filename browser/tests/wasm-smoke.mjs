@@ -274,7 +274,10 @@ assert.match(tracker.modal, /name="override_level"[^>]*value="24"/);
 assert.match(tracker.modal, /name="player_level" value="24" disabled>/);
 tracker.event("close");
 const draftGame = structuredClone(game);
-draftGame.encounter_tables = {"Route 101": {Walk: [{pokemon: "Poochyena", min_level: 2, max_level: 3, condition: "After rain"}]}};
+draftGame.encounter_tables = {"Route 101": {
+  Starter: [{pokemon: "Mudkip", min_level: 5, max_level: 5}],
+  Walk: [{pokemon: "Poochyena", min_level: 2, max_level: 3, condition: "After rain"}],
+}};
 draftGame.pokedex.Marshtomp = {id: 259, types: ["Water", "Ground"], icon: [12, 16, 20, 22]};
 draftGame.calc.species.Marshtomp = {stats: [70, 85, 70, 60, 70, 50], growth: "medium_slow", id: 259, abilities: ["Torrent"]};
 draftGame.evolutions = {Mudkip: ["Marshtomp"]};
@@ -320,6 +323,12 @@ draftTracker.event("close");
 draftTracker.event("mode", "tracker");
 assert.match(draftTracker.html, /<li class="is-duplicate"><button type="button" class="encounter-table-pokemon" data-command="dex_species" data-value="Poochyena" aria-label="View Poochyena in Pokédex">/);
 assert.match(draftTracker.html, /After rain/);
+const starterTable = draftTracker.html.match(/id="encounter-table-starter"[^>]*>[\s\S]*?<\/div>/)[0];
+const routeTable = draftTracker.html.match(/id="encounter-table-route-101"[^>]*>[\s\S]*?<\/div>/)[0];
+assert.match(starterTable, /data-value="Mudkip"/);
+assert.doesNotMatch(starterTable, /data-value="Poochyena"/);
+assert.match(routeTable, /data-value="Poochyena"/);
+assert.doesNotMatch(routeTable, /data-value="Mudkip"/);
 draftTracker.event("dex_species", "Poochyena");
 assert.match(draftTracker.html, /<h2>Poochyena<\/h2>/);
 draftTracker.event("mode", "tracker");
