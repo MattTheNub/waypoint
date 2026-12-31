@@ -280,6 +280,8 @@ fn tracker(app: &App, snapshot: &Snapshot, game: &Game) -> String {
 		run.view_options,
 		matches!(game.id.as_str(), "heartgold" | "soulsilver")
 			.then_some(run.include_kanto_sequence),
+		game,
+		run,
 	);
 	let league_entry = league_entry(run, game);
 	let mut stages = String::new();
@@ -332,12 +334,21 @@ fn tracker(app: &App, snapshot: &Snapshot, game: &Game) -> String {
     </div>
     <div aria-label="Journey">{stages}</div>"#,
 		game_name = escape(&game.name),
-		calc = if game.calc.is_some() { button("calc", "", "Damage calc", "plain") } else { String::new() },
+		calc = if game.calc.is_some() {
+			button("calc", "", "Damage calc", "plain")
+		} else {
+			String::new()
+		},
 		page_jump = jump_button("page-jump")
 	)
 }
 
-fn view_controls(options: ViewOptions, include_kanto: Option<bool>) -> String {
+fn view_controls(
+	options: ViewOptions,
+	include_kanto: Option<bool>,
+	game: &Game,
+	run: &Run,
+) -> String {
 	let toggles: String = [
 		("area_locks", "Show area locks", options.show_area_locks),
 		("team_caps", "Show team caps", options.show_team_caps),
@@ -363,8 +374,24 @@ fn view_controls(options: ViewOptions, include_kanto: Option<bool>) -> String {
 			r#"<button class="journey-filter" type="button" id="include-kanto" data-command="toggle_kanto_sequence" aria-pressed="{included}"><span>Include Kanto</span>{state}</button>"#
 		)
 	});
+	let choices: BTreeSet<_> = game
+		.entries()
+		.flat_map(|entry| match &entry.detail {
+			Detail::Battle { opponent_teams, .. } => opponent_teams.keys().collect::<Vec<_>>(),
+			Detail::AreaLock { route, .. } | Detail::SideArea { route } => route
+				.entries()
+				.flat_map(|(trainer, _)| trainer.opponent_teams.keys())
+				.collect::<Vec<_>>(),
+			_ => Vec::new(),
+		})
+		.collect();
+	let opponents: String = choices.into_iter().map(|name| {
+		let selected = run.opponent_choice.as_deref() == Some(name.as_str());
+		format!(r#"<button class="journey-filter" type="button" data-command="choose_opponent" data-value="{}" aria-pressed="{selected}"><span>Rival: {}</span><span class="setting-state">{}</span></button>"#,
+			escape(name), escape(name), if selected { "✓ Selected" } else { "Select" })
+	}).collect();
 	format!(
-		r#"<div class="journey-filters" role="group" aria-label="Display options">{toggles}{kanto}</div>"#
+		r#"<div class="journey-filters" role="group" aria-label="Display options">{toggles}{kanto}{opponents}</div>"#
 	)
 }
 
@@ -627,9 +654,11 @@ fn timeline(
 		Detail::Battle {
 			badge,
 			warning_before,
+			forced_heal_after,
 			..
 		} => {
-			let battle = entry.battle(run.starter(game))?;
+			let battle =
+				entry.battle_with_opponent(run.starter(game), run.opponent_choice.as_deref())?;
 			let in_lock = game.containing_lock(id).is_some();
 			if run.view_options.show_area_locks && in_lock {
 				return None;
@@ -686,12 +715,19 @@ fn timeline(
 			);
 			Some(format!(
 				r#"{warning}<li class="entry milestone battle" id="milestone-{id}" data-type="{element}">{details}
-          <div class="milestone-controls">{state}<div class="entry-actions">{actions}</div></div></li>"#,
+          <div class="milestone-controls">{state}<div class="entry-actions">{actions}</div></div></li>{heal}"#,
 				id = escape(id),
 				element = escape(&battle.specialty.to_ascii_lowercase()),
 				warning = warning_before
 					.as_deref()
 					.map_or_else(String::new, |text| battle_warning(text, true)),
+				heal = forced_heal_after.as_deref().map_or_else(String::new, |text| {
+					format!(
+						r#"<li class="route-heal" role="note" title="{}"><span class="heal-icon">{}</span><span>Forced heal</span></li>"#,
+						escape(text),
+						control_icon("heal")
+					)
+				}),
 				details = inline_plan(entry, &title, "", run, game)
 			))
 		}
@@ -1597,6 +1633,8 @@ fn planner(snapshot: &Snapshot, game: &Game) -> String {
 			run.view_options,
 			matches!(game.id.as_str(), "heartgold" | "soulsilver")
 				.then_some(run.include_kanto_sequence),
+			game,
+			run,
 		)),
 		if game.calc.is_some() {
 			button("calc", "", "Damage calc", "plain")
@@ -1614,7 +1652,9 @@ fn planner(snapshot: &Snapshot, game: &Game) -> String {
 			let defeated = run.battle_completed(game, &entry.id);
 			let (heading, preview) = match &entry.detail {
 				Detail::Battle { badge, .. } => {
-					let battle = entry.battle(run.starter(game)).expect("battle entry");
+					let battle = entry
+						.battle_with_opponent(run.starter(game), run.opponent_choice.as_deref())
+						.expect("battle entry");
 					if run.view_options.show_area_locks && game.containing_lock(&entry.id).is_some()
 					{
 						continue;
@@ -1702,7 +1742,9 @@ fn trainer_lookup(game: &Game, run: &Run) -> String {
 	for entry in game.entries() {
 		match &entry.detail {
 			Detail::Battle { .. } => {
-				if let Some(battle) = entry.battle(run.starter(game)) {
+				if let Some(battle) =
+					entry.battle_with_opponent(run.starter(game), run.opponent_choice.as_deref())
+				{
 					trainer_lookup_choice(
 						&mut choices,
 						game,
@@ -1724,7 +1766,9 @@ fn trainer_lookup(game: &Game, run: &Run) -> String {
 						game,
 						&trainer.name,
 						&trainer.location,
-						trainer.team(run.starter(game)),
+						trainer
+							.selected_team(run.starter(game), run.opponent_choice.as_deref())
+							.unwrap_or(&[]),
 						trainer.sprite.as_deref(),
 						&format!("{}:{index}", entry.id),
 					);
@@ -1749,7 +1793,10 @@ fn trainer_lookup_choice(
 ) {
 	let search = format!(
 		"{name} {location} {}",
-		team.iter().map(|mon| mon.species.as_str()).collect::<Vec<_>>().join(" ")
+		team.iter()
+			.map(|mon| mon.species.as_str())
+			.collect::<Vec<_>>()
+			.join(" ")
 	)
 	.to_lowercase();
 	let _ = write!(
@@ -1821,11 +1868,26 @@ fn plan_content(entry: &Entry, run: &Run, game: &Game) -> String {
 			route_itinerary(&entry.id, Some(scope), route, run, game)
 		}
 		Detail::SideArea { route } => route_itinerary(&entry.id, None, route, run, game),
-		Detail::Battle { starter_teams, .. } => {
+		Detail::Battle {
+			starter_teams,
+			opponent_teams,
+			..
+		} => {
 			let starter = run.starter(game);
-			let battle = entry.battle(starter).expect("battle entry");
+			let battle = entry
+				.battle_with_opponent(starter, run.opponent_choice.as_deref())
+				.expect("battle entry");
 			if battle.team.is_empty() {
-				return String::new();
+				return if !opponent_teams.is_empty() {
+					let prompt = if run.opponent_choice.is_none() {
+						"Choose rival in settings"
+					} else {
+						"Record your starter"
+					};
+					format!("<p class=\"rules-line\">{prompt}</p>")
+				} else {
+					String::new()
+				};
 			}
 			let mut html = if starter.is_none() && !starter_teams.is_empty() {
 				String::from(r#"<p class="rules-line">Record your starter to see its matchup.</p>"#)
@@ -1833,7 +1895,11 @@ fn plan_content(entry: &Entry, run: &Run, game: &Game) -> String {
 				String::new()
 			};
 			html.push_str(&bag_items(battle.bag_items));
-			html.push_str(&opponents_by_trainer(battle.team, battle.participants, game));
+			html.push_str(&opponents_by_trainer(
+				battle.team,
+				battle.participants,
+				game,
+			));
 			let calc = if game.calc.is_some() {
 				button("calc", &entry.id, "Damage calc", "plain")
 			} else {
@@ -1925,9 +1991,9 @@ fn write_route_step(
 	game: &Game,
 ) -> usize {
 	let escaped_id = escape(lock_id);
-	let auto_heal = stop.heal_after_each_battle.filter(|_| {
-		!stop.trainers.is_empty() || !stop.forced_wild.is_empty()
-	});
+	let auto_heal = stop
+		.heal_after_each_battle
+		.filter(|_| !stop.trainers.is_empty() || !stop.forced_wild.is_empty());
 	if auto_heal.is_some() {
 		html.push_str(r#"<li class="auto-heal-group"><ol class="auto-heal-battles">"#);
 	}
@@ -2024,7 +2090,9 @@ fn write_trainer(
 		html.push_str(&battle_warning(warning, true));
 	}
 	let id = format!("trainer-{}-{index}", escape(entry));
-	let team = trainer.team(run.starter(game));
+	let team = trainer
+		.selected_team(run.starter(game), run.opponent_choice.as_deref())
+		.unwrap_or(&[]);
 	let calc = if game.calc.is_some() && !team.is_empty() {
 		format!(
 			r#"<div class="plan-actions">{}</div>"#,
@@ -2056,10 +2124,21 @@ fn write_trainer(
 	} else {
 		format!("<small>{}</small>", escape(&trainer.location))
 	};
+	let availability = trainer
+		.availability
+		.as_deref()
+		.map_or_else(String::new, |label| {
+			format!("<small>{}</small>", escape(label))
+		});
 	if team.is_empty() {
+		let choose = if trainer.opponent_teams.is_empty() {
+			""
+		} else {
+			"Choose rival in settings"
+		};
 		let _ = write!(
 			html,
-			r#"<li class="trainer"><div class="trainer-name"><span class="landmark">{portrait}<span><strong>{}</strong> {format}{location}{credit}</span></span><span class="trainer-summary-end">{status}</span></div></li>"#,
+			r#"<li class="trainer"><div class="trainer-name"><span class="landmark">{portrait}<span><strong>{}</strong> {format}{location}{availability}{credit}</span></span><span class="trainer-summary-end">{choose}{status}</span></div></li>"#,
 			escape(&trainer.name),
 			format = trainer_format_label(trainer),
 		);
@@ -2070,7 +2149,7 @@ fn write_trainer(
 		html,
 		r#"<li class="trainer"><details id="{id}">
       <summary class="trainer-name"><span class="landmark"><span class="chevron" aria-hidden="true"></span>{portrait}<span>
-			  <strong>{}</strong> {format}{location}{credit}</span></span><span class="trainer-summary-end">{preview}{status}</span></summary>
+			  <strong>{}</strong> {format}{location}{availability}{credit}</span></span><span class="trainer-summary-end">{preview}{status}</span></summary>
 		{bag}{}{calc}</details></li>"#,
 		escape(&trainer.name),
 		opponents_by_trainer(team, &trainer.participants, game),
@@ -2110,12 +2189,23 @@ fn opponents(team: &[Opponent], game: &Game, wild_heading: Option<&str>) -> Stri
 			.item
 			.as_deref()
 			.map_or_else(String::new, |name| item_label(name, None));
-		let ability = mon.ability(&game.id).map_or_else(String::new, |name| {
+		let ability = if mon.ability_choices.is_empty() {
+			mon.ability(&game.id).map_or_else(String::new, |name| {
+				format!(
+					r#"<span class="opponent-ability">Ability · {}</span>"#,
+					escape(name)
+				)
+			})
+		} else {
 			format!(
 				r#"<span class="opponent-ability">Ability · {}</span>"#,
-				escape(name)
+				mon.ability_choices
+					.iter()
+					.map(|name| escape(name))
+					.collect::<Vec<_>>()
+					.join(" / ")
 			)
-		});
+		};
 		let types = pokemon_types(game.pokemon(&mon.species));
 		let moves = moveset(&mon.moves, game, mon.ivs);
 		let species = if let Some((name, form)) = wild_heading
@@ -2152,7 +2242,11 @@ fn opponents_by_trainer(
 	}
 	let mut html = String::from(r#"<div class="battle-participants">"#);
 	for participant in participants {
-		let trainer_team: Vec<_> = participant.slots.iter().map(|&slot| team[slot].clone()).collect();
+		let trainer_team: Vec<_> = participant
+			.slots
+			.iter()
+			.map(|&slot| team[slot].clone())
+			.collect();
 		let participant_status = match participant.required {
 			Some(true) => status("Required", ""),
 			Some(false) => status("Optional", ""),
@@ -2160,8 +2254,9 @@ fn opponents_by_trainer(
 		};
 		let _ = write!(
 			html,
-			r#"<section class="battle-participant"><h4>{} {participant_status}</h4>{}</section>"#,
+			r#"<section class="battle-participant"><h4>{} {participant_status}</h4>{}{}</section>"#,
 			escape(&participant.name),
+			bag_items(&participant.bag_items),
 			opponents(&trainer_team, game, None)
 		);
 	}
@@ -2482,8 +2577,15 @@ pub fn dialog(command: &str, id: &str, snapshot: &Snapshot, game: &Game) -> Opti
 
 fn trainer_lookup_dialog(target: &str, run: &Run, game: &Game) -> Option<String> {
 	let starter = run.starter(game);
-	let (name, location, team, participants, bag, format_label, sprite) =
-		if let Some(battle) = game.entry(target).and_then(|entry| entry.battle(starter)) {
+	let (name, location, team, participants, bag, format_label, sprite, needs_choice) =
+		if let Some(battle) = game
+			.entry(target)
+			.and_then(|entry| entry.battle_with_opponent(starter, run.opponent_choice.as_deref()))
+		{
+			let needs_choice = game.entry(target).is_some_and(|entry| {
+				matches!(&entry.detail,
+				Detail::Battle { opponent_teams, .. } if !opponent_teams.is_empty() && battle.team.is_empty())
+			});
 			(
 				battle.name,
 				battle.location,
@@ -2492,6 +2594,7 @@ fn trainer_lookup_dialog(target: &str, run: &Run, game: &Game) -> Option<String>
 				battle.bag_items,
 				battle_format_label(battle.format),
 				battle.sprite,
+				needs_choice,
 			)
 		} else {
 			let (id, index) = target.rsplit_once(':')?;
@@ -2500,14 +2603,16 @@ fn trainer_lookup_dialog(target: &str, run: &Run, game: &Game) -> Option<String>
 				_ => return None,
 			};
 			let (trainer, _) = route.entries().nth(index.parse().ok()?)?;
+			let selected = trainer.selected_team(starter, run.opponent_choice.as_deref());
 			(
 				trainer.name.as_str(),
 				trainer.location.as_str(),
-				trainer.team(starter),
+				selected.unwrap_or(&[]),
 				trainer.participants.as_slice(),
 				trainer.bag_items.as_slice(),
 				trainer_format_label(trainer),
 				trainer.sprite.as_deref(),
+				selected.is_none() && !trainer.opponent_teams.is_empty(),
 			)
 		};
 	let calc = if game.calc.is_some() && !team.is_empty() {
@@ -2516,12 +2621,21 @@ fn trainer_lookup_dialog(target: &str, run: &Run, game: &Game) -> Option<String>
 		String::new()
 	};
 	Some(format!(
-		r#"<div class="trainer-lookup-dialog"><header>{portrait}<span><h2 id="dialog-title">{name} {format_label}</h2><small>{location}</small></span><button type="button" class="button plain" data-command="close" aria-label="Close">×</button></header>{bag}{team}<div class="plan-actions">{calc}</div></div>"#,
+		r#"<div class="trainer-lookup-dialog"><header>{portrait}<span><h2 id="dialog-title">{name} {format_label}</h2><small>{location}</small></span><button type="button" class="button plain" data-command="close" aria-label="Close">×</button></header>{bag}{team}{choice}<div class="plan-actions">{calc}</div></div>"#,
 		portrait = trainer_portrait(game, name, sprite, 40),
 		name = escape(name),
 		location = escape(location),
 		bag = bag_items(bag),
 		team = opponents_by_trainer(team, participants, game),
+		choice = if needs_choice {
+			if run.opponent_choice.is_none() {
+				"Choose rival in settings"
+			} else {
+				"Record your starter"
+			}
+		} else {
+			""
+		},
 	))
 }
 

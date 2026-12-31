@@ -156,10 +156,13 @@ pub struct Run {
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	pub save_import: Option<crate::SaveImport>,
 	pub game_id: String,
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	pub opponent_choice: Option<String>,
 	pub revision: u64,
 	#[serde(default, alias = "rules")]
 	pub view_options: ViewOptions,
 	pub encounters: BTreeMap<String, Encounter>,
+	#[serde(deserialize_with = "deserialize_defeated")]
 	pub defeated: BTreeSet<String>,
 	pub league_started: bool,
 	#[serde(default = "default_include_kanto")]
@@ -179,6 +182,57 @@ where
 	let mut locks = BTreeMap::<String, LockStatus>::deserialize(deserializer)?;
 	locks.retain(|_, status| *status != LockStatus::Pending);
 	Ok(locks)
+}
+
+fn deserialize_defeated<'de, D>(deserializer: D) -> std::result::Result<BTreeSet<String>, D::Error>
+where
+	D: Deserializer<'de>,
+{
+	let mut defeated = BTreeSet::<String>::deserialize(deserializer)?;
+	// The old catalog recorded all five consecutive battles as one win.
+	if defeated.remove("kimono-girls") {
+		for name in ["zuki", "naoko", "miki", "sayo", "kuni"] {
+			defeated.insert(format!("kimono-girls-{name}"));
+		}
+	}
+	Ok(defeated)
+}
+
+#[cfg(test)]
+mod legacy_battle_tests {
+	use super::{Action, LockStatus, Run, deserialize_defeated};
+	use crate::Game;
+	use serde::Deserialize;
+	use std::collections::BTreeSet;
+
+	#[derive(Deserialize)]
+	struct SavedWins {
+		#[serde(deserialize_with = "deserialize_defeated")]
+		defeated: BTreeSet<String>,
+	}
+
+	#[test]
+	fn old_kimono_win_preserves_all_five_battles() {
+		let saved: SavedWins = serde_json::from_str(r#"{"defeated":["kimono-girls"]}"#).unwrap();
+		assert_eq!(saved.defeated.len(), 5);
+		assert!(!saved.defeated.contains("kimono-girls"));
+		for name in ["zuki", "naoko", "miki", "sayo", "kuni"] {
+			assert!(saved.defeated.contains(&format!("kimono-girls-{name}")));
+		}
+	}
+
+	#[test]
+	fn reopening_an_emerald_story_win_preserves_other_wins_from_the_old_lock() {
+		let game = Game::from_toml(include_str!("../../data/games/emerald.toml")).unwrap();
+		let mut run = Run::new(&game);
+		run.locks.insert("oceanic-museum".into(), LockStatus::Cleared);
+		assert!(run.battle_completed(&game, "oceanic-museum-grunt-1"));
+		assert!(run.battle_completed(&game, "oceanic-museum"));
+		run.apply(&game, Action::ReopenBattle { id: "oceanic-museum-grunt-1".into() })
+			.unwrap();
+		assert!(!run.battle_completed(&game, "oceanic-museum-grunt-1"));
+		assert!(run.battle_completed(&game, "oceanic-museum"));
+	}
 }
 
 fn default_include_kanto() -> bool {
@@ -239,6 +293,9 @@ pub enum Action {
 	StartLeague,
 	ReopenLeague,
 	ToggleKantoSequence,
+	ChooseOpponent {
+		name: String,
+	},
 	SetLock {
 		id: String,
 		status: LockStatus,
@@ -280,6 +337,7 @@ impl Run {
 		Self {
 			save_import: None,
 			game_id: game.id.clone(),
+			opponent_choice: None,
 			revision: 0,
 			view_options: ViewOptions::default(),
 			encounters: BTreeMap::new(),
@@ -434,6 +492,11 @@ impl Run {
 				if id == AZALEA_RIVAL {
 					self.separate_azalea_rival_win(game);
 				}
+				if let Some((lock, battles)) = self.emerald_legacy_story_lock(&id)
+					&& self.locks.remove(lock) == Some(LockStatus::Cleared)
+				{
+					self.defeated.extend(battles.iter().map(|id| (*id).to_owned()));
+				}
 				self.defeated.remove(&id);
 			}
 			Action::StartLeague => {
@@ -472,6 +535,18 @@ impl Run {
 					return Err(RunError::WrongEntry);
 				}
 				self.include_kanto_sequence = !self.include_kanto_sequence;
+			}
+			Action::ChooseOpponent { name } => {
+				if !game.entries().any(|entry| match &entry.detail {
+					Detail::Battle { opponent_teams, .. } => opponent_teams.contains_key(&name),
+					Detail::AreaLock { route, .. } | Detail::SideArea { route } => route
+						.entries()
+						.any(|(trainer, _)| trainer.opponent_teams.contains_key(&name)),
+					_ => false,
+				}) {
+					return Err(RunError::Invalid("Unknown opponent choice"));
+				}
+				self.opponent_choice = Some(name);
 			}
 			Action::SetLock { id, status } => {
 				if !matches!(Self::entry(game, &id)?, Detail::AreaLock { .. }) {
@@ -665,8 +740,28 @@ impl Run {
 		}
 	}
 
+	fn emerald_legacy_story_lock(&self, id: &str) -> Option<(&'static str, &'static [&'static str])> {
+		const MUSEUM: &[&str] = &["oceanic-museum-grunt-1", "oceanic-museum"];
+		const SPACE_CENTER: &[&str] = &[
+			"mossdeep-space-center-grunt-1",
+			"mossdeep-space-center-grunt-2",
+			"mossdeep-space-center-grunt-3",
+			"mossdeep-space-center-grunt-4",
+			"mossdeep-space-center-grunt-5",
+			"mossdeep-space-center",
+		];
+		if self.game_id != "emerald" {
+			return None;
+		}
+		[("oceanic-museum", MUSEUM), ("mossdeep-space-center", SPACE_CENTER)]
+			.into_iter()
+			.find(|(_, battles)| battles.contains(&id))
+	}
+
 	pub(crate) fn recorded_battle_win(&self, id: &str) -> bool {
 		self.defeated.contains(id)
+			|| self.emerald_legacy_story_lock(id)
+				.is_some_and(|(lock, _)| self.lock_status(lock) == LockStatus::Cleared)
 			|| (id == AZALEA_RIVAL
 				&& self.azalea_rival_win_is_bundled()
 				&& self.lock_status(ROUTE_34_LOCK) == LockStatus::Cleared)
@@ -744,7 +839,7 @@ impl Run {
 						}),
 						None => {}
 					},
-					Detail::SideArea { .. } => {},
+					Detail::SideArea { .. } => {}
 					Detail::AreaLock { .. } => match self.lock_status(&entry.id) {
 						LockStatus::Pending => {
 							next_lock.get_or_insert(entry.id.as_str());
@@ -755,7 +850,9 @@ impl Run {
 						LockStatus::Cleared => {}
 					},
 					Detail::Battle { .. } => {
-						let battle = entry.battle(starter).expect("battle entry");
+						let battle = entry
+							.battle_with_opponent(starter, self.opponent_choice.as_deref())
+							.expect("battle entry");
 						let kind = battle.kind;
 						let defeated = self.battle_completed(game, &entry.id);
 						let level = battle.team.iter().map(|mon| mon.level).max();

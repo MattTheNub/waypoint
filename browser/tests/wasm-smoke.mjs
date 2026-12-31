@@ -149,6 +149,39 @@ const run = {
   view_options: {show_area_locks: true, show_team_caps: false},
 };
 
+const variantGame = structuredClone(game);
+variantGame.starter_families = {Mudkip: ["Marshtomp", "Swampert"]};
+variantGame.stages[0].entries.push({
+  type: "side_area", id: "rival-check", name: "Rival check",
+  steps: [{name: "Route 103", trainers: [{
+    name: "Brendan / May", location: "Route 103",
+    opponent_teams: {
+      Brendan: {Mudkip: [{species: "Mudkip", level: 5, ability: "Torrent",
+        moves: ["Tackle"], nature: 3, ivs: [4, 4, 4, 4, 4, 4],
+        evs: [0, 0, 0, 0, 0, 0], stats: [20, 12, 10, 10, 10, 9]}]},
+      May: {Mudkip: [{species: "Nosepass", level: 9, ability: "Sturdy",
+        moves: ["Rock Tomb"], nature: 8, ivs: [12, 12, 12, 12, 12, 12],
+        evs: [8, 0, 0, 0, 0, 0], stats: [25, 14, 30, 14, 22, 11]}]},
+    },
+  }]}],
+});
+const rivalTracker = boot("/");
+const rivalRun = {...run, encounters: {starter: {status: "caught", caught: {
+  original: {species: "Mudkip", nickname: ""}, method: "starter"}}}};
+rivalTracker.reply("/api/runs", [{id: 1, game_id: run.game_id}]);
+rivalTracker.reply("/api/games", [{id: game.id, name: game.name}]);
+rivalTracker.reply("/api/runs/1", {id: 1, run: rivalRun, summary});
+rivalTracker.reply("/api/games/emerald", variantGame);
+rivalTracker.event("calc", "rival-check:0");
+assert.doesNotMatch(rivalTracker.modal ?? "", /Damage calculator/);
+rivalTracker.event("choose_opponent", "May");
+rivalTracker.reply("/api/runs/1", {id: 1, run: {...rivalRun, revision: 1, opponent_choice: "May"}, summary},
+  {action: "choose_opponent", name: "May", revision: 0});
+rivalTracker.event("calc", "rival-check:0");
+assert.match(rivalTracker.modal, /data-selection-label="Nosepass · Lv 9"/);
+assert.match(rivalTracker.modal, /name="enemy_iv0" value="12"/);
+assert.match(rivalTracker.modal, /name="enemy_ev0" value="8"/);
+
 const tracker = boot("/");
 tracker.reply("/api/runs", [{id: 1, game_id: run.game_id}]);
 tracker.reply("/api/games", [{id: game.id, name: game.name}]);

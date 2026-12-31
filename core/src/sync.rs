@@ -73,6 +73,7 @@ impl Change {
 				}
 				Action::StartLeague | Action::ReopenLeague => json!(run.league_started),
 				Action::ToggleKantoSequence => json!(run.include_kanto_sequence),
+				Action::ChooseOpponent { .. } => json!(run.opponent_choice),
 				Action::SetLock { id, .. } | Action::ReopenLock { id } => {
 					json!(run.lock_status(id))
 				}
@@ -124,6 +125,7 @@ impl Action {
 			Self::Defeat { id } | Self::ReopenBattle { id } => format!("battle:{id}"),
 			Self::StartLeague | Self::ReopenLeague => "league".into(),
 			Self::ToggleKantoSequence => "kanto_sequence".into(),
+			Self::ChooseOpponent { .. } => "opponent_choice".into(),
 			Self::SetLock { id, .. } | Self::ReopenLock { id } => format!("lock:{id}"),
 			Self::ToggleViewOption { option } => format!("view:{option:?}"),
 		}

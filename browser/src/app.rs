@@ -41,6 +41,7 @@ impl Event {
 			"enter_league" => Action::StartLeague,
 			"reopen_league" => Action::ReopenLeague,
 			"toggle_kanto_sequence" => Action::ToggleKantoSequence,
+			"choose_opponent" => Action::ChooseOpponent { name: id },
 			"lock_start" => Action::SetLock {
 				id,
 				status: LockStatus::Active,
@@ -491,10 +492,12 @@ impl App {
 			}
 			"copy" => {
 				if let (Some(game), Some(snapshot)) = (&self.game, &self.snapshot)
-					&& let Some(battle) = game
-						.entry(value)
-						.and_then(|entry| entry.battle(snapshot.run.starter(game)))
-				{
+					&& let Some(battle) = game.entry(value).and_then(|entry| {
+						entry.battle_with_opponent(
+							snapshot.run.starter(game),
+							snapshot.run.opponent_choice.as_deref(),
+						)
+					}) {
 					bridge::copy(&view::calc_team(battle.team));
 				}
 			}
@@ -545,7 +548,12 @@ impl App {
 		let starter = snapshot.run.starter(game);
 		let (name, opponents, doubles) = if value.is_empty() {
 			(game.name.as_str(), &[][..], false)
-		} else if let Some(plan) = battle_target(game, value, starter) {
+		} else if let Some(plan) = battle_target(
+			game,
+			value,
+			starter,
+			snapshot.run.opponent_choice.as_deref(),
+		) {
 			plan
 		} else {
 			return;
@@ -560,17 +568,19 @@ impl App {
 		let resumed = self.suspended_calc.take().and_then(|(target, calc)| {
 			(target == value && calc.game_id == game.id).then_some(calc)
 		});
-		self.calculator = resumed.or_else(|| Calculator::new(
-			game,
-			name,
-			opponents,
-			starter,
-			doubles,
-			snapshot.summary.level_cap.unwrap_or(50),
-			self.calc_level_override,
-			imported,
-			std::mem::take(&mut self.calc_drafts),
-		));
+		self.calculator = resumed.or_else(|| {
+			Calculator::new(
+				game,
+				name,
+				opponents,
+				starter,
+				doubles,
+				snapshot.summary.level_cap.unwrap_or(50),
+				self.calc_level_override,
+				imported,
+				std::mem::take(&mut self.calc_drafts),
+			)
+		});
 		if let Some(calc) = &self.calculator {
 			bridge::show_modal(&calc.html(game, imported));
 		}

@@ -461,7 +461,9 @@ fn snapshot(id: u64, run: &Run, game: &Game, overview: bool) -> ApiResult<Value>
 		.next_battle
 		.as_deref()
 		.and_then(|key| game.entry(key))
-		.and_then(|entry| entry.battle(run.starter(game)))
+		.and_then(|entry| {
+			entry.battle_with_opponent(run.starter(game), run.opponent_choice.as_deref())
+		})
 		.map(|battle| battle.name);
 	let lock = summary
 		.next_lock
@@ -602,7 +604,12 @@ fn bundled_games() -> Result<BTreeMap<String, Game>, String> {
 				"white" => Some(include_str!("../../data/encounters/white.json")),
 				_ => None,
 			};
-			if let Some(encounters) = encounters { game.load_encounter_tables(encounters)?; }
+			if let Some(encounters) = encounters {
+				game.load_encounter_tables(encounters)?;
+			}
+			if matches!(game.id.as_str(), "emerald" | "platinum" | "heartgold" | "soulsilver") {
+				game.validate_trainer_calc_data()?;
+			}
 			Ok((game.id.clone(), game))
 		})
 		.collect()

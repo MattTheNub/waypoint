@@ -594,6 +594,27 @@ impl Calculator {
 		let enemies: Vec<_> = opponents
 			.iter()
 			.filter_map(|opponent| {
+				if let Some(evs) = opponent.evs {
+					let missing = |field: &str| -> ! {
+						panic!("Missing {field} for {title} / {} in {}", opponent.species, game.id)
+					};
+					let mut set = CalcSet::new(game, &opponent.species, opponent.level)
+						.unwrap_or_else(|| missing("calculator species"));
+					set.ability = opponent
+						.ability(&game.id)
+						.unwrap_or_else(|| missing("ability"))
+						.to_owned();
+					set.item = opponent.item.clone().unwrap_or_default();
+					set.moves.clone_from(&opponent.moves);
+					set.nature = opponent.nature.unwrap_or_else(|| missing("nature"));
+					set.ivs = opponent.ivs.unwrap_or_else(|| missing("IVs"));
+					set.evs = evs;
+					set.stats = opponent.stats.unwrap_or_else(|| missing("stats"));
+					set.current_hp = set.stats[0];
+					set.source = "Trainer preset".into();
+					set.weight_hg = opponent.weight_hg.or(set.weight_hg);
+					return Some((set, opponent.aura));
+				}
 				let mut set = CalcSet::new(game, &opponent.species, opponent.level)?;
 				set.ability = opponent
 					.ability(&game.id)
@@ -1848,9 +1869,17 @@ pub fn battle_target<'a>(
 	game: &'a Game,
 	value: &str,
 	starter: Option<&str>,
+	opponent: Option<&str>,
 ) -> Option<(&'a str, &'a [Opponent], bool)> {
-	if let Some(battle) = game.entry(value).and_then(|entry| entry.battle(starter)) {
-		return Some((battle.name, battle.team, battle.format.is_some()));
+	if let Some(battle) = game
+		.entry(value)
+		.and_then(|entry| entry.battle_with_opponent(starter, opponent))
+	{
+		return (!battle.team.is_empty()).then_some((
+			battle.name,
+			battle.team,
+			battle.format.is_some(),
+		));
 	}
 	let wild = value.rsplit_once(":wild:");
 	let (id, target) = wild.or_else(|| value.rsplit_once(':'))?;
@@ -1867,5 +1896,9 @@ pub fn battle_target<'a>(
 		return Some((&battle.name, &battle.team, false));
 	}
 	let (trainer, _) = route.entries().nth(target.parse().ok()?)?;
-	Some((&trainer.name, trainer.team(starter), trainer.format.is_some()))
+	Some((
+		&trainer.name,
+		trainer.selected_team(starter, opponent)?,
+		trainer.format.is_some(),
+	))
 }

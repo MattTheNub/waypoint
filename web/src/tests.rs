@@ -572,7 +572,11 @@ fn bundled_battle_teams_reference_catalog_species_and_moves() {
 			assert!(!team.is_empty(), "{}/{place} has no opponents", game.id);
 			for mon in team {
 				assert!(
-					game.pokemon(&mon.species).is_some(),
+					game.pokemon(&mon.species).is_some()
+						|| game
+							.calc
+							.as_ref()
+							.is_some_and(|calc| calc.species.contains_key(&mon.species)),
 					"{}/{place} has unknown species {}",
 					game.id,
 					mon.species
@@ -591,19 +595,34 @@ fn bundled_battle_teams_reference_catalog_species_and_moves() {
 				Detail::Battle {
 					team,
 					starter_teams,
+					opponent_teams,
 					..
 				} => {
-					check_team(&entry.id, team);
+					if !team.is_empty() {
+						check_team(&entry.id, team);
+					}
 					for (starter, plan) in starter_teams {
 						check_team(&format!("{}/{starter}", entry.id), &plan.team);
+					}
+					for (opponent, variants) in opponent_teams {
+						for (starter, team) in variants {
+							check_team(&format!("{}/{opponent}/{starter}", entry.id), team);
+						}
 					}
 				}
 				Detail::AreaLock { route, .. } | Detail::SideArea { route } => {
 					for (trainer, _) in route.entries() {
 						let place = format!("{}/{}", entry.id, trainer.name);
-						check_team(&place, &trainer.team);
+						if !trainer.team.is_empty() {
+							check_team(&place, &trainer.team);
+						}
 						for (starter, team) in &trainer.starter_teams {
 							check_team(&format!("{place}/{starter}"), team);
+						}
+						for (opponent, variants) in &trainer.opponent_teams {
+							for (starter, team) in variants {
+								check_team(&format!("{place}/{opponent}/{starter}"), team);
+							}
 						}
 					}
 					for stop in route.stops() {
@@ -1065,21 +1084,35 @@ fn cap_checks_all_eligible_milestones_and_stops_when_the_league_is_challenged() 
 	)
 	.unwrap();
 	assert_eq!(run.summary(&game).unwrap().level_cap, Some(24));
-	for id in [
-		"wally-mauville",
-		"wattson",
-		"flannery",
-		"norman",
-		"winona",
-		"tate-liza",
-		"juan",
-	] {
-		run.apply(&game, Action::Defeat { id: id.into() }).unwrap();
+	let first_league_entry = game
+		.entries()
+		.find(|entry| {
+			entry
+				.battle(None)
+				.is_some_and(|battle| battle.kind == nuzlocke_core::BattleKind::EliteFour)
+		})
+		.unwrap();
+	for entry in game
+		.entries()
+		.take_while(|entry| entry.id != first_league_entry.id)
+	{
+		if entry.battle(None).is_some() && !run.battle_completed(&game, &entry.id) {
+			run.apply(
+				&game,
+				Action::Defeat {
+					id: entry.id.clone(),
+				},
+			)
+			.unwrap();
+		}
 	}
 	let league = run.summary(&game).unwrap();
 	assert_eq!(league.level_cap, Some(55));
 	assert_eq!(league.cap_source.as_deref(), Some("Drake"));
-	assert_eq!(league.next_battle.as_deref(), Some("sidney"));
+	assert_eq!(
+		league.next_battle.as_deref(),
+		Some(first_league_entry.id.as_str())
+	);
 	run.apply(&game, Action::StartLeague).unwrap();
 	assert_eq!(run.summary(&game).unwrap().level_cap, None);
 }

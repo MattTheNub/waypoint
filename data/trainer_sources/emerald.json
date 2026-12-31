@@ -1,0 +1,3982 @@
+{
+  "game": "emerald",
+  "source": "pret/pokeemerald",
+  "campaign_script_maps": [
+    "AbandonedShip_Corridors_1F",
+    "AbandonedShip_Corridors_B1F",
+    "AbandonedShip_Rooms2_1F",
+    "AbandonedShip_Rooms_1F",
+    "AquaHideout_1F",
+    "AquaHideout_B1F",
+    "AquaHideout_B2F",
+    "DewfordTown_Gym",
+    "EverGrandeCity_ChampionsRoom",
+    "EverGrandeCity_DrakesRoom",
+    "EverGrandeCity_GlaciasRoom",
+    "EverGrandeCity_PhoebesRoom",
+    "EverGrandeCity_SidneysRoom",
+    "FortreeCity_Gym",
+    "JaggedPass",
+    "LavaridgeTown_Gym_1F",
+    "LavaridgeTown_Gym_B1F",
+    "LilycoveCity",
+    "MagmaHideout_1F",
+    "MagmaHideout_2F_1R",
+    "MagmaHideout_2F_2R",
+    "MagmaHideout_3F_1R",
+    "MagmaHideout_3F_2R",
+    "MagmaHideout_4F",
+    "MauvilleCity",
+    "MauvilleCity_Gym",
+    "MeteorFalls_1F_2R",
+    "MossdeepCity_Gym",
+    "MossdeepCity_SpaceCenter_1F",
+    "MossdeepCity_SpaceCenter_2F",
+    "MtChimney",
+    "MtPyre_2F",
+    "MtPyre_3F",
+    "MtPyre_4F",
+    "MtPyre_5F",
+    "MtPyre_6F",
+    "MtPyre_Summit",
+    "PetalburgCity_Gym",
+    "PetalburgWoods",
+    "Route102",
+    "Route103",
+    "Route104",
+    "Route105",
+    "Route106",
+    "Route107",
+    "Route108",
+    "Route109",
+    "Route109_SeashoreHouse",
+    "Route110",
+    "Route110_TrickHousePuzzle1",
+    "Route110_TrickHousePuzzle2",
+    "Route110_TrickHousePuzzle3",
+    "Route110_TrickHousePuzzle4",
+    "Route110_TrickHousePuzzle6",
+    "Route110_TrickHousePuzzle7",
+    "Route111",
+    "Route112",
+    "Route113",
+    "Route114",
+    "Route115",
+    "Route116",
+    "Route117",
+    "Route118",
+    "Route119",
+    "Route119_WeatherInstitute_1F",
+    "Route119_WeatherInstitute_2F",
+    "Route120",
+    "Route121",
+    "Route123",
+    "Route124",
+    "Route125",
+    "Route126",
+    "Route127",
+    "Route128",
+    "Route129",
+    "Route130",
+    "Route131",
+    "Route132",
+    "Route133",
+    "Route134",
+    "RustboroCity",
+    "RustboroCity_Gym",
+    "RusturfTunnel",
+    "SeafloorCavern_Room1",
+    "SeafloorCavern_Room3",
+    "SeafloorCavern_Room4",
+    "SeafloorCavern_Room9",
+    "SlateportCity_OceanicMuseum_2F",
+    "SootopolisCity_Gym_1F",
+    "SootopolisCity_Gym_B1F",
+    "VictoryRoad_1F",
+    "VictoryRoad_B1F",
+    "VictoryRoad_B2F"
+  ],
+  "entries": [
+    {
+      "entry": "oldale-route-103",
+      "step": 0,
+      "index": 0,
+      "opponent_sources": {
+        "Brendan": {
+          "Mudkip": {
+            "source": 520,
+            "symbol": "TRAINER_BRENDAN_ROUTE_103_MUDKIP"
+          },
+          "Treecko": {
+            "source": 523,
+            "symbol": "TRAINER_BRENDAN_ROUTE_103_TREECKO"
+          },
+          "Torchic": {
+            "source": 526,
+            "symbol": "TRAINER_BRENDAN_ROUTE_103_TORCHIC"
+          }
+        },
+        "May": {
+          "Mudkip": {
+            "source": 529,
+            "symbol": "TRAINER_MAY_ROUTE_103_MUDKIP"
+          },
+          "Treecko": {
+            "source": 532,
+            "symbol": "TRAINER_MAY_ROUTE_103_TREECKO"
+          },
+          "Torchic": {
+            "source": 535,
+            "symbol": "TRAINER_MAY_ROUTE_103_TORCHIC"
+          }
+        }
+      }
+    },
+    {
+      "entry": "oldale-to-petalburg",
+      "step": 0,
+      "index": 0,
+      "source": 318,
+      "symbol": "TRAINER_CALVIN_1"
+    },
+    {
+      "entry": "oldale-to-petalburg",
+      "step": 0,
+      "index": 1,
+      "source": 615,
+      "symbol": "TRAINER_RICK"
+    },
+    {
+      "entry": "oldale-to-petalburg",
+      "step": 0,
+      "index": 2,
+      "source": 333,
+      "symbol": "TRAINER_ALLEN"
+    },
+    {
+      "entry": "oldale-to-petalburg",
+      "step": 0,
+      "index": 3,
+      "source": 603,
+      "symbol": "TRAINER_TIANA"
+    },
+    {
+      "entry": "petalburg-to-rustboro",
+      "step": 0,
+      "index": 0,
+      "source": 319,
+      "symbol": "TRAINER_BILLY"
+    },
+    {
+      "entry": "petalburg-to-rustboro",
+      "step": 0,
+      "index": 1,
+      "source": 696,
+      "symbol": "TRAINER_DARIAN"
+    },
+    {
+      "entry": "petalburg-to-rustboro",
+      "step": 0,
+      "index": 2,
+      "source": 114,
+      "symbol": "TRAINER_CINDY_1"
+    },
+    {
+      "entry": "petalburg-to-rustboro",
+      "step": 1,
+      "index": 0,
+      "source": 616,
+      "symbol": "TRAINER_LYLE"
+    },
+    {
+      "entry": "petalburg-to-rustboro",
+      "step": 1,
+      "index": 1,
+      "source": 10,
+      "symbol": "TRAINER_GRUNT_PETALBURG_WOODS"
+    },
+    {
+      "entry": "petalburg-to-rustboro",
+      "step": 1,
+      "index": 2,
+      "source": 621,
+      "symbol": "TRAINER_JAMES_1"
+    },
+    {
+      "entry": "petalburg-to-rustboro",
+      "step": 2,
+      "index": 0,
+      "source": 136,
+      "symbol": "TRAINER_WINSTON_1"
+    },
+    {
+      "entry": "petalburg-to-rustboro",
+      "step": 2,
+      "index": 1,
+      "source": 604,
+      "symbol": "TRAINER_HALEY_1"
+    },
+    {
+      "entry": "petalburg-to-rustboro",
+      "step": 2,
+      "index": 2,
+      "source": 483,
+      "symbol": "TRAINER_GINA_AND_MIA_1"
+    },
+    {
+      "entry": "petalburg-to-rustboro",
+      "step": 2,
+      "index": 3,
+      "source": 337,
+      "symbol": "TRAINER_IVAN"
+    },
+    {
+      "entry": "roxanne-lock",
+      "step": 0,
+      "index": 0,
+      "source": 320,
+      "symbol": "TRAINER_JOSH"
+    },
+    {
+      "entry": "roxanne-lock",
+      "step": 0,
+      "index": 1,
+      "participant_sources": {
+        "Youngster Tommy": {
+          "source": 321,
+          "symbol": "TRAINER_TOMMY"
+        },
+        "Hiker Marc": {
+          "source": 571,
+          "symbol": "TRAINER_MARC"
+        }
+      }
+    },
+    {
+      "entry": "roxanne",
+      "step": null,
+      "index": null,
+      "source": 265,
+      "symbol": "TRAINER_ROXANNE_1"
+    },
+    {
+      "entry": "emerald-rustboro-rival",
+      "step": 0,
+      "index": 0,
+      "opponent_sources": {
+        "Brendan": {
+          "Treecko": {
+            "source": 592,
+            "symbol": "TRAINER_BRENDAN_RUSTBORO_TREECKO"
+          },
+          "Torchic": {
+            "source": 599,
+            "symbol": "TRAINER_BRENDAN_RUSTBORO_TORCHIC"
+          },
+          "Mudkip": {
+            "source": 593,
+            "symbol": "TRAINER_BRENDAN_RUSTBORO_MUDKIP"
+          }
+        },
+        "May": {
+          "Treecko": {
+            "source": 768,
+            "symbol": "TRAINER_MAY_RUSTBORO_TREECKO"
+          },
+          "Torchic": {
+            "source": 769,
+            "symbol": "TRAINER_MAY_RUSTBORO_TORCHIC"
+          },
+          "Mudkip": {
+            "source": 600,
+            "symbol": "TRAINER_MAY_RUSTBORO_MUDKIP"
+          }
+        }
+      }
+    },
+    {
+      "entry": "rusturf-rescue",
+      "step": 0,
+      "index": 0,
+      "source": 322,
+      "symbol": "TRAINER_JOEY"
+    },
+    {
+      "entry": "rusturf-rescue",
+      "step": 0,
+      "index": 1,
+      "source": 617,
+      "symbol": "TRAINER_JOSE"
+    },
+    {
+      "entry": "rusturf-rescue",
+      "step": 0,
+      "index": 2,
+      "source": 280,
+      "symbol": "TRAINER_KAREN_1"
+    },
+    {
+      "entry": "rusturf-rescue",
+      "step": 0,
+      "index": 3,
+      "participant_sources": {
+        "School Kid Jerry": {
+          "source": 273,
+          "symbol": "TRAINER_JERRY_1"
+        },
+        "Lass Janice": {
+          "source": 605,
+          "symbol": "TRAINER_JANICE"
+        }
+      }
+    },
+    {
+      "entry": "rusturf-rescue",
+      "step": 0,
+      "index": 4,
+      "participant_sources": {
+        "Rich Boy Dawson": {
+          "source": 694,
+          "symbol": "TRAINER_DAWSON"
+        },
+        "Lady Sarah": {
+          "source": 695,
+          "symbol": "TRAINER_SARAH"
+        }
+      }
+    },
+    {
+      "entry": "rusturf-rescue",
+      "step": 0,
+      "index": 5,
+      "participant_sources": {
+        "Youngster Johnson": {
+          "source": 754,
+          "symbol": "TRAINER_JOHNSON"
+        },
+        "Hiker Devan": {
+          "source": 753,
+          "symbol": "TRAINER_DEVAN"
+        }
+      }
+    },
+    {
+      "entry": "rusturf-rescue",
+      "step": 0,
+      "index": 6,
+      "participant_sources": {
+        "Youngster Johnson": {
+          "source": 754,
+          "symbol": "TRAINER_JOHNSON"
+        },
+        "Hiker Clark": {
+          "source": 631,
+          "symbol": "TRAINER_CLARK"
+        }
+      }
+    },
+    {
+      "entry": "rusturf-rescue",
+      "step": 1,
+      "index": 0,
+      "source": 16,
+      "symbol": "TRAINER_GRUNT_RUSTURF_TUNNEL"
+    },
+    {
+      "entry": "emerald-route-115-south",
+      "step": 0,
+      "index": 0,
+      "source": 183,
+      "symbol": "TRAINER_NOB_1"
+    },
+    {
+      "entry": "emerald-route-115-south",
+      "step": 0,
+      "index": 1,
+      "source": 427,
+      "symbol": "TRAINER_CYNDY_1"
+    },
+    {
+      "entry": "emerald-route-115-south",
+      "step": 0,
+      "index": 2,
+      "participant_sources": {
+        "Collector Hector": {
+          "source": 513,
+          "symbol": "TRAINER_HECTOR"
+        },
+        "Psychic Marlene": {
+          "source": 752,
+          "symbol": "TRAINER_MARLENE"
+        }
+      }
+    },
+    {
+      "entry": "brawly-lock",
+      "step": 0,
+      "index": 0,
+      "source": 426,
+      "symbol": "TRAINER_LAURA"
+    },
+    {
+      "entry": "brawly-lock",
+      "step": 0,
+      "index": 1,
+      "source": 179,
+      "symbol": "TRAINER_TAKAO"
+    },
+    {
+      "entry": "brawly-lock",
+      "step": 0,
+      "index": 2,
+      "participant_sources": {
+        "Battle Girl Lilith": {
+          "source": 573,
+          "symbol": "TRAINER_LILITH"
+        },
+        "Sailor Brenden": {
+          "source": 572,
+          "symbol": "TRAINER_BRENDEN"
+        }
+      }
+    },
+    {
+      "entry": "brawly-lock",
+      "step": 0,
+      "index": 3,
+      "source": 574,
+      "symbol": "TRAINER_CRISTIAN"
+    },
+    {
+      "entry": "brawly-lock",
+      "step": 0,
+      "index": 4,
+      "source": 425,
+      "symbol": "TRAINER_JOCELYN"
+    },
+    {
+      "entry": "brawly",
+      "step": null,
+      "index": null,
+      "source": 266,
+      "symbol": "TRAINER_BRAWLY_1"
+    },
+    {
+      "entry": "dewford-to-slateport",
+      "step": 0,
+      "index": 0,
+      "source": 490,
+      "symbol": "TRAINER_HUEY"
+    },
+    {
+      "entry": "dewford-to-slateport",
+      "step": 0,
+      "index": 1,
+      "participant_sources": {
+        "Sailor Edmond": {
+          "source": 491,
+          "symbol": "TRAINER_EDMOND"
+        },
+        "Tuber F Hailey": {
+          "source": 697,
+          "symbol": "TRAINER_HAILEY"
+        }
+      }
+    },
+    {
+      "entry": "dewford-to-slateport",
+      "step": 0,
+      "index": 2,
+      "participant_sources": {
+        "Sailor Edmond": {
+          "source": 491,
+          "symbol": "TRAINER_EDMOND"
+        },
+        "Tuber M Ricky": {
+          "source": 64,
+          "symbol": "TRAINER_RICKY_1"
+        }
+      }
+    },
+    {
+      "entry": "dewford-to-slateport",
+      "step": 0,
+      "index": 3,
+      "participant_sources": {
+        "Tuber F Hailey": {
+          "source": 697,
+          "symbol": "TRAINER_HAILEY"
+        },
+        "Tuber M Ricky": {
+          "source": 64,
+          "symbol": "TRAINER_RICKY_1"
+        }
+      }
+    },
+    {
+      "entry": "dewford-to-slateport",
+      "step": 0,
+      "index": 4,
+      "participant_sources": {
+        "Tuber F Lola": {
+          "source": 57,
+          "symbol": "TRAINER_LOLA_1"
+        },
+        "Tuber M Chandler": {
+          "source": 698,
+          "symbol": "TRAINER_CHANDLER"
+        }
+      }
+    },
+    {
+      "entry": "dewford-to-slateport",
+      "step": 1,
+      "index": 0,
+      "source": 65,
+      "symbol": "TRAINER_SIMON"
+    },
+    {
+      "entry": "dewford-to-slateport",
+      "step": 1,
+      "index": 1,
+      "source": 647,
+      "symbol": "TRAINER_JOHANNA"
+    },
+    {
+      "entry": "dewford-to-slateport",
+      "step": 1,
+      "index": 2,
+      "source": 493,
+      "symbol": "TRAINER_DWAYNE"
+    },
+    {
+      "entry": "oceanic-museum-grunt-1",
+      "step": null,
+      "index": null,
+      "source": 20,
+      "symbol": "TRAINER_GRUNT_MUSEUM_1"
+    },
+    {
+      "entry": "oceanic-museum",
+      "step": null,
+      "index": null,
+      "source": 21,
+      "symbol": "TRAINER_GRUNT_MUSEUM_2"
+    },
+    {
+      "entry": "slateport-to-mauville",
+      "step": 0,
+      "index": 0,
+      "participant_sources": {
+        "Pokefan Isabel": {
+          "source": 302,
+          "symbol": "TRAINER_ISABEL_1"
+        },
+        "Pokefan Kaleb": {
+          "source": 699,
+          "symbol": "TRAINER_KALEB"
+        }
+      }
+    },
+    {
+      "entry": "slateport-to-mauville",
+      "step": 0,
+      "index": 1,
+      "source": 334,
+      "symbol": "TRAINER_TIMMY"
+    },
+    {
+      "entry": "slateport-to-mauville",
+      "step": 0,
+      "index": 2,
+      "opponent_sources": {
+        "Brendan": {
+          "Mudkip": {
+            "source": 521,
+            "symbol": "TRAINER_BRENDAN_ROUTE_110_MUDKIP"
+          },
+          "Treecko": {
+            "source": 524,
+            "symbol": "TRAINER_BRENDAN_ROUTE_110_TREECKO"
+          },
+          "Torchic": {
+            "source": 527,
+            "symbol": "TRAINER_BRENDAN_ROUTE_110_TORCHIC"
+          }
+        },
+        "May": {
+          "Mudkip": {
+            "source": 530,
+            "symbol": "TRAINER_MAY_ROUTE_110_MUDKIP"
+          },
+          "Treecko": {
+            "source": 533,
+            "symbol": "TRAINER_MAY_ROUTE_110_TREECKO"
+          },
+          "Torchic": {
+            "source": 536,
+            "symbol": "TRAINER_MAY_ROUTE_110_TORCHIC"
+          }
+        }
+      }
+    },
+    {
+      "entry": "slateport-to-mauville",
+      "step": 0,
+      "index": 3,
+      "participant_sources": {
+        "Collector Edwin": {
+          "source": 512,
+          "symbol": "TRAINER_EDWIN_1"
+        },
+        "Guitarist Jos\u00e9ph": {
+          "source": 700,
+          "symbol": "TRAINER_JOSEPH"
+        }
+      }
+    },
+    {
+      "entry": "slateport-to-mauville",
+      "step": 0,
+      "index": 4,
+      "participant_sources": {
+        "Triathlete Alyssa": {
+          "source": 701,
+          "symbol": "TRAINER_ALYSSA"
+        },
+        "Psychic Edward": {
+          "source": 232,
+          "symbol": "TRAINER_EDWARD"
+        }
+      }
+    },
+    {
+      "entry": "slateport-to-mauville",
+      "step": 0,
+      "index": 5,
+      "source": 341,
+      "symbol": "TRAINER_DALE"
+    },
+    {
+      "entry": "slateport-to-mauville",
+      "step": 0,
+      "index": 6,
+      "source": 243,
+      "symbol": "TRAINER_JACLYN"
+    },
+    {
+      "entry": "emerald-trick-house-1",
+      "step": 0,
+      "index": 0,
+      "source": 611,
+      "symbol": "TRAINER_SALLY"
+    },
+    {
+      "entry": "emerald-trick-house-1",
+      "step": 0,
+      "index": 1,
+      "source": 332,
+      "symbol": "TRAINER_EDDIE"
+    },
+    {
+      "entry": "emerald-trick-house-1",
+      "step": 0,
+      "index": 2,
+      "source": 612,
+      "symbol": "TRAINER_ROBIN"
+    },
+    {
+      "entry": "emerald-cycling-road",
+      "step": 0,
+      "index": 0,
+      "source": 351,
+      "symbol": "TRAINER_JACOB"
+    },
+    {
+      "entry": "emerald-cycling-road",
+      "step": 0,
+      "index": 1,
+      "source": 359,
+      "symbol": "TRAINER_JASMINE"
+    },
+    {
+      "entry": "emerald-cycling-road",
+      "step": 0,
+      "index": 2,
+      "source": 353,
+      "symbol": "TRAINER_BENJAMIN_1"
+    },
+    {
+      "entry": "emerald-cycling-road",
+      "step": 0,
+      "index": 3,
+      "source": 352,
+      "symbol": "TRAINER_ANTHONY"
+    },
+    {
+      "entry": "emerald-cycling-road",
+      "step": 0,
+      "index": 4,
+      "source": 358,
+      "symbol": "TRAINER_ABIGAIL_1"
+    },
+    {
+      "entry": "mauville-to-verdanturf",
+      "step": 0,
+      "index": 0,
+      "source": 287,
+      "symbol": "TRAINER_ANNA_AND_MEG_1"
+    },
+    {
+      "entry": "mauville-to-verdanturf",
+      "step": 0,
+      "index": 1,
+      "source": 364,
+      "symbol": "TRAINER_DYLAN_1"
+    },
+    {
+      "entry": "mauville-to-verdanturf",
+      "step": 0,
+      "index": 2,
+      "source": 538,
+      "symbol": "TRAINER_ISAAC_1"
+    },
+    {
+      "entry": "mauville-to-verdanturf",
+      "step": 0,
+      "index": 3,
+      "source": 369,
+      "symbol": "TRAINER_MARIA_1"
+    },
+    {
+      "entry": "mauville-to-verdanturf",
+      "step": 0,
+      "index": 4,
+      "participant_sources": {
+        "Triathlete Melina": {
+          "source": 755,
+          "symbol": "TRAINER_MELINA"
+        },
+        "Psychic Brandi": {
+          "source": 756,
+          "symbol": "TRAINER_BRANDI"
+        }
+      }
+    },
+    {
+      "entry": "mauville-to-verdanturf",
+      "step": 0,
+      "index": 5,
+      "participant_sources": {
+        "Triathlete Melina": {
+          "source": 755,
+          "symbol": "TRAINER_MELINA"
+        },
+        "Battle Girl Aisha": {
+          "source": 757,
+          "symbol": "TRAINER_AISHA"
+        }
+      }
+    },
+    {
+      "entry": "mauville-to-verdanturf",
+      "step": 0,
+      "index": 6,
+      "source": 227,
+      "symbol": "TRAINER_DEREK"
+    },
+    {
+      "entry": "mauville-to-verdanturf",
+      "step": 0,
+      "index": 7,
+      "source": 545,
+      "symbol": "TRAINER_LYDIA_1"
+    },
+    {
+      "entry": "emerald-rusturf-east",
+      "step": 0,
+      "index": 0,
+      "source": 635,
+      "symbol": "TRAINER_MIKE_2"
+    },
+    {
+      "entry": "wally-mauville",
+      "step": null,
+      "index": null,
+      "source": 656,
+      "symbol": "TRAINER_WALLY_MAUVILLE"
+    },
+    {
+      "entry": "wattson-lock",
+      "step": 0,
+      "index": 0,
+      "participant_sources": {
+        "Battle Girl Vivian": {
+          "source": 649,
+          "symbol": "TRAINER_VIVIAN"
+        },
+        "Guitarist Kirk": {
+          "source": 191,
+          "symbol": "TRAINER_KIRK"
+        }
+      }
+    },
+    {
+      "entry": "wattson-lock",
+      "step": 0,
+      "index": 1,
+      "source": 323,
+      "symbol": "TRAINER_BEN"
+    },
+    {
+      "entry": "wattson-lock",
+      "step": 0,
+      "index": 2,
+      "participant_sources": {
+        "Bug Maniac Angelo": {
+          "source": 802,
+          "symbol": "TRAINER_ANGELO"
+        },
+        "Guitarist Shawn": {
+          "source": 194,
+          "symbol": "TRAINER_SHAWN"
+        }
+      }
+    },
+    {
+      "entry": "wattson",
+      "step": null,
+      "index": null,
+      "source": 267,
+      "symbol": "TRAINER_WATTSON_1"
+    },
+    {
+      "entry": "emerald-trick-house-2",
+      "step": 0,
+      "index": 0,
+      "source": 274,
+      "symbol": "TRAINER_TED"
+    },
+    {
+      "entry": "emerald-trick-house-2",
+      "step": 0,
+      "index": 1,
+      "source": 275,
+      "symbol": "TRAINER_PAUL"
+    },
+    {
+      "entry": "emerald-trick-house-2",
+      "step": 0,
+      "index": 2,
+      "source": 281,
+      "symbol": "TRAINER_GEORGIA"
+    },
+    {
+      "entry": "mauville-to-fallarbor",
+      "step": 0,
+      "index": 0,
+      "participant_sources": {
+        "Camper Tyron": {
+          "source": 704,
+          "symbol": "TRAINER_TYRON"
+        },
+        "Aroma Lady Celina": {
+          "source": 705,
+          "symbol": "TRAINER_CELINA"
+        }
+      }
+    },
+    {
+      "entry": "mauville-to-fallarbor",
+      "step": 0,
+      "index": 1,
+      "participant_sources": {
+        "Picnicker Bianca": {
+          "source": 706,
+          "symbol": "TRAINER_BIANCA"
+        },
+        "Kindler Hayden": {
+          "source": 707,
+          "symbol": "TRAINER_HAYDEN"
+        }
+      }
+    },
+    {
+      "entry": "mauville-to-fallarbor",
+      "step": 0,
+      "index": 2,
+      "source": 292,
+      "symbol": "TRAINER_VICTOR"
+    },
+    {
+      "entry": "mauville-to-fallarbor",
+      "step": 0,
+      "index": 3,
+      "source": 299,
+      "symbol": "TRAINER_VICTORIA"
+    },
+    {
+      "entry": "mauville-to-fallarbor",
+      "step": 0,
+      "index": 4,
+      "source": 606,
+      "symbol": "TRAINER_VIVI"
+    },
+    {
+      "entry": "mauville-to-fallarbor",
+      "step": 0,
+      "index": 5,
+      "source": 312,
+      "symbol": "TRAINER_VICKY"
+    },
+    {
+      "entry": "mauville-to-fallarbor",
+      "step": 0,
+      "index": 6,
+      "source": 476,
+      "symbol": "TRAINER_IRENE"
+    },
+    {
+      "entry": "mauville-to-fallarbor",
+      "step": 0,
+      "index": 7,
+      "source": 218,
+      "symbol": "TRAINER_TRAVIS"
+    },
+    {
+      "entry": "mauville-to-fallarbor",
+      "step": 1,
+      "index": 0,
+      "source": 213,
+      "symbol": "TRAINER_LARRY"
+    },
+    {
+      "entry": "mauville-to-fallarbor",
+      "step": 1,
+      "index": 1,
+      "source": 471,
+      "symbol": "TRAINER_CAROL"
+    },
+    {
+      "entry": "mauville-to-fallarbor",
+      "step": 1,
+      "index": 2,
+      "source": 627,
+      "symbol": "TRAINER_TRENT_1"
+    },
+    {
+      "entry": "mauville-to-fallarbor",
+      "step": 1,
+      "index": 3,
+      "source": 626,
+      "symbol": "TRAINER_BRICE"
+    },
+    {
+      "entry": "mauville-to-fallarbor",
+      "step": 3,
+      "index": 0,
+      "participant_sources": {
+        "Kindler Bryant": {
+          "source": 746,
+          "symbol": "TRAINER_BRYANT"
+        },
+        "Aroma Lady Shayla": {
+          "source": 747,
+          "symbol": "TRAINER_SHAYLA"
+        }
+      }
+    },
+    {
+      "entry": "mauville-to-fallarbor",
+      "step": 4,
+      "index": 0,
+      "source": 189,
+      "symbol": "TRAINER_DAISUKE"
+    },
+    {
+      "entry": "mauville-to-fallarbor",
+      "step": 4,
+      "index": 1,
+      "source": 78,
+      "symbol": "TRAINER_WILTON_1"
+    },
+    {
+      "entry": "mauville-to-fallarbor",
+      "step": 4,
+      "index": 2,
+      "source": 94,
+      "symbol": "TRAINER_BROOKE_1"
+    },
+    {
+      "entry": "mauville-to-fallarbor",
+      "step": 5,
+      "index": 0,
+      "participant_sources": {
+        "Ninja Boy Lung": {
+          "source": 420,
+          "symbol": "TRAINER_LUNG"
+        },
+        "Camper Lawrence": {
+          "source": 710,
+          "symbol": "TRAINER_LAWRENCE"
+        }
+      }
+    },
+    {
+      "entry": "mauville-to-fallarbor",
+      "step": 5,
+      "index": 1,
+      "participant_sources": {
+        "Ninja Boy Lung": {
+          "source": 420,
+          "symbol": "TRAINER_LUNG"
+        },
+        "Pokemaniac Wyatt": {
+          "source": 711,
+          "symbol": "TRAINER_WYATT"
+        }
+      }
+    },
+    {
+      "entry": "mauville-to-fallarbor",
+      "step": 5,
+      "index": 2,
+      "source": 326,
+      "symbol": "TRAINER_JAYLEN"
+    },
+    {
+      "entry": "mauville-to-fallarbor",
+      "step": 5,
+      "index": 3,
+      "source": 434,
+      "symbol": "TRAINER_MADELINE_1"
+    },
+    {
+      "entry": "mauville-to-fallarbor",
+      "step": 5,
+      "index": 4,
+      "source": 677,
+      "symbol": "TRAINER_TORI_AND_TIA"
+    },
+    {
+      "entry": "mauville-to-fallarbor",
+      "step": 5,
+      "index": 5,
+      "source": 419,
+      "symbol": "TRAINER_LAO_1"
+    },
+    {
+      "entry": "mauville-to-fallarbor",
+      "step": 5,
+      "index": 6,
+      "source": 327,
+      "symbol": "TRAINER_DILLON"
+    },
+    {
+      "entry": "mauville-to-fallarbor",
+      "step": 5,
+      "index": 7,
+      "participant_sources": {
+        "Picnicker Sophie": {
+          "source": 708,
+          "symbol": "TRAINER_SOPHIE"
+        },
+        "Bird Keeper Coby": {
+          "source": 709,
+          "symbol": "TRAINER_COBY"
+        }
+      }
+    },
+    {
+      "entry": "fallarbor-meteor-falls",
+      "step": 0,
+      "index": 0,
+      "source": 342,
+      "symbol": "TRAINER_NOLAN"
+    },
+    {
+      "entry": "fallarbor-meteor-falls",
+      "step": 0,
+      "index": 1,
+      "participant_sources": {
+        "Fisherman Kai": {
+          "source": 713,
+          "symbol": "TRAINER_KAI"
+        },
+        "Picnicker Charlotte": {
+          "source": 714,
+          "symbol": "TRAINER_CHARLOTTE"
+        }
+      }
+    },
+    {
+      "entry": "fallarbor-meteor-falls",
+      "step": 0,
+      "index": 2,
+      "source": 338,
+      "symbol": "TRAINER_CLAUDE"
+    },
+    {
+      "entry": "fallarbor-meteor-falls",
+      "step": 0,
+      "index": 3,
+      "source": 472,
+      "symbol": "TRAINER_NANCY"
+    },
+    {
+      "entry": "fallarbor-meteor-falls",
+      "step": 0,
+      "index": 4,
+      "source": 679,
+      "symbol": "TRAINER_TYRA_AND_IVY"
+    },
+    {
+      "entry": "fallarbor-meteor-falls",
+      "step": 0,
+      "index": 5,
+      "source": 214,
+      "symbol": "TRAINER_SHANE"
+    },
+    {
+      "entry": "fallarbor-meteor-falls",
+      "step": 0,
+      "index": 6,
+      "source": 143,
+      "symbol": "TRAINER_STEVE_1"
+    },
+    {
+      "entry": "fallarbor-meteor-falls",
+      "step": 0,
+      "index": 7,
+      "source": 206,
+      "symbol": "TRAINER_BERNIE_1"
+    },
+    {
+      "entry": "fallarbor-meteor-falls",
+      "step": 0,
+      "index": 8,
+      "source": 628,
+      "symbol": "TRAINER_LENNY"
+    },
+    {
+      "entry": "fallarbor-meteor-falls",
+      "step": 0,
+      "index": 9,
+      "participant_sources": {
+        "Hiker Lucas": {
+          "source": 629,
+          "symbol": "TRAINER_LUCAS_1"
+        },
+        "Picnicker Angelina": {
+          "source": 712,
+          "symbol": "TRAINER_ANGELINA"
+        }
+      }
+    },
+    {
+      "entry": "mt-chimney-to-lavaridge",
+      "step": 3,
+      "index": 0,
+      "participant_sources": {
+        "Team Magma Grunt (east)": {
+          "source": 146,
+          "symbol": "TRAINER_GRUNT_MT_CHIMNEY_1"
+        },
+        "Team Magma Grunt (west)": {
+          "source": 579,
+          "symbol": "TRAINER_GRUNT_MT_CHIMNEY_2"
+        }
+      }
+    },
+    {
+      "entry": "mt-chimney-to-lavaridge",
+      "step": 3,
+      "index": 1,
+      "source": 597,
+      "symbol": "TRAINER_TABITHA_MT_CHIMNEY"
+    },
+    {
+      "entry": "mt-chimney-to-lavaridge",
+      "step": 3,
+      "index": 2,
+      "source": 602,
+      "symbol": "TRAINER_MAXIE_MT_CHIMNEY"
+    },
+    {
+      "entry": "mt-chimney-to-lavaridge",
+      "step": 4,
+      "index": 0,
+      "source": 632,
+      "symbol": "TRAINER_ERIC"
+    },
+    {
+      "entry": "mt-chimney-to-lavaridge",
+      "step": 4,
+      "index": 1,
+      "source": 474,
+      "symbol": "TRAINER_DIANA_1"
+    },
+    {
+      "entry": "mt-chimney-to-lavaridge",
+      "step": 4,
+      "index": 2,
+      "participant_sources": {
+        "Picnicker Autumn": {
+          "source": 217,
+          "symbol": "TRAINER_AUTUMN"
+        },
+        "Camper Julio": {
+          "source": 566,
+          "symbol": "TRAINER_JULIO"
+        }
+      }
+    },
+    {
+      "entry": "mt-chimney-to-lavaridge",
+      "step": 4,
+      "index": 3,
+      "source": 216,
+      "symbol": "TRAINER_ETHAN_1"
+    },
+    {
+      "entry": "emerald-mt-chimney-return",
+      "step": 0,
+      "index": 0,
+      "source": 126,
+      "symbol": "TRAINER_SHIRLEY"
+    },
+    {
+      "entry": "emerald-mt-chimney-return",
+      "step": 0,
+      "index": 1,
+      "source": 125,
+      "symbol": "TRAINER_SHEILA"
+    },
+    {
+      "entry": "emerald-mt-chimney-return",
+      "step": 0,
+      "index": 2,
+      "source": 313,
+      "symbol": "TRAINER_SHELBY_1"
+    },
+    {
+      "entry": "emerald-mt-chimney-return",
+      "step": 0,
+      "index": 3,
+      "participant_sources": {
+        "Hiker Sawyer": {
+          "source": 1,
+          "symbol": "TRAINER_SAWYER_1"
+        },
+        "Beauty Melissa": {
+          "source": 124,
+          "symbol": "TRAINER_MELISSA"
+        }
+      }
+    },
+    {
+      "entry": "flannery-lock",
+      "step": 0,
+      "index": 0,
+      "participant_sources": {
+        "Kindler Cole": {
+          "source": 201,
+          "symbol": "TRAINER_COLE"
+        },
+        "Cooltrainer Gerald": {
+          "source": 648,
+          "symbol": "TRAINER_GERALD"
+        }
+      }
+    },
+    {
+      "entry": "flannery-lock",
+      "step": 0,
+      "index": 1,
+      "source": 203,
+      "symbol": "TRAINER_AXLE"
+    },
+    {
+      "entry": "flannery-lock",
+      "step": 0,
+      "index": 2,
+      "source": 650,
+      "symbol": "TRAINER_DANIELLE"
+    },
+    {
+      "entry": "flannery-lock",
+      "step": 1,
+      "index": 0,
+      "source": 205,
+      "symbol": "TRAINER_KEEGAN"
+    },
+    {
+      "entry": "flannery-lock",
+      "step": 1,
+      "index": 1,
+      "participant_sources": {
+        "Kindler Jace": {
+          "source": 204,
+          "symbol": "TRAINER_JACE"
+        },
+        "Hiker Eli": {
+          "source": 501,
+          "symbol": "TRAINER_ELI"
+        }
+      }
+    },
+    {
+      "entry": "flannery-lock",
+      "step": 1,
+      "index": 2,
+      "source": 202,
+      "symbol": "TRAINER_JEFF"
+    },
+    {
+      "entry": "flannery",
+      "step": null,
+      "index": null,
+      "source": 268,
+      "symbol": "TRAINER_FLANNERY_1"
+    },
+    {
+      "entry": "emerald-trick-house-3",
+      "step": 0,
+      "index": 0,
+      "source": 215,
+      "symbol": "TRAINER_JUSTIN"
+    },
+    {
+      "entry": "emerald-trick-house-3",
+      "step": 0,
+      "index": 1,
+      "source": 473,
+      "symbol": "TRAINER_MARTHA"
+    },
+    {
+      "entry": "emerald-trick-house-3",
+      "step": 0,
+      "index": 2,
+      "source": 630,
+      "symbol": "TRAINER_ALAN"
+    },
+    {
+      "entry": "emerald-route-111-desert",
+      "step": 0,
+      "index": 0,
+      "source": 469,
+      "symbol": "TRAINER_HEIDI"
+    },
+    {
+      "entry": "emerald-route-111-desert",
+      "step": 0,
+      "index": 1,
+      "source": 212,
+      "symbol": "TRAINER_BEAU"
+    },
+    {
+      "entry": "emerald-route-111-desert",
+      "step": 0,
+      "index": 2,
+      "source": 211,
+      "symbol": "TRAINER_DREW"
+    },
+    {
+      "entry": "emerald-route-111-desert",
+      "step": 0,
+      "index": 3,
+      "source": 470,
+      "symbol": "TRAINER_BECKY"
+    },
+    {
+      "entry": "emerald-route-111-desert",
+      "step": 0,
+      "index": 4,
+      "source": 44,
+      "symbol": "TRAINER_DUSTY_1"
+    },
+    {
+      "entry": "emerald-route-111-desert",
+      "step": 0,
+      "index": 5,
+      "participant_sources": {
+        "Picnicker Celia": {
+          "source": 743,
+          "symbol": "TRAINER_CELIA"
+        },
+        "Ruin Maniac Bryan": {
+          "source": 744,
+          "symbol": "TRAINER_BRYAN"
+        }
+      }
+    },
+    {
+      "entry": "emerald-route-111-desert",
+      "step": 0,
+      "index": 6,
+      "participant_sources": {
+        "Ruin Maniac Bryan": {
+          "source": 744,
+          "symbol": "TRAINER_BRYAN"
+        },
+        "Camper Branden": {
+          "source": 745,
+          "symbol": "TRAINER_BRANDEN"
+        }
+      }
+    },
+    {
+      "entry": "norman-lock",
+      "step": 0,
+      "index": 0,
+      "source": 71,
+      "symbol": "TRAINER_RANDALL"
+    },
+    {
+      "entry": "norman-lock",
+      "step": 0,
+      "index": 1,
+      "source": 89,
+      "symbol": "TRAINER_MARY"
+    },
+    {
+      "entry": "norman-lock",
+      "step": 1,
+      "index": 0,
+      "source": 72,
+      "symbol": "TRAINER_PARKER"
+    },
+    {
+      "entry": "norman-lock",
+      "step": 1,
+      "index": 1,
+      "source": 90,
+      "symbol": "TRAINER_ALEXIA"
+    },
+    {
+      "entry": "norman-lock",
+      "step": 1,
+      "index": 2,
+      "source": 73,
+      "symbol": "TRAINER_GEORGE"
+    },
+    {
+      "entry": "norman-lock",
+      "step": 2,
+      "index": 0,
+      "source": 91,
+      "symbol": "TRAINER_JODY"
+    },
+    {
+      "entry": "norman-lock",
+      "step": 2,
+      "index": 1,
+      "source": 74,
+      "symbol": "TRAINER_BERKE"
+    },
+    {
+      "entry": "norman",
+      "step": null,
+      "index": null,
+      "source": 269,
+      "symbol": "TRAINER_NORMAN_1"
+    },
+    {
+      "entry": "emerald-trick-house-4",
+      "step": 0,
+      "index": 0,
+      "source": 428,
+      "symbol": "TRAINER_CORA"
+    },
+    {
+      "entry": "emerald-trick-house-4",
+      "step": 0,
+      "index": 1,
+      "source": 429,
+      "symbol": "TRAINER_PAULA"
+    },
+    {
+      "entry": "emerald-trick-house-4",
+      "step": 0,
+      "index": 2,
+      "source": 188,
+      "symbol": "TRAINER_YUJI"
+    },
+    {
+      "entry": "emerald-surf-route-103",
+      "step": 0,
+      "index": 0,
+      "source": 36,
+      "symbol": "TRAINER_DAISY"
+    },
+    {
+      "entry": "emerald-surf-route-103",
+      "step": 0,
+      "index": 1,
+      "source": 481,
+      "symbol": "TRAINER_AMY_AND_LIV_1"
+    },
+    {
+      "entry": "emerald-surf-route-103",
+      "step": 0,
+      "index": 2,
+      "source": 336,
+      "symbol": "TRAINER_ANDREW"
+    },
+    {
+      "entry": "emerald-surf-route-103",
+      "step": 0,
+      "index": 3,
+      "source": 293,
+      "symbol": "TRAINER_MIGUEL_1"
+    },
+    {
+      "entry": "emerald-surf-route-103",
+      "step": 0,
+      "index": 4,
+      "participant_sources": {
+        "Black Belt Rhett": {
+          "source": 703,
+          "symbol": "TRAINER_RHETT"
+        },
+        "Guitarist Marcos": {
+          "source": 702,
+          "symbol": "TRAINER_MARCOS"
+        }
+      }
+    },
+    {
+      "entry": "emerald-surf-route-103",
+      "step": 0,
+      "index": 5,
+      "participant_sources": {
+        "Swimmer F Isabelle": {
+          "source": 736,
+          "symbol": "TRAINER_ISABELLE"
+        },
+        "Swimmer M Pete": {
+          "source": 735,
+          "symbol": "TRAINER_PETE"
+        }
+      }
+    },
+    {
+      "entry": "emerald-surf-routes-105-106",
+      "step": 0,
+      "index": 0,
+      "source": 151,
+      "symbol": "TRAINER_LUIS"
+    },
+    {
+      "entry": "emerald-surf-routes-105-106",
+      "step": 0,
+      "index": 1,
+      "source": 152,
+      "symbol": "TRAINER_DOMINIK"
+    },
+    {
+      "entry": "emerald-surf-routes-105-106",
+      "step": 0,
+      "index": 2,
+      "source": 441,
+      "symbol": "TRAINER_BEVERLY"
+    },
+    {
+      "entry": "emerald-surf-routes-105-106",
+      "step": 0,
+      "index": 3,
+      "source": 442,
+      "symbol": "TRAINER_IMANI"
+    },
+    {
+      "entry": "emerald-surf-routes-105-106",
+      "step": 0,
+      "index": 4,
+      "source": 46,
+      "symbol": "TRAINER_FOSTER"
+    },
+    {
+      "entry": "emerald-surf-routes-105-106",
+      "step": 0,
+      "index": 5,
+      "participant_sources": {
+        "Bird Keeper Josue": {
+          "source": 738,
+          "symbol": "TRAINER_JOSUE"
+        },
+        "Ruin Maniac Andres": {
+          "source": 737,
+          "symbol": "TRAINER_ANDRES_1"
+        }
+      }
+    },
+    {
+      "entry": "emerald-surf-routes-105-106",
+      "step": 1,
+      "index": 0,
+      "source": 153,
+      "symbol": "TRAINER_DOUGLAS"
+    },
+    {
+      "entry": "emerald-surf-routes-105-106",
+      "step": 1,
+      "index": 1,
+      "source": 443,
+      "symbol": "TRAINER_KYLA"
+    },
+    {
+      "entry": "emerald-surf-routes-105-106",
+      "step": 1,
+      "index": 2,
+      "source": 339,
+      "symbol": "TRAINER_ELLIOT_1"
+    },
+    {
+      "entry": "emerald-surf-routes-105-106",
+      "step": 1,
+      "index": 3,
+      "source": 340,
+      "symbol": "TRAINER_NED"
+    },
+    {
+      "entry": "emerald-abandoned-ship-trainers",
+      "step": 0,
+      "index": 0,
+      "source": 66,
+      "symbol": "TRAINER_CHARLIE"
+    },
+    {
+      "entry": "emerald-abandoned-ship-trainers",
+      "step": 1,
+      "index": 0,
+      "participant_sources": {
+        "Beauty Thalia": {
+          "source": 144,
+          "symbol": "TRAINER_THALIA_1"
+        },
+        "Youngster Demetrius": {
+          "source": 375,
+          "symbol": "TRAINER_DEMETRIUS"
+        }
+      }
+    },
+    {
+      "entry": "emerald-abandoned-ship-trainers",
+      "step": 2,
+      "index": 0,
+      "source": 642,
+      "symbol": "TRAINER_KIRA_AND_DAN_1"
+    },
+    {
+      "entry": "emerald-abandoned-ship-trainers",
+      "step": 2,
+      "index": 1,
+      "participant_sources": {
+        "Ruin Maniac Garrison": {
+          "source": 547,
+          "symbol": "TRAINER_GARRISON"
+        },
+        "Tuber F Jani": {
+          "source": 418,
+          "symbol": "TRAINER_JANI"
+        }
+      }
+    },
+    {
+      "entry": "emerald-abandoned-ship-trainers",
+      "step": 3,
+      "index": 0,
+      "source": 496,
+      "symbol": "TRAINER_DUNCAN"
+    },
+    {
+      "entry": "emerald-surf-route-115",
+      "step": 0,
+      "index": 0,
+      "participant_sources": {
+        "Ninja Boy Jaiden": {
+          "source": 749,
+          "symbol": "TRAINER_JAIDEN"
+        },
+        "Expert Timothy": {
+          "source": 307,
+          "symbol": "TRAINER_TIMOTHY_1"
+        }
+      }
+    },
+    {
+      "entry": "emerald-surf-route-115",
+      "step": 0,
+      "index": 1,
+      "participant_sources": {
+        "Ninja Boy Jaiden": {
+          "source": 749,
+          "symbol": "TRAINER_JAIDEN"
+        },
+        "Triathlete Kyra": {
+          "source": 748,
+          "symbol": "TRAINER_KYRA"
+        }
+      }
+    },
+    {
+      "entry": "emerald-surf-route-115",
+      "step": 0,
+      "index": 2,
+      "participant_sources": {
+        "Expert Timothy": {
+          "source": 307,
+          "symbol": "TRAINER_TIMOTHY_1"
+        },
+        "Triathlete Kyra": {
+          "source": 748,
+          "symbol": "TRAINER_KYRA"
+        }
+      }
+    },
+    {
+      "entry": "emerald-surf-route-115",
+      "step": 0,
+      "index": 3,
+      "participant_sources": {
+        "Triathlete Kyra": {
+          "source": 748,
+          "symbol": "TRAINER_KYRA"
+        },
+        "Black Belt Koichi": {
+          "source": 182,
+          "symbol": "TRAINER_KOICHI"
+        }
+      }
+    },
+    {
+      "entry": "emerald-surf-route-115",
+      "step": 0,
+      "index": 4,
+      "participant_sources": {
+        "Battle Girl Helene": {
+          "source": 751,
+          "symbol": "TRAINER_HELENE"
+        },
+        "Psychic Alix": {
+          "source": 750,
+          "symbol": "TRAINER_ALIX"
+        }
+      }
+    },
+    {
+      "entry": "emerald-route-123-trainers",
+      "step": 0,
+      "index": 0,
+      "source": 92,
+      "symbol": "TRAINER_WENDY"
+    },
+    {
+      "entry": "emerald-route-123-trainers",
+      "step": 0,
+      "index": 1,
+      "source": 75,
+      "symbol": "TRAINER_BRAXTON"
+    },
+    {
+      "entry": "emerald-route-123-trainers",
+      "step": 0,
+      "index": 2,
+      "source": 39,
+      "symbol": "TRAINER_VIOLET"
+    },
+    {
+      "entry": "emerald-route-123-trainers",
+      "step": 0,
+      "index": 3,
+      "source": 484,
+      "symbol": "TRAINER_MIU_AND_YUKI"
+    },
+    {
+      "entry": "emerald-route-123-trainers",
+      "step": 0,
+      "index": 4,
+      "source": 238,
+      "symbol": "TRAINER_CAMERON_1"
+    },
+    {
+      "entry": "emerald-route-123-trainers",
+      "step": 0,
+      "index": 5,
+      "participant_sources": {
+        "Psychic Jacki": {
+          "source": 249,
+          "symbol": "TRAINER_JACKI_1"
+        },
+        "Expert Fredrick": {
+          "source": 29,
+          "symbol": "TRAINER_FREDRICK"
+        }
+      }
+    },
+    {
+      "entry": "emerald-route-123-trainers",
+      "step": 0,
+      "index": 6,
+      "participant_sources": {
+        "Hex Maniac Kindra": {
+          "source": 106,
+          "symbol": "TRAINER_KINDRA"
+        },
+        "Collector Ed": {
+          "source": 13,
+          "symbol": "TRAINER_ED"
+        }
+      }
+    },
+    {
+      "entry": "emerald-route-123-trainers",
+      "step": 0,
+      "index": 7,
+      "participant_sources": {
+        "Ninja Boy Jonas": {
+          "source": 504,
+          "symbol": "TRAINER_JONAS"
+        },
+        "Parasol Lady Kayley": {
+          "source": 505,
+          "symbol": "TRAINER_KAYLEY"
+        }
+      }
+    },
+    {
+      "entry": "emerald-route-123-trainers",
+      "step": 0,
+      "index": 8,
+      "participant_sources": {
+        "Guitarist Fernando": {
+          "source": 195,
+          "symbol": "TRAINER_FERNANDO_1"
+        },
+        "Bird Keeper Alberto": {
+          "source": 12,
+          "symbol": "TRAINER_ALBERTO"
+        }
+      }
+    },
+    {
+      "entry": "emerald-route-123-trainers",
+      "step": 0,
+      "index": 9,
+      "participant_sources": {
+        "Bug Catcher Davis": {
+          "source": 539,
+          "symbol": "TRAINER_DAVIS"
+        },
+        "Cooltrainer Jazmyn": {
+          "source": 503,
+          "symbol": "TRAINER_JAZMYN"
+        }
+      }
+    },
+    {
+      "entry": "emerald-surf-routes-107-109",
+      "step": 0,
+      "index": 0,
+      "source": 444,
+      "symbol": "TRAINER_DENISE"
+    },
+    {
+      "entry": "emerald-surf-routes-107-109",
+      "step": 0,
+      "index": 1,
+      "source": 155,
+      "symbol": "TRAINER_TONY_1"
+    },
+    {
+      "entry": "emerald-surf-routes-107-109",
+      "step": 0,
+      "index": 2,
+      "source": 692,
+      "symbol": "TRAINER_LISA_AND_RAY"
+    },
+    {
+      "entry": "emerald-surf-routes-107-109",
+      "step": 0,
+      "index": 3,
+      "source": 154,
+      "symbol": "TRAINER_DARRIN"
+    },
+    {
+      "entry": "emerald-surf-routes-107-109",
+      "step": 0,
+      "index": 4,
+      "participant_sources": {
+        "Swimmer F Beth": {
+          "source": 445,
+          "symbol": "TRAINER_BETH"
+        },
+        "Triathlete Camron": {
+          "source": 739,
+          "symbol": "TRAINER_CAMRON"
+        }
+      }
+    },
+    {
+      "entry": "emerald-surf-routes-107-109",
+      "step": 1,
+      "index": 0,
+      "source": 447,
+      "symbol": "TRAINER_MISSY"
+    },
+    {
+      "entry": "emerald-surf-routes-107-109",
+      "step": 1,
+      "index": 1,
+      "source": 157,
+      "symbol": "TRAINER_MATTHEW"
+    },
+    {
+      "entry": "emerald-surf-routes-107-109",
+      "step": 1,
+      "index": 2,
+      "source": 446,
+      "symbol": "TRAINER_TARA"
+    },
+    {
+      "entry": "emerald-surf-routes-107-109",
+      "step": 1,
+      "index": 3,
+      "participant_sources": {
+        "Cooltrainer Carolina": {
+          "source": 741,
+          "symbol": "TRAINER_CAROLINA"
+        },
+        "Sailor Cory": {
+          "source": 740,
+          "symbol": "TRAINER_CORY_1"
+        }
+      }
+    },
+    {
+      "entry": "emerald-surf-routes-107-109",
+      "step": 1,
+      "index": 4,
+      "source": 156,
+      "symbol": "TRAINER_JEROME"
+    },
+    {
+      "entry": "emerald-surf-routes-107-109",
+      "step": 2,
+      "index": 0,
+      "source": 58,
+      "symbol": "TRAINER_AUSTINA"
+    },
+    {
+      "entry": "emerald-surf-routes-107-109",
+      "step": 2,
+      "index": 1,
+      "source": 59,
+      "symbol": "TRAINER_GWEN"
+    },
+    {
+      "entry": "emerald-surf-routes-107-109",
+      "step": 2,
+      "index": 2,
+      "source": 158,
+      "symbol": "TRAINER_DAVID"
+    },
+    {
+      "entry": "emerald-surf-routes-107-109",
+      "step": 2,
+      "index": 3,
+      "source": 448,
+      "symbol": "TRAINER_ALICE"
+    },
+    {
+      "entry": "emerald-surf-routes-107-109",
+      "step": 2,
+      "index": 4,
+      "participant_sources": {
+        "Fisherman Carter": {
+          "source": 345,
+          "symbol": "TRAINER_CARTER"
+        },
+        "Bird Keeper Elijah": {
+          "source": 742,
+          "symbol": "TRAINER_ELIJAH"
+        }
+      }
+    },
+    {
+      "entry": "emerald-surf-routes-107-109",
+      "step": 2,
+      "index": 5,
+      "source": 680,
+      "symbol": "TRAINER_MEL_AND_PAUL"
+    },
+    {
+      "entry": "mauville-to-fortree",
+      "step": 0,
+      "index": 0,
+      "participant_sources": {
+        "Aroma Lady Rose": {
+          "source": 37,
+          "symbol": "TRAINER_ROSE_1"
+        },
+        "Youngster Deandre": {
+          "source": 715,
+          "symbol": "TRAINER_DEANDRE"
+        }
+      }
+    },
+    {
+      "entry": "mauville-to-fortree",
+      "step": 0,
+      "index": 1,
+      "source": 344,
+      "symbol": "TRAINER_WADE"
+    },
+    {
+      "entry": "mauville-to-fortree",
+      "step": 0,
+      "index": 2,
+      "source": 196,
+      "symbol": "TRAINER_DALTON_1"
+    },
+    {
+      "entry": "mauville-to-fortree",
+      "step": 0,
+      "index": 3,
+      "source": 343,
+      "symbol": "TRAINER_BARNY"
+    },
+    {
+      "entry": "mauville-to-fortree",
+      "step": 0,
+      "index": 4,
+      "source": 408,
+      "symbol": "TRAINER_CHESTER"
+    },
+    {
+      "entry": "mauville-to-fortree",
+      "step": 0,
+      "index": 5,
+      "source": 398,
+      "symbol": "TRAINER_PERRY"
+    },
+    {
+      "entry": "mauville-to-fortree",
+      "step": 1,
+      "index": 0,
+      "source": 620,
+      "symbol": "TRAINER_KENT"
+    },
+    {
+      "entry": "mauville-to-fortree",
+      "step": 1,
+      "index": 1,
+      "source": 224,
+      "symbol": "TRAINER_DONALD"
+    },
+    {
+      "entry": "mauville-to-fortree",
+      "step": 1,
+      "index": 2,
+      "source": 619,
+      "symbol": "TRAINER_GREG"
+    },
+    {
+      "entry": "mauville-to-fortree",
+      "step": 1,
+      "index": 3,
+      "source": 225,
+      "symbol": "TRAINER_TAYLOR"
+    },
+    {
+      "entry": "mauville-to-fortree",
+      "step": 1,
+      "index": 4,
+      "source": 618,
+      "symbol": "TRAINER_DOUG"
+    },
+    {
+      "entry": "mauville-to-fortree",
+      "step": 1,
+      "index": 5,
+      "source": 223,
+      "symbol": "TRAINER_BRENT"
+    },
+    {
+      "entry": "mauville-to-fortree",
+      "step": 1,
+      "index": 6,
+      "source": 693,
+      "symbol": "TRAINER_CHRIS"
+    },
+    {
+      "entry": "mauville-to-fortree",
+      "step": 1,
+      "index": 7,
+      "source": 559,
+      "symbol": "TRAINER_CATHERINE_1"
+    },
+    {
+      "entry": "mauville-to-fortree",
+      "step": 1,
+      "index": 8,
+      "source": 552,
+      "symbol": "TRAINER_JACKSON_1"
+    },
+    {
+      "entry": "mauville-to-fortree",
+      "step": 1,
+      "index": 9,
+      "participant_sources": {
+        "Parasol Lady Rachel": {
+          "source": 761,
+          "symbol": "TRAINER_RACHEL"
+        },
+        "Bird Keeper Phil": {
+          "source": 400,
+          "symbol": "TRAINER_PHIL"
+        }
+      }
+    },
+    {
+      "entry": "mauville-to-fortree",
+      "step": 1,
+      "index": 10,
+      "participant_sources": {
+        "Ninja Boy Takashi": {
+          "source": 416,
+          "symbol": "TRAINER_TAKASHI"
+        },
+        "Kindler Dayton": {
+          "source": 760,
+          "symbol": "TRAINER_DAYTON"
+        }
+      }
+    },
+    {
+      "entry": "mauville-to-fortree",
+      "step": 1,
+      "index": 11,
+      "source": 399,
+      "symbol": "TRAINER_HUGH"
+    },
+    {
+      "entry": "mauville-to-fortree",
+      "step": 2,
+      "index": 0,
+      "source": 26,
+      "symbol": "TRAINER_GRUNT_WEATHER_INST_4"
+    },
+    {
+      "entry": "mauville-to-fortree",
+      "step": 2,
+      "index": 1,
+      "source": 17,
+      "symbol": "TRAINER_GRUNT_WEATHER_INST_1"
+    },
+    {
+      "entry": "mauville-to-fortree",
+      "step": 2,
+      "index": 2,
+      "participant_sources": {
+        "Team Aqua Grunt (right)": {
+          "source": 596,
+          "symbol": "TRAINER_GRUNT_WEATHER_INST_5"
+        },
+        "Team Aqua Grunt (left)": {
+          "source": 18,
+          "symbol": "TRAINER_GRUNT_WEATHER_INST_2"
+        }
+      }
+    },
+    {
+      "entry": "mauville-to-fortree",
+      "step": 2,
+      "index": 3,
+      "source": 19,
+      "symbol": "TRAINER_GRUNT_WEATHER_INST_3"
+    },
+    {
+      "entry": "mauville-to-fortree",
+      "step": 2,
+      "index": 4,
+      "source": 32,
+      "symbol": "TRAINER_SHELLY_WEATHER_INSTITUTE"
+    },
+    {
+      "entry": "mauville-to-fortree",
+      "step": 3,
+      "index": 0,
+      "opponent_sources": {
+        "Brendan": {
+          "Mudkip": {
+            "source": 522,
+            "symbol": "TRAINER_BRENDAN_ROUTE_119_MUDKIP"
+          },
+          "Treecko": {
+            "source": 525,
+            "symbol": "TRAINER_BRENDAN_ROUTE_119_TREECKO"
+          },
+          "Torchic": {
+            "source": 528,
+            "symbol": "TRAINER_BRENDAN_ROUTE_119_TORCHIC"
+          }
+        },
+        "May": {
+          "Mudkip": {
+            "source": 531,
+            "symbol": "TRAINER_MAY_ROUTE_119_MUDKIP"
+          },
+          "Treecko": {
+            "source": 534,
+            "symbol": "TRAINER_MAY_ROUTE_119_TREECKO"
+          },
+          "Torchic": {
+            "source": 537,
+            "symbol": "TRAINER_MAY_ROUTE_119_TORCHIC"
+          }
+        }
+      }
+    },
+    {
+      "entry": "mauville-to-fortree",
+      "step": 3,
+      "index": 1,
+      "participant_sources": {
+        "Guitarist Fabian": {
+          "source": 759,
+          "symbol": "TRAINER_FABIAN"
+        },
+        "Ninja Boy Yasu": {
+          "source": 415,
+          "symbol": "TRAINER_YASU"
+        }
+      }
+    },
+    {
+      "entry": "mauville-to-fortree",
+      "step": 3,
+      "index": 2,
+      "source": 651,
+      "symbol": "TRAINER_HIDEO"
+    },
+    {
+      "entry": "fortree-route-120",
+      "step": 0,
+      "index": 0,
+      "source": 405,
+      "symbol": "TRAINER_COLIN"
+    },
+    {
+      "entry": "fortree-route-120",
+      "step": 0,
+      "index": 1,
+      "source": 435,
+      "symbol": "TRAINER_CLARISSA"
+    },
+    {
+      "entry": "fortree-route-120",
+      "step": 0,
+      "index": 2,
+      "source": 406,
+      "symbol": "TRAINER_ROBERT_1"
+    },
+    {
+      "entry": "winona-lock",
+      "step": 0,
+      "index": 0,
+      "source": 402,
+      "symbol": "TRAINER_HUMBERTO"
+    },
+    {
+      "entry": "winona-lock",
+      "step": 0,
+      "index": 1,
+      "participant_sources": {
+        "Bird Keeper Jared": {
+          "source": 401,
+          "symbol": "TRAINER_JARED"
+        },
+        "Picnicker Ashley": {
+          "source": 655,
+          "symbol": "TRAINER_ASHLEY"
+        }
+      }
+    },
+    {
+      "entry": "winona-lock",
+      "step": 0,
+      "index": 2,
+      "participant_sources": {
+        "Camper Flint": {
+          "source": 654,
+          "symbol": "TRAINER_FLINT"
+        },
+        "Bird Keeper Edwardo": {
+          "source": 404,
+          "symbol": "TRAINER_EDWARDO"
+        }
+      }
+    },
+    {
+      "entry": "winona-lock",
+      "step": 0,
+      "index": 3,
+      "source": 803,
+      "symbol": "TRAINER_DARIUS"
+    },
+    {
+      "entry": "winona",
+      "step": null,
+      "index": null,
+      "source": 270,
+      "symbol": "TRAINER_WINONA_1"
+    },
+    {
+      "entry": "fortree-to-lilycove",
+      "step": 0,
+      "index": 0,
+      "participant_sources": {
+        "Ninja Boy Riley": {
+          "source": 653,
+          "symbol": "TRAINER_RILEY"
+        },
+        "Battle Girl Callie": {
+          "source": 763,
+          "symbol": "TRAINER_CALLIE"
+        }
+      }
+    },
+    {
+      "entry": "fortree-to-lilycove",
+      "step": 0,
+      "index": 1,
+      "participant_sources": {
+        "Cooltrainer Leonel": {
+          "source": 762,
+          "symbol": "TRAINER_LEONEL"
+        },
+        "Parasol Lady Angelica": {
+          "source": 436,
+          "symbol": "TRAINER_ANGELICA"
+        }
+      }
+    },
+    {
+      "entry": "fortree-to-lilycove",
+      "step": 0,
+      "index": 2,
+      "source": 95,
+      "symbol": "TRAINER_JENNIFER"
+    },
+    {
+      "entry": "fortree-to-lilycove",
+      "step": 0,
+      "index": 3,
+      "source": 560,
+      "symbol": "TRAINER_JENNA"
+    },
+    {
+      "entry": "fortree-to-lilycove",
+      "step": 0,
+      "index": 4,
+      "source": 553,
+      "symbol": "TRAINER_LORENZO"
+    },
+    {
+      "entry": "fortree-to-lilycove",
+      "step": 0,
+      "index": 5,
+      "source": 45,
+      "symbol": "TRAINER_CHIP"
+    },
+    {
+      "entry": "fortree-to-lilycove",
+      "step": 0,
+      "index": 6,
+      "source": 652,
+      "symbol": "TRAINER_KEIGO"
+    },
+    {
+      "entry": "fortree-to-lilycove",
+      "step": 0,
+      "index": 7,
+      "source": 226,
+      "symbol": "TRAINER_JEFFREY_1"
+    },
+    {
+      "entry": "fortree-to-lilycove",
+      "step": 1,
+      "index": 0,
+      "participant_sources": {
+        "Bug Maniac Cale": {
+          "source": 764,
+          "symbol": "TRAINER_CALE"
+        },
+        "Hex Maniac Tammy": {
+          "source": 107,
+          "symbol": "TRAINER_TAMMY"
+        }
+      }
+    },
+    {
+      "entry": "fortree-to-lilycove",
+      "step": 1,
+      "index": 1,
+      "source": 127,
+      "symbol": "TRAINER_JESSICA_1"
+    },
+    {
+      "entry": "fortree-to-lilycove",
+      "step": 1,
+      "index": 2,
+      "source": 286,
+      "symbol": "TRAINER_KATE_AND_JOY"
+    },
+    {
+      "entry": "fortree-to-lilycove",
+      "step": 1,
+      "index": 3,
+      "source": 254,
+      "symbol": "TRAINER_WALTER_1"
+    },
+    {
+      "entry": "fortree-to-lilycove",
+      "step": 1,
+      "index": 4,
+      "participant_sources": {
+        "Pok\u00e9mon Breeder Pat": {
+          "source": 766,
+          "symbol": "TRAINER_PAT"
+        },
+        "Pok\u00e9mon Breeder Myles": {
+          "source": 765,
+          "symbol": "TRAINER_MYLES"
+        }
+      }
+    },
+    {
+      "entry": "fortree-to-lilycove",
+      "step": 1,
+      "index": 5,
+      "source": 300,
+      "symbol": "TRAINER_VANESSA"
+    },
+    {
+      "entry": "fortree-to-lilycove",
+      "step": 1,
+      "index": 6,
+      "participant_sources": {
+        "Cooltrainer Marcel": {
+          "source": 11,
+          "symbol": "TRAINER_MARCEL"
+        },
+        "Cooltrainer Cristin": {
+          "source": 767,
+          "symbol": "TRAINER_CRISTIN_1"
+        }
+      }
+    },
+    {
+      "entry": "emerald-lilycove-rival",
+      "step": 0,
+      "index": 0,
+      "opponent_sources": {
+        "Brendan": {
+          "Treecko": {
+            "source": 662,
+            "symbol": "TRAINER_BRENDAN_LILYCOVE_TREECKO"
+          },
+          "Torchic": {
+            "source": 663,
+            "symbol": "TRAINER_BRENDAN_LILYCOVE_TORCHIC"
+          },
+          "Mudkip": {
+            "source": 661,
+            "symbol": "TRAINER_BRENDAN_LILYCOVE_MUDKIP"
+          }
+        },
+        "May": {
+          "Treecko": {
+            "source": 665,
+            "symbol": "TRAINER_MAY_LILYCOVE_TREECKO"
+          },
+          "Torchic": {
+            "source": 666,
+            "symbol": "TRAINER_MAY_LILYCOVE_TORCHIC"
+          },
+          "Mudkip": {
+            "source": 664,
+            "symbol": "TRAINER_MAY_LILYCOVE_MUDKIP"
+          }
+        }
+      }
+    },
+    {
+      "entry": "lilycove-mt-pyre",
+      "step": 2,
+      "index": 0,
+      "source": 145,
+      "symbol": "TRAINER_MARK"
+    },
+    {
+      "entry": "lilycove-mt-pyre",
+      "step": 2,
+      "index": 1,
+      "source": 640,
+      "symbol": "TRAINER_DEZ_AND_LUKE"
+    },
+    {
+      "entry": "lilycove-mt-pyre",
+      "step": 2,
+      "index": 2,
+      "source": 31,
+      "symbol": "TRAINER_ZANDER"
+    },
+    {
+      "entry": "lilycove-mt-pyre",
+      "step": 2,
+      "index": 3,
+      "source": 35,
+      "symbol": "TRAINER_LEAH"
+    },
+    {
+      "entry": "lilycove-mt-pyre",
+      "step": 2,
+      "index": 4,
+      "participant_sources": {
+        "Pok\u00e9mon Breeder Gabrielle": {
+          "source": 9,
+          "symbol": "TRAINER_GABRIELLE_1"
+        },
+        "Psychic Kayla": {
+          "source": 247,
+          "symbol": "TRAINER_KAYLA"
+        }
+      }
+    },
+    {
+      "entry": "lilycove-mt-pyre",
+      "step": 2,
+      "index": 5,
+      "participant_sources": {
+        "Pok\u00e9mon Breeder Gabrielle": {
+          "source": 9,
+          "symbol": "TRAINER_GABRIELLE_1"
+        },
+        "Psychic William": {
+          "source": 236,
+          "symbol": "TRAINER_WILLIAM"
+        }
+      }
+    },
+    {
+      "entry": "lilycove-mt-pyre",
+      "step": 2,
+      "index": 6,
+      "source": 109,
+      "symbol": "TRAINER_TASHA"
+    },
+    {
+      "entry": "lilycove-mt-pyre",
+      "step": 2,
+      "index": 7,
+      "source": 190,
+      "symbol": "TRAINER_ATSUSHI"
+    },
+    {
+      "entry": "lilycove-mt-pyre",
+      "step": 2,
+      "index": 8,
+      "participant_sources": {
+        "Hex Maniac Valerie": {
+          "source": 108,
+          "symbol": "TRAINER_VALERIE_1"
+        },
+        "Psychic Cedric": {
+          "source": 475,
+          "symbol": "TRAINER_CEDRIC"
+        }
+      }
+    },
+    {
+      "entry": "lilycove-mt-pyre",
+      "step": 3,
+      "index": 0,
+      "source": 24,
+      "symbol": "TRAINER_GRUNT_MT_PYRE_2"
+    },
+    {
+      "entry": "lilycove-mt-pyre",
+      "step": 3,
+      "index": 1,
+      "source": 23,
+      "symbol": "TRAINER_GRUNT_MT_PYRE_1"
+    },
+    {
+      "entry": "lilycove-mt-pyre",
+      "step": 3,
+      "index": 2,
+      "participant_sources": {
+        "Team Aqua Grunt (west)": {
+          "source": 25,
+          "symbol": "TRAINER_GRUNT_MT_PYRE_3"
+        },
+        "Team Aqua Grunt (east)": {
+          "source": 569,
+          "symbol": "TRAINER_GRUNT_MT_PYRE_4"
+        }
+      }
+    },
+    {
+      "entry": "lavaridge-magma-hideout",
+      "step": 1,
+      "index": 0,
+      "source": 570,
+      "symbol": "TRAINER_GRUNT_JAGGED_PASS"
+    },
+    {
+      "entry": "lavaridge-magma-hideout",
+      "step": 2,
+      "index": 0,
+      "source": 716,
+      "symbol": "TRAINER_GRUNT_MAGMA_HIDEOUT_1"
+    },
+    {
+      "entry": "lavaridge-magma-hideout",
+      "step": 2,
+      "index": 1,
+      "source": 717,
+      "symbol": "TRAINER_GRUNT_MAGMA_HIDEOUT_2"
+    },
+    {
+      "entry": "lavaridge-magma-hideout",
+      "step": 3,
+      "index": 0,
+      "source": 718,
+      "symbol": "TRAINER_GRUNT_MAGMA_HIDEOUT_3"
+    },
+    {
+      "entry": "lavaridge-magma-hideout",
+      "step": 3,
+      "index": 1,
+      "source": 729,
+      "symbol": "TRAINER_GRUNT_MAGMA_HIDEOUT_14"
+    },
+    {
+      "entry": "lavaridge-magma-hideout",
+      "step": 3,
+      "index": 2,
+      "source": 719,
+      "symbol": "TRAINER_GRUNT_MAGMA_HIDEOUT_4"
+    },
+    {
+      "entry": "lavaridge-magma-hideout",
+      "step": 3,
+      "index": 3,
+      "source": 720,
+      "symbol": "TRAINER_GRUNT_MAGMA_HIDEOUT_5"
+    },
+    {
+      "entry": "lavaridge-magma-hideout",
+      "step": 4,
+      "index": 0,
+      "source": 721,
+      "symbol": "TRAINER_GRUNT_MAGMA_HIDEOUT_6"
+    },
+    {
+      "entry": "lavaridge-magma-hideout",
+      "step": 4,
+      "index": 1,
+      "source": 730,
+      "symbol": "TRAINER_GRUNT_MAGMA_HIDEOUT_15"
+    },
+    {
+      "entry": "lavaridge-magma-hideout",
+      "step": 4,
+      "index": 2,
+      "source": 722,
+      "symbol": "TRAINER_GRUNT_MAGMA_HIDEOUT_7"
+    },
+    {
+      "entry": "lavaridge-magma-hideout",
+      "step": 4,
+      "index": 3,
+      "source": 723,
+      "symbol": "TRAINER_GRUNT_MAGMA_HIDEOUT_8"
+    },
+    {
+      "entry": "lavaridge-magma-hideout",
+      "step": 5,
+      "index": 0,
+      "source": 724,
+      "symbol": "TRAINER_GRUNT_MAGMA_HIDEOUT_9"
+    },
+    {
+      "entry": "lavaridge-magma-hideout",
+      "step": 5,
+      "index": 1,
+      "source": 725,
+      "symbol": "TRAINER_GRUNT_MAGMA_HIDEOUT_10"
+    },
+    {
+      "entry": "lavaridge-magma-hideout",
+      "step": 5,
+      "index": 2,
+      "source": 731,
+      "symbol": "TRAINER_GRUNT_MAGMA_HIDEOUT_16"
+    },
+    {
+      "entry": "lavaridge-magma-hideout",
+      "step": 6,
+      "index": 0,
+      "source": 726,
+      "symbol": "TRAINER_GRUNT_MAGMA_HIDEOUT_11"
+    },
+    {
+      "entry": "lavaridge-magma-hideout",
+      "step": 6,
+      "index": 1,
+      "participant_sources": {
+        "Team Magma Grunt (east)": {
+          "source": 727,
+          "symbol": "TRAINER_GRUNT_MAGMA_HIDEOUT_12"
+        },
+        "Team Magma Grunt (west)": {
+          "source": 728,
+          "symbol": "TRAINER_GRUNT_MAGMA_HIDEOUT_13"
+        }
+      }
+    },
+    {
+      "entry": "lavaridge-magma-hideout",
+      "step": 6,
+      "index": 2,
+      "source": 732,
+      "symbol": "TRAINER_TABITHA_MAGMA_HIDEOUT"
+    },
+    {
+      "entry": "lavaridge-magma-hideout",
+      "step": 6,
+      "index": 3,
+      "source": 601,
+      "symbol": "TRAINER_MAXIE_MAGMA_HIDEOUT"
+    },
+    {
+      "entry": "lilycove-aqua-hideout",
+      "step": 0,
+      "index": 0,
+      "source": 2,
+      "symbol": "TRAINER_GRUNT_AQUA_HIDEOUT_1"
+    },
+    {
+      "entry": "lilycove-aqua-hideout",
+      "step": 0,
+      "index": 1,
+      "source": 27,
+      "symbol": "TRAINER_GRUNT_AQUA_HIDEOUT_5"
+    },
+    {
+      "entry": "lilycove-aqua-hideout",
+      "step": 0,
+      "index": 2,
+      "participant_sources": {
+        "Team Aqua Grunt (north)": {
+          "source": 3,
+          "symbol": "TRAINER_GRUNT_AQUA_HIDEOUT_2"
+        },
+        "Team Aqua Grunt (south)": {
+          "source": 192,
+          "symbol": "TRAINER_GRUNT_AQUA_HIDEOUT_7"
+        }
+      }
+    },
+    {
+      "entry": "lilycove-aqua-hideout",
+      "step": 0,
+      "index": 3,
+      "source": 5,
+      "symbol": "TRAINER_GRUNT_AQUA_HIDEOUT_4"
+    },
+    {
+      "entry": "lilycove-aqua-hideout",
+      "step": 0,
+      "index": 4,
+      "source": 4,
+      "symbol": "TRAINER_GRUNT_AQUA_HIDEOUT_3"
+    },
+    {
+      "entry": "lilycove-aqua-hideout",
+      "step": 0,
+      "index": 5,
+      "participant_sources": {
+        "Team Aqua Grunt (west)": {
+          "source": 28,
+          "symbol": "TRAINER_GRUNT_AQUA_HIDEOUT_6"
+        },
+        "Team Aqua Grunt (east)": {
+          "source": 193,
+          "symbol": "TRAINER_GRUNT_AQUA_HIDEOUT_8"
+        }
+      }
+    },
+    {
+      "entry": "lilycove-aqua-hideout",
+      "step": 0,
+      "index": 6,
+      "source": 30,
+      "symbol": "TRAINER_MATT"
+    },
+    {
+      "entry": "lilycove-to-mossdeep",
+      "step": 0,
+      "index": 0,
+      "participant_sources": {
+        "Swimmer F Grace": {
+          "source": 450,
+          "symbol": "TRAINER_GRACE"
+        },
+        "Swimmer M Declan": {
+          "source": 15,
+          "symbol": "TRAINER_DECLAN"
+        }
+      }
+    },
+    {
+      "entry": "lilycove-to-mossdeep",
+      "step": 0,
+      "index": 1,
+      "source": 687,
+      "symbol": "TRAINER_LILA_AND_ROY_1"
+    },
+    {
+      "entry": "lilycove-to-mossdeep",
+      "step": 0,
+      "index": 2,
+      "source": 159,
+      "symbol": "TRAINER_SPENCER"
+    },
+    {
+      "entry": "lilycove-to-mossdeep",
+      "step": 0,
+      "index": 3,
+      "source": 449,
+      "symbol": "TRAINER_JENNY_1"
+    },
+    {
+      "entry": "lilycove-to-mossdeep",
+      "step": 0,
+      "index": 4,
+      "source": 174,
+      "symbol": "TRAINER_CHAD"
+    },
+    {
+      "entry": "lilycove-to-mossdeep",
+      "step": 0,
+      "index": 5,
+      "participant_sources": {
+        "Triathlete Isabella": {
+          "source": 595,
+          "symbol": "TRAINER_ISABELLA"
+        },
+        "Swimmer M Roland": {
+          "source": 160,
+          "symbol": "TRAINER_ROLAND"
+        }
+      }
+    },
+    {
+      "entry": "emerald-route-125-trainers",
+      "step": 0,
+      "index": 0,
+      "source": 161,
+      "symbol": "TRAINER_NOLEN"
+    },
+    {
+      "entry": "emerald-route-125-trainers",
+      "step": 0,
+      "index": 1,
+      "source": 162,
+      "symbol": "TRAINER_STAN"
+    },
+    {
+      "entry": "emerald-route-125-trainers",
+      "step": 0,
+      "index": 2,
+      "source": 451,
+      "symbol": "TRAINER_TANYA"
+    },
+    {
+      "entry": "emerald-route-125-trainers",
+      "step": 0,
+      "index": 3,
+      "source": 452,
+      "symbol": "TRAINER_SHARON"
+    },
+    {
+      "entry": "emerald-route-125-trainers",
+      "step": 0,
+      "index": 4,
+      "source": 492,
+      "symbol": "TRAINER_ERNEST_1"
+    },
+    {
+      "entry": "emerald-route-125-trainers",
+      "step": 0,
+      "index": 5,
+      "source": 678,
+      "symbol": "TRAINER_KIM_AND_IRIS"
+    },
+    {
+      "entry": "emerald-route-125-trainers",
+      "step": 0,
+      "index": 6,
+      "participant_sources": {
+        "Bird Keeper Presley": {
+          "source": 403,
+          "symbol": "TRAINER_PRESLEY"
+        },
+        "Expert Auron": {
+          "source": 506,
+          "symbol": "TRAINER_AURON"
+        }
+      }
+    },
+    {
+      "entry": "tate-liza-lock",
+      "step": 0,
+      "index": 0,
+      "participant_sources": {
+        "Psychic Preston": {
+          "source": 233,
+          "symbol": "TRAINER_PRESTON"
+        },
+        "Psychic Maura": {
+          "source": 246,
+          "symbol": "TRAINER_MAURA"
+        }
+      }
+    },
+    {
+      "entry": "tate-liza-lock",
+      "step": 1,
+      "index": 0,
+      "participant_sources": {
+        "Psychic Macey": {
+          "source": 591,
+          "symbol": "TRAINER_MACEY"
+        },
+        "Gentleman Clifford": {
+          "source": 584,
+          "symbol": "TRAINER_CLIFFORD"
+        }
+      }
+    },
+    {
+      "entry": "tate-liza-lock",
+      "step": 1,
+      "index": 1,
+      "participant_sources": {
+        "Gentleman Clifford": {
+          "source": 584,
+          "symbol": "TRAINER_CLIFFORD"
+        },
+        "Hex Maniac Kathleen": {
+          "source": 583,
+          "symbol": "TRAINER_KATHLEEN"
+        }
+      }
+    },
+    {
+      "entry": "tate-liza-lock",
+      "step": 1,
+      "index": 2,
+      "participant_sources": {
+        "Hex Maniac Kathleen": {
+          "source": 583,
+          "symbol": "TRAINER_KATHLEEN"
+        },
+        "Psychic Nicholas": {
+          "source": 585,
+          "symbol": "TRAINER_NICHOLAS"
+        }
+      }
+    },
+    {
+      "entry": "tate-liza-lock",
+      "step": 2,
+      "index": 0,
+      "participant_sources": {
+        "Psychic Samantha": {
+          "source": 245,
+          "symbol": "TRAINER_SAMANTHA"
+        },
+        "Psychic Blake": {
+          "source": 235,
+          "symbol": "TRAINER_BLAKE"
+        }
+      }
+    },
+    {
+      "entry": "tate-liza-lock",
+      "step": 3,
+      "index": 0,
+      "source": 582,
+      "symbol": "TRAINER_NATE"
+    },
+    {
+      "entry": "tate-liza-lock",
+      "step": 3,
+      "index": 1,
+      "source": 234,
+      "symbol": "TRAINER_VIRGIL"
+    },
+    {
+      "entry": "tate-liza-lock",
+      "step": 3,
+      "index": 2,
+      "source": 575,
+      "symbol": "TRAINER_SYLVIA"
+    },
+    {
+      "entry": "tate-liza-lock",
+      "step": 3,
+      "index": 3,
+      "source": 244,
+      "symbol": "TRAINER_HANNAH"
+    },
+    {
+      "entry": "tate-liza-lock",
+      "step": 3,
+      "index": 4,
+      "participant_sources": {
+        "Gentleman Nate": {
+          "source": 582,
+          "symbol": "TRAINER_NATE"
+        },
+        "Psychic Virgil": {
+          "source": 234,
+          "symbol": "TRAINER_VIRGIL"
+        }
+      }
+    },
+    {
+      "entry": "tate-liza-lock",
+      "step": 3,
+      "index": 5,
+      "participant_sources": {
+        "Psychic Virgil": {
+          "source": 234,
+          "symbol": "TRAINER_VIRGIL"
+        },
+        "Hex Maniac Sylvia": {
+          "source": 575,
+          "symbol": "TRAINER_SYLVIA"
+        }
+      }
+    },
+    {
+      "entry": "tate-liza-lock",
+      "step": 3,
+      "index": 6,
+      "participant_sources": {
+        "Hex Maniac Sylvia": {
+          "source": 575,
+          "symbol": "TRAINER_SYLVIA"
+        },
+        "Psychic Hannah": {
+          "source": 244,
+          "symbol": "TRAINER_HANNAH"
+        }
+      }
+    },
+    {
+      "entry": "tate-liza",
+      "step": null,
+      "index": null,
+      "source": 271,
+      "symbol": "TRAINER_TATE_AND_LIZA_1"
+    },
+    {
+      "entry": "emerald-trick-house-6",
+      "step": 0,
+      "index": 0,
+      "source": 561,
+      "symbol": "TRAINER_SOPHIA"
+    },
+    {
+      "entry": "emerald-trick-house-6",
+      "step": 0,
+      "index": 1,
+      "source": 407,
+      "symbol": "TRAINER_BENNY"
+    },
+    {
+      "entry": "emerald-trick-house-6",
+      "step": 0,
+      "index": 2,
+      "source": 554,
+      "symbol": "TRAINER_SEBASTIAN"
+    },
+    {
+      "entry": "mossdeep-space-center-optional",
+      "step": 0,
+      "index": 0,
+      "source": 586,
+      "symbol": "TRAINER_GRUNT_SPACE_CENTER_3"
+    },
+    {
+      "entry": "mossdeep-space-center-optional",
+      "step": 0,
+      "index": 1,
+      "source": 22,
+      "symbol": "TRAINER_GRUNT_SPACE_CENTER_1"
+    },
+    {
+      "entry": "mossdeep-space-center-grunt-1",
+      "step": null,
+      "index": null,
+      "source": 587,
+      "symbol": "TRAINER_GRUNT_SPACE_CENTER_4"
+    },
+    {
+      "entry": "mossdeep-space-center-grunt-2",
+      "step": null,
+      "index": null,
+      "source": 116,
+      "symbol": "TRAINER_GRUNT_SPACE_CENTER_2"
+    },
+    {
+      "entry": "mossdeep-space-center-grunt-3",
+      "step": null,
+      "index": null,
+      "source": 588,
+      "symbol": "TRAINER_GRUNT_SPACE_CENTER_5"
+    },
+    {
+      "entry": "mossdeep-space-center-grunt-4",
+      "step": null,
+      "index": null,
+      "source": 589,
+      "symbol": "TRAINER_GRUNT_SPACE_CENTER_6"
+    },
+    {
+      "entry": "mossdeep-space-center-grunt-5",
+      "step": null,
+      "index": null,
+      "source": 590,
+      "symbol": "TRAINER_GRUNT_SPACE_CENTER_7"
+    },
+    {
+      "entry": "mossdeep-space-center",
+      "step": null,
+      "index": null,
+      "participant_sources": {
+        "Maxie": {
+          "source": 734,
+          "symbol": "TRAINER_MAXIE_MOSSDEEP"
+        },
+        "Tabitha": {
+          "source": 514,
+          "symbol": "TRAINER_TABITHA_MOSSDEEP"
+        }
+      }
+    },
+    {
+      "entry": "mossdeep-to-sootopolis",
+      "step": 0,
+      "index": 0,
+      "source": 668,
+      "symbol": "TRAINER_HENRY"
+    },
+    {
+      "entry": "mossdeep-to-sootopolis",
+      "step": 0,
+      "index": 1,
+      "source": 669,
+      "symbol": "TRAINER_ROGER"
+    },
+    {
+      "entry": "mossdeep-to-sootopolis",
+      "step": 0,
+      "index": 2,
+      "source": 667,
+      "symbol": "TRAINER_JONAH"
+    },
+    {
+      "entry": "mossdeep-to-sootopolis",
+      "step": 0,
+      "index": 3,
+      "participant_sources": {
+        "Bird Keeper Aidan": {
+          "source": 674,
+          "symbol": "TRAINER_AIDAN"
+        },
+        "Cooltrainer Athena": {
+          "source": 577,
+          "symbol": "TRAINER_ATHENA"
+        }
+      }
+    },
+    {
+      "entry": "mossdeep-to-sootopolis",
+      "step": 0,
+      "index": 4,
+      "source": 374,
+      "symbol": "TRAINER_CAMDEN"
+    },
+    {
+      "entry": "mossdeep-to-sootopolis",
+      "step": 0,
+      "index": 5,
+      "source": 672,
+      "symbol": "TRAINER_KOJI_1"
+    },
+    {
+      "entry": "mossdeep-to-sootopolis",
+      "step": 0,
+      "index": 6,
+      "source": 384,
+      "symbol": "TRAINER_DONNY"
+    },
+    {
+      "entry": "mossdeep-to-sootopolis",
+      "step": 1,
+      "index": 0,
+      "source": 671,
+      "symbol": "TRAINER_RUBEN"
+    },
+    {
+      "entry": "mossdeep-to-sootopolis",
+      "step": 1,
+      "index": 1,
+      "source": 376,
+      "symbol": "TRAINER_ISAIAH_1"
+    },
+    {
+      "entry": "mossdeep-to-sootopolis",
+      "step": 1,
+      "index": 2,
+      "source": 670,
+      "symbol": "TRAINER_ALEXA"
+    },
+    {
+      "entry": "mossdeep-to-sootopolis",
+      "step": 2,
+      "index": 0,
+      "source": 6,
+      "symbol": "TRAINER_GRUNT_SEAFLOOR_CAVERN_1"
+    },
+    {
+      "entry": "mossdeep-to-sootopolis",
+      "step": 2,
+      "index": 1,
+      "source": 7,
+      "symbol": "TRAINER_GRUNT_SEAFLOOR_CAVERN_2"
+    },
+    {
+      "entry": "mossdeep-to-sootopolis",
+      "step": 2,
+      "index": 2,
+      "participant_sources": {
+        "Team Aqua Grunt (north)": {
+          "source": 8,
+          "symbol": "TRAINER_GRUNT_SEAFLOOR_CAVERN_3"
+        },
+        "Team Aqua Grunt (south)": {
+          "source": 14,
+          "symbol": "TRAINER_GRUNT_SEAFLOOR_CAVERN_4"
+        }
+      }
+    },
+    {
+      "entry": "mossdeep-to-sootopolis",
+      "step": 2,
+      "index": 3,
+      "participant_sources": {
+        "Team Aqua Grunt": {
+          "source": 567,
+          "symbol": "TRAINER_GRUNT_SEAFLOOR_CAVERN_5"
+        },
+        "Aqua Admin Shelly": {
+          "source": 33,
+          "symbol": "TRAINER_SHELLY_SEAFLOOR_CAVERN"
+        }
+      }
+    },
+    {
+      "entry": "mossdeep-to-sootopolis",
+      "step": 2,
+      "index": 4,
+      "source": 34,
+      "symbol": "TRAINER_ARCHIE"
+    },
+    {
+      "entry": "mossdeep-to-sootopolis",
+      "step": 5,
+      "index": 0,
+      "participant_sources": {
+        "Triathlete Isobel": {
+          "source": 383,
+          "symbol": "TRAINER_ISOBEL"
+        },
+        "Swimmer M Leonardo": {
+          "source": 576,
+          "symbol": "TRAINER_LEONARDO"
+        }
+      }
+    },
+    {
+      "entry": "mossdeep-to-sootopolis",
+      "step": 5,
+      "index": 1,
+      "source": 453,
+      "symbol": "TRAINER_NIKKI"
+    },
+    {
+      "entry": "mossdeep-to-sootopolis",
+      "step": 5,
+      "index": 2,
+      "source": 164,
+      "symbol": "TRAINER_DEAN"
+    },
+    {
+      "entry": "mossdeep-to-sootopolis",
+      "step": 5,
+      "index": 3,
+      "source": 163,
+      "symbol": "TRAINER_BARRY"
+    },
+    {
+      "entry": "mossdeep-to-sootopolis",
+      "step": 5,
+      "index": 4,
+      "participant_sources": {
+        "Swimmer F Sienna": {
+          "source": 459,
+          "symbol": "TRAINER_SIENNA"
+        },
+        "Triathlete Pablo": {
+          "source": 377,
+          "symbol": "TRAINER_PABLO_1"
+        }
+      }
+    },
+    {
+      "entry": "mossdeep-to-sootopolis",
+      "step": 5,
+      "index": 5,
+      "source": 454,
+      "symbol": "TRAINER_BRENDA"
+    },
+    {
+      "entry": "sootopolis-to-pacifidlog",
+      "step": 3,
+      "index": 0,
+      "source": 675,
+      "symbol": "TRAINER_REED"
+    },
+    {
+      "entry": "sootopolis-to-pacifidlog",
+      "step": 3,
+      "index": 1,
+      "source": 378,
+      "symbol": "TRAINER_CHASE"
+    },
+    {
+      "entry": "sootopolis-to-pacifidlog",
+      "step": 3,
+      "index": 2,
+      "participant_sources": {
+        "Swimmer M Clarence": {
+          "source": 580,
+          "symbol": "TRAINER_CLARENCE"
+        },
+        "Swimmer F Tisha": {
+          "source": 676,
+          "symbol": "TRAINER_TISHA"
+        }
+      }
+    },
+    {
+      "entry": "sootopolis-to-pacifidlog",
+      "step": 3,
+      "index": 3,
+      "source": 387,
+      "symbol": "TRAINER_ALLISON"
+    },
+    {
+      "entry": "sootopolis-to-pacifidlog",
+      "step": 4,
+      "index": 0,
+      "source": 165,
+      "symbol": "TRAINER_RODNEY"
+    },
+    {
+      "entry": "sootopolis-to-pacifidlog",
+      "step": 4,
+      "index": 1,
+      "participant_sources": {
+        "Swimmer F Katie": {
+          "source": 455,
+          "symbol": "TRAINER_KATIE"
+        },
+        "Swimmer M Santiago": {
+          "source": 168,
+          "symbol": "TRAINER_SANTIAGO"
+        }
+      }
+    },
+    {
+      "entry": "sootopolis-to-pacifidlog",
+      "step": 5,
+      "index": 0,
+      "participant_sources": {
+        "Swimmer M Kevin": {
+          "source": 171,
+          "symbol": "TRAINER_KEVIN"
+        },
+        "Triathlete Talia": {
+          "source": 385,
+          "symbol": "TRAINER_TALIA"
+        }
+      }
+    },
+    {
+      "entry": "sootopolis-to-pacifidlog",
+      "step": 5,
+      "index": 1,
+      "source": 166,
+      "symbol": "TRAINER_RICHARD"
+    },
+    {
+      "entry": "sootopolis-to-pacifidlog",
+      "step": 5,
+      "index": 2,
+      "source": 457,
+      "symbol": "TRAINER_KARA"
+    },
+    {
+      "entry": "sootopolis-to-pacifidlog",
+      "step": 5,
+      "index": 3,
+      "source": 167,
+      "symbol": "TRAINER_HERMAN"
+    },
+    {
+      "entry": "sootopolis-to-pacifidlog",
+      "step": 5,
+      "index": 4,
+      "source": 456,
+      "symbol": "TRAINER_SUSIE"
+    },
+    {
+      "entry": "sootopolis-to-pacifidlog",
+      "step": 5,
+      "index": 5,
+      "source": 686,
+      "symbol": "TRAINER_RELI_AND_IAN"
+    },
+    {
+      "entry": "emerald-routes-132-134-trainers",
+      "step": 0,
+      "index": 0,
+      "source": 169,
+      "symbol": "TRAINER_GILBERT"
+    },
+    {
+      "entry": "emerald-routes-132-134-trainers",
+      "step": 0,
+      "index": 1,
+      "source": 458,
+      "symbol": "TRAINER_DANA"
+    },
+    {
+      "entry": "emerald-routes-132-134-trainers",
+      "step": 0,
+      "index": 2,
+      "source": 181,
+      "symbol": "TRAINER_KIYO"
+    },
+    {
+      "entry": "emerald-routes-132-134-trainers",
+      "step": 0,
+      "index": 3,
+      "source": 350,
+      "symbol": "TRAINER_RONALD"
+    },
+    {
+      "entry": "emerald-routes-132-134-trainers",
+      "step": 0,
+      "index": 4,
+      "participant_sources": {
+        "Expert Paxton": {
+          "source": 594,
+          "symbol": "TRAINER_PAXTON"
+        },
+        "Cooltrainer Darcy": {
+          "source": 733,
+          "symbol": "TRAINER_DARCY"
+        }
+      }
+    },
+    {
+      "entry": "emerald-routes-132-134-trainers",
+      "step": 0,
+      "index": 5,
+      "participant_sources": {
+        "Expert Makayla": {
+          "source": 758,
+          "symbol": "TRAINER_MAKAYLA"
+        },
+        "Cooltrainer Jonathan": {
+          "source": 598,
+          "symbol": "TRAINER_JONATHAN"
+        }
+      }
+    },
+    {
+      "entry": "emerald-routes-132-134-trainers",
+      "step": 1,
+      "index": 0,
+      "participant_sources": {
+        "Swimmer F Debra": {
+          "source": 460,
+          "symbol": "TRAINER_DEBRA"
+        },
+        "Swimmer M Franklin": {
+          "source": 170,
+          "symbol": "TRAINER_FRANKLIN"
+        }
+      }
+    },
+    {
+      "entry": "emerald-routes-132-134-trainers",
+      "step": 1,
+      "index": 1,
+      "source": 461,
+      "symbol": "TRAINER_LINDA"
+    },
+    {
+      "entry": "emerald-routes-132-134-trainers",
+      "step": 1,
+      "index": 2,
+      "source": 414,
+      "symbol": "TRAINER_BECK"
+    },
+    {
+      "entry": "emerald-routes-132-134-trainers",
+      "step": 1,
+      "index": 3,
+      "source": 88,
+      "symbol": "TRAINER_WARREN"
+    },
+    {
+      "entry": "emerald-routes-132-134-trainers",
+      "step": 1,
+      "index": 4,
+      "participant_sources": {
+        "Expert Conor": {
+          "source": 511,
+          "symbol": "TRAINER_CONOR"
+        },
+        "Expert Mollie": {
+          "source": 137,
+          "symbol": "TRAINER_MOLLIE"
+        }
+      }
+    },
+    {
+      "entry": "emerald-routes-132-134-trainers",
+      "step": 2,
+      "index": 0,
+      "source": 172,
+      "symbol": "TRAINER_JACK"
+    },
+    {
+      "entry": "emerald-routes-132-134-trainers",
+      "step": 2,
+      "index": 1,
+      "source": 463,
+      "symbol": "TRAINER_LAUREL"
+    },
+    {
+      "entry": "emerald-routes-132-134-trainers",
+      "step": 2,
+      "index": 2,
+      "participant_sources": {
+        "Dragon Tamer Aaron": {
+          "source": 397,
+          "symbol": "TRAINER_AARON"
+        },
+        "Cooltrainer Marley": {
+          "source": 508,
+          "symbol": "TRAINER_MARLEY"
+        }
+      }
+    },
+    {
+      "entry": "emerald-routes-132-134-trainers",
+      "step": 2,
+      "index": 3,
+      "participant_sources": {
+        "Bird Keeper Alex": {
+          "source": 413,
+          "symbol": "TRAINER_ALEX"
+        },
+        "Sailor Kelvin": {
+          "source": 507,
+          "symbol": "TRAINER_KELVIN"
+        }
+      }
+    },
+    {
+      "entry": "emerald-routes-132-134-trainers",
+      "step": 2,
+      "index": 4,
+      "participant_sources": {
+        "Black Belt Hitoshi": {
+          "source": 180,
+          "symbol": "TRAINER_HITOSHI"
+        },
+        "Battle Girl Reyna": {
+          "source": 509,
+          "symbol": "TRAINER_REYNA"
+        }
+      }
+    },
+    {
+      "entry": "emerald-routes-132-134-trainers",
+      "step": 2,
+      "index": 5,
+      "source": 510,
+      "symbol": "TRAINER_HUDSON"
+    },
+    {
+      "entry": "juan-lock",
+      "step": 0,
+      "index": 0,
+      "source": 128,
+      "symbol": "TRAINER_CONNIE"
+    },
+    {
+      "entry": "juan-lock",
+      "step": 0,
+      "index": 1,
+      "source": 613,
+      "symbol": "TRAINER_ANDREA"
+    },
+    {
+      "entry": "juan-lock",
+      "step": 0,
+      "index": 2,
+      "participant_sources": {
+        "Lady Daphne": {
+          "source": 115,
+          "symbol": "TRAINER_DAPHNE"
+        },
+        "Pokefan Annika": {
+          "source": 502,
+          "symbol": "TRAINER_ANNIKA"
+        }
+      }
+    },
+    {
+      "entry": "juan-lock",
+      "step": 0,
+      "index": 3,
+      "participant_sources": {
+        "Beauty Tiffany": {
+          "source": 131,
+          "symbol": "TRAINER_TIFFANY"
+        },
+        "Lass Crissy": {
+          "source": 614,
+          "symbol": "TRAINER_CRISSY"
+        }
+      }
+    },
+    {
+      "entry": "juan-lock",
+      "step": 0,
+      "index": 4,
+      "participant_sources": {
+        "Pokefan Bethany": {
+          "source": 301,
+          "symbol": "TRAINER_BETHANY"
+        },
+        "Beauty Olivia": {
+          "source": 130,
+          "symbol": "TRAINER_OLIVIA"
+        }
+      }
+    },
+    {
+      "entry": "juan-lock",
+      "step": 0,
+      "index": 5,
+      "participant_sources": {
+        "Lady Brianna": {
+          "source": 118,
+          "symbol": "TRAINER_BRIANNA"
+        },
+        "Beauty Bridget": {
+          "source": 129,
+          "symbol": "TRAINER_BRIDGET"
+        }
+      }
+    },
+    {
+      "entry": "juan",
+      "step": null,
+      "index": null,
+      "source": 272,
+      "symbol": "TRAINER_JUAN_1"
+    },
+    {
+      "entry": "emerald-trick-house-7",
+      "step": 0,
+      "index": 0,
+      "participant_sources": {
+        "Psychic Joshua": {
+          "source": 237,
+          "symbol": "TRAINER_JOSHUA"
+        },
+        "Hex Maniac Patricia": {
+          "source": 105,
+          "symbol": "TRAINER_PATRICIA"
+        }
+      }
+    },
+    {
+      "entry": "emerald-trick-house-7",
+      "step": 0,
+      "index": 1,
+      "participant_sources": {
+        "Psychic Alexis": {
+          "source": 248,
+          "symbol": "TRAINER_ALEXIS"
+        },
+        "Psychic Alvaro": {
+          "source": 849,
+          "symbol": "TRAINER_ALVARO"
+        }
+      }
+    },
+    {
+      "entry": "emerald-trick-house-7",
+      "step": 0,
+      "index": 2,
+      "participant_sources": {
+        "Psychic Mariela": {
+          "source": 848,
+          "symbol": "TRAINER_MARIELA"
+        },
+        "Gentleman Everett": {
+          "source": 850,
+          "symbol": "TRAINER_EVERETT"
+        }
+      }
+    },
+    {
+      "entry": "emerald-meteor-falls-waterfall",
+      "step": 0,
+      "index": 0,
+      "source": 392,
+      "symbol": "TRAINER_NICOLAS_1"
+    },
+    {
+      "entry": "emerald-meteor-falls-waterfall",
+      "step": 0,
+      "index": 1,
+      "source": 681,
+      "symbol": "TRAINER_JOHN_AND_JAY_1"
+    },
+    {
+      "entry": "sootopolis-to-ever-grande",
+      "step": 2,
+      "index": 0,
+      "source": 673,
+      "symbol": "TRAINER_WAYNE"
+    },
+    {
+      "entry": "sootopolis-to-ever-grande",
+      "step": 2,
+      "index": 1,
+      "source": 386,
+      "symbol": "TRAINER_KATELYN_1"
+    },
+    {
+      "entry": "sootopolis-to-ever-grande",
+      "step": 2,
+      "index": 2,
+      "participant_sources": {
+        "Swimmer F Carlee": {
+          "source": 464,
+          "symbol": "TRAINER_CARLEE"
+        },
+        "Swimmer M Harrison": {
+          "source": 578,
+          "symbol": "TRAINER_HARRISON"
+        }
+      }
+    },
+    {
+      "entry": "ever-grande-to-league",
+      "step": 0,
+      "index": 0,
+      "source": 519,
+      "symbol": "TRAINER_WALLY_VR_1"
+    },
+    {
+      "entry": "ever-grande-to-league",
+      "step": 0,
+      "index": 1,
+      "source": 80,
+      "symbol": "TRAINER_ALBERT"
+    },
+    {
+      "entry": "ever-grande-to-league",
+      "step": 0,
+      "index": 2,
+      "source": 96,
+      "symbol": "TRAINER_HOPE"
+    },
+    {
+      "entry": "ever-grande-to-league",
+      "step": 1,
+      "index": 0,
+      "source": 97,
+      "symbol": "TRAINER_SHANNON"
+    },
+    {
+      "entry": "ever-grande-to-league",
+      "step": 1,
+      "index": 1,
+      "source": 81,
+      "symbol": "TRAINER_SAMUEL"
+    },
+    {
+      "entry": "ever-grande-to-league",
+      "step": 2,
+      "index": 0,
+      "source": 100,
+      "symbol": "TRAINER_JULIE"
+    },
+    {
+      "entry": "ever-grande-to-league",
+      "step": 2,
+      "index": 1,
+      "source": 83,
+      "symbol": "TRAINER_OWEN"
+    },
+    {
+      "entry": "ever-grande-to-league",
+      "step": 2,
+      "index": 2,
+      "participant_sources": {
+        "Cooltrainer Dianne": {
+          "source": 417,
+          "symbol": "TRAINER_DIANNE"
+        },
+        "Cooltrainer Felix": {
+          "source": 38,
+          "symbol": "TRAINER_FELIX"
+        }
+      }
+    },
+    {
+      "entry": "ever-grande-to-league",
+      "step": 2,
+      "index": 3,
+      "source": 99,
+      "symbol": "TRAINER_CAROLINE"
+    },
+    {
+      "entry": "ever-grande-to-league",
+      "step": 2,
+      "index": 4,
+      "source": 82,
+      "symbol": "TRAINER_VITO"
+    },
+    {
+      "entry": "ever-grande-to-league",
+      "step": 3,
+      "index": 0,
+      "participant_sources": {
+        "Cooltrainer Mitchell": {
+          "source": 540,
+          "symbol": "TRAINER_MITCHELL"
+        },
+        "Cooltrainer Halle": {
+          "source": 546,
+          "symbol": "TRAINER_HALLE"
+        }
+      }
+    },
+    {
+      "entry": "ever-grande-to-league",
+      "step": 3,
+      "index": 1,
+      "source": 98,
+      "symbol": "TRAINER_MICHELLE"
+    },
+    {
+      "entry": "ever-grande-to-league",
+      "step": 4,
+      "index": 0,
+      "source": 79,
+      "symbol": "TRAINER_EDGAR"
+    },
+    {
+      "entry": "ever-grande-to-league",
+      "step": 4,
+      "index": 1,
+      "participant_sources": {
+        "Cooltrainer Katelynn": {
+          "source": 325,
+          "symbol": "TRAINER_KATELYNN"
+        },
+        "Cooltrainer Quincy": {
+          "source": 324,
+          "symbol": "TRAINER_QUINCY"
+        }
+      }
+    },
+    {
+      "entry": "sidney",
+      "step": null,
+      "index": null,
+      "source": 261,
+      "symbol": "TRAINER_SIDNEY"
+    },
+    {
+      "entry": "phoebe",
+      "step": null,
+      "index": null,
+      "source": 262,
+      "symbol": "TRAINER_PHOEBE"
+    },
+    {
+      "entry": "glacia",
+      "step": null,
+      "index": null,
+      "source": 263,
+      "symbol": "TRAINER_GLACIA"
+    },
+    {
+      "entry": "drake",
+      "step": null,
+      "index": null,
+      "source": 264,
+      "symbol": "TRAINER_DRAKE"
+    },
+    {
+      "entry": "wallace",
+      "step": null,
+      "index": null,
+      "source": 335,
+      "symbol": "TRAINER_WALLACE"
+    }
+  ]
+}

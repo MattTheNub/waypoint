@@ -170,6 +170,14 @@ impl Entry {
 	}
 
 	pub fn battle(&self, starter: Option<&str>) -> Option<BattlePlan<'_>> {
+		self.battle_with_opponent(starter, None)
+	}
+
+	pub fn battle_with_opponent(
+		&self,
+		starter: Option<&str>,
+		opponent: Option<&str>,
+	) -> Option<BattlePlan<'_>> {
 		let Detail::Battle {
 			kind,
 			location,
@@ -180,22 +188,28 @@ impl Entry {
 			bag_items,
 			sprite,
 			starter_teams,
+			opponent_teams,
 			..
 		} = &self.detail
 		else {
 			return None;
 		};
 		let variant = starter.and_then(|starter| starter_teams.get(starter));
+		let selected = opponent.and_then(|name| opponent_teams.get_key_value(name));
+		let selected_team =
+			selected.and_then(|(_, teams)| starter.and_then(|starter| teams.get(starter)));
 		Some(BattlePlan {
-			name: variant
-				.and_then(|plan| plan.name.as_deref())
+			name: selected
+				.map(|(name, _)| name.as_str())
+				.or_else(|| variant.and_then(|plan| plan.name.as_deref()))
 				.unwrap_or(&self.name),
 			kind: *kind,
 			location,
 			specialty: variant
 				.and_then(|plan| plan.specialty.as_deref())
 				.unwrap_or(specialty),
-			team: variant.map_or(team, |plan| &plan.team),
+			team: selected_team
+				.map_or_else(|| variant.map_or(team, |plan| &plan.team), Vec::as_slice),
 			participants,
 			format: *format,
 			bag_items,
@@ -260,6 +274,8 @@ pub enum Detail {
 		format: Option<BattleFormat>,
 		#[serde(default, skip_serializing_if = "Option::is_none")]
 		warning_before: Option<String>,
+		#[serde(default, skip_serializing_if = "Option::is_none")]
+		forced_heal_after: Option<String>,
 		#[serde(default, skip_serializing_if = "Vec::is_empty")]
 		bag_items: Vec<BagItem>,
 		#[serde(default, skip_serializing_if = "Option::is_none")]
@@ -268,6 +284,8 @@ pub enum Detail {
 		badge: Option<Badge>,
 		#[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
 		starter_teams: BTreeMap<String, StarterBattle>,
+		#[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+		opponent_teams: BTreeMap<String, BTreeMap<String, Vec<Opponent>>>,
 	},
 	AreaLock {
 		#[serde(flatten)]
@@ -344,7 +362,12 @@ impl BattleKind {
 pub struct Trainer {
 	pub name: String,
 	pub location: String,
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	pub availability: Option<String>,
+	#[serde(default, skip_serializing_if = "Vec::is_empty")]
 	pub team: Vec<Opponent>,
+	#[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+	pub opponent_teams: BTreeMap<String, BTreeMap<String, Vec<Opponent>>>,
 	#[serde(default, skip_serializing_if = "Vec::is_empty")]
 	pub participants: Vec<BattleParticipant>,
 	#[serde(default, skip_serializing_if = "Option::is_none")]
@@ -369,6 +392,8 @@ pub struct Trainer {
 pub struct BattleParticipant {
 	pub name: String,
 	pub slots: Vec<usize>,
+	#[serde(default, skip_serializing_if = "Vec::is_empty")]
+	pub bag_items: Vec<BagItem>,
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	pub required: Option<bool>,
 }
@@ -378,6 +403,18 @@ impl Trainer {
 		starter
 			.and_then(|starter| self.starter_teams.get(starter))
 			.unwrap_or(&self.team)
+	}
+
+	pub fn selected_team(
+		&self,
+		starter: Option<&str>,
+		opponent: Option<&str>,
+	) -> Option<&[Opponent]> {
+		if self.opponent_teams.is_empty() {
+			return Some(self.team(starter));
+		}
+		let teams = self.opponent_teams.get(opponent?)?;
+		Some(teams.get(starter?).map(Vec::as_slice)?)
 	}
 }
 
@@ -478,7 +515,18 @@ impl TrainerRoute {
 	pub fn level_range(&self, starter: Option<&str>) -> Option<(u8, u8)> {
 		let mut levels = self
 			.entries()
-			.flat_map(|(trainer, _)| trainer.team(starter))
+			.flat_map(|(trainer, _)| {
+				if trainer.opponent_teams.is_empty() {
+					trainer.team(starter).iter().collect::<Vec<_>>()
+				} else {
+					trainer
+						.opponent_teams
+						.values()
+						.flat_map(|teams| teams.values())
+						.flat_map(|team| team.iter())
+						.collect::<Vec<_>>()
+				}
+			})
 			.chain(
 				self.steps()
 					.iter()
@@ -588,6 +636,8 @@ pub struct Opponent {
 	pub level: u8,
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	pub ability: Option<String>,
+	#[serde(default, skip_serializing_if = "Vec::is_empty")]
+	pub ability_choices: Vec<String>,
 	#[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
 	pub version_abilities: BTreeMap<String, String>,
 	#[serde(default, skip_serializing_if = "Option::is_none")]
@@ -596,6 +646,10 @@ pub struct Opponent {
 	pub nature: Option<u8>,
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	pub ivs: Option<[u8; 6]>,
+	#[serde(default)]
+	pub ivs_random: bool,
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	pub evs: Option<[u8; 6]>,
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	pub aura: Option<BattleAura>,
 	#[serde(default, skip_serializing_if = "Option::is_none")]
@@ -636,6 +690,140 @@ impl Game {
 		self.calc = Some(data);
 		self.moves.extend(moves);
 		Ok(())
+	}
+
+	pub fn validate_trainer_calc_data(&self) -> Result<(), String> {
+		let mut missing = Vec::new();
+		let mut check = |battle: &str, team: &[Opponent]| {
+			for mon in team {
+				let mut fields = Vec::new();
+				if !mon.ivs_random && mon.stats.is_none_or(|stats| stats.contains(&0)) {
+					fields.push("stats");
+				}
+				if mon.nature.is_none_or(|nature| nature > 24) {
+					fields.push("nature");
+				}
+				if !mon.ivs_random && mon.ivs.is_none_or(|ivs| ivs.iter().any(|iv| *iv > 31)) {
+					fields.push("IVs");
+				}
+				if mon.ivs_random {
+					if !matches!(self.id.as_str(), "ultra-sun" | "ultra-moon")
+						|| mon.ivs.is_some()
+						|| mon.stats.is_some()
+					{
+						fields.push("invalid variable IV record");
+					}
+				}
+				if mon.ability(&self.id).is_none_or(str::is_empty) && mon.ability_choices.is_empty()
+				{
+					fields.push("ability");
+				}
+				if mon.evs.is_none() {
+					fields.push("EVs");
+				}
+				if mon.evs.is_some_and(|evs| {
+					evs.iter().any(|ev| *ev > 252)
+						|| evs.iter().map(|ev| u16::from(*ev)).sum::<u16>() > 510
+				}) {
+					fields.push("invalid EVs");
+				}
+				if mon.moves.is_empty() {
+					fields.push("moves");
+				} else if mon.moves.iter().any(|name| !self.moves.contains_key(name)) {
+					fields.push("unknown move");
+				}
+				let personal = self
+					.calc
+					.as_ref()
+					.and_then(|calc| calc.species.get(&mon.species));
+				if personal.is_none() {
+					fields.push("calculator species");
+				}
+				if let Some(personal) = personal {
+					if mon
+						.ability(&self.id)
+						.is_some_and(|ability| !personal.abilities.contains(&ability.to_owned()))
+						|| mon
+							.ability_choices
+							.iter()
+							.any(|ability| !personal.abilities.contains(ability))
+					{
+						fields.push("ability not available to species");
+					}
+				}
+				if let (Some(stats), Some(nature), Some(ivs), Some(evs), Some(personal)) =
+					(mon.stats, mon.nature, mon.ivs, mon.evs, personal)
+				{
+					let expected = crate::calculate_stats(
+						personal.stats,
+						mon.level,
+						nature,
+						ivs,
+						evs,
+						mon.species == "Shedinja",
+					);
+					if stats != expected {
+						fields.push("stats disagree with base stats, level, nature, IVs, and EVs");
+					}
+				}
+				if !fields.is_empty() {
+					missing.push(format!("{battle} / {}: {}", mon.species, fields.join(", ")));
+				}
+			}
+		};
+		for entry in self.entries() {
+			match &entry.detail {
+				Detail::Battle {
+					team,
+					starter_teams,
+					opponent_teams,
+					..
+				} => {
+					check(&entry.id, team);
+					for (starter, variant) in starter_teams {
+						check(&format!("{} ({starter})", entry.id), &variant.team);
+					}
+					for (opponent, teams) in opponent_teams {
+						for (starter, team) in teams {
+							check(&format!("{} / {} ({starter})", entry.id, opponent), team);
+						}
+					}
+				}
+				Detail::AreaLock { route, .. } | Detail::SideArea { route } => {
+					for (trainer, _) in route.entries() {
+						check(&format!("{} / {}", entry.id, trainer.name), &trainer.team);
+						for (starter, team) in &trainer.starter_teams {
+							check(
+								&format!("{} / {} ({starter})", entry.id, trainer.name),
+								team,
+							);
+						}
+						for (opponent, teams) in &trainer.opponent_teams {
+							for (starter, team) in teams {
+								check(
+									&format!(
+										"{} / {} / {} ({starter})",
+										entry.id, trainer.name, opponent
+									),
+									team,
+								);
+							}
+						}
+					}
+				}
+				Detail::Encounter { .. } => {}
+			}
+		}
+		if missing.is_empty() {
+			Ok(())
+		} else {
+			Err(format!(
+				"{} has {} trainer Pokémon with incomplete or invalid calculator data:\n{}",
+				self.id,
+				missing.len(),
+				missing.join("\n")
+			))
+		}
 	}
 	pub fn load_calc_overrides(&mut self, source: &str) -> Result<(), String> {
 		#[derive(Deserialize)]
@@ -725,8 +913,14 @@ impl Game {
 					team,
 					participants,
 					starter_teams,
+					opponent_teams,
 					..
-				} if team.is_empty()
+				} if (opponent_teams.is_empty() && team.is_empty())
+					|| (!opponent_teams.is_empty()
+						&& (!team.is_empty()
+							|| !starter_teams.is_empty()
+							|| !participants.is_empty()
+							|| !valid_opponent_teams(opponent_teams)))
 					|| !valid_team(team)
 					|| !valid_participants(participants, team.len(), None)
 					|| starter_teams
@@ -744,7 +938,8 @@ impl Game {
 				Detail::AreaLock {
 					route: TrainerRoute::Steps { steps },
 					..
-				} | Detail::SideArea {
+				}
+				| Detail::SideArea {
 					route: TrainerRoute::Steps { steps },
 				} if steps.iter().any(|step| {
 					step.name.trim().is_empty()
@@ -759,12 +954,27 @@ impl Game {
 				}
 				Detail::AreaLock { route, .. } | Detail::SideArea { route }
 					if route.entries().any(|(trainer, required)| {
-						!valid_team(&trainer.team)
-						|| !valid_participants(&trainer.participants, trainer.team.len(), Some(required))
-						|| (trainer.can_fight_singly
-							&& (!matches!(trainer.format, Some(BattleFormat::Double | BattleFormat::Multi))
-								|| trainer.participants.len() != 2
-								|| trainer.participants[0].name == trainer.participants[1].name))
+						let variant_teams = &trainer.opponent_teams;
+						let invalid_variants = !variant_teams.is_empty()
+							&& (!trainer.team.is_empty()
+								|| !trainer.starter_teams.is_empty()
+								|| !trainer.participants.is_empty()
+								|| !valid_opponent_teams(variant_teams));
+						invalid_variants
+							|| (variant_teams.is_empty() && trainer.team.is_empty())
+							|| !valid_team(&trainer.team)
+							|| !valid_participants(
+								&trainer.participants,
+								trainer.team.len(),
+								Some(required),
+							)
+							|| (trainer.can_fight_singly
+								&& (!matches!(
+									trainer.format,
+									Some(BattleFormat::Double | BattleFormat::Multi)
+								) || trainer.participants.len() != 2
+									|| trainer.participants[0].name
+										== trainer.participants[1].name))
 							|| trainer.starter_teams.values().any(|team| !valid_team(team))
 					}) =>
 				{
@@ -837,8 +1047,12 @@ impl Game {
 
 	pub fn load_learnsets(&mut self, source: &str) -> Result<(), String> {
 		let mut data: LearnsetData = toml::from_str(source).map_err(|error| error.to_string())?;
-		if let Some(name) = data.learnsets.values().flat_map(|moves| moves.keys())
-			.find(|name| !self.moves.contains_key(*name)) {
+		if let Some(name) = data
+			.learnsets
+			.values()
+			.flat_map(|moves| moves.keys())
+			.find(|name| !self.moves.contains_key(*name))
+		{
 			return Err(format!("Missing move data for {name}"));
 		}
 		data.learnsets.retain(|species, moves| {
@@ -851,7 +1065,9 @@ impl Game {
 
 	pub fn load_moves(&mut self, source: &str) -> Result<(), String> {
 		#[derive(Deserialize)]
-		struct MoveData { moves: BTreeMap<String, MoveInfo> }
+		struct MoveData {
+			moves: BTreeMap<String, MoveInfo>,
+		}
 		let data: MoveData = toml::from_str(source).map_err(|error| error.to_string())?;
 		self.moves.extend(data.moves);
 		Ok(())
@@ -876,7 +1092,11 @@ impl Game {
 		let prefix = format!("{source} (");
 		let named_section = format!("{source} —");
 		let source = source.to_owned();
-		self.encounter_tables.iter().filter(move |(location, _)| location.as_str() == source || location.starts_with(&prefix) || location.starts_with(&named_section))
+		self.encounter_tables.iter().filter(move |(location, _)| {
+			location.as_str() == source
+				|| location.starts_with(&prefix)
+				|| location.starts_with(&named_section)
+		})
 	}
 
 	pub fn learn_methods(&self, species: &str, move_name: &str) -> Option<&[String]> {
@@ -959,8 +1179,30 @@ pub fn species_key(name: &str) -> String {
 }
 
 fn valid_team(team: &[Opponent]) -> bool {
-	team.iter()
-		.all(|mon| !mon.species.trim().is_empty() && (1..=100).contains(&mon.level))
+	team.iter().all(|mon| {
+		!mon.species.trim().is_empty()
+			&& (1..=100).contains(&mon.level)
+			&& (mon.ability_choices.is_empty() || mon.ability.is_none())
+			&& mon
+				.ability_choices
+				.iter()
+				.all(|ability| !ability.trim().is_empty())
+	})
+}
+
+fn valid_opponent_teams(teams: &BTreeMap<String, BTreeMap<String, Vec<Opponent>>>) -> bool {
+	let Some(starters) = teams.values().next() else {
+		return false;
+	};
+	teams.len() >= 2
+		&& !starters.is_empty()
+		&& teams.iter().all(|(opponent, variants)| {
+			!opponent.trim().is_empty()
+				&& variants.keys().eq(starters.keys())
+				&& variants
+					.values()
+					.all(|team| !team.is_empty() && valid_team(team))
+		})
 }
 
 fn valid_participants(
@@ -976,10 +1218,16 @@ fn valid_participants(
 			&& (participants.iter().all(|person| person.required.is_none())
 				|| (participants.iter().all(|person| person.required.is_some())
 					&& required.is_none_or(|flag| {
-						participants.iter().any(|person| person.required == Some(true)) == flag
+						participants
+							.iter()
+							.any(|person| person.required == Some(true))
+							== flag
 					})))
 			&& {
-				let mut slots: Vec<usize> = participants.iter().flat_map(|person| person.slots.iter().copied()).collect();
+				let mut slots: Vec<usize> = participants
+					.iter()
+					.flat_map(|person| person.slots.iter().copied())
+					.collect();
 				slots.sort_unstable();
 				slots == (0..team_size).collect::<Vec<_>>()
 			})
