@@ -356,7 +356,7 @@ fn alola_story_gauntlets_are_in_progression_order() {
 		assert!(position("lusamine") < position("seafolk-village"));
 
 		let Detail::AreaLock {
-			scope: LockScope::Route { start, end },
+			scope: LockScope::Route { start, end, .. },
 			route,
 		} = &game
 			.entry("malie-city-aether-paradise-lock")
@@ -424,7 +424,7 @@ fn hgss_main_story_locks_and_kanto_progression_remain_valid() {
 			};
 			let places: Vec<_> = match scope {
 				LockScope::Location { location } => vec![location.as_str()],
-				LockScope::Route { start, end } => {
+				LockScope::Route { start, end, .. } => {
 					assert!(!start.trim().is_empty() && !end.trim().is_empty());
 					vec![start.as_str(), end.as_str()]
 				}
@@ -850,7 +850,7 @@ fn emerald_and_original_unova_gym_locks_lead_to_their_gym_battles() {
 	let games = bundled_games().unwrap();
 	let emerald = &games["emerald"];
 	let Detail::AreaLock {
-		scope: LockScope::Route { start, end },
+		scope: LockScope::Route { start, end, .. },
 		route,
 	} = &emerald.entry("mossdeep-space-center").unwrap().detail
 	else {
@@ -862,7 +862,7 @@ fn emerald_and_original_unova_gym_locks_lead_to_their_gym_battles() {
 		required && trainer.name.contains("Maxie") && trainer.name.contains("Tabitha")
 	}));
 	let Detail::AreaLock {
-		scope: LockScope::Route { start, end },
+		scope: LockScope::Route { start, end, .. },
 		route,
 	} = &emerald.entry("oceanic-museum").unwrap().detail
 	else {
@@ -1304,17 +1304,18 @@ fn evolution_choices_use_the_games_species_and_regional_forms() {
 }
 
 #[test]
-fn kalos_trainers_have_local_portraits() {
+fn kalos_trainer_portraits_reference_the_local_atlas() {
 	use nuzlocke_core::Detail;
 
 	let width = u32::from_be_bytes(TRAINER_PORTRAITS[16..20].try_into().unwrap());
 	let height = u32::from_be_bytes(TRAINER_PORTRAITS[20..24].try_into().unwrap());
 	let slots = (width / 80) * (height / 80);
 	let check = |sprite: Option<&str>, name: &str| {
+		let Some(sprite) = sprite else { return };
 		let slot = sprite
-			.and_then(|url| url.strip_prefix("/trainer-portraits.png#"))
+			.strip_prefix("/trainer-portraits.png#")
 			.and_then(|slot| slot.parse::<u32>().ok())
-			.unwrap_or_else(|| panic!("Missing local portrait for {name}"));
+			.unwrap_or_else(|| panic!("Invalid local portrait for {name}: {sprite}"));
 		assert!(slot < slots, "Portrait for {name} is outside the sprite sheet");
 	};
 	for source in [

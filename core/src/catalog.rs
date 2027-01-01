@@ -158,9 +158,16 @@ impl Entry {
 	pub fn label(&self) -> Cow<'_, str> {
 		match &self.detail {
 			Detail::AreaLock {
-				scope: LockScope::Route { start, end },
+				scope: LockScope::Route {
+					start,
+					alternate_start,
+					end,
+				},
 				..
-			} => Cow::Owned(format!("{start} → {end}")),
+			} => match alternate_start {
+				Some(alternate) => Cow::Owned(format!("{start} or {alternate} → {end}")),
+				None => Cow::Owned(format!("{start} → {end}")),
+			},
 			Detail::AreaLock {
 				scope: LockScope::Location { location },
 				..
@@ -307,6 +314,8 @@ pub enum LockScope {
 	},
 	Route {
 		start: String,
+		#[serde(default, skip_serializing_if = "Option::is_none")]
+		alternate_start: Option<String>,
 		#[serde(alias = "goal")]
 		end: String,
 	},
@@ -316,7 +325,17 @@ impl LockScope {
 	fn valid(&self) -> bool {
 		match self {
 			Self::Location { location } => !location.trim().is_empty(),
-			Self::Route { start, end } => !start.trim().is_empty() && !end.trim().is_empty(),
+			Self::Route {
+				start,
+				alternate_start,
+				end,
+			} => {
+				!start.trim().is_empty()
+					&& !end.trim().is_empty()
+					&& alternate_start.as_ref().is_none_or(|alternate| {
+						!alternate.trim().is_empty() && alternate.trim() != start.trim()
+					})
+			}
 		}
 	}
 }
@@ -671,6 +690,14 @@ impl Opponent {
 
 impl Game {
 	pub fn load_calc(&mut self, source: &str) -> Result<(), String> {
+		self.load_calc_with_overrides(source, None)
+	}
+
+	pub fn load_calc_with_overrides(
+		&mut self,
+		source: &str,
+		overrides: Option<&str>,
+	) -> Result<(), String> {
 		#[derive(Deserialize)]
 		struct CalcCatalog {
 			#[serde(flatten)]
@@ -678,8 +705,11 @@ impl Game {
 			#[serde(default)]
 			moves: BTreeMap<String, MoveInfo>,
 		}
-		let CalcCatalog { data, moves } =
+		let CalcCatalog { mut data, moves } =
 			toml::from_str(source).map_err(|error| error.to_string())?;
+		if let Some(overrides) = overrides {
+			Self::apply_calc_overrides(&mut data, overrides)?;
+		}
 		if self
 			.pokedex
 			.keys()
@@ -825,7 +855,7 @@ impl Game {
 			))
 		}
 	}
-	pub fn load_calc_overrides(&mut self, source: &str) -> Result<(), String> {
+	fn apply_calc_overrides(calc: &mut crate::CalcData, source: &str) -> Result<(), String> {
 		#[derive(Deserialize)]
 		struct Override {
 			stats: Option<[u8; 6]>,
@@ -834,12 +864,10 @@ impl Game {
 		#[derive(Deserialize)]
 		struct Overrides {
 			species: BTreeMap<String, Override>,
+			#[serde(default)]
+			forms: BTreeMap<String, crate::damage::Personal>,
 		}
 		let overrides: Overrides = toml::from_str(source).map_err(|error| error.to_string())?;
-		let calc = self
-			.calc
-			.as_mut()
-			.ok_or("Calculator data must be loaded first")?;
 		for (name, update) in overrides.species {
 			let personal = calc
 				.species
@@ -851,6 +879,18 @@ impl Game {
 			if let Some(abilities) = update.abilities {
 				personal.abilities = abilities;
 			}
+		}
+		for (name, form) in overrides.forms {
+			if form.form == 0
+				|| !calc
+					.species
+					.values()
+					.any(|base| base.id == form.id && base.form == 0)
+				|| calc.species.contains_key(&name)
+			{
+				return Err(format!("Invalid calculator form {name}"));
+			}
+			calc.species.insert(name, form);
 		}
 		Ok(())
 	}

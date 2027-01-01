@@ -524,7 +524,7 @@ fn lock_indicator(run: &Run, entry: &Entry) -> String {
 fn lock_heading(scope: &LockScope, route: &TrainerRoute, starter: Option<&str>) -> String {
 	let title = match scope {
 		LockScope::Location { location } => format!("<strong>{}</strong>", escape(location)),
-		LockScope::Route { start, end } => lock_path(start, end, route),
+		LockScope::Route { start, alternate_start, end } => lock_path(start, alternate_start.as_deref(), end, route),
 	};
 	let count = if route.entries().next().is_some() {
 		let required = route.required_trainer_count();
@@ -541,13 +541,18 @@ fn lock_heading(scope: &LockScope, route: &TrainerRoute, starter: Option<&str>) 
 	format!(r#"<span class="lock-heading">{title}<small>Area Lock{count}{levels}</small></span>"#)
 }
 
-fn lock_path(start: &str, end: &str, route: &TrainerRoute) -> String {
+fn lock_path(start: &str, alternate_start: Option<&str>, end: &str, route: &TrainerRoute) -> String {
 	let endpoint = |name: &str| escape(&name.replace(" Pokémon Center", ""));
 	let arrow = r#"<span class="lock-arrow" aria-hidden="true">→</span>"#;
+	let (start_label, start_title) = alternate_start.map_or_else(
+		|| (endpoint(start), escape(start)),
+		|alternate| (
+			format!("{} or {}", endpoint(start), endpoint(alternate)),
+			escape(&format!("{start} or {alternate}")),
+		),
+	);
 	let mut html = format!(
-		r#"<span class="lock-path"><strong title="{}">{}</strong>"#,
-		escape(start),
-		endpoint(start)
+		r#"<span class="lock-path"><strong title="{start_title}">{start_label}</strong>"#
 	);
 	let stops = route.stops();
 	let mut at_start = true;
@@ -1962,8 +1967,12 @@ fn route_itinerary(
 			escape(name)
 		)
 	};
-	if let Some(LockScope::Route { start, .. }) = scope {
-		html.push_str(&endpoint(start));
+	if let Some(LockScope::Route { start, alternate_start, .. }) = scope {
+		if let Some(alternate) = alternate_start {
+			html.push_str(&endpoint(&format!("{start} or {alternate}")));
+		} else {
+			html.push_str(&endpoint(start));
+		}
 	}
 	for parts in route.stops().chunk_by(RouteStop::same_waypoint) {
 		let stop = &parts[0];

@@ -485,6 +485,7 @@ assert.match(draftTracker.modal, /<strong>Mudkip<\/strong>/);
 assert.match(draftTracker.modal, /name="player_move0"[^>]*value="Tackle"/);
 draftTracker.event("close");
 const fastGame = structuredClone(game);
+fastGame.stages[0].entries.find(entry => entry.id === "woods").alternate_start = "Oldale Pokémon Center";
 fastGame.calc.species.Nosepass.stats[5] = 150;
 fastGame.stages[0].entries.find(entry => entry.id === "roxanne").team[0].moves = ["Rock Tomb", "Take Down"];
 const fastTracker = boot("/");
@@ -492,6 +493,8 @@ fastTracker.reply("/api/runs", [{id: 1, game_id: run.game_id}]);
 fastTracker.reply("/api/games", [{id: game.id, name: game.name}]);
 fastTracker.reply("/api/runs/1", {id: 1, run, summary});
 fastTracker.reply("/api/games/emerald", fastGame);
+assert.match(fastTracker.html, /<strong title="Petalburg or Oldale Pokémon Center">Petalburg or Oldale<\/strong>/);
+assert.match(fastTracker.html, /class="lock-stop endpoint"><span class="lock-waypoint">Petalburg or Oldale Pokémon Center<\/span>/);
 fastTracker.event("calc", "roxanne");
 assert.match(fastTracker.modal, /id="calc-attack-1-1" value="enemy:1" checked[^>]*>Take Down/);
 fastTracker.event("calc_update", "attack", {player: "dex:Mudkip", enemy: "team:0", attack: "player:0",

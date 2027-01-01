@@ -594,7 +594,7 @@ impl Calculator {
 		let enemies: Vec<_> = opponents
 			.iter()
 			.filter_map(|opponent| {
-				if let Some(evs) = opponent.evs {
+				if opponent.evs.is_some() || matches!(game.id.as_str(), "x" | "y") {
 					let missing = |field: &str| -> ! {
 						panic!("Missing {field} for {title} / {} in {}", opponent.species, game.id)
 					};
@@ -608,7 +608,7 @@ impl Calculator {
 					set.moves.clone_from(&opponent.moves);
 					set.nature = opponent.nature.unwrap_or_else(|| missing("nature"));
 					set.ivs = opponent.ivs.unwrap_or_else(|| missing("IVs"));
-					set.evs = evs;
+					set.evs = opponent.evs.unwrap_or_else(|| missing("EVs"));
 					set.stats = opponent.stats.unwrap_or_else(|| missing("stats"));
 					set.current_hp = set.stats[0];
 					set.source = "Trainer preset".into();

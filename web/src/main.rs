@@ -536,8 +536,10 @@ fn bundled_games() -> Result<BTreeMap<String, Game>, String> {
 				}
 				"x" | "y" => {
 					let moves = std::mem::take(&mut game.moves);
-					game.load_calc(include_str!("../../data/calc/usum.toml"))?;
-					game.load_calc_overrides(include_str!("../../data/calc/xy-overrides.toml"))?;
+					game.load_calc_with_overrides(
+						include_str!("../../data/calc/usum.toml"),
+						Some(include_str!("../../data/calc/xy-overrides.toml")),
+					)?;
 					game.moves.extend(moves);
 					if let Some(calc) = &mut game.calc {
 						let gen6_moves: std::collections::HashSet<&str> = calc
@@ -607,7 +609,7 @@ fn bundled_games() -> Result<BTreeMap<String, Game>, String> {
 			if let Some(encounters) = encounters {
 				game.load_encounter_tables(encounters)?;
 			}
-			if matches!(game.id.as_str(), "emerald" | "platinum" | "heartgold" | "soulsilver") {
+			if matches!(game.id.as_str(), "emerald" | "platinum" | "heartgold" | "soulsilver" | "x" | "y") {
 				game.validate_trainer_calc_data()?;
 			}
 			Ok((game.id.clone(), game))

@@ -1,5 +1,32 @@
 # X/Y Generation VI personal data corrections relative to the USUM catalog.
 # Source: Pokémon Showdown Pokédex and Generation VI modifiers.
+
+[forms."Gardevoir (Mega)"]
+id = 282
+form = 1
+stats = [68, 85, 65, 165, 135, 100]
+growth = "slow"
+abilities = ["Pixilate"]
+types = ["Psychic", "Fairy"]
+weight_hg = 484
+
+[forms."Gyarados (Mega)"]
+id = 130
+form = 1
+stats = [95, 155, 109, 70, 130, 81]
+growth = "slow"
+abilities = ["Mold Breaker"]
+types = ["Water", "Dark"]
+weight_hg = 3050
+
+[forms."Lucario (Mega)"]
+id = 448
+form = 1
+stats = [70, 145, 88, 140, 70, 112]
+growth = "medium_slow"
+abilities = ["Adaptability"]
+types = ["Fighting", "Steel"]
+weight_hg = 575
 [species."Arbok"]
 stats = [60, 85, 69, 65, 79, 80]
 
