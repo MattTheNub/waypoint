@@ -548,8 +548,8 @@ impl App {
 			return;
 		};
 		let starter = snapshot.run.starter(game);
-		let (name, opponents, doubles) = if value.is_empty() {
-			(game.name.as_str(), &[][..], false)
+		let (name, opponents, format) = if value.is_empty() {
+			(game.name.as_str(), &[][..], None)
 		} else if let Some(plan) = battle_target(
 			game,
 			value,
@@ -576,7 +576,7 @@ impl App {
 				name,
 				opponents,
 				starter,
-				doubles,
+				format,
 				snapshot.summary.level_cap.unwrap_or(50),
 				self.calc_level_override,
 				imported,

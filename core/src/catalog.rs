@@ -256,6 +256,8 @@ pub struct Badge {
 pub enum BattleFormat {
 	Double,
 	Multi,
+	Triple,
+	Rotation,
 }
 
 #[derive(Debug, Serialize, Deserialize)]

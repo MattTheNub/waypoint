@@ -395,6 +395,27 @@ directCalc.reply("/api/runs/1", {id: 1, run: draftRun, summary});
 directCalc.reply("/api/games/emerald", draftGame);
 assert.match(directCalc.modal, /Damage calculator/);
 assert.match(directCalc.modal, /name="battle" value="doubles" checked/);
+for (const format of ["triple", "rotation"]) {
+  const formatGame = structuredClone(draftGame);
+  formatGame.generation = 5;
+  const battle = formatGame.stages[0].entries.find(entry => entry.id === "roxanne");
+  battle.format = format;
+  Object.assign(battle.team[0], {
+    ability_choices: ["Sturdy", "Magnet Pull"],
+    nature: 0,
+    ivs: [0, 0, 0, 0, 0, 0],
+    evs: [0, 0, 0, 0, 0, 0],
+    stats: [34, 18, 45, 18, 32, 14],
+  });
+  const formatCalc = boot("/?run=1&calc=roxanne");
+  formatCalc.reply("/api/runs", [{id: 1, game_id: draftRun.game_id}]);
+  formatCalc.reply("/api/games", [{id: formatGame.id, name: formatGame.name}]);
+  formatCalc.reply("/api/runs/1", {id: 1, run: draftRun, summary});
+  formatCalc.reply("/api/games/emerald", formatGame);
+  assert.match(formatCalc.modal, new RegExp(`name="battle" value="${format}" checked`));
+  assert.match(formatCalc.modal, /name="enemy_ability"><option value="" selected>Choose ability<\/option><option value="Sturdy">/);
+  assert.match(formatCalc.modal, /Choose the trainer’s ability before calculating damage/);
+}
 assert.match(draftTracker.html, /data-command="calc" data-value="">Damage calc<\/button>/);
 draftTracker.event("calc", "");
 assert.match(draftTracker.modal, /Your Pokémon/);

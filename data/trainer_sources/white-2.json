@@ -1,0 +1,2298 @@
+{
+  "game": "white-2",
+  "source_rom": "white-2",
+  "trainer_event_maps": [
+    "abundant_shrine",
+    "castelia_sewers",
+    "celestial_tower_3",
+    "celestial_tower_4",
+    "celestial_tower_5",
+    "chargestone_cave_2",
+    "chargestone_cave_3",
+    "chargestone_cave_4",
+    "desert_resort_2",
+    "floccesy_ranch_2",
+    "lostlorn_forest",
+    "mistralton_cave",
+    "mistralton_cave_2",
+    "relic_castle",
+    "relic_castle_2",
+    "relic_passage",
+    "relic_passage_2",
+    "relic_passage_3",
+    "route_11",
+    "route_12",
+    "route_13",
+    "route_14",
+    "route_16",
+    "route_20",
+    "route_21",
+    "route_22",
+    "route_23",
+    "route_4_16",
+    "route_5",
+    "route_6",
+    "route_7",
+    "route_9",
+    "seaside_cave",
+    "seaside_cave_2",
+    "strange_house_8",
+    "strange_house_9",
+    "undella_bay",
+    "victory_road_17",
+    "victory_road_18",
+    "victory_road_19",
+    "victory_road_20",
+    "victory_road_22",
+    "victory_road_23",
+    "victory_road_24",
+    "victory_road_25",
+    "village_bridge",
+    "virbank_complex_2"
+  ],
+  "entries": [
+    {
+      "entry": "hugh",
+      "step": null,
+      "index": null,
+      "source": 161,
+      "starter_sources": {
+        "Tepig": 162,
+        "Oshawott": 163,
+        "Snivy": 161
+      }
+    },
+    {
+      "entry": "floccesy-town-to-floccesy-town-route-20",
+      "step": 0,
+      "index": 0,
+      "source": 164
+    },
+    {
+      "entry": "floccesy-town-to-floccesy-town-route-20",
+      "step": 0,
+      "index": 1,
+      "source": 165
+    },
+    {
+      "entry": "floccesy-town-to-floccesy-town-route-20",
+      "step": 0,
+      "index": 2,
+      "source": 392
+    },
+    {
+      "entry": "floccesy-town-to-floccesy-town-route-20",
+      "step": 1,
+      "index": 0,
+      "source": 166,
+      "starter_sources": {
+        "Tepig": 167,
+        "Oshawott": 168,
+        "Snivy": 166
+      }
+    },
+    {
+      "entry": "floccesy-town-to-floccesy-town-route-20",
+      "step": 1,
+      "index": 1,
+      "source": 181
+    },
+    {
+      "entry": "floccesy-town-to-floccesy-town-route-20",
+      "step": 1,
+      "index": 2,
+      "source": 182
+    },
+    {
+      "entry": "floccesy-town-to-floccesy-town-route-20",
+      "step": 1,
+      "index": 3,
+      "source": 180
+    },
+    {
+      "entry": "hugh-2",
+      "step": null,
+      "index": null,
+      "source": 166,
+      "starter_sources": {
+        "Tepig": 167,
+        "Oshawott": 168,
+        "Snivy": 166
+      }
+    },
+    {
+      "entry": "alder-house-battle-1",
+      "step": null,
+      "index": null,
+      "source": 169,
+      "starter_sources": {
+        "Snivy": 169,
+        "Tepig": 747,
+        "Oshawott": 749
+      }
+    },
+    {
+      "entry": "alder-house-battle-2",
+      "step": null,
+      "index": null,
+      "source": 170,
+      "starter_sources": {
+        "Snivy": 170,
+        "Tepig": 748,
+        "Oshawott": 750
+      }
+    },
+    {
+      "entry": "cheren-lock",
+      "step": 0,
+      "index": 0,
+      "source": 171
+    },
+    {
+      "entry": "cheren-lock",
+      "step": 0,
+      "index": 1,
+      "source": 172
+    },
+    {
+      "entry": "cheren",
+      "step": null,
+      "index": null,
+      "source": 156
+    },
+    {
+      "entry": "floccesy-town-to-virbank-city-route-20",
+      "step": 0,
+      "index": 0,
+      "source": 206
+    },
+    {
+      "entry": "floccesy-town-to-virbank-city-route-20",
+      "step": 0,
+      "index": 1,
+      "source": 173
+    },
+    {
+      "entry": "floccesy-town-to-virbank-city-route-20",
+      "step": 0,
+      "index": 2,
+      "source": 174
+    },
+    {
+      "entry": "floccesy-town-to-virbank-city-route-20",
+      "step": 0,
+      "index": 3,
+      "source": 176
+    },
+    {
+      "entry": "floccesy-town-to-virbank-city-route-20",
+      "step": 0,
+      "index": 4,
+      "source": 175
+    },
+    {
+      "entry": "virbank-complex-trainers",
+      "step": 0,
+      "index": 0,
+      "source": 745
+    },
+    {
+      "entry": "virbank-complex-trainers",
+      "step": 0,
+      "index": 1,
+      "source": 204
+    },
+    {
+      "entry": "virbank-complex-trainers",
+      "step": 0,
+      "index": 2,
+      "source": 746
+    },
+    {
+      "entry": "virbank-complex-trainers",
+      "step": 0,
+      "index": 3,
+      "source": 205
+    },
+    {
+      "entry": "virbank-complex-trainers",
+      "step": 0,
+      "index": 4,
+      "source": 203
+    },
+    {
+      "entry": "virbank-complex-trainers",
+      "step": 0,
+      "index": 5,
+      "source": 738
+    },
+    {
+      "entry": "roxie-lock",
+      "step": 0,
+      "index": 0,
+      "source": 178
+    },
+    {
+      "entry": "roxie-lock",
+      "step": 0,
+      "index": 1,
+      "source": 179
+    },
+    {
+      "entry": "roxie",
+      "step": null,
+      "index": null,
+      "source": 157
+    },
+    {
+      "entry": "virbank-plasma-city",
+      "step": null,
+      "index": null,
+      "source": 690
+    },
+    {
+      "entry": "virbank-plasma-route-20",
+      "step": 0,
+      "index": 0,
+      "source": 763
+    },
+    {
+      "entry": "castelia-city-to-castelia-city-castelia-sewers",
+      "step": 0,
+      "index": 7,
+      "source": [
+        342,
+        356
+      ]
+    },
+    {
+      "entry": "castelia-city-to-castelia-city-castelia-sewers",
+      "step": 0,
+      "index": 0,
+      "source": 679
+    },
+    {
+      "entry": "castelia-city-to-castelia-city-castelia-sewers",
+      "step": 0,
+      "index": 1,
+      "source": 461
+    },
+    {
+      "entry": "castelia-city-to-castelia-city-castelia-sewers",
+      "step": 0,
+      "index": 2,
+      "source": 465
+    },
+    {
+      "entry": "castelia-city-to-castelia-city-castelia-sewers",
+      "step": 0,
+      "index": 3,
+      "source": 464
+    },
+    {
+      "entry": "castelia-city-to-castelia-city-castelia-sewers",
+      "step": 0,
+      "index": 4,
+      "source": 466
+    },
+    {
+      "entry": "castelia-city-to-castelia-city-castelia-sewers",
+      "step": 0,
+      "index": 5,
+      "source": 463
+    },
+    {
+      "entry": "castelia-city-to-castelia-city-castelia-sewers",
+      "step": 0,
+      "index": 6,
+      "source": 462
+    },
+    {
+      "entry": "burgh-lock",
+      "step": 0,
+      "index": 0,
+      "source": 734
+    },
+    {
+      "entry": "burgh-lock",
+      "step": 0,
+      "index": 1,
+      "source": 735
+    },
+    {
+      "entry": "burgh-lock",
+      "step": 0,
+      "index": 2,
+      "source": 736
+    },
+    {
+      "entry": "burgh-lock",
+      "step": 0,
+      "index": 3,
+      "source": 737
+    },
+    {
+      "entry": "burgh",
+      "step": null,
+      "index": null,
+      "source": 154
+    },
+    {
+      "entry": "relic-passage-trainers",
+      "step": 0,
+      "index": 0,
+      "source": 567
+    },
+    {
+      "entry": "relic-passage-trainers",
+      "step": 0,
+      "index": 1,
+      "source": 568
+    },
+    {
+      "entry": "relic-passage-trainers",
+      "step": 0,
+      "index": 2,
+      "source": 563
+    },
+    {
+      "entry": "relic-passage-trainers",
+      "step": 0,
+      "index": 3,
+      "source": 566
+    },
+    {
+      "entry": "relic-passage-trainers",
+      "step": 0,
+      "index": 4,
+      "source": 562
+    },
+    {
+      "entry": "relic-passage-trainers",
+      "step": 0,
+      "index": 5,
+      "source": 564
+    },
+    {
+      "entry": "relic-passage-trainers",
+      "step": 0,
+      "index": 6,
+      "source": 561
+    },
+    {
+      "entry": "relic-passage-trainers",
+      "step": 0,
+      "index": 7,
+      "source": 569
+    },
+    {
+      "entry": "relic-passage-trainers",
+      "step": 0,
+      "index": 8,
+      "source": 565
+    },
+    {
+      "entry": "relic-passage-trainers",
+      "step": 0,
+      "index": 9,
+      "source": 570
+    },
+    {
+      "entry": "castelia-to-nimbasa",
+      "step": 0,
+      "index": 0,
+      "source": 296
+    },
+    {
+      "entry": "castelia-to-nimbasa",
+      "step": 0,
+      "index": 1,
+      "source": 211
+    },
+    {
+      "entry": "castelia-to-nimbasa",
+      "step": 0,
+      "index": 2,
+      "source": 210
+    },
+    {
+      "entry": "castelia-to-nimbasa",
+      "step": 0,
+      "index": 3,
+      "source": 358
+    },
+    {
+      "entry": "castelia-to-nimbasa",
+      "step": 0,
+      "index": 4,
+      "source": 213
+    },
+    {
+      "entry": "castelia-to-nimbasa",
+      "step": 0,
+      "index": 5,
+      "source": 226
+    },
+    {
+      "entry": "castelia-to-nimbasa",
+      "step": 0,
+      "index": 6,
+      "source": 221
+    },
+    {
+      "entry": "castelia-to-nimbasa",
+      "step": 0,
+      "index": 7,
+      "source": 147
+    },
+    {
+      "entry": "castelia-to-nimbasa",
+      "step": 0,
+      "index": 8,
+      "source": 223
+    },
+    {
+      "entry": "castelia-to-nimbasa",
+      "step": 0,
+      "index": 9,
+      "source": 225
+    },
+    {
+      "entry": "castelia-to-nimbasa",
+      "step": 0,
+      "index": 10,
+      "source": 224
+    },
+    {
+      "entry": "castelia-to-nimbasa",
+      "step": 0,
+      "index": 11,
+      "source": 222
+    },
+    {
+      "entry": "colress",
+      "step": null,
+      "index": null,
+      "source": 358
+    },
+    {
+      "entry": "desert-resort-trainers",
+      "step": 0,
+      "index": 0,
+      "source": 670
+    },
+    {
+      "entry": "desert-resort-trainers",
+      "step": 0,
+      "index": 1,
+      "source": 666
+    },
+    {
+      "entry": "desert-resort-trainers",
+      "step": 0,
+      "index": 2,
+      "source": 663
+    },
+    {
+      "entry": "desert-resort-trainers",
+      "step": 0,
+      "index": 3,
+      "source": 664
+    },
+    {
+      "entry": "desert-resort-trainers",
+      "step": 0,
+      "index": 4,
+      "source": 662
+    },
+    {
+      "entry": "desert-resort-trainers",
+      "step": 0,
+      "index": 5,
+      "source": 669
+    },
+    {
+      "entry": "desert-resort-trainers",
+      "step": 0,
+      "index": 6,
+      "source": 668
+    },
+    {
+      "entry": "desert-resort-trainers",
+      "step": 0,
+      "index": 7,
+      "source": 667
+    },
+    {
+      "entry": "desert-resort-trainers",
+      "step": 0,
+      "index": 8,
+      "source": 665
+    },
+    {
+      "entry": "relic-castle-trainers",
+      "step": 0,
+      "index": 0,
+      "source": 511
+    },
+    {
+      "entry": "relic-castle-trainers",
+      "step": 0,
+      "index": 1,
+      "source": 510
+    },
+    {
+      "entry": "relic-castle-trainers",
+      "step": 0,
+      "index": 2,
+      "source": 512
+    },
+    {
+      "entry": "shining-roller-coaster-rolan",
+      "step": null,
+      "index": null,
+      "source": 621
+    },
+    {
+      "entry": "shining-roller-coaster-colette",
+      "step": null,
+      "index": null,
+      "source": 148
+    },
+    {
+      "entry": "elesa-lock",
+      "step": 0,
+      "index": 0,
+      "source": 207
+    },
+    {
+      "entry": "elesa-lock",
+      "step": 0,
+      "index": 1,
+      "source": 208
+    },
+    {
+      "entry": "elesa-lock",
+      "step": 0,
+      "index": 2,
+      "source": 209
+    },
+    {
+      "entry": "elesa",
+      "step": null,
+      "index": null,
+      "source": 153
+    },
+    {
+      "entry": "route-16-trainers",
+      "step": 0,
+      "index": 0,
+      "source": 262
+    },
+    {
+      "entry": "route-16-trainers",
+      "step": 0,
+      "index": 1,
+      "source": 260
+    },
+    {
+      "entry": "route-16-trainers",
+      "step": 0,
+      "index": 2,
+      "source": 258
+    },
+    {
+      "entry": "route-16-trainers",
+      "step": 0,
+      "index": 3,
+      "source": 257
+    },
+    {
+      "entry": "route-16-trainers",
+      "step": 0,
+      "index": 4,
+      "source": 261
+    },
+    {
+      "entry": "route-16-trainers",
+      "step": 0,
+      "index": 5,
+      "source": 259
+    },
+    {
+      "entry": "lostlorn-forest-trainers",
+      "step": 0,
+      "index": 0,
+      "source": 299
+    },
+    {
+      "entry": "lostlorn-forest-trainers",
+      "step": 0,
+      "index": 1,
+      "source": 297
+    },
+    {
+      "entry": "lostlorn-forest-trainers",
+      "step": 0,
+      "index": 2,
+      "source": 298
+    },
+    {
+      "entry": "nimbasa-plasma-grunt-1",
+      "step": null,
+      "index": null,
+      "source": 359
+    },
+    {
+      "entry": "nimbasa-plasma-grunt-2",
+      "step": null,
+      "index": null,
+      "source": 751
+    },
+    {
+      "entry": "nimbasa-to-driftveil",
+      "step": 0,
+      "index": 0,
+      "source": 253
+    },
+    {
+      "entry": "nimbasa-to-driftveil",
+      "step": 0,
+      "index": 1,
+      "source": 254
+    },
+    {
+      "entry": "nimbasa-to-driftveil",
+      "step": 0,
+      "index": 2,
+      "source": 293
+    },
+    {
+      "entry": "nimbasa-to-driftveil",
+      "step": 0,
+      "index": 3,
+      "source": 255
+    },
+    {
+      "entry": "nimbasa-to-driftveil",
+      "step": 0,
+      "index": 4,
+      "source": 252
+    },
+    {
+      "entry": "nimbasa-to-driftveil",
+      "step": 0,
+      "index": 5,
+      "source": 256
+    },
+    {
+      "entry": "driftveil-rood",
+      "step": null,
+      "index": null,
+      "source": 346
+    },
+    {
+      "entry": "clay-lock",
+      "step": 0,
+      "index": 0,
+      "source": 324
+    },
+    {
+      "entry": "clay-lock",
+      "step": 0,
+      "index": 1,
+      "source": 323
+    },
+    {
+      "entry": "clay-lock",
+      "step": 0,
+      "index": 2,
+      "source": 322
+    },
+    {
+      "entry": "clay-lock",
+      "step": 0,
+      "index": 3,
+      "source": 325
+    },
+    {
+      "entry": "clay-lock",
+      "step": 0,
+      "index": 4,
+      "source": 320
+    },
+    {
+      "entry": "clay-lock",
+      "step": 0,
+      "index": 5,
+      "source": 321
+    },
+    {
+      "entry": "clay-lock",
+      "step": 0,
+      "index": 6,
+      "source": 319
+    },
+    {
+      "entry": "clay",
+      "step": null,
+      "index": null,
+      "source": 158
+    },
+    {
+      "entry": "driftveil-city-plasma-frigate-lock",
+      "step": 0,
+      "index": 0,
+      "source": 372
+    },
+    {
+      "entry": "driftveil-city-plasma-frigate-lock",
+      "step": 0,
+      "index": 1,
+      "source": 373
+    },
+    {
+      "entry": "driftveil-city-plasma-frigate-lock",
+      "step": 0,
+      "index": 2,
+      "source": [
+        374,
+        375
+      ]
+    },
+    {
+      "entry": "driftveil-city-plasma-frigate-lock",
+      "step": 0,
+      "index": 3,
+      "source": [
+        376,
+        377
+      ]
+    },
+    {
+      "entry": "driftveil-to-mistralton",
+      "step": 0,
+      "index": 0,
+      "source": 752
+    },
+    {
+      "entry": "driftveil-to-mistralton",
+      "step": 0,
+      "index": 1,
+      "source": 267
+    },
+    {
+      "entry": "driftveil-to-mistralton",
+      "step": 0,
+      "index": 2,
+      "source": 266
+    },
+    {
+      "entry": "driftveil-to-mistralton",
+      "step": 0,
+      "index": 3,
+      "source": 263
+    },
+    {
+      "entry": "driftveil-to-mistralton",
+      "step": 0,
+      "index": 4,
+      "source": 264
+    },
+    {
+      "entry": "driftveil-to-mistralton",
+      "step": 0,
+      "index": 5,
+      "source": 265
+    },
+    {
+      "entry": "driftveil-to-mistralton",
+      "step": 0,
+      "index": 6,
+      "source": 268
+    },
+    {
+      "entry": "driftveil-to-mistralton",
+      "step": 0,
+      "index": 7,
+      "source": 292
+    },
+    {
+      "entry": "driftveil-to-mistralton",
+      "step": 1,
+      "index": 0,
+      "source": 537
+    },
+    {
+      "entry": "driftveil-to-mistralton",
+      "step": 1,
+      "index": 1,
+      "source": 541
+    },
+    {
+      "entry": "driftveil-to-mistralton",
+      "step": 1,
+      "index": 2,
+      "source": 546
+    },
+    {
+      "entry": "driftveil-to-mistralton",
+      "step": 1,
+      "index": 3,
+      "source": 544
+    },
+    {
+      "entry": "driftveil-to-mistralton",
+      "step": 2,
+      "index": 0,
+      "source": 543
+    },
+    {
+      "entry": "driftveil-to-mistralton",
+      "step": 2,
+      "index": 1,
+      "source": 671
+    },
+    {
+      "entry": "driftveil-to-mistralton",
+      "step": 2,
+      "index": 2,
+      "source": 542
+    },
+    {
+      "entry": "driftveil-to-mistralton",
+      "step": 2,
+      "index": 3,
+      "source": 538
+    },
+    {
+      "entry": "driftveil-to-mistralton",
+      "step": 2,
+      "index": 4,
+      "source": 547
+    },
+    {
+      "entry": "driftveil-to-mistralton",
+      "step": 2,
+      "index": 5,
+      "source": 540
+    },
+    {
+      "entry": "driftveil-to-mistralton",
+      "step": 2,
+      "index": 6,
+      "source": 545
+    },
+    {
+      "entry": "driftveil-to-mistralton",
+      "step": 3,
+      "index": 0,
+      "source": 548
+    },
+    {
+      "entry": "driftveil-to-mistralton",
+      "step": 3,
+      "index": 1,
+      "source": 539
+    },
+    {
+      "entry": "mistralton-cave-trainers",
+      "step": 0,
+      "index": 0,
+      "source": 681
+    },
+    {
+      "entry": "mistralton-cave-trainers",
+      "step": 0,
+      "index": 1,
+      "source": 680
+    },
+    {
+      "entry": "mistralton-cave-trainers",
+      "step": 0,
+      "index": 2,
+      "source": 682
+    },
+    {
+      "entry": "mistralton-cave-trainers",
+      "step": 0,
+      "index": 3,
+      "source": 683
+    },
+    {
+      "entry": "skyla-lock",
+      "step": 0,
+      "index": 0,
+      "source": 149
+    },
+    {
+      "entry": "skyla-lock",
+      "step": 0,
+      "index": 1,
+      "source": 150
+    },
+    {
+      "entry": "skyla-lock",
+      "step": 0,
+      "index": 2,
+      "source": 151
+    },
+    {
+      "entry": "skyla-lock",
+      "step": 0,
+      "index": 3,
+      "source": 332
+    },
+    {
+      "entry": "skyla-lock",
+      "step": 0,
+      "index": 4,
+      "source": 152
+    },
+    {
+      "entry": "skyla",
+      "step": null,
+      "index": null,
+      "source": 155
+    },
+    {
+      "entry": "mistralton-celestial-tower-story",
+      "step": 0,
+      "index": 0,
+      "source": 302
+    },
+    {
+      "entry": "mistralton-celestial-tower-story",
+      "step": 0,
+      "index": 1,
+      "source": 270
+    },
+    {
+      "entry": "mistralton-celestial-tower-story",
+      "step": 0,
+      "index": 2,
+      "source": 271
+    },
+    {
+      "entry": "mistralton-celestial-tower-story",
+      "step": 0,
+      "index": 3,
+      "source": 269
+    },
+    {
+      "entry": "mistralton-celestial-tower-story",
+      "step": 0,
+      "index": 4,
+      "source": 272
+    },
+    {
+      "entry": "mistralton-celestial-tower-story",
+      "step": 0,
+      "index": 5,
+      "source": 273
+    },
+    {
+      "entry": "mistralton-celestial-tower-story",
+      "step": 0,
+      "index": 6,
+      "source": 274
+    },
+    {
+      "entry": "mistralton-celestial-tower-story",
+      "step": 0,
+      "index": 7,
+      "source": 275
+    },
+    {
+      "entry": "mistralton-celestial-tower-story",
+      "step": 0,
+      "index": 8,
+      "source": 276
+    },
+    {
+      "entry": "mistralton-celestial-tower-story",
+      "step": 1,
+      "index": 0,
+      "source": 554
+    },
+    {
+      "entry": "mistralton-celestial-tower-story",
+      "step": 1,
+      "index": 1,
+      "source": 549
+    },
+    {
+      "entry": "mistralton-celestial-tower-story",
+      "step": 1,
+      "index": 2,
+      "source": 550
+    },
+    {
+      "entry": "mistralton-celestial-tower-story",
+      "step": 1,
+      "index": 3,
+      "source": 553
+    },
+    {
+      "entry": "mistralton-celestial-tower-story",
+      "step": 1,
+      "index": 4,
+      "source": 555
+    },
+    {
+      "entry": "mistralton-celestial-tower-story",
+      "step": 1,
+      "index": 5,
+      "source": 673
+    },
+    {
+      "entry": "mistralton-celestial-tower-story",
+      "step": 1,
+      "index": 6,
+      "source": 552
+    },
+    {
+      "entry": "mistralton-celestial-tower-story",
+      "step": 1,
+      "index": 7,
+      "source": 551
+    },
+    {
+      "entry": "mistralton-celestial-tower-story",
+      "step": 1,
+      "index": 8,
+      "source": 556
+    },
+    {
+      "entry": "lentimas-to-undella",
+      "step": 0,
+      "index": 0,
+      "source": 468
+    },
+    {
+      "entry": "lentimas-to-undella",
+      "step": 0,
+      "index": 1,
+      "source": 467
+    },
+    {
+      "entry": "lentimas-to-undella",
+      "step": 1,
+      "index": 0,
+      "source": [
+        522,
+        788
+      ]
+    },
+    {
+      "entry": "lentimas-to-undella",
+      "step": 1,
+      "index": 1,
+      "source": 672
+    },
+    {
+      "entry": "lentimas-to-undella",
+      "step": 1,
+      "index": 4,
+      "source": 523
+    },
+    {
+      "entry": "lentimas-to-undella",
+      "step": 1,
+      "index": 5,
+      "source": 524
+    },
+    {
+      "entry": "lentimas-to-undella",
+      "step": 1,
+      "index": 6,
+      "source": 516
+    },
+    {
+      "entry": "lentimas-to-undella",
+      "step": 1,
+      "index": 7,
+      "source": 518
+    },
+    {
+      "entry": "strange-house-trainers",
+      "step": 0,
+      "index": 0,
+      "source": 390
+    },
+    {
+      "entry": "strange-house-trainers",
+      "step": 0,
+      "index": 1,
+      "source": 391
+    },
+    {
+      "entry": "hugh-4",
+      "step": null,
+      "index": null,
+      "source": 378,
+      "starter_sources": {
+        "Tepig": 379,
+        "Oshawott": 380,
+        "Snivy": 378
+      }
+    },
+    {
+      "entry": "undella-bay-trainers",
+      "step": 0,
+      "index": 0,
+      "source": 314
+    },
+    {
+      "entry": "undella-bay-trainers",
+      "step": 0,
+      "index": 1,
+      "source": 317
+    },
+    {
+      "entry": "undella-bay-trainers",
+      "step": 0,
+      "index": 2,
+      "source": 313
+    },
+    {
+      "entry": "undella-bay-trainers",
+      "step": 0,
+      "index": 3,
+      "source": 315
+    },
+    {
+      "entry": "undella-bay-trainers",
+      "step": 0,
+      "index": 4,
+      "source": 318
+    },
+    {
+      "entry": "undella-bay-trainers",
+      "step": 0,
+      "index": 5,
+      "source": 316
+    },
+    {
+      "entry": "undella-to-lacunosa",
+      "step": 0,
+      "index": 0,
+      "source": 731
+    },
+    {
+      "entry": "undella-to-lacunosa",
+      "step": 0,
+      "index": 1,
+      "source": 730
+    },
+    {
+      "entry": "undella-to-lacunosa",
+      "step": 0,
+      "index": 2,
+      "source": 288
+    },
+    {
+      "entry": "undella-to-lacunosa",
+      "step": 0,
+      "index": 3,
+      "source": 134
+    },
+    {
+      "entry": "undella-to-lacunosa",
+      "step": 0,
+      "index": 4,
+      "source": 290
+    },
+    {
+      "entry": "undella-to-lacunosa",
+      "step": 0,
+      "index": 5,
+      "source": 289
+    },
+    {
+      "entry": "undella-to-lacunosa",
+      "step": 0,
+      "index": 6,
+      "source": 287
+    },
+    {
+      "entry": "undella-to-lacunosa",
+      "step": 0,
+      "index": 7,
+      "source": 286
+    },
+    {
+      "entry": "undella-to-lacunosa",
+      "step": 0,
+      "index": 8,
+      "source": 133
+    },
+    {
+      "entry": "undella-to-lacunosa",
+      "step": 0,
+      "index": 9,
+      "source": 295
+    },
+    {
+      "entry": "undella-to-lacunosa",
+      "step": 0,
+      "index": 10,
+      "source": 294
+    },
+    {
+      "entry": "lacunosa-to-village-bridge",
+      "step": 0,
+      "index": 0,
+      "source": 301
+    },
+    {
+      "entry": "lacunosa-to-village-bridge",
+      "step": 0,
+      "index": 1,
+      "source": 300
+    },
+    {
+      "entry": "lacunosa-to-village-bridge",
+      "step": 0,
+      "index": 2,
+      "source": 291
+    },
+    {
+      "entry": "lacunosa-to-opelucid",
+      "step": 0,
+      "index": 0,
+      "source": 727
+    },
+    {
+      "entry": "lacunosa-to-opelucid",
+      "step": 0,
+      "index": 1,
+      "source": 728
+    },
+    {
+      "entry": "lacunosa-to-opelucid",
+      "step": 0,
+      "index": 2,
+      "source": 177
+    },
+    {
+      "entry": "lacunosa-to-opelucid",
+      "step": 0,
+      "index": 3,
+      "source": 338
+    },
+    {
+      "entry": "lacunosa-to-opelucid",
+      "step": 0,
+      "index": 4,
+      "source": 336
+    },
+    {
+      "entry": "lacunosa-to-opelucid",
+      "step": 0,
+      "index": 5,
+      "source": 335
+    },
+    {
+      "entry": "lacunosa-to-opelucid",
+      "step": 0,
+      "index": 6,
+      "source": 349
+    },
+    {
+      "entry": "lacunosa-to-opelucid",
+      "step": 0,
+      "index": 7,
+      "source": 729
+    },
+    {
+      "entry": "lacunosa-to-opelucid",
+      "step": 0,
+      "index": 8,
+      "source": 726
+    },
+    {
+      "entry": "lacunosa-to-opelucid",
+      "step": 1,
+      "index": 0,
+      "source": 303
+    },
+    {
+      "entry": "lacunosa-to-opelucid",
+      "step": 1,
+      "index": 1,
+      "source": 305
+    },
+    {
+      "entry": "route-9-trainers",
+      "step": 0,
+      "index": 0,
+      "source": 329
+    },
+    {
+      "entry": "route-9-trainers",
+      "step": 0,
+      "index": 1,
+      "source": 219
+    },
+    {
+      "entry": "route-9-trainers",
+      "step": 0,
+      "index": 2,
+      "source": 331
+    },
+    {
+      "entry": "route-9-trainers",
+      "step": 0,
+      "index": 3,
+      "source": 328
+    },
+    {
+      "entry": "route-9-trainers",
+      "step": 0,
+      "index": 4,
+      "source": 330
+    },
+    {
+      "entry": "shopping-mall-nine-trainers",
+      "step": 0,
+      "index": 0,
+      "source": 12
+    },
+    {
+      "entry": "shopping-mall-nine-trainers",
+      "step": 0,
+      "index": 1,
+      "source": 11
+    },
+    {
+      "entry": "drayden-lock",
+      "step": 0,
+      "index": 0,
+      "source": 381
+    },
+    {
+      "entry": "drayden-lock",
+      "step": 1,
+      "index": 0,
+      "source": 382
+    },
+    {
+      "entry": "drayden-lock",
+      "step": 1,
+      "index": 1,
+      "source": 383
+    },
+    {
+      "entry": "drayden-lock",
+      "step": 2,
+      "index": 0,
+      "source": 385
+    },
+    {
+      "entry": "drayden-lock",
+      "step": 2,
+      "index": 1,
+      "source": 384
+    },
+    {
+      "entry": "drayden",
+      "step": null,
+      "index": null,
+      "source": 159
+    },
+    {
+      "entry": "opelucid-plasma-grunt-1",
+      "step": null,
+      "index": null,
+      "source": 585
+    },
+    {
+      "entry": "opelucid-plasma-grunt-2",
+      "step": null,
+      "index": null,
+      "source": 587
+    },
+    {
+      "entry": "opelucid-plasma-grunt-3",
+      "step": null,
+      "index": null,
+      "source": 586
+    },
+    {
+      "entry": "zinzolin",
+      "step": null,
+      "index": null,
+      "source": 584
+    },
+    {
+      "entry": "shadow",
+      "step": null,
+      "index": null,
+      "source": 583
+    },
+    {
+      "entry": "marlon-lock",
+      "step": 0,
+      "index": 0,
+      "source": 350
+    },
+    {
+      "entry": "marlon-lock",
+      "step": 0,
+      "index": 1,
+      "source": 351
+    },
+    {
+      "entry": "marlon-lock",
+      "step": 0,
+      "index": 2,
+      "source": 354
+    },
+    {
+      "entry": "marlon-lock",
+      "step": 0,
+      "index": 3,
+      "source": 353
+    },
+    {
+      "entry": "marlon-lock",
+      "step": 0,
+      "index": 4,
+      "source": 355
+    },
+    {
+      "entry": "marlon-lock",
+      "step": 0,
+      "index": 5,
+      "source": 352
+    },
+    {
+      "entry": "marlon",
+      "step": null,
+      "index": null,
+      "source": 160
+    },
+    {
+      "entry": "humilau-route-22-colress-machine-lock",
+      "step": 0,
+      "index": 0,
+      "source": 44
+    },
+    {
+      "entry": "humilau-route-22-colress-machine-lock",
+      "step": 0,
+      "index": 1,
+      "source": 306
+    },
+    {
+      "entry": "humilau-route-22-colress-machine-lock",
+      "step": 0,
+      "index": 2,
+      "source": 334
+    },
+    {
+      "entry": "humilau-route-22-colress-machine-lock",
+      "step": 0,
+      "index": 3,
+      "source": 333
+    },
+    {
+      "entry": "humilau-route-22-colress-machine-lock",
+      "step": 0,
+      "index": 4,
+      "source": 307
+    },
+    {
+      "entry": "humilau-route-22-colress-machine-lock",
+      "step": 0,
+      "index": 5,
+      "source": 43
+    },
+    {
+      "entry": "humilau-city-plasma-frigate-lock",
+      "step": 0,
+      "index": 0,
+      "source": 311
+    },
+    {
+      "entry": "humilau-city-plasma-frigate-lock",
+      "step": 1,
+      "index": 0,
+      "source": 309
+    },
+    {
+      "entry": "humilau-city-plasma-frigate-lock",
+      "step": 1,
+      "index": 1,
+      "source": 310
+    },
+    {
+      "entry": "humilau-city-plasma-frigate-lock",
+      "step": 0,
+      "index": 1,
+      "source": 326
+    },
+    {
+      "entry": "humilau-city-plasma-frigate-lock",
+      "step": 0,
+      "index": 2,
+      "source": 308
+    },
+    {
+      "entry": "humilau-city-plasma-frigate-lock",
+      "step": 0,
+      "index": 3,
+      "source": 327
+    },
+    {
+      "entry": "humilau-city-plasma-frigate-lock",
+      "step": 0,
+      "index": 4,
+      "source": 312
+    },
+    {
+      "entry": "humilau-city-plasma-frigate-lock",
+      "step": 2,
+      "index": 0,
+      "source": 470
+    },
+    {
+      "entry": "humilau-city-plasma-frigate-lock",
+      "step": 2,
+      "index": 1,
+      "source": 474
+    },
+    {
+      "entry": "humilau-city-plasma-frigate-lock",
+      "step": 2,
+      "index": 2,
+      "source": 473
+    },
+    {
+      "entry": "humilau-city-plasma-frigate-lock",
+      "step": 2,
+      "index": 3,
+      "source": 469
+    },
+    {
+      "entry": "humilau-city-plasma-frigate-lock",
+      "step": 2,
+      "index": 4,
+      "source": 580
+    },
+    {
+      "entry": "humilau-city-plasma-frigate-lock",
+      "step": 2,
+      "index": 5,
+      "source": 472
+    },
+    {
+      "entry": "humilau-city-plasma-frigate-lock",
+      "step": 2,
+      "index": 6,
+      "source": 471
+    },
+    {
+      "entry": "humilau-city-plasma-frigate-lock",
+      "step": 3,
+      "index": 0,
+      "source": 500
+    },
+    {
+      "entry": "humilau-city-plasma-frigate-lock",
+      "step": 4,
+      "index": 0,
+      "source": [
+        799,
+        798
+      ]
+    },
+    {
+      "entry": "humilau-city-plasma-frigate-lock",
+      "step": 6,
+      "index": 0,
+      "source": 812
+    },
+    {
+      "entry": "humilau-city-plasma-frigate-lock",
+      "step": 6,
+      "index": 6,
+      "source": [
+        347,
+        797
+      ]
+    },
+    {
+      "entry": "humilau-city-giant-chasm-lock",
+      "step": 1,
+      "index": 0,
+      "source": 724
+    },
+    {
+      "entry": "humilau-city-giant-chasm-lock",
+      "step": 2,
+      "index": 0,
+      "source": [
+        807,
+        809
+      ]
+    },
+    {
+      "entry": "humilau-city-giant-chasm-lock",
+      "step": 5,
+      "index": 0,
+      "source": 345
+    },
+    {
+      "entry": "zinzolin-2",
+      "step": null,
+      "index": null,
+      "source": 497
+    },
+    {
+      "entry": "colress-3",
+      "step": null,
+      "index": null,
+      "source": 344
+    },
+    {
+      "entry": "ghetsis",
+      "step": null,
+      "index": null,
+      "source": 345
+    },
+    {
+      "entry": "humilau-city-giant-chasm-lock",
+      "step": 6,
+      "index": 0,
+      "source": 478
+    },
+    {
+      "entry": "humilau-city-giant-chasm-lock",
+      "step": 6,
+      "index": 1,
+      "source": 480
+    },
+    {
+      "entry": "humilau-city-giant-chasm-lock",
+      "step": 6,
+      "index": 2,
+      "source": 475
+    },
+    {
+      "entry": "humilau-city-giant-chasm-lock",
+      "step": 6,
+      "index": 3,
+      "source": 479
+    },
+    {
+      "entry": "humilau-city-giant-chasm-lock",
+      "step": 6,
+      "index": 4,
+      "source": 477
+    },
+    {
+      "entry": "humilau-city-giant-chasm-lock",
+      "step": 6,
+      "index": 5,
+      "source": 484
+    },
+    {
+      "entry": "humilau-city-giant-chasm-lock",
+      "step": 6,
+      "index": 6,
+      "source": 483
+    },
+    {
+      "entry": "humilau-city-giant-chasm-lock",
+      "step": 6,
+      "index": 7,
+      "source": 476
+    },
+    {
+      "entry": "humilau-city-giant-chasm-lock",
+      "step": 6,
+      "index": 8,
+      "source": 486
+    },
+    {
+      "entry": "humilau-city-giant-chasm-lock",
+      "step": 6,
+      "index": 9,
+      "source": 481
+    },
+    {
+      "entry": "humilau-city-giant-chasm-lock",
+      "step": 6,
+      "index": 10,
+      "source": 485
+    },
+    {
+      "entry": "humilau-city-giant-chasm-lock",
+      "step": 6,
+      "index": 11,
+      "source": 482
+    },
+    {
+      "entry": "victory-road-to-league",
+      "step": 0,
+      "index": 0,
+      "source": 596
+    },
+    {
+      "entry": "victory-road-to-league",
+      "step": 0,
+      "index": 1,
+      "source": 597
+    },
+    {
+      "entry": "victory-road-to-league",
+      "step": 0,
+      "index": 2,
+      "source": [
+        614,
+        615
+      ]
+    },
+    {
+      "entry": "victory-road-to-league",
+      "step": 1,
+      "index": 0,
+      "source": [
+        598,
+        599
+      ]
+    },
+    {
+      "entry": "victory-road-to-league",
+      "step": 1,
+      "index": 1,
+      "source": 600
+    },
+    {
+      "entry": "victory-road-to-league",
+      "step": 1,
+      "index": 2,
+      "source": 601
+    },
+    {
+      "entry": "victory-road-to-league",
+      "step": 1,
+      "index": 3,
+      "source": 613
+    },
+    {
+      "entry": "victory-road-to-league",
+      "step": 1,
+      "index": 4,
+      "source": 610
+    },
+    {
+      "entry": "victory-road-to-league",
+      "step": 1,
+      "index": 5,
+      "source": 611
+    },
+    {
+      "entry": "victory-road-to-league",
+      "step": 2,
+      "index": 0,
+      "source": 657
+    },
+    {
+      "entry": "victory-road-to-league",
+      "step": 2,
+      "index": 1,
+      "source": [
+        603,
+        602
+      ]
+    },
+    {
+      "entry": "victory-road-to-league",
+      "step": 2,
+      "index": 2,
+      "source": 658
+    },
+    {
+      "entry": "victory-road-to-league",
+      "step": 2,
+      "index": 3,
+      "source": 659
+    },
+    {
+      "entry": "victory-road-to-league",
+      "step": 2,
+      "index": 4,
+      "source": 612
+    },
+    {
+      "entry": "victory-road-to-league",
+      "step": 2,
+      "index": 5,
+      "source": 607
+    },
+    {
+      "entry": "victory-road-to-league",
+      "step": 2,
+      "index": 6,
+      "source": 609
+    },
+    {
+      "entry": "victory-road-to-league",
+      "step": 2,
+      "index": 7,
+      "source": 608
+    },
+    {
+      "entry": "victory-road-to-league",
+      "step": 2,
+      "index": 8,
+      "source": 606
+    },
+    {
+      "entry": "victory-road-to-league",
+      "step": 2,
+      "index": 9,
+      "source": 605
+    },
+    {
+      "entry": "victory-road-to-league",
+      "step": 2,
+      "index": 10,
+      "source": 604
+    },
+    {
+      "entry": "victory-road-to-league",
+      "step": 3,
+      "index": 0,
+      "source": 684,
+      "starter_sources": {
+        "Tepig": 685,
+        "Oshawott": 686,
+        "Snivy": 684
+      }
+    },
+    {
+      "entry": "hugh-5",
+      "step": null,
+      "index": null,
+      "source": 684,
+      "starter_sources": {
+        "Tepig": 685,
+        "Oshawott": 686,
+        "Snivy": 684
+      }
+    },
+    {
+      "entry": "shauntal",
+      "step": null,
+      "index": null,
+      "source": 38
+    },
+    {
+      "entry": "grimsley",
+      "step": null,
+      "index": null,
+      "source": 40
+    },
+    {
+      "entry": "caitlin",
+      "step": null,
+      "index": null,
+      "source": 41
+    },
+    {
+      "entry": "marshal",
+      "step": null,
+      "index": null,
+      "source": 39
+    },
+    {
+      "entry": "iris",
+      "step": null,
+      "index": null,
+      "source": 341
+    },
+    {
+      "entry": "pokemon-world-tournament-lock",
+      "step": 0,
+      "index": 0,
+      "source": 368,
+      "starter_sources": {
+        "Tepig": 369,
+        "Oshawott": 370,
+        "Snivy": 368
+      },
+      "level_cap": 25
+    },
+    {
+      "entry": "hugh-3",
+      "step": null,
+      "index": null,
+      "source": 368,
+      "starter_sources": {
+        "Tepig": 369,
+        "Oshawott": 370,
+        "Snivy": 368
+      },
+      "level_cap": 25
+    },
+    {
+      "entry": "pokemon-world-tournament-lock",
+      "step": 0,
+      "index": 1,
+      "pwt_source": 56,
+      "level_cap": 25
+    },
+    {
+      "entry": "pokemon-world-tournament-lock",
+      "step": 0,
+      "index": 2,
+      "pwt_source": 57,
+      "level_cap": 25
+    },
+    {
+      "entry": "cheren-2",
+      "step": null,
+      "index": null,
+      "pwt_source": 56,
+      "level_cap": 25
+    },
+    {
+      "entry": "colress-2",
+      "step": null,
+      "index": null,
+      "pwt_source": 57,
+      "level_cap": 25
+    },
+    {
+      "entry": "ingo-emmet",
+      "step": 0,
+      "index": 0,
+      "source": [
+        733,
+        732
+      ]
+    },
+    {
+      "entry": "zinzolin-grunt",
+      "step": null,
+      "index": null,
+      "source": [
+        704,
+        705
+      ]
+    },
+    {
+      "entry": "zinzolin-grunt-2",
+      "step": null,
+      "index": null,
+      "source": [
+        347,
+        797
+      ]
+    },
+    {
+      "entry": "lentimas-to-undella",
+      "step": 1,
+      "index": 2,
+      "source": [
+        514,
+        521
+      ]
+    },
+    {
+      "entry": "lentimas-to-undella",
+      "step": 1,
+      "index": 3,
+      "source": [
+        519,
+        787
+      ]
+    },
+    {
+      "entry": "nimbasa-to-driftveil",
+      "step": 0,
+      "index": 6,
+      "source": 340
+    },
+    {
+      "entry": "humilau-city-plasma-frigate-lock",
+      "step": 6,
+      "index": 1,
+      "source": 428
+    },
+    {
+      "entry": "humilau-city-plasma-frigate-lock",
+      "step": 6,
+      "index": 2,
+      "source": 427
+    },
+    {
+      "entry": "humilau-city-plasma-frigate-lock",
+      "step": 6,
+      "index": 3,
+      "source": 801
+    },
+    {
+      "entry": "humilau-city-plasma-frigate-lock",
+      "step": 6,
+      "index": 4,
+      "source": 426
+    },
+    {
+      "entry": "humilau-city-plasma-frigate-lock",
+      "step": 6,
+      "index": 5,
+      "source": 429
+    },
+    {
+      "entry": "humilau-city-plasma-frigate-lock",
+      "step": 5,
+      "index": 0,
+      "source": 436
+    },
+    {
+      "entry": "humilau-city-giant-chasm-lock",
+      "step": 3,
+      "index": 0,
+      "source": 431
+    },
+    {
+      "entry": "humilau-city-giant-chasm-lock",
+      "step": 3,
+      "index": 1,
+      "source": 811
+    },
+    {
+      "entry": "humilau-city-giant-chasm-lock",
+      "step": 3,
+      "index": 2,
+      "source": 808
+    },
+    {
+      "entry": "humilau-city-giant-chasm-lock",
+      "step": 3,
+      "index": 3,
+      "source": 810
+    },
+    {
+      "entry": "humilau-city-giant-chasm-lock",
+      "step": 3,
+      "index": 4,
+      "source": 497
+    },
+    {
+      "entry": "humilau-city-giant-chasm-lock",
+      "step": 3,
+      "index": 5,
+      "source": 344
+    },
+    {
+      "entry": "humilau-city-giant-chasm-lock",
+      "step": 3,
+      "index": 6,
+      "source": 348
+    },
+    {
+      "entry": "humilau-city-giant-chasm-lock",
+      "step": 3,
+      "index": 7,
+      "source": 498
+    },
+    {
+      "entry": "humilau-city-giant-chasm-lock",
+      "step": 3,
+      "index": 8,
+      "source": 499
+    },
+    {
+      "entry": "driftveil-charles",
+      "step": 0,
+      "index": 0,
+      "source": 367
+    },
+    {
+      "entry": "castelia-battle-company",
+      "step": 0,
+      "index": 0,
+      "source": 501
+    },
+    {
+      "entry": "castelia-battle-company",
+      "step": 0,
+      "index": 1,
+      "source": 502
+    },
+    {
+      "entry": "castelia-battle-company",
+      "step": 0,
+      "index": 2,
+      "source": 691
+    },
+    {
+      "entry": "castelia-battle-company",
+      "step": 0,
+      "index": 3,
+      "source": 692
+    },
+    {
+      "entry": "castelia-battle-company",
+      "step": 1,
+      "index": 0,
+      "source": 503
+    },
+    {
+      "entry": "castelia-game-freak",
+      "step": 0,
+      "index": 0,
+      "source": 592
+    },
+    {
+      "entry": "castelia-game-freak",
+      "step": 0,
+      "index": 1,
+      "source": 357
+    },
+    {
+      "entry": "castelia-back-alley",
+      "step": 0,
+      "index": 0,
+      "source": 754
+    },
+    {
+      "entry": "castelia-back-alley",
+      "step": 0,
+      "index": 1,
+      "source": 755
+    },
+    {
+      "entry": "castelia-back-alley",
+      "step": 0,
+      "index": 2,
+      "source": 756
+    },
+    {
+      "entry": "route-14-trainers",
+      "step": 0,
+      "index": 0,
+      "source": 278
+    },
+    {
+      "entry": "route-14-trainers",
+      "step": 0,
+      "index": 1,
+      "source": 277
+    },
+    {
+      "entry": "route-14-trainers",
+      "step": 0,
+      "index": 2,
+      "source": 282
+    },
+    {
+      "entry": "route-14-trainers",
+      "step": 0,
+      "index": 3,
+      "source": 280
+    },
+    {
+      "entry": "route-14-trainers",
+      "step": 0,
+      "index": 4,
+      "source": 283
+    },
+    {
+      "entry": "route-14-trainers",
+      "step": 0,
+      "index": 5,
+      "source": 279
+    },
+    {
+      "entry": "route-14-trainers",
+      "step": 0,
+      "index": 6,
+      "source": 285
+    },
+    {
+      "entry": "route-14-trainers",
+      "step": 1,
+      "index": 0,
+      "source": 281
+    },
+    {
+      "entry": "abundant-shrine-trainers",
+      "step": 0,
+      "index": 0,
+      "source": 559
+    },
+    {
+      "entry": "abundant-shrine-trainers",
+      "step": 0,
+      "index": 1,
+      "source": 560
+    },
+    {
+      "entry": "abundant-shrine-trainers",
+      "step": 0,
+      "index": 2,
+      "source": 558
+    },
+    {
+      "entry": "abundant-shrine-trainers",
+      "step": 0,
+      "index": 3,
+      "source": 557
+    },
+    {
+      "entry": "route-20-surf-trainers",
+      "step": 0,
+      "index": 0,
+      "source": 388
+    },
+    {
+      "entry": "route-20-surf-trainers",
+      "step": 0,
+      "index": 1,
+      "source": 389
+    },
+    {
+      "entry": "route-20-surf-trainers",
+      "step": 0,
+      "index": 2,
+      "source": 386
+    },
+    {
+      "entry": "route-20-surf-trainers",
+      "step": 1,
+      "index": 0,
+      "source": 387
+    },
+    {
+      "entry": "lostlorn-forest-waterfall-trainer",
+      "step": 0,
+      "index": 0,
+      "source": 142
+    },
+    {
+      "entry": "route-11-waterfall-trainer",
+      "step": 0,
+      "index": 0,
+      "source": 304
+    },
+    {
+      "entry": "victory-road-to-league",
+      "step": 0,
+      "index": 3,
+      "source": 594
+    },
+    {
+      "entry": "victory-road-to-league",
+      "step": 0,
+      "index": 4,
+      "source": 595
+    }
+  ]
+}

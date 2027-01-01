@@ -1,4 +1,4 @@
-"""Regenerate X/Y, HG/SS, and B/W encounters from game-specific sources.
+"""Regenerate X/Y, HG/SS, B/W, and B2/W2 encounters from game-specific sources.
 
 Wild slots and most scripted encounters are pinned to
 https://github.com/Scotts-Thoughts/pokemon-data/tree/96107bb60fc031b699602483ce67fe201443af1d/encounters/by_location
@@ -28,6 +28,7 @@ FAMILIES = {
     "x_y": {"x": "X", "y": "Y"},
     "heartgold_soulsilver": {"heartgold": "HeartGold", "soulsilver": "SoulSilver"},
     "black_white": {"black": "Black", "white": "White"},
+    "black2_white2": {"black-2": "Black 2", "white-2": "White 2"},
 }
 ALIASES = {"Tower of Mystery": "Tower of Mastery", "Rocket Hideout": "Team Rocket HQ"}
 
@@ -188,6 +189,38 @@ def add_bw(table: dict, game_id: str) -> None:
                 condition="Resident-dependent")
 
 
+def add_b2w2(table: dict, game_id: str, source: dict, version: str) -> None:
+    # https://www.serebii.net/black2white2/ingametrade.shtml
+    trades = [
+        ("Route 4", "Petilil", "Cottonee", 20) if game_id == "black-2"
+        else ("Route 4", "Cottonee", "Petilil", 20),
+        ("Route 7", "Gigalith", "Emolga", 35),
+        ("Humilau City", "Tangrowth", "Mantine", 45),
+        ("Route 15", "Rotom", "Ditto", 60),
+        ("Accumula Town", "Ambipom", "Excadrill", 40),
+        ("Accumula Town", "Alakazam", "Hippowdon", 40),
+    ]
+    for location, pokemon, requested, level in trades:
+        add(table, location, "NPC Trade", pokemon, trade_for=requested,
+            min_level=level, max_level=level)
+    # https://www.serebii.net/black2white2/gift.shtml
+    for pokemon in ("Tirtouga", "Archen", "Omanyte", "Kabuto", "Aerodactyl",
+                    "Lileep", "Anorith", "Cranidos", "Shieldon"):
+        add(table, "Nacrene City", "Fossil", pokemon, min_level=25, max_level=25)
+    # The source names these chambers separately from their parent met locations.
+    for location, parent in {"Guidance Chamber": "Mistralton Cave",
+                             "Iceberg Chamber": "Underground Ruins",
+                             "Iron Chamber": "Underground Ruins",
+                             "Rock Peak Chamber": "Underground Ruins"}.items():
+        target = f"{parent} ({location})"
+        for method, slots in source[location].items():
+            for slot in slots:
+                if slot.get("version") not in (None, version):
+                    continue
+                slot = {key: value for key, value in slot.items() if key != "version"}
+                add(table, target, method, **slot)
+
+
 def add_hgss(table: dict, game_id: str) -> None:
     safari_encounters(table)
     # https://www.serebii.net/heartgoldsoulsilver/trade.shtml
@@ -252,6 +285,8 @@ def main() -> None:
                 add_xy(table, game_id)
             elif family == "heartgold_soulsilver":
                 add_hgss(table, game_id)
+            elif family == "black2_white2":
+                add_b2w2(table, game_id, source, version)
             else:
                 add_bw(table, game_id)
             (output / f"{game_id}.json").write_text(json.dumps(table, ensure_ascii=False, separators=(",", ":")) + "\n")

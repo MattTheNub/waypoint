@@ -1861,6 +1861,8 @@ fn battle_format_label(format: Option<BattleFormat>) -> String {
 	let (label, icon) = match format {
 		BattleFormat::Double => ("Double", "double"),
 		BattleFormat::Multi => ("Multi", "multi"),
+		BattleFormat::Triple => ("Triple", "multi"),
+		BattleFormat::Rotation => ("Rotation", "sync"),
 	};
 	format!(
 		r#"<span class="battle-format" title="{label} battle">{}{label}</span>"#,

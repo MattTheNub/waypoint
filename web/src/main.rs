@@ -604,12 +604,17 @@ fn bundled_games() -> Result<BTreeMap<String, Game>, String> {
 				"soulsilver" => Some(include_str!("../../data/encounters/soulsilver.json")),
 				"black" => Some(include_str!("../../data/encounters/black.json")),
 				"white" => Some(include_str!("../../data/encounters/white.json")),
+				"black-2" => Some(include_str!("../../data/encounters/black-2.json")),
+				"white-2" => Some(include_str!("../../data/encounters/white-2.json")),
 				_ => None,
 			};
 			if let Some(encounters) = encounters {
 				game.load_encounter_tables(encounters)?;
 			}
-			if matches!(game.id.as_str(), "emerald" | "platinum" | "heartgold" | "soulsilver" | "x" | "y") {
+			if matches!(
+				game.id.as_str(),
+				"emerald" | "platinum" | "heartgold" | "soulsilver" | "x" | "y" | "black-2" | "white-2"
+			) {
 				game.validate_trainer_calc_data()?;
 			}
 			Ok((game.id.clone(), game))
