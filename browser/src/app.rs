@@ -54,6 +54,7 @@ impl Event {
 			"toggle_view_option" => Action::ToggleViewOption {
 				option: match id.as_str() {
 					"area_locks" => ViewOption::AreaLocks,
+					"optional_areas" => ViewOption::OptionalAreas,
 					"team_caps" => ViewOption::TeamCaps,
 					"trainer_teams" => ViewOption::TrainerTeams,
 					_ => return None,
@@ -331,6 +332,7 @@ impl App {
 				} else {
 					let data = json!({"game_id": event.field("game_id"), "view_options": {
 						"show_area_locks": event.field("show_area_locks") == "on",
+						"show_optional_areas": event.field("show_optional_areas") == "on",
 						"show_team_caps": event.field("show_team_caps") == "on",
 						"show_trainer_teams": event.field("show_trainer_teams") == "on"
 					}});

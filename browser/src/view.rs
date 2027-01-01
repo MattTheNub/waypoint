@@ -290,11 +290,12 @@ fn tracker(app: &App, snapshot: &Snapshot, game: &Game) -> String {
 		if stage.kanto && !run.include_kanto_sequence {
 			continue;
 		}
-		let rows: String = stage
-			.entries
-			.iter()
-			.filter_map(|entry| timeline(entry, run, game, false, league_entry))
-			.collect();
+		let rows = group_optional_areas(
+			stage.entries.iter().filter_map(|entry| {
+				timeline(entry, run, game, false, league_entry).map(|row| (entry, row))
+			}),
+			true,
+		);
 		if rows.is_empty() {
 			continue;
 		}
@@ -351,6 +352,7 @@ fn view_controls(
 ) -> String {
 	let toggles: String = [
 		("area_locks", "Show area locks", options.show_area_locks),
+		("optional_areas", "Show optional areas", options.show_optional_areas),
 		("team_caps", "Show team caps", options.show_team_caps),
 		("trainer_teams", "Show trainer teams", options.show_trainer_teams),
 	]
@@ -654,7 +656,6 @@ fn timeline(
 		Detail::Battle {
 			badge,
 			warning_before,
-			forced_heal_after,
 			..
 		} => {
 			let battle =
@@ -715,19 +716,12 @@ fn timeline(
 			);
 			Some(format!(
 				r#"{warning}<li class="entry milestone battle" id="milestone-{id}" data-type="{element}">{details}
-          <div class="milestone-controls">{state}<div class="entry-actions">{actions}</div></div></li>{heal}"#,
+          <div class="milestone-controls">{state}<div class="entry-actions">{actions}</div></div></li>"#,
 				id = escape(id),
 				element = escape(&battle.specialty.to_ascii_lowercase()),
 				warning = warning_before
 					.as_deref()
 					.map_or_else(String::new, |text| battle_warning(text, true)),
-				heal = forced_heal_after.as_deref().map_or_else(String::new, |text| {
-					format!(
-						r#"<li class="route-heal" role="note" title="{}"><span class="heal-icon">{}</span><span>Forced heal</span></li>"#,
-						escape(text),
-						control_icon("heal")
-					)
-				}),
 				details = inline_plan(entry, &title, "", run, game)
 			))
 		}
@@ -763,18 +757,53 @@ fn timeline(
 				details = inline_plan(entry, &title, &controls, run, game)
 			))
 		}
+		Detail::SideArea { .. } if !run.view_options.show_optional_areas => None,
 		Detail::SideArea { .. } => Some(format!(
 			r#"<li class="entry milestone" id="milestone-{id}">{details}</li>"#,
 			id = escape(id),
 			details = inline_plan(
 				entry,
-				&format!("<strong>{name}</strong><small>Optional area</small>"),
+				&format!("<strong>{name}</strong>"),
 				"",
 				run,
 				game,
 			)
 		)),
 	}
+}
+
+fn group_optional_areas<'a>(
+	rows: impl Iterator<Item = (&'a Entry, String)>,
+	tracker: bool,
+) -> String {
+	let rows: Vec<_> = rows.collect();
+	let mut html = String::new();
+	for group in rows.chunk_by(|(left, _), (right, _)| {
+		matches!(left.detail, Detail::SideArea { .. })
+			&& matches!(right.detail, Detail::SideArea { .. })
+	}) {
+		let optional = matches!(group[0].0.detail, Detail::SideArea { .. });
+		if optional {
+			let count = group.len();
+			let label = if count == 1 {
+				"1 optional area".into()
+			} else {
+				format!("{count} optional areas")
+			};
+			let (wrapper, list) = if tracker { ("li", "ol") } else { ("div", "div") };
+			let _ = write!(html,
+				r#"<{wrapper} class="optional-areas"><details id="optional-areas-{}"><summary>{label}</summary><{list} class="optional-area-entries">"#,
+				escape(&group[0].0.id)
+			);
+		}
+		for (_, row) in group {
+			html.push_str(row);
+		}
+		if optional {
+			html.push_str(if tracker { "</ol></details></li>" } else { "</div></details></div>" });
+		}
+	}
+	html
 }
 
 fn encounter_table(area: &str, starter: bool, game: &Game, run: &Run) -> String {
@@ -1647,7 +1676,7 @@ fn planner(snapshot: &Snapshot, game: &Game) -> String {
 		if stage.kanto && !run.include_kanto_sequence {
 			continue;
 		}
-		let mut content = String::new();
+		let mut rows = Vec::new();
 		for entry in &stage.entries {
 			let defeated = run.battle_completed(game, &entry.id);
 			let (heading, preview) = match &entry.detail {
@@ -1694,9 +1723,9 @@ fn planner(snapshot: &Snapshot, game: &Game) -> String {
 					lock_heading(scope, route, run.starter(game)),
 					lock_indicator(run, entry),
 				),
-				Detail::SideArea { .. } => (
+				Detail::SideArea { .. } if run.view_options.show_optional_areas => (
 					format!("<strong>{}</strong>", escape(&entry.name)),
-					status("Optional area", ""),
+					String::new(),
 				),
 				_ => continue,
 			};
@@ -1705,8 +1734,7 @@ fn planner(snapshot: &Snapshot, game: &Game) -> String {
 			} else {
 				""
 			};
-			let _ = write!(
-				content,
+			let row = format!(
 				r#"{warning}<details class="plan-entry" id="plan-{id}"{area_lock}{open}>
               <summary><span class="landmark"><span class="chevron" aria-hidden="true"></span>{heading}</span>{preview}</summary>
               <div class="plan-body">{plan}</div></details>"#,
@@ -1725,7 +1753,9 @@ fn planner(snapshot: &Snapshot, game: &Game) -> String {
 				},
 				plan = plan_content(entry, run, game)
 			);
+			rows.push((entry, row));
 		}
+		let content = group_optional_areas(rows.into_iter(), false);
 		if !content.is_empty() {
 			let _ = write!(
 				html,
@@ -1937,6 +1967,16 @@ fn route_itinerary(
 	}
 	for parts in route.stops().chunk_by(RouteStop::same_waypoint) {
 		let stop = &parts[0];
+		if scope.is_none()
+			&& parts.iter().all(|part| {
+				part.trainers.is_empty()
+					&& part.forced_wild.is_empty()
+					&& (part.forced_heal.is_some() || part.heal_after_each_battle.is_some())
+			})
+		{
+			step_index += parts.len();
+			continue;
+		}
 		if matches!(scope, Some(LockScope::Location { location }) if location == stop.name) {
 			html.push_str("<li>");
 		} else {
@@ -1954,8 +1994,7 @@ fn route_itinerary(
 		if parts.iter().any(|part| {
 			!part.trainers.is_empty()
 				|| !part.forced_wild.is_empty()
-				|| part.forced_heal.is_some()
-				|| part.heal_after_each_battle.is_some()
+				|| (scope.is_some() && (part.forced_heal.is_some() || part.heal_after_each_battle.is_some()))
 		}) {
 			html.push_str(r#"<ol class="trainer-route">"#);
 			for (offset, part) in parts.iter().enumerate() {
@@ -1964,6 +2003,7 @@ fn route_itinerary(
 					part,
 					id,
 					step_index + offset,
+					scope.is_some(),
 					trainer_index,
 					run,
 					game,
@@ -1986,14 +2026,15 @@ fn write_route_step(
 	stop: &RouteStop<'_>,
 	lock_id: &str,
 	step_index: usize,
+	is_lock: bool,
 	mut trainer_index: usize,
 	run: &Run,
 	game: &Game,
 ) -> usize {
 	let escaped_id = escape(lock_id);
-	let auto_heal = stop
-		.heal_after_each_battle
-		.filter(|_| !stop.trainers.is_empty() || !stop.forced_wild.is_empty());
+	let auto_heal = stop.heal_after_each_battle.filter(|_| {
+		is_lock && (!stop.trainers.is_empty() || !stop.forced_wild.is_empty())
+	});
 	if auto_heal.is_some() {
 		html.push_str(r#"<li class="auto-heal-group"><ol class="auto-heal-battles">"#);
 	}
@@ -2067,7 +2108,7 @@ fn write_route_step(
 			control_icon("heal"),
 		);
 	}
-	if stop.forced_heal.is_some() {
+	if is_lock && stop.forced_heal.is_some() {
 		let _ = write!(
 			html,
 			r#"<li class="route-heal"><span class="heal-icon">{}</span><span>Forced heal</span></li>"#,
@@ -2496,7 +2537,7 @@ pub fn new_run_dialog(games: &[GameLabel], preferred: Option<&str>) -> String {
 		.map(|item| option(&item.id, &item.name, Some(item.id.as_str()) == preferred))
 		.collect();
 	let body = format!(
-		r#"<label>Game<select name="game_id" class="field select" autofocus>{choices}</select></label><fieldset class="run-create-options"><legend>Display options</legend><label><input type="checkbox" name="show_area_locks" checked> Show area locks</label><label><input type="checkbox" name="show_team_caps"> Show team caps</label><label><input type="checkbox" name="show_trainer_teams"> Show trainer teams</label></fieldset>"#
+		r#"<label>Game<select name="game_id" class="field select" autofocus>{choices}</select></label><fieldset class="run-create-options"><legend>Display options</legend><label><input type="checkbox" name="show_area_locks" checked> Show area locks</label><label><input type="checkbox" name="show_optional_areas" checked> Show optional areas</label><label><input type="checkbox" name="show_team_caps"> Show team caps</label><label><input type="checkbox" name="show_trainer_teams"> Show trainer teams</label></fieldset>"#
 	);
 	form_dialog("new", "", "New run", &body, "Create run", "primary")
 }

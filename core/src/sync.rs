@@ -79,6 +79,7 @@ impl Change {
 				}
 				Action::ToggleViewOption { option } => json!(match option {
 					ViewOption::AreaLocks => run.view_options.show_area_locks,
+					ViewOption::OptionalAreas => run.view_options.show_optional_areas,
 					ViewOption::TeamCaps => run.view_options.show_team_caps,
 					ViewOption::TrainerTeams => run.view_options.show_trainer_teams,
 				}),

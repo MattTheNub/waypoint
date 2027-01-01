@@ -482,26 +482,18 @@ area = "Slateport City"
 suggestions = ["Tentacool", "Wingull", "Pelipper", "Magikarp", "Wailmer"]
 
 [[stages.entries]]
-id = "oceanic-museum-grunt-1"
-type = "battle"
-kind = "story"
-specialty = ""
-name = "Team Aqua Grunt 1"
-sprite = "/trainer-portraits.png#454"
-location = "Oceanic Museum"
-team = [{ species = "Carvanha", level = 15, ability = "Rough Skin", moves = ["Leer", "Bite", "Rage", "Focus Energy"], stats = [38, 32, 12, 24, 11, 21], nature = 7, ivs = [0, 0, 0, 0, 0, 0], evs = [0, 0, 0, 0, 0, 0] }]
-
-[[stages.entries]]
 id = "oceanic-museum"
-type = "battle"
-kind = "story"
-specialty = ""
-warning_before = "No party change"
-name = "Team Aqua Grunt 2"
-sprite = "/trainer-portraits.png#454"
-location = "Oceanic Museum"
-team = [{ species = "Zubat", level = 14, ability = "Inner Focus", moves = ["Leech Life", "Supersonic", "Astonish"], stats = [35, 17, 12, 13, 17, 20], nature = 21, ivs = [0, 0, 0, 0, 0, 0], evs = [0, 0, 0, 0, 0, 0] }, { species = "Carvanha", level = 14, ability = "Rough Skin", moves = ["Leer", "Bite", "Rage", "Focus Energy"], stats = [36, 30, 10, 25, 10, 20], nature = 17, ivs = [0, 0, 0, 0, 0, 0], evs = [0, 0, 0, 0, 0, 0] }]
-forced_heal_after = "Captain Stern heals your party after you deliver the Devon Goods."
+type = "area_lock"
+start = "Slateport City Pokémon Center"
+end = "Slateport City Pokémon Center"
+
+[[stages.entries.steps]]
+name = "Oceanic Museum"
+forced_heal = "Captain Stern heals your party after you deliver the Devon Goods."
+trainers = [
+  { name = "Team Aqua Grunt 1", sprite = "/trainer-portraits.png#454", location = "Oceanic Museum", team = [{ species = "Carvanha", level = 15, ability = "Rough Skin", moves = ["Leer", "Bite", "Rage", "Focus Energy"], stats = [38, 32, 12, 24, 11, 21], nature = 7, ivs = [0, 0, 0, 0, 0, 0], evs = [0, 0, 0, 0, 0, 0] }], required = true },
+  { warning_before = "No party change", name = "Team Aqua Grunt 2", sprite = "/trainer-portraits.png#454", location = "Oceanic Museum", team = [{ species = "Zubat", level = 14, ability = "Inner Focus", moves = ["Leech Life", "Supersonic", "Astonish"], stats = [35, 17, 12, 13, 17, 20], nature = 21, ivs = [0, 0, 0, 0, 0, 0], evs = [0, 0, 0, 0, 0, 0] }, { species = "Carvanha", level = 14, ability = "Rough Skin", moves = ["Leer", "Bite", "Rage", "Focus Energy"], stats = [36, 30, 10, 25, 10, 20], nature = 17, ivs = [0, 0, 0, 0, 0, 0], evs = [0, 0, 0, 0, 0, 0] }], required = true },
+]
 
 [[stages.entries]]
 id = "slateport-to-mauville"
@@ -1612,80 +1604,28 @@ trainers = [
 # The floor route skips the Zubat and Numel grunts.
 # https://www.speedrun.com/pkmnemerald/guides/r6fc3
 [[stages.entries]]
-id = "mossdeep-space-center-optional"
-type = "side_area"
-name = "Space Center"
+id = "mossdeep-space-center"
+type = "area_lock"
+start = "Mossdeep City Pokémon Center"
+end = "Mossdeep City Pokémon Center"
 
 [[stages.entries.steps]]
 name = "Space Center 1F"
 trainers = [
   { name = "Team Magma Grunt", location = "Space Center 1F", sprite = "/trainer-portraits.png#492", team = [{ species = "Zubat", level = 31, ability = "Inner Focus", moves = ["Bite", "Wing Attack", "Confuse Ray", "Air Cutter"], stats = [65, 28, 28, 23, 29, 39], nature = 5, ivs = [0, 0, 0, 0, 0, 0], evs = [0, 0, 0, 0, 0, 0] }, { species = "Poochyena", level = 31, ability = "Run Away", moves = ["Odor Sleuth", "Roar", "Swagger", "Scary Face"], stats = [62, 39, 23, 23, 25, 26], nature = 21, ivs = [0, 0, 0, 0, 0, 0], evs = [0, 0, 0, 0, 0, 0] }] },
   { name = "Team Magma Grunt", location = "Space Center 1F", sprite = "/trainer-portraits.png#493", team = [{ species = "Numel", level = 32, ability = "Oblivious", moves = ["Magnitude", "Focus Energy", "Take Down", "Amnesia"], stats = [80, 43, 27, 50, 33, 27], nature = 16, ivs = [0, 0, 0, 0, 0, 0], evs = [0, 0, 0, 0, 0, 0] }] },
+  { name = "Team Magma Grunt 1", location = "Space Center 1F", sprite = "/trainer-portraits.png#493", team = [{ species = "Baltoy", level = 32, ability = "Levitate", moves = ["Rock Tomb", "Self-Destruct", "Ancient Power", "Sandstorm"], stats = [67, 30, 40, 33, 49, 36], nature = 17, ivs = [0, 0, 0, 0, 0, 0], evs = [0, 0, 0, 0, 0, 0] }], required = true },
+  { name = "Team Magma Grunt 2", location = "Space Center 1F", sprite = "/trainer-portraits.png#493", team = [{ species = "Mightyena", level = 26, ability = "Intimidate", moves = ["Sand Attack", "Bite", "Odor Sleuth", "Roar"], stats = [72, 56, 41, 36, 36, 36], nature = 2, ivs = [0, 0, 0, 0, 0, 0], evs = [0, 0, 0, 0, 0, 0] }, { species = "Mightyena", level = 28, ability = "Intimidate", moves = ["Bite", "Odor Sleuth", "Roar", "Swagger"], stats = [77, 55, 44, 38, 38, 44], nature = 18, ivs = [0, 0, 0, 0, 0, 0], evs = [0, 0, 0, 0, 0, 0] }, { species = "Numel", level = 30, ability = "Oblivious", moves = ["Ember", "Magnitude", "Focus Energy", "Take Down"], stats = [76, 41, 29, 39, 35, 26], nature = 23, ivs = [0, 0, 0, 0, 0, 0], evs = [0, 0, 0, 0, 0, 0] }], required = true },
 ]
 
-[[stages.entries]]
-id = "mossdeep-space-center-grunt-1"
-type = "battle"
-kind = "story"
-specialty = ""
-name = "Team Magma Grunt 1"
-location = "Space Center 1F"
-sprite = "/trainer-portraits.png#493"
-team = [{ species = "Baltoy", level = 32, ability = "Levitate", moves = ["Rock Tomb", "Self-Destruct", "Ancient Power", "Sandstorm"], stats = [67, 30, 40, 33, 49, 36], nature = 17, ivs = [0, 0, 0, 0, 0, 0], evs = [0, 0, 0, 0, 0, 0] }]
-
-[[stages.entries]]
-id = "mossdeep-space-center-grunt-2"
-type = "battle"
-kind = "story"
-specialty = ""
-name = "Team Magma Grunt 2"
-location = "Space Center 1F"
-sprite = "/trainer-portraits.png#493"
-team = [{ species = "Mightyena", level = 26, ability = "Intimidate", moves = ["Sand Attack", "Bite", "Odor Sleuth", "Roar"], stats = [72, 56, 41, 36, 36, 36], nature = 2, ivs = [0, 0, 0, 0, 0, 0], evs = [0, 0, 0, 0, 0, 0] }, { species = "Mightyena", level = 28, ability = "Intimidate", moves = ["Bite", "Odor Sleuth", "Roar", "Swagger"], stats = [77, 55, 44, 38, 38, 44], nature = 18, ivs = [0, 0, 0, 0, 0, 0], evs = [0, 0, 0, 0, 0, 0] }, { species = "Numel", level = 30, ability = "Oblivious", moves = ["Ember", "Magnitude", "Focus Energy", "Take Down"], stats = [76, 41, 29, 39, 35, 26], nature = 23, ivs = [0, 0, 0, 0, 0, 0], evs = [0, 0, 0, 0, 0, 0] }]
-
-[[stages.entries]]
-id = "mossdeep-space-center-grunt-3"
-type = "battle"
-kind = "story"
-specialty = ""
-name = "Team Magma Grunt 3"
-location = "Space Center 2F"
-sprite = "/trainer-portraits.png#493"
-team = [{ species = "Zubat", level = 32, ability = "Inner Focus", moves = ["Bite", "Wing Attack", "Confuse Ray", "Air Cutter"], stats = [67, 33, 24, 24, 33, 40], nature = 21, ivs = [0, 0, 0, 0, 0, 0], evs = [0, 0, 0, 0, 0, 0] }]
-
-[[stages.entries]]
-id = "mossdeep-space-center-grunt-4"
-type = "battle"
-kind = "story"
-specialty = ""
-warning_before = "No party change"
-name = "Team Magma Grunt 4"
-location = "Space Center 2F"
-sprite = "/trainer-portraits.png#493"
-team = [{ species = "Mightyena", level = 32, ability = "Intimidate", moves = ["Odor Sleuth", "Roar", "Swagger", "Scary Face"], stats = [86, 68, 49, 43, 43, 44], nature = 2, ivs = [0, 0, 0, 0, 0, 0], evs = [0, 0, 0, 0, 0, 0] }]
-
-[[stages.entries]]
-id = "mossdeep-space-center-grunt-5"
-type = "battle"
-kind = "story"
-specialty = ""
-warning_before = "No party change"
-name = "Team Magma Grunt 5"
-location = "Space Center 2F"
-sprite = "/trainer-portraits.png#493"
-team = [{ species = "Baltoy", level = 32, ability = "Levitate", moves = ["Rock Tomb", "Self-Destruct", "Ancient Power", "Sandstorm"], stats = [67, 30, 40, 33, 49, 36], nature = 17, ivs = [0, 0, 0, 0, 0, 0], evs = [0, 0, 0, 0, 0, 0] }]
-
-[[stages.entries]]
-id = "mossdeep-space-center"
-type = "battle"
-kind = "story"
-specialty = ""
-format = "multi"
-name = "Maxie & Tabitha (tag battle)"
-location = "Space Center 2F"
-sprite = "/trainer-portraits.png#494"
-team = [{ species = "Mightyena", level = 42, ability = "Intimidate", moves = ["Swagger", "Scary Face", "Take Down", "Taunt"], stats = [118, 88, 78, 62, 55, 71], nature = 9, ivs = [18, 18, 18, 18, 18, 18], evs = [0, 0, 0, 0, 0, 0] }, { species = "Crobat", level = 43, ability = "Inner Focus", moves = ["Wing Attack", "Confuse Ray", "Air Cutter", "Mean Look"], stats = [133, 99, 72, 72, 81, 124], nature = 1, ivs = [18, 18, 18, 18, 18, 18], evs = [0, 0, 0, 0, 0, 0] }, { species = "Camerupt", level = 44, ability = "Magma Armor", moves = ["Take Down", "Amnesia", "Rock Slide", "Earthquake"], stats = [123, 110, 74, 94, 78, 48], nature = 3, ivs = [18, 18, 18, 18, 18, 18], evs = [0, 0, 0, 0, 0, 0] }, { species = "Camerupt", level = 36, ability = "Magma Armor", moves = ["Focus Energy", "Take Down", "Amnesia", "Rock Slide"], stats = [100, 81, 59, 84, 63, 38], nature = 24, ivs = [12, 12, 12, 12, 12, 12], evs = [0, 0, 0, 0, 0, 0] }, { species = "Mightyena", level = 38, ability = "Intimidate", moves = ["Roar", "Swagger", "Scary Face", "Take Down"], stats = [105, 77, 68, 49, 55, 62], nature = 8, ivs = [12, 12, 12, 12, 12, 12], evs = [0, 0, 0, 0, 0, 0] }, { species = "Golbat", level = 40, ability = "Inner Focus", moves = ["Bite", "Wing Attack", "Confuse Ray", "Air Cutter"], stats = [114, 73, 65, 61, 69, 81], nature = 24, ivs = [12, 12, 12, 12, 12, 12], evs = [0, 0, 0, 0, 0, 0] }]
-participants = [{ name = "Maxie", slots = [0, 1, 2] }, { name = "Tabitha", slots = [3, 4, 5] }]
+[[stages.entries.steps]]
+name = "Space Center 2F"
+trainers = [
+  { name = "Team Magma Grunt 3", location = "Space Center 2F", sprite = "/trainer-portraits.png#493", team = [{ species = "Zubat", level = 32, ability = "Inner Focus", moves = ["Bite", "Wing Attack", "Confuse Ray", "Air Cutter"], stats = [67, 33, 24, 24, 33, 40], nature = 21, ivs = [0, 0, 0, 0, 0, 0], evs = [0, 0, 0, 0, 0, 0] }], required = true },
+  { warning_before = "No party change", name = "Team Magma Grunt 4", location = "Space Center 2F", sprite = "/trainer-portraits.png#493", team = [{ species = "Mightyena", level = 32, ability = "Intimidate", moves = ["Odor Sleuth", "Roar", "Swagger", "Scary Face"], stats = [86, 68, 49, 43, 43, 44], nature = 2, ivs = [0, 0, 0, 0, 0, 0], evs = [0, 0, 0, 0, 0, 0] }], required = true },
+  { warning_before = "No party change", name = "Team Magma Grunt 5", location = "Space Center 2F", sprite = "/trainer-portraits.png#493", team = [{ species = "Baltoy", level = 32, ability = "Levitate", moves = ["Rock Tomb", "Self-Destruct", "Ancient Power", "Sandstorm"], stats = [67, 30, 40, 33, 49, 36], nature = 17, ivs = [0, 0, 0, 0, 0, 0], evs = [0, 0, 0, 0, 0, 0] }], required = true },
+  { format = "multi", name = "Maxie & Tabitha", location = "Space Center 2F", sprite = "/trainer-portraits.png#494", team = [{ species = "Mightyena", level = 42, ability = "Intimidate", moves = ["Swagger", "Scary Face", "Take Down", "Taunt"], stats = [118, 88, 78, 62, 55, 71], nature = 9, ivs = [18, 18, 18, 18, 18, 18], evs = [0, 0, 0, 0, 0, 0] }, { species = "Crobat", level = 43, ability = "Inner Focus", moves = ["Wing Attack", "Confuse Ray", "Air Cutter", "Mean Look"], stats = [133, 99, 72, 72, 81, 124], nature = 1, ivs = [18, 18, 18, 18, 18, 18], evs = [0, 0, 0, 0, 0, 0] }, { species = "Camerupt", level = 44, ability = "Magma Armor", moves = ["Take Down", "Amnesia", "Rock Slide", "Earthquake"], stats = [123, 110, 74, 94, 78, 48], nature = 3, ivs = [18, 18, 18, 18, 18, 18], evs = [0, 0, 0, 0, 0, 0] }, { species = "Camerupt", level = 36, ability = "Magma Armor", moves = ["Focus Energy", "Take Down", "Amnesia", "Rock Slide"], stats = [100, 81, 59, 84, 63, 38], nature = 24, ivs = [12, 12, 12, 12, 12, 12], evs = [0, 0, 0, 0, 0, 0] }, { species = "Mightyena", level = 38, ability = "Intimidate", moves = ["Roar", "Swagger", "Scary Face", "Take Down"], stats = [105, 77, 68, 49, 55, 62], nature = 8, ivs = [12, 12, 12, 12, 12, 12], evs = [0, 0, 0, 0, 0, 0] }, { species = "Golbat", level = 40, ability = "Inner Focus", moves = ["Bite", "Wing Attack", "Confuse Ray", "Air Cutter"], stats = [114, 73, 65, 61, 69, 81], nature = 24, ivs = [12, 12, 12, 12, 12, 12], evs = [0, 0, 0, 0, 0, 0] }], participants = [{ name = "Maxie", slots = [0, 1, 2] }, { name = "Tabitha", slots = [3, 4, 5] }], required = true },
+]
 
 [[stages.entries]]
 id = "mossdeep-to-sootopolis"

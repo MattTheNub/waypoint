@@ -550,16 +550,16 @@
       "symbol": "TRAINER_DWAYNE"
     },
     {
-      "entry": "oceanic-museum-grunt-1",
-      "step": null,
-      "index": null,
+      "entry": "oceanic-museum",
+      "step": 0,
+      "index": 0,
       "source": 20,
       "symbol": "TRAINER_GRUNT_MUSEUM_1"
     },
     {
       "entry": "oceanic-museum",
-      "step": null,
-      "index": null,
+      "step": 0,
+      "index": 1,
       "source": 21,
       "symbol": "TRAINER_GRUNT_MUSEUM_2"
     },
@@ -3119,58 +3119,58 @@
       "symbol": "TRAINER_SEBASTIAN"
     },
     {
-      "entry": "mossdeep-space-center-optional",
+      "entry": "mossdeep-space-center",
       "step": 0,
       "index": 0,
       "source": 586,
       "symbol": "TRAINER_GRUNT_SPACE_CENTER_3"
     },
     {
-      "entry": "mossdeep-space-center-optional",
+      "entry": "mossdeep-space-center",
       "step": 0,
       "index": 1,
       "source": 22,
       "symbol": "TRAINER_GRUNT_SPACE_CENTER_1"
     },
     {
-      "entry": "mossdeep-space-center-grunt-1",
-      "step": null,
-      "index": null,
+      "entry": "mossdeep-space-center",
+      "step": 0,
+      "index": 2,
       "source": 587,
       "symbol": "TRAINER_GRUNT_SPACE_CENTER_4"
     },
     {
-      "entry": "mossdeep-space-center-grunt-2",
-      "step": null,
-      "index": null,
+      "entry": "mossdeep-space-center",
+      "step": 0,
+      "index": 3,
       "source": 116,
       "symbol": "TRAINER_GRUNT_SPACE_CENTER_2"
     },
     {
-      "entry": "mossdeep-space-center-grunt-3",
-      "step": null,
-      "index": null,
+      "entry": "mossdeep-space-center",
+      "step": 1,
+      "index": 0,
       "source": 588,
       "symbol": "TRAINER_GRUNT_SPACE_CENTER_5"
     },
     {
-      "entry": "mossdeep-space-center-grunt-4",
-      "step": null,
-      "index": null,
+      "entry": "mossdeep-space-center",
+      "step": 1,
+      "index": 1,
       "source": 589,
       "symbol": "TRAINER_GRUNT_SPACE_CENTER_6"
     },
     {
-      "entry": "mossdeep-space-center-grunt-5",
-      "step": null,
-      "index": null,
+      "entry": "mossdeep-space-center",
+      "step": 1,
+      "index": 2,
       "source": 590,
       "symbol": "TRAINER_GRUNT_SPACE_CENTER_7"
     },
     {
       "entry": "mossdeep-space-center",
-      "step": null,
-      "index": null,
+      "step": 1,
+      "index": 3,
       "participant_sources": {
         "Maxie": {
           "source": 734,

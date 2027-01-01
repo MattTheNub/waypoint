@@ -316,12 +316,18 @@ draftGame.calc.species.Marshtomp = {stats: [70, 85, 70, 60, 70, 50], growth: "me
 draftGame.evolutions = {Mudkip: ["Marshtomp"]};
 draftGame.stages[0].entries.find(entry => entry.id === "roxanne").warning_before = "No party change";
 draftGame.stages[0].entries.find(entry => entry.id === "roxanne").format = "multi";
+draftGame.stages[0].entries.find(entry => entry.id === "roxanne").forced_heal_after = "Outside lock heal";
 draftGame.stages[0].entries.find(entry => entry.id === "woods").trainers[1].warning_before = "No party change";
 draftGame.stages[0].entries.find(entry => entry.id === "woods").trainers[1].format = "double";
 draftGame.stages[0].entries.find(entry => entry.id === "woods").trainers[1].can_fight_singly = true;
 draftGame.stages[0].entries.push({type: "side_area", id: "optional-cave", name: "Optional Cave",
-  steps: [{name: "Optional Cave", heal_after_each_battle: "Partner", trainers: [
+  steps: [{name: "Optional Cave", heal_after_each_battle: "Partner", forced_heal: "Partner", trainers: [
     {name: "Cave Trainer", location: "Optional Cave", team: [{species: "Nosepass", level: 12}]},
+  ]}],
+});
+draftGame.stages[0].entries.push({type: "side_area", id: "optional-beach", name: "Optional Beach",
+  steps: [{name: "Optional Beach", trainers: [
+    {name: "Beach Trainer", location: "Optional Beach", team: [{species: "Nosepass", level: 12}]},
   ]}],
 });
 draftGame.learnsets.Mudkip["Take Down"] = ["3L20", "3E"];
@@ -341,15 +347,29 @@ assert.match(draftTracker.html, /class="warning-row"[^>]*>[\s\S]*class="warning-
 assert.match(draftTracker.html, /class="warning-row"[^>]*>[\s\S]*No party change[\s\S]*id="trainer-woods-1"/);
 assert.match(draftTracker.html, /class="battle-format" title="Multi battle"/);
 assert.match(draftTracker.html, /class="battle-format" title="Fight separately as singles or together as a double battle"[\s\S]*?Singles \/ Double/);
-assert.match(draftTracker.html, /id="milestone-optional-cave"[\s\S]*?Optional area[\s\S]*?Auto-heal segment/);
+assert.match(draftTracker.html, /id="optional-areas-optional-cave"><summary>2 optional areas<\/summary>[\s\S]*?id="milestone-optional-cave"[\s\S]*?id="milestone-optional-beach"/);
+assert.doesNotMatch(draftTracker.html, /id="milestone-optional-cave"[\s\S]*?(?:Auto-heal segment|Forced heal)/);
+assert.doesNotMatch(draftTracker.html, /Outside lock heal/);
 assert.doesNotMatch(draftTracker.html, /data-command="lock_start" data-value="optional-cave"/);
 draftTracker.event("calc", "optional-cave:0");
 assert.match(draftTracker.modal, /Cave Trainer/);
 draftTracker.event("close");
 draftTracker.event("mode", "planner");
+assert.match(draftTracker.html, /id="optional-areas-optional-cave"><summary>2 optional areas<\/summary>[\s\S]*?id="plan-optional-cave"[\s\S]*?id="plan-optional-beach"/);
 assert.match(draftTracker.html, /data-command="trainer_lookup" data-value="optional-cave:0"/);
 assert.match(draftTracker.html, /data-command="trainer_lookup" data-value="woods:0"/);
 assert.match(draftTracker.html, /data-command="trainer_lookup" data-value="roxanne"/);
+const hiddenOptional = draftTracker.reduce(draftGame, draftRun, {action: "toggle_view_option", option: "optional_areas"});
+assert.equal(hiddenOptional.run.view_options.show_optional_areas, false);
+const hiddenOptionalTracker = boot("/");
+hiddenOptionalTracker.reply("/api/runs", [{id: 1, game_id: draftRun.game_id}]);
+hiddenOptionalTracker.reply("/api/games", [{id: draftGame.id, name: draftGame.name}]);
+hiddenOptionalTracker.reply("/api/runs/1", hiddenOptional);
+hiddenOptionalTracker.reply("/api/games/emerald", draftGame);
+assert.doesNotMatch(hiddenOptionalTracker.html, /id="milestone-optional-(?:cave|beach)"/);
+assert.match(hiddenOptionalTracker.html, /aria-pressed="false"><span>Show optional areas<\/span><span class="setting-state">Off<\/span>/);
+hiddenOptionalTracker.event("mode", "planner");
+assert.doesNotMatch(hiddenOptionalTracker.html, /id="plan-optional-(?:cave|beach)"/);
 draftTracker.event("trainer_lookup", "optional-cave:0");
 assert.match(draftTracker.modal, /Cave Trainer[\s\S]*Nosepass/);
 draftTracker.event("close");
@@ -773,9 +793,9 @@ unova.event("mode", "planner");
 unova.event("jump_next");
 assert.equal(unova.focus, "plan-striaton-dreamyard");
 unova.event("mode", "tracker");
-unova.event("submit_new", "", {game_id: "white", show_area_locks: "on", show_trainer_teams: "on"});
+unova.event("submit_new", "", {game_id: "white", show_area_locks: "on", show_optional_areas: "on", show_trainer_teams: "on"});
 unova.reply("/api/runs", {id: 2, run: {...whiteRun, revision: 0, encounters: {}, defeated: [], locks: {}}, summary: whiteSummary}, {
-  game_id: "white", view_options: {show_area_locks: true, show_team_caps: false, show_trainer_teams: true},
+  game_id: "white", view_options: {show_area_locks: true, show_optional_areas: true, show_team_caps: false, show_trainer_teams: true},
 });
 unova.event("mode", "tracker");
 assert.match(unova.html, /data-value="1" aria-current="false">Pokémon White · Run 1<\/button>/);
@@ -800,7 +820,7 @@ unova.event("new");
 assert.match(unova.modal, /<select name="game_id"/);
 unova.event("submit_new", "", {game_id: "white", show_area_locks: "on"});
 unova.reply("/api/runs", {id: 3, run: {...whiteRun, revision: 0, encounters: {}, defeated: [], locks: {}}, summary: whiteSummary}, {
-  game_id: "white", view_options: {show_area_locks: true, show_team_caps: false, show_trainer_teams: false},
+  game_id: "white", view_options: {show_area_locks: true, show_optional_areas: false, show_team_caps: false, show_trainer_teams: false},
 });
 assert.match(unova.html, /data-value="3" aria-current="true">Pokémon White<\/button>/);
 

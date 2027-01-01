@@ -848,6 +848,30 @@ fn emerald_and_original_unova_gym_locks_lead_to_their_gym_battles() {
 	use nuzlocke_core::{BattleKind, Detail, LockScope};
 
 	let games = bundled_games().unwrap();
+	let emerald = &games["emerald"];
+	let Detail::AreaLock {
+		scope: LockScope::Route { start, end },
+		route,
+	} = &emerald.entry("mossdeep-space-center").unwrap().detail
+	else {
+		panic!("The Space Center story gauntlet must be an area lock");
+	};
+	assert_eq!(start, "Mossdeep City Pokémon Center");
+	assert_eq!(end, start);
+	assert!(route.entries().any(|(trainer, required)| {
+		required && trainer.name.contains("Maxie") && trainer.name.contains("Tabitha")
+	}));
+	let Detail::AreaLock {
+		scope: LockScope::Route { start, end },
+		route,
+	} = &emerald.entry("oceanic-museum").unwrap().detail
+	else {
+		panic!("The Oceanic Museum story gauntlet must be an area lock");
+	};
+	assert_eq!(start, "Slateport City Pokémon Center");
+	assert_eq!(end, start);
+	assert!(route.entries().all(|(_, required)| required));
+	assert!(route.stops().iter().any(|stop| stop.forced_heal.is_some()));
 	for game in [&games["emerald"], &games["black"], &games["white"]] {
 		let entries: Vec<_> = game.entries().collect();
 		let mut count = 0;
@@ -1043,7 +1067,7 @@ async fn encounter_death_and_lock_persist_and_feed_the_overlay() {
 	);
 	assert_eq!(
 		snapshot["run"]["view_options"],
-		json!({"show_area_locks": false, "show_team_caps": true, "show_trainer_teams": false})
+		json!({"show_area_locks": false, "show_optional_areas": true, "show_team_caps": true, "show_trainer_teams": false})
 	);
 	assert_eq!(snapshot["run"]["locks"]["petalburg-to-rustboro"], "active");
 	let (_, overview) = call(&app, "/api/runs/1/overview", None).await;
@@ -1054,7 +1078,7 @@ async fn encounter_death_and_lock_persist_and_feed_the_overlay() {
 	assert_eq!(new_run["id"], 2);
 	assert_eq!(
 		new_run["run"]["view_options"],
-		json!({"show_area_locks": true, "show_team_caps": false, "show_trainer_teams": false})
+		json!({"show_area_locks": true, "show_optional_areas": true, "show_team_caps": false, "show_trainer_teams": false})
 	);
 	let (_, runs) = call(&app, "/api/runs", None).await;
 	assert_eq!(

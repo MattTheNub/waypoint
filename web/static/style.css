@@ -571,8 +571,10 @@ details[open] > summary .chevron { transform: translateY(-2px) rotate(135deg); }
   border-radius: 6px;
   background: color-mix(in srgb, currentColor 12%, transparent);
 }
-.optional-group summary { padding: 8px 10px; color: var(--muted); font-size: .875rem; background: var(--input); border-radius: 6px; }
-.optional-group summary:hover { color: var(--text); }
+.optional-areas { margin-block: 7px; }
+.optional-area-entries { padding-left: 14px; list-style: none; margin-top: 7px; }
+.optional-areas > details > summary, .optional-group summary { padding: 8px 10px; color: var(--muted); font-size: .875rem; background: var(--input); border-radius: 6px; }
+.optional-areas > details > summary:hover, .optional-group summary:hover { color: var(--text); }
 .optional-group > details > ol { padding-left: 14px; }
 .trainer-name {
   list-style: none;

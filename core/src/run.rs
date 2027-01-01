@@ -25,6 +25,7 @@ const ROUTE_34_LOCK: &str = "ilex-route34-lock";
 pub struct ViewOptions {
 	#[serde(alias = "area_locks")]
 	pub show_area_locks: bool,
+	pub show_optional_areas: bool,
 	#[serde(alias = "team_size")]
 	pub show_team_caps: bool,
 	pub show_trainer_teams: bool,
@@ -34,6 +35,7 @@ impl Default for ViewOptions {
 	fn default() -> Self {
 		Self {
 			show_area_locks: true,
+			show_optional_areas: true,
 			show_team_caps: false,
 			show_trainer_teams: false,
 		}
@@ -44,6 +46,7 @@ impl Default for ViewOptions {
 #[serde(rename_all = "snake_case")]
 pub enum ViewOption {
 	AreaLocks,
+	OptionalAreas,
 	TeamCaps,
 	TrainerTeams,
 }
@@ -222,16 +225,22 @@ mod legacy_battle_tests {
 	}
 
 	#[test]
-	fn reopening_an_emerald_story_win_preserves_other_wins_from_the_old_lock() {
+	fn restored_emerald_story_locks_preserve_separate_battle_progress() {
 		let game = Game::from_toml(include_str!("../../data/games/emerald.toml")).unwrap();
-		let mut run = Run::new(&game);
-		run.locks.insert("oceanic-museum".into(), LockStatus::Cleared);
-		assert!(run.battle_completed(&game, "oceanic-museum-grunt-1"));
-		assert!(run.battle_completed(&game, "oceanic-museum"));
-		run.apply(&game, Action::ReopenBattle { id: "oceanic-museum-grunt-1".into() })
-			.unwrap();
-		assert!(!run.battle_completed(&game, "oceanic-museum-grunt-1"));
-		assert!(run.battle_completed(&game, "oceanic-museum"));
+		for (id, first) in [
+			("oceanic-museum", "oceanic-museum-grunt-1"),
+			("mossdeep-space-center", "mossdeep-space-center-grunt-1"),
+		] {
+			let mut run = Run::new(&game);
+			run.defeated.insert(first.into());
+			assert_eq!(run.lock_status(id), LockStatus::Active);
+			run.defeated.insert(id.into());
+			assert_eq!(run.lock_status(id), LockStatus::Cleared);
+			run.apply(&game, Action::ReopenLock { id: id.into() }).unwrap();
+			assert_eq!(run.lock_status(id), LockStatus::Pending);
+			assert!(!run.defeated.contains(first));
+			assert!(!run.defeated.contains(id));
+		}
 	}
 }
 
@@ -350,7 +359,19 @@ impl Run {
 	}
 
 	pub fn lock_status(&self, id: &str) -> LockStatus {
-		self.locks.get(id).copied().unwrap_or_default()
+		self.locks.get(id).copied().unwrap_or_else(|| {
+			// The briefly separated Emerald story battles used the final battle's
+			// ID for the original lock. Preserve progress from those saves.
+			if let Some(battles) = self.emerald_story_battles(id) {
+				if self.defeated.contains(id) {
+					return LockStatus::Cleared;
+				}
+				if battles.iter().any(|battle| self.defeated.contains(*battle)) {
+					return LockStatus::Active;
+				}
+			}
+			LockStatus::Pending
+		})
 	}
 
 	pub fn apply(&mut self, game: &Game, action: Action) -> Result<()> {
@@ -492,11 +513,6 @@ impl Run {
 				if id == AZALEA_RIVAL {
 					self.separate_azalea_rival_win(game);
 				}
-				if let Some((lock, battles)) = self.emerald_legacy_story_lock(&id)
-					&& self.locks.remove(lock) == Some(LockStatus::Cleared)
-				{
-					self.defeated.extend(battles.iter().map(|id| (*id).to_owned()));
-				}
 				self.defeated.remove(&id);
 			}
 			Action::StartLeague => {
@@ -558,6 +574,7 @@ impl Run {
 				if id == ROUTE_34_LOCK {
 					self.separate_azalea_rival_win(game);
 				}
+				self.clear_emerald_story_battle_wins(&id);
 				if status == LockStatus::Pending {
 					self.locks.remove(&id);
 				} else {
@@ -571,11 +588,15 @@ impl Run {
 				if id == ROUTE_34_LOCK {
 					self.separate_azalea_rival_win(game);
 				}
+				self.clear_emerald_story_battle_wins(&id);
 				self.locks.remove(&id);
 			}
 			Action::ToggleViewOption { option } => match option {
 				ViewOption::AreaLocks => {
 					self.view_options.show_area_locks = !self.view_options.show_area_locks
+				}
+				ViewOption::OptionalAreas => {
+					self.view_options.show_optional_areas = !self.view_options.show_optional_areas
 				}
 				ViewOption::TeamCaps => {
 					self.view_options.show_team_caps = !self.view_options.show_team_caps
@@ -740,7 +761,7 @@ impl Run {
 		}
 	}
 
-	fn emerald_legacy_story_lock(&self, id: &str) -> Option<(&'static str, &'static [&'static str])> {
+	fn emerald_story_battles(&self, id: &str) -> Option<&'static [&'static str]> {
 		const MUSEUM: &[&str] = &["oceanic-museum-grunt-1", "oceanic-museum"];
 		const SPACE_CENTER: &[&str] = &[
 			"mossdeep-space-center-grunt-1",
@@ -753,15 +774,23 @@ impl Run {
 		if self.game_id != "emerald" {
 			return None;
 		}
-		[("oceanic-museum", MUSEUM), ("mossdeep-space-center", SPACE_CENTER)]
-			.into_iter()
-			.find(|(_, battles)| battles.contains(&id))
+		match id {
+			"oceanic-museum" => Some(MUSEUM),
+			"mossdeep-space-center" => Some(SPACE_CENTER),
+			_ => None,
+		}
+	}
+
+	fn clear_emerald_story_battle_wins(&mut self, id: &str) {
+		if let Some(battles) = self.emerald_story_battles(id) {
+			for battle in battles {
+				self.defeated.remove(*battle);
+			}
+		}
 	}
 
 	pub(crate) fn recorded_battle_win(&self, id: &str) -> bool {
 		self.defeated.contains(id)
-			|| self.emerald_legacy_story_lock(id)
-				.is_some_and(|(lock, _)| self.lock_status(lock) == LockStatus::Cleared)
 			|| (id == AZALEA_RIVAL
 				&& self.azalea_rival_win_is_bundled()
 				&& self.lock_status(ROUTE_34_LOCK) == LockStatus::Cleared)
